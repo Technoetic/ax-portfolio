@@ -28,17 +28,20 @@
 .sxc-rows > :nth-child(2) { --hit: 1290ms; }
 .sxc-rows > :nth-child(3) { --hit: 2260ms; }
 
-/* The atlas takes an incoming citation, then routes it to one or both tools. */
+/* The atlas takes an incoming citation, then routes it to one or all three tools. */
 .atlas-stream { --travel: 1250ms; --launch: 160ms; }
 .atlas-stream :nth-child(2) { --launch: 1430ms; }
 .atlas-stream :nth-child(3) { --launch: 1730ms; }
+.atlas-stream :nth-child(4) { --launch: 2030ms; }
 .atlas-relay { --hit: 1260ms; }
 .atlas-arrival { --hit: 2490ms; }
 .atlas-second { --hit: 2790ms; }
+.atlas-third { --hit: 3090ms; }
 .atlas-beacons :nth-child(1) { --hit: 440ms; }
 .atlas-beacons :nth-child(2) { --hit: 830ms; }
 .atlas-beacons :nth-child(3) { --hit: 1940ms; }
 .atlas-beacons :nth-child(4) { --hit: 2220ms; }
+.atlas-beacons :nth-child(5) { --hit: 2520ms; }
 
 @media (prefers-reduced-motion: no-preference) {
   :where(.project-demo[data-playing]) .optical-packet {
