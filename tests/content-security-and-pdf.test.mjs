@@ -136,6 +136,46 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
+test('Reference Atlas (#sref) and CV card synchronize 3-axis counts, four source types, and pinned commits', async () => {
+  const [indexHtml, cvHtml, metricsRaw] = await Promise.all([
+    readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
+    readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
+    readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
+  ]);
+  const atlas = JSON.parse(metricsRaw).referenceAtlas;
+  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense']);
+  assert.ok(Number.isInteger(atlas.shared) && atlas.shared > 0);
+  assert.ok(Number.isInteger(atlas.triShared) && atlas.triShared > 0 && atlas.triShared <= atlas.shared);
+  assert.match(atlas.commit, /^[a-f0-9]{40}$/);
+
+  const slide = indexHtml.match(/<section\b[^>]*\bid="sref"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const card = cvHtml.match(/<article\b[^>]*\bid="reference-atlas"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(slide, 'missing #sref slide');
+  assert.ok(card, 'missing #reference-atlas CV card');
+
+  for (const plugin of atlas.plugins) {
+    assert.ok(slide.includes(plugin), `#sref missing plugin ${plugin}`);
+  }
+  for (const label of ['논문', '오픈소스', '공식 자료', '규격']) {
+    assert.ok(slide.includes(`<span>${label}</span>`), `#sref picker missing ${label}`);
+  }
+  assert.ok(slide.includes(`${atlas.sources}개 출처`) && slide.includes(`${atlas.citations}건 인용`));
+  assert.ok(slide.includes(`공통 ${atlas.shared}개`) && slide.includes(`3축 공통 ${atlas.triShared}개`));
+  assert.ok(card.includes(`${atlas.sources} 출처`) && card.includes(`${atlas.citations} 인용`));
+  assert.ok(card.includes(`공통 ${atlas.shared}개`) && card.includes(`3축 ${atlas.triShared}개`));
+  assert.ok(card.includes('Node PG Defense'), 'CV Reference Atlas card missing Node PG Defense');
+  assert.ok(card.includes(atlas.asOf), `CV card missing asOf ${atlas.asOf}`);
+  assert.ok(slide.includes(atlas.asOf.replaceAll('-', '.')), `#sref missing formatted date for ${atlas.asOf}`);
+
+  for (const blobPrefix of [
+    'https://github.com/Technoetic/agentic-vault/blob/6c472d41ec15c5a304ee67361a408188a12718c2/',
+    'https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/',
+    'https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/',
+  ]) {
+    assert.ok(slide.includes(blobPrefix), `#sref missing pinned citation prefix ${blobPrefix}`);
+  }
+});
+
 test('the cover links to the quoting case and AI tools without a quote preview', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const cover = html.match(/<section\b[^>]*\bid="s0"[^>]*>([\s\S]*?)<\/section>/)?.[1];

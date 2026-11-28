@@ -46,6 +46,7 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-11-29:** Reference Atlas 소개(`#sref`)·이력서 카드·`assets/metrics.json`·PDF를 [3축 카탈로그(2026-11-28 기준)](https://technoetic.github.io/reference-atlas/)(`agentic-vault` · `semantic-crosscheck` · `node-pg-defense`, 270개 출처·570건 인용·공통 37개·3축 공통 7개)로 갱신했습니다. 우측 인터랙티브 도식을 3허브·4유형(논문·오픈소스·공식 자료·규격)으로 확장하고 최신 공개 커밋의 파일·행 근거를 연결했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#sref) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#reference-atlas)
 - **2026-11-28:** Node PG Defense 소개를 [v0.3.0](https://github.com/Technoetic/node-pg-defense/releases/tag/v0.3.0)으로 다시 갱신했습니다. 보이지 않는 유니코드·양방향 제어 문자가 든 파일은 자동으로 고치지 않고 표시한다는 점, 테스트 64개, PostgreSQL 17 경계값 대조를 반영했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#spg) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#node-pg-defense)
 - **2026-11-28:** Node PG Defense 소개를 [v0.2.0](https://github.com/Technoetic/node-pg-defense/releases/tag/v0.2.0)(8개 분류·34개 항목)으로 갱신했습니다. 슬라이드의 조회 예시는 '조회 시연'과 '예시 자동 재생' 버튼 없이 슬라이드를 열 때마다 한 번 자동으로 재생됩니다. 방문자가 직접 입력한 값은 덮어쓰지 않고, 움직임 줄이기 설정에서는 재생하지 않습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#spg)
 - **2026-11-27:** Node.js + PostgreSQL 전용 SQL 인젝션 방어 플러그인 Node PG Defense를 공개 프로젝트로 추가했습니다. 지원되는 `pg` 조회의 값 바인딩 자동 변환과 에이전트가 검토하는 7개 분류·30개 항목을 소개합니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#spg) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#node-pg-defense) · [v0.1.0 릴리스](https://github.com/Technoetic/node-pg-defense/releases/tag/v0.1.0)

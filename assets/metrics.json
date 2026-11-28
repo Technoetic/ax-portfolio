@@ -42,10 +42,17 @@
     "scope": "featured_in_portfolio"
   },
   "referenceAtlas": {
-    "sources": 229,
-    "citations": 453,
-    "shared": 11,
-    "asOf": "2026-11-23",
+    "sources": 270,
+    "citations": 570,
+    "shared": 37,
+    "triShared": 7,
+    "plugins": [
+      "agentic-vault",
+      "semantic-crosscheck",
+      "node-pg-defense"
+    ],
+    "asOf": "2026-11-28",
+    "commit": "3da3a9f7f51312620c0dcbcfd34072f89e1be9f6",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json"
   },
   "activityChart": {
