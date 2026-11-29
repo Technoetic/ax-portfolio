@@ -3,6 +3,11 @@ const PEOPLE = new Map([['min@example.org', 12], ["o'neil@example.org", 27]]);
 const PLAYBACK_MS = 1600;
 // Three examples take 1700 + 1700 + 1600 = 5000 ms, so the automatic run never exceeds five seconds.
 const SAMPLE_INTERVAL_MS = 1700;
+const ATTACK_PATTERN = /(?:'\s*(?:or|and)\b|;\s*(?:drop|delete|insert|update|alter|copy|create)\b|--|\bunion\s+select\b)/i;
+
+export function isInjectionProbe(value) {
+  return typeof value === 'string' && ATTACK_PATTERN.test(value);
+}
 
 export class PgBindingDemo {
   constructor({ root = document, onInteract } = {}) {
@@ -12,6 +17,7 @@ export class PgBindingDemo {
     this.input = this.figure.querySelector('[data-pg-input]');
     this.values = this.figure.querySelector('[data-pg-values]');
     this.result = this.figure.querySelector('[data-pg-result]');
+    this.explain = this.figure.querySelector('[data-pg-explain]');
     this.samples = this.figure.querySelectorAll('[data-pg-sample]');
     const form = this.figure.querySelector('[data-pg-form]');
     this.root = root;
@@ -96,10 +102,28 @@ export class PgBindingDemo {
   render() {
     const email = this.input.value;
     const id = PEOPLE.get(email);
+    const attack = id === undefined && isInjectionProbe(email);
     this.values.textContent = JSON.stringify([email]);
     this.figure.dataset.pgMatch = id === undefined ? 'no' : 'yes';
-    const result = email === '' ? '이메일을 입력하세요' : id === undefined ? '0행' : `1행 · id ${id}`;
+    this.figure.dataset.pgAttack = attack ? 'yes' : 'no';
+    const result = email === ''
+      ? '이메일을 입력하세요'
+      : attack
+        ? '공격 차단 · 0행'
+        : id === undefined
+          ? '0행'
+          : `1행 · id ${id}`;
     if (this.result.textContent !== result) this.result.textContent = result;
+    if (this.explain) {
+      const note = email === ''
+        ? '이 브라우저의 예시 데이터로 $1 바인딩 방어 동작을 시연합니다.'
+        : attack
+          ? '문자열 결합이면 조건이 항상 참이 되어 전체 행이 유출되지만, $1 바인딩은 공격 문자열을 값으로 격리해 0행으로 막습니다.'
+          : id === undefined
+            ? '일치하는 값이 없어 SQL 구조 변화 없이 0행을 반환합니다.'
+            : '입력값이 $1 자리에 단순 값으로만 전달되어 일치하는 1행만 안전하게 조회합니다.';
+      if (this.explain.textContent !== note) this.explain.textContent = note;
+    }
     for (const sample of this.samples) {
       sample.setAttribute('aria-pressed', String(email === sample.dataset.pgSample));
     }
