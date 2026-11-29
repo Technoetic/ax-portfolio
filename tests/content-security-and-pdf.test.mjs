@@ -168,7 +168,7 @@ test('Reference Atlas (#sref) and CV card synchronize 3-axis counts, four source
   assert.ok(slide.includes(atlas.asOf.replaceAll('-', '.')), `#sref missing formatted date for ${atlas.asOf}`);
 
   for (const blobPrefix of [
-    'https://github.com/Technoetic/agentic-vault/blob/6c472d41ec15c5a304ee67361a408188a12718c2/',
+    'https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/',
     'https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/',
     'https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/',
   ]) {
