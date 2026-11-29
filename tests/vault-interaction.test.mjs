@@ -3,7 +3,11 @@ import test from 'node:test';
 import { VaultInteraction } from '../src/js/visuals/vault-interaction.js';
 
 function fixture({ reduced = false } = {}) {
-  const node = (textContent = '') => Object.assign(new EventTarget(), { dataset: {}, textContent });
+  const node = (textContent = '') => Object.assign(new EventTarget(), {
+    dataset: {},
+    textContent,
+    setAttribute(name, value) { this[name] = value; },
+  });
   const root = node();
   const win = root.defaultView = node();
   const media = Object.assign(node(), { matches: reduced });
@@ -25,7 +29,6 @@ function fixture({ reduced = false } = {}) {
   const hosts = Object.fromEntries(['claude', 'codex', 'antigravity'].map(id => {
     const button = node();
     button.dataset.avHost = id;
-    button.setAttribute = (name, value) => { button[name] = value; };
     return [id, button];
   }));
   slide.querySelector = () => map;
@@ -52,13 +55,17 @@ function fixture({ reduced = false } = {}) {
     interactions: () => interactions, click: id => hosts[id].dispatchEvent(new Event('click')) };
 }
 
-test('only the first visible visit previews the route; selecting the current host repeats the handoff', () => {
+test('visible entry tours Claude -> Codex -> Antigravity automatically, replays on revisit, and selecting the current host repeats handoff', () => {
   const f = fixture();
   assert.equal(f.map.dataset.avReady, 'true');
   assert.equal(f.hosts.codex.disabled, false);
   f.visible(0.1);
   assert.equal(f.map.dataset.phase, 'idle');
   f.visible();
+  assert.equal(f.map.dataset.avTouring, '');
+  assert.equal(f.status['aria-live'], 'off');
+  assert.equal(f.map.dataset.source, 'claude');
+  assert.equal(f.map.dataset.target, 'codex');
   assert.equal(f.map.dataset.phase, 'send');
   f.tick(700);
   assert.equal(f.map.dataset.phase, 'store');
@@ -68,18 +75,35 @@ test('only the first visible visit previews the route; selecting the current hos
   assert.equal(f.map.dataset.phase, 'done');
   assert.match(f.status.textContent, /Codex.*선택/);
   assert.equal(f.hosts.codex['aria-pressed'], 'true');
+
+  // Automatic second step: Codex -> Antigravity
+  f.tick(500);
+  assert.equal(f.map.dataset.source, 'codex');
+  assert.equal(f.map.dataset.target, 'antigravity');
+  assert.equal(f.map.dataset.phase, 'send');
+  f.tick(700); f.tick(550); f.tick(850);
+  assert.equal(f.map.dataset.phase, 'done');
+  assert.equal(f.hosts.antigravity['aria-pressed'], 'true');
+  assert.equal(f.map.dataset.avTouring, undefined);
+  assert.equal(f.status['aria-live'], 'polite');
+  assert.equal(f.timers.size, 0);
   assert.equal(f.interactions(), 0);
+
+  // Revisiting replays the tour cleanly from Claude -> Codex
   f.controller.activateSlide({ id: 's0' });
   f.controller.activateSlide(f.slide);
   f.visible();
+  assert.equal(f.map.dataset.avTouring, '');
+  assert.equal(f.map.dataset.source, 'claude');
+  assert.equal(f.map.dataset.target, 'codex');
+
+  // Manual click cancels tour immediately and takes over
+  f.click('antigravity');
+  assert.equal(f.map.dataset.avTouring, undefined);
+  assert.equal(f.map.dataset.target, 'antigravity');
+  f.tick(700); f.tick(550); f.tick(850);
   assert.equal(f.timers.size, 0);
   f.click('antigravity');
-  assert.equal(f.map.dataset.source, 'codex');
-  assert.equal(f.map.dataset.target, 'antigravity');
-  assert.equal(f.status.textContent, 'Codex → Antigravity · 작업 인계 중');
-  f.tick(700); f.tick(550); f.tick(850);
-  f.click('antigravity');
-  assert.equal(f.map.dataset.source, 'codex');
   assert.equal(f.map.dataset.target, 'antigravity');
   assert.equal(f.map.dataset.phase, 'send');
   assert.equal(f.interactions(), 2);
@@ -93,6 +117,7 @@ test('rapid retargets replace pending timers; leaving, BFCache and motion change
   oldTimer.action();
   assert.equal(f.map.dataset.phase, 'send');
   assert.equal(f.map.dataset.target, 'antigravity');
+  assert.equal(f.map.dataset.avTouring, undefined);
   f.tick(700);
   f.controller.activateSlide({ id: 's0' });
   assert.equal(f.timers.size, 0);
@@ -138,6 +163,7 @@ test('reduced-motion visitors choose any destination instantly, including replay
   const f = fixture({ reduced: true });
   f.visible();
   assert.equal(f.map.dataset.phase, 'idle');
+  assert.equal(f.map.dataset.avTouring, undefined);
   f.click('claude');
   assert.equal(f.map.dataset.source, 'codex');
   assert.equal(f.map.dataset.target, 'claude');

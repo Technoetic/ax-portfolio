@@ -2817,6 +2817,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   color: #b4c9d4;
   font: 600 13px/1.4 var(--sans);
 }
+.pg-label-hint { color: #8da5b3; font-weight: 500; font-size: 12px; }
 .pg-entry { display: grid; }
 .pg-entry input, .pg-example button {
   border: 1px solid var(--pg-line);
@@ -2845,6 +2846,15 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   border-color: #65bba9;
   background: #17382f;
   color: #c1ffed;
+}
+.pg-presets button[data-pg-attack-preset] {
+  border-color: #6b4649;
+  color: #f4c2b8;
+}
+.pg-presets button[data-pg-attack-preset][aria-pressed="true"] {
+  border-color: #e88d7c;
+  background: #3a1d24;
+  color: #ffd9d1;
 }
 .pg-example :is(input, button):focus-visible { outline: 2px solid var(--pg-mint); outline-offset: 2px; }
 @media (pointer: coarse), (max-width: 600px) {
@@ -2909,7 +2919,17 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   font: 600 14px/1.5 var(--pg-mono);
 }
 .pg-example[data-pg-match="no"] .pg-result output { color: #c9ced9; }
+.pg-example[data-pg-attack="yes"] .pg-entry input { border-color: #c97b6d; }
+.pg-example[data-pg-attack="yes"] .pg-values code { color: #ffb9a7; }
+.pg-example[data-pg-attack="yes"] .pg-result output {
+  padding: 2px 9px;
+  border: 1px solid #59bfa9;
+  border-radius: 999px;
+  background: #13362f;
+  color: #9fffe8;
+}
 .pg-example > p { margin-top: 8px; color: var(--fg-dim); font-size: 13px; line-height: 1.5; }
+.pg-example[data-pg-attack="yes"] > p { color: #cfe6e2; }
 @media (prefers-reduced-motion: no-preference) {
   .pg-example[data-pg-playing] .pg-step:where(:not(:last-child))::after {
     background-image: linear-gradient(to bottom, var(--pg-line) 32%, var(--pg-mint) 49%, #d8fff8 52%, var(--pg-line) 68%);
@@ -3036,7 +3056,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   transform-box: fill-box;
   transform-origin: center;
 }
-.atlas-armillary { transform-origin: 190px 110px; }
+.atlas-armillary { transform-origin: 166px 112px; }
 
 /* The file feeds a junction, then each branch lights its destination. */
 .sxc-stream { --travel: 900ms; }
@@ -3056,17 +3076,20 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 .sxc-rows > :nth-child(2) { --hit: 1290ms; }
 .sxc-rows > :nth-child(3) { --hit: 2260ms; }
 
-/* The atlas takes an incoming citation, then routes it to one or both tools. */
+/* The atlas takes an incoming citation, then routes it to one or all three tools. */
 .atlas-stream { --travel: 1250ms; --launch: 160ms; }
 .atlas-stream :nth-child(2) { --launch: 1430ms; }
 .atlas-stream :nth-child(3) { --launch: 1730ms; }
+.atlas-stream :nth-child(4) { --launch: 2030ms; }
 .atlas-relay { --hit: 1260ms; }
 .atlas-arrival { --hit: 2490ms; }
 .atlas-second { --hit: 2790ms; }
+.atlas-third { --hit: 3090ms; }
 .atlas-beacons :nth-child(1) { --hit: 440ms; }
 .atlas-beacons :nth-child(2) { --hit: 830ms; }
 .atlas-beacons :nth-child(3) { --hit: 1940ms; }
 .atlas-beacons :nth-child(4) { --hit: 2220ms; }
+.atlas-beacons :nth-child(5) { --hit: 2520ms; }
 
 @media (prefers-reduced-motion: no-preference) {
   :where(.project-demo[data-playing]) .optical-packet {

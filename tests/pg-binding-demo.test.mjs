@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { PgBindingDemo } from '../src/js/visuals/pg-binding-demo.js';
+import { isInjectionProbe, PgBindingDemo } from '../src/js/visuals/pg-binding-demo.js';
 
 function setup({ reduced = false } = {}) {
   const node = () => Object.assign(new EventTarget(), {
     dataset: {}, textContent: '', setAttribute(name, value) { this[name] = value; },
   });
-  const [root, win, figure, form, input, values, result, media] = Array.from({ length: 8 }, node);
+  const [root, win, figure, form, input, values, result, explain, media] = Array.from({ length: 9 }, node);
   media.matches = reduced;
   input.defaultValue = input.value = 'min@example.org';
   form.contains = element => element === input;
-  const samples = ['min@example.org', "o'neil@example.org", 'guest@example.org'].map(email => {
+  const samples = ['min@example.org', "o'neil@example.org", "' OR '1'='1"].map(email => {
     const sample = node();
     sample.dataset.pgSample = email;
     return sample;
@@ -21,7 +21,11 @@ function setup({ reduced = false } = {}) {
   root.defaultView = win;
   figure.querySelectorAll = () => samples;
   figure.querySelector = selector => ({
-    '[data-pg-form]': form, '[data-pg-input]': input, '[data-pg-values]': values, '[data-pg-result]': result,
+    '[data-pg-form]': form,
+    '[data-pg-input]': input,
+    '[data-pg-values]': values,
+    '[data-pg-result]': result,
+    '[data-pg-explain]': explain,
   })[selector];
   win.matchMedia = () => media;
   const timers = new Map();
@@ -51,25 +55,37 @@ function setup({ reduced = false } = {}) {
     now = end;
   };
   const revisit = () => { controller.activateSlide(null); controller.activateSlide(slide); };
-  return { root, win, media, controller, figure, slide, form, input, values, result, samples, timers, edit, advance,
+  return { root, win, media, controller, figure, slide, form, input, values, result, explain, samples, timers, edit, advance,
     revisit, interactions: () => interactions,
     seen: ratio => observe([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]) };
 }
 
-test('edits and example buttons change a single literal bound value and use exact local lookup', () => {
+test('edits and example buttons bind literal values, block SQL injection probes, and use exact local lookup', () => {
+  assert.equal(isInjectionProbe("' OR '1'='1"), true);
+  assert.equal(isInjectionProbe("'; DROP TABLE people; --"), true);
+  assert.equal(isInjectionProbe("o'neil@example.org"), false);
   const f = setup();
   assert.equal(f.figure.dataset.pgReady, '');
   assert.equal(f.samples[0]['aria-pressed'], 'true');
+  assert.equal(f.figure.dataset.pgAttack, 'no');
   f.samples[1].dispatchEvent(new Event('click'));
   assert.equal(f.input.value, "o'neil@example.org");
   assert.deepEqual(JSON.parse(f.values.textContent), [f.input.value]);
   assert.equal(f.result.textContent, '1행 · id 27');
+  assert.equal(f.figure.dataset.pgAttack, 'no');
   assert.equal(f.samples[0]['aria-pressed'], 'false');
   assert.equal(f.samples[1]['aria-pressed'], 'true');
+  f.samples[2].dispatchEvent(new Event('click'));
+  assert.deepEqual(JSON.parse(f.values.textContent), ["' OR '1'='1"]);
+  assert.equal(f.result.textContent, '공격 차단 · 0행');
+  assert.equal(f.figure.dataset.pgMatch, 'no');
+  assert.equal(f.figure.dataset.pgAttack, 'yes');
+  assert.match(f.explain.textContent, /\$1/);
   f.edit(' "이름" & <값> ');
   assert.deepEqual(JSON.parse(f.values.textContent), [' "이름" & <값> ']);
   assert.equal(f.result.textContent, '0행');
   assert.equal(f.figure.dataset.pgMatch, 'no');
+  assert.equal(f.figure.dataset.pgAttack, 'no');
   assert.ok(f.samples.every(sample => sample['aria-pressed'] === 'false'));
   f.edit('');
   assert.equal(f.values.textContent, '[""]');
@@ -77,7 +93,7 @@ test('edits and example buttons change a single literal bound value and use exac
   assert.equal(f.timers.size, 0);
 });
 
-test('the first visible visit previews each real sample once and never marks the visitor as dirty', () => {
+test('the first visible visit previews each real sample including the SQLi probe once and never marks the visitor as dirty', () => {
   const f = setup();
   f.seen(0.1);
   assert.equal(f.timers.size, 0);
@@ -91,8 +107,9 @@ test('the first visible visit previews each real sample once and never marks the
   assert.equal(f.samples[1]['aria-pressed'], 'true');
   assert.equal(f.result.textContent, '1행 · id 27');
   f.advance(1700);
-  assert.deepEqual(JSON.parse(f.values.textContent), ['guest@example.org']);
-  assert.equal(f.result.textContent, '0행');
+  assert.deepEqual(JSON.parse(f.values.textContent), ["' OR '1'='1"]);
+  assert.equal(f.result.textContent, '공격 차단 · 0행');
+  assert.equal(f.figure.dataset.pgAttack, 'yes');
   f.advance(1600);
   assert.equal(f.figure.dataset.pgTouring, undefined);
   assert.equal(f.result['aria-live'], 'polite');
@@ -109,9 +126,9 @@ test('focus, typing, form submission and navigation cancel tours without overwri
   assert.equal(f.timers.size, 0);
   assert.equal(f.figure.dataset.pgTouring, undefined);
   f.edit('custom@example.org');
-  f.edit('guest@example.org');
+  f.edit("' OR '1'='1");
   queued.action();
-  assert.equal(f.input.value, 'guest@example.org');
+  assert.equal(f.input.value, "' OR '1'='1");
   f.advance(180);
   assert.equal(f.figure.dataset.pgPlaying, '');
   assert.equal(f.form.dispatchEvent(new Event('submit', { cancelable: true })), false);
@@ -122,7 +139,7 @@ test('focus, typing, form submission and navigation cancel tours without overwri
   assert.equal(f.figure.dataset.pgPlaying, undefined);
   f.controller.activateSlide(f.slide);
   f.seen(1);
-  assert.equal(f.input.value, 'guest@example.org');
+  assert.equal(f.input.value, "' OR '1'='1");
   assert.equal(f.timers.size, 0);
 });
 
@@ -159,7 +176,7 @@ test('every new visit replays the examples once; a late step from an earlier vis
   stale.action();
   assert.equal(f.input.value, 'min@example.org');
   f.advance(1700 + 1700 + 1600);
-  assert.equal(f.input.value, 'guest@example.org');
+  assert.equal(f.input.value, "' OR '1'='1");
   assert.equal(f.figure.dataset.pgTouring, undefined);
   f.seen(1);
   assert.equal(f.timers.size, 0, 'one visit plays the examples once');
@@ -180,7 +197,7 @@ test('a typed value survives later visits, while choosing an example lets the ne
   assert.equal(f.input.value, 'custom@example.org');
   assert.equal(f.timers.size, 0);
   f.samples[2].dispatchEvent(new Event('click'));
-  assert.equal(f.input.value, 'guest@example.org');
+  assert.equal(f.input.value, "' OR '1'='1");
   f.revisit();
   f.seen(1);
   assert.equal(f.figure.dataset.pgTouring, '');
@@ -216,7 +233,7 @@ test('reduced motion never starts the examples, even on a new visit', () => {
   assert.equal(f.result.textContent, '1행 · id 12');
 });
 
-test('the published slide has no run or autoplay buttons, only the field and example choices', async () => {
+test('the published slide has no run or autoplay buttons, only the field and example choices including SQLi', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const slide = html.match(/<section\b[^>]*\bid="spg"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(slide, 'missing #spg slide');
@@ -224,6 +241,7 @@ test('the published slide has no run or autoplay buttons, only the field and exa
   assert.doesNotMatch(slide, /조회 시연|예시 자동 재생/);
   assert.match(slide, /<input\b[^>]*\bdata-pg-input\b/);
   assert.equal(slide.match(/\bdata-pg-sample="/g)?.length, 3);
+  assert.ok(slide.includes(`data-pg-sample="' OR '1'='1"`));
 });
 
 test('reduced motion and backgrounded pages settle promptly and retain the latest result', () => {
