@@ -1,9 +1,16 @@
 const HOSTS = { claude: 'Claude Code', codex: 'Codex', antigravity: 'Antigravity' };
 const PREVIEW = { source: 'claude', target: 'codex' };
+const TOUR_ROUTES = [
+  { source: 'claude', target: 'codex' },
+  { source: 'codex', target: 'antigravity' },
+];
+// Let the slide crossfade and figure fade-in settle before launching the first light pulse.
+const TOUR_ENTRY_MS = 520;
+const TOUR_RELAY_MS = 320;
 const PHASES = [
-  { name: 'send', ms: 700, note: '작업 기록 보내는 중' },
-  { name: 'store', ms: 550, note: 'Markdown 노트에 저장' },
-  { name: 'receive', ms: 850, note: '다음 도구로 불러오는 중' },
+  { name: 'send', ms: 640, note: '작업 기록 보내는 중' },
+  { name: 'store', ms: 480, note: 'Markdown 노트에 저장' },
+  { name: 'receive', ms: 720, note: '다음 도구로 불러오는 중' },
 ];
 
 export class VaultInteraction {
@@ -27,6 +34,7 @@ export class VaultInteraction {
     this.lastRoute = PREVIEW;
     this.pending = null;
     this.timer = null;
+    this.tour = null;
     this.observer = null;
     this.initialNote = this.note.textContent;
     this.initialStatus = this.status.textContent;
@@ -36,6 +44,8 @@ export class VaultInteraction {
       button.setAttribute('aria-pressed', String(button.dataset.avHost === this.owner));
       button.addEventListener('click', () => {
         if (!this.available) return;
+        this.previewPlayed = true;
+        this.stopTour({ settle: false });
         onInteract?.();
         const target = button.dataset.avHost;
         let source = this.owner;
@@ -46,9 +56,18 @@ export class VaultInteraction {
         this.start({ source, target });
       }, options);
     }
+    this.map.addEventListener('focusin', () => {
+      this.previewPlayed = true;
+      this.stopTour();
+    }, options);
     this.media?.addEventListener('change', () => {
-      if (this.media.matches) this.finish();
-      else this.observe();
+      if (this.media.matches) {
+        this.previewPlayed = true;
+        this.stopTour();
+        this.finish();
+      } else {
+        this.observe();
+      }
     }, options);
     root.addEventListener('visibilitychange', () => this.observe(), options);
     this.win.addEventListener('pagehide', () => {
@@ -69,6 +88,9 @@ export class VaultInteraction {
   activateSlide(slide) {
     if (!this.abort || this.active === (slide === this.slide)) return;
     this.active = slide === this.slide;
+    if (this.active) {
+      this.previewPlayed = Boolean(this.media?.matches);
+    }
     this.observe();
   }
 
@@ -76,6 +98,7 @@ export class VaultInteraction {
     this.observer?.disconnect();
     this.observer = null;
     if (!this.available) {
+      this.stopTour();
       this.finish();
       return;
     }
@@ -83,12 +106,51 @@ export class VaultInteraction {
     this.observer = new this.win.IntersectionObserver((entries, observer) => {
       if (observer !== this.observer) return;
       const entry = entries[entries.length - 1];
-      if (!entry.isIntersecting) this.finish();
-      else if (entry.intersectionRatio >= 0.32 && !this.previewPlayed && !this.media?.matches) {
-        this.start(PREVIEW);
+      if (!entry.isIntersecting) {
+        this.stopTour();
+        this.finish();
+      } else if (entry.intersectionRatio >= 0.32 && !this.previewPlayed && !this.media?.matches) {
+        this.startTour();
       }
     }, { threshold: [0, 0.32] });
     this.observer.observe(this.map);
+  }
+
+  syncPressed(host) {
+    for (const button of this.hosts) {
+      button.setAttribute('aria-pressed', String(button.dataset.avHost === host));
+    }
+  }
+
+  startTour() {
+    if (!this.available || this.media?.matches || this.tour) return;
+    this.previewPlayed = true;
+    const tour = this.tour = { timer: null, index: 0 };
+    this.map.dataset.avTouring = '';
+    this.status.setAttribute?.('aria-live', 'off');
+    Object.assign(this.map.dataset, { ...TOUR_ROUTES[0], phase: 'prepare' });
+    tour.timer = this.win.setTimeout(() => {
+      if (this.tour !== tour) return;
+      this.start(TOUR_ROUTES[0]);
+    }, TOUR_ENTRY_MS);
+  }
+
+  stopTour({ settle = true } = {}) {
+    if (!this.tour) return;
+    this.win.clearTimeout(this.tour.timer);
+    this.tour = null;
+    delete this.map.dataset.avTouring;
+    this.status.setAttribute?.('aria-live', 'polite');
+    if (!settle) return;
+    if (this.map.dataset.phase === 'prepare') {
+      this.map.dataset.phase = 'idle';
+      this.syncPressed(this.owner);
+    } else if (this.map.dataset.phase === 'relay') {
+      this.map.dataset.phase = 'done';
+      this.note.textContent = this.initialNote;
+      this.status.textContent = HOSTS[this.owner] + '에서 열었습니다. 다음 도구를 선택하세요.';
+      this.syncPressed(this.owner);
+    }
   }
 
   start({ source, target }) {
@@ -97,7 +159,7 @@ export class VaultInteraction {
     const route = { source, target };
     this.pending = route;
     Object.assign(this.map.dataset, route);
-    for (const button of this.hosts) button.setAttribute('aria-pressed', String(button.dataset.avHost === target));
+    this.syncPressed(this.tour ? source : target);
     if (this.media?.matches) {
       this.finish();
       return;
@@ -129,6 +191,23 @@ export class VaultInteraction {
     this.lastRoute = this.pending;
     this.owner = this.pending.target;
     this.pending = null;
+    this.syncPressed(this.owner);
+    const tour = this.tour;
+    if (tour && this.available && !this.media?.matches) {
+      const nextIndex = tour.index + 1;
+      if (nextIndex < TOUR_ROUTES.length) {
+        this.map.dataset.phase = 'relay';
+        this.note.textContent = HOSTS[this.owner] + '에서 이어서 작업';
+        this.status.textContent = HOSTS[this.lastRoute.source] + ' → ' + HOSTS[this.owner] + ' · 인계 완료';
+        tour.index = nextIndex;
+        tour.timer = this.win.setTimeout(() => {
+          if (this.tour !== tour) return;
+          this.start(TOUR_ROUTES[nextIndex]);
+        }, TOUR_RELAY_MS);
+        return;
+      }
+      this.stopTour({ settle: false });
+    }
     this.map.dataset.phase = 'done';
     this.note.textContent = this.initialNote;
     this.status.textContent = HOSTS[this.owner] + '에서 열었습니다. 다음 도구를 선택하세요.';

@@ -55,7 +55,7 @@ function fixture({ reduced = false } = {}) {
     interactions: () => interactions, click: id => hosts[id].dispatchEvent(new Event('click')) };
 }
 
-test('visible entry tours Claude -> Codex -> Antigravity automatically, replays on revisit, and selecting the current host repeats handoff', () => {
+test('visible entry settles briefly, relays Claude -> Codex -> Antigravity continuously, replays on revisit, and selecting the current host repeats handoff', () => {
   const f = fixture();
   assert.equal(f.map.dataset.avReady, 'true');
   assert.equal(f.hosts.codex.disabled, false);
@@ -66,42 +66,55 @@ test('visible entry tours Claude -> Codex -> Antigravity automatically, replays 
   assert.equal(f.status['aria-live'], 'off');
   assert.equal(f.map.dataset.source, 'claude');
   assert.equal(f.map.dataset.target, 'codex');
-  assert.equal(f.map.dataset.phase, 'send');
-  f.tick(700);
-  assert.equal(f.map.dataset.phase, 'store');
-  f.tick(550);
-  assert.equal(f.map.dataset.phase, 'receive');
-  f.tick(850);
-  assert.equal(f.map.dataset.phase, 'done');
-  assert.match(f.status.textContent, /Codex.*선택/);
-  assert.equal(f.hosts.codex['aria-pressed'], 'true');
+  assert.equal(f.map.dataset.phase, 'prepare');
+  assert.equal(f.hosts.claude['aria-pressed'], 'true');
 
-  // Automatic second step: Codex -> Antigravity
-  f.tick(500);
+  // Slide crossfade settles before Leg 1 launches
+  f.tick(520);
+  assert.equal(f.map.dataset.phase, 'send');
+  assert.equal(f.hosts.claude['aria-pressed'], 'true');
+  f.tick(640);
+  assert.equal(f.map.dataset.phase, 'store');
+  f.tick(480);
+  assert.equal(f.map.dataset.phase, 'receive');
+  f.tick(720);
+
+  // Smooth intermediate relay at Codex (no abrupt "done" stop prompt mid-tour)
+  assert.equal(f.map.dataset.phase, 'relay');
+  assert.equal(f.hosts.codex['aria-pressed'], 'true');
+  assert.match(f.note.textContent, /Codex/);
+  assert.match(f.status.textContent, /Claude Code → Codex · 인계 완료/);
+
+  // Automatic second leg: Codex -> Antigravity
+  f.tick(320);
   assert.equal(f.map.dataset.source, 'codex');
   assert.equal(f.map.dataset.target, 'antigravity');
   assert.equal(f.map.dataset.phase, 'send');
-  f.tick(700); f.tick(550); f.tick(850);
+  assert.equal(f.hosts.codex['aria-pressed'], 'true');
+  f.tick(640); f.tick(480); f.tick(720);
   assert.equal(f.map.dataset.phase, 'done');
   assert.equal(f.hosts.antigravity['aria-pressed'], 'true');
+  assert.match(f.status.textContent, /Antigravity.*선택/);
   assert.equal(f.map.dataset.avTouring, undefined);
   assert.equal(f.status['aria-live'], 'polite');
   assert.equal(f.timers.size, 0);
   assert.equal(f.interactions(), 0);
 
-  // Revisiting replays the tour cleanly from Claude -> Codex
+  // Revisiting replays the tour cleanly after entry settle from Claude -> Codex
   f.controller.activateSlide({ id: 's0' });
   f.controller.activateSlide(f.slide);
   f.visible();
   assert.equal(f.map.dataset.avTouring, '');
+  assert.equal(f.map.dataset.phase, 'prepare');
   assert.equal(f.map.dataset.source, 'claude');
   assert.equal(f.map.dataset.target, 'codex');
 
-  // Manual click cancels tour immediately and takes over
+  // Manual click cancels prepare/tour immediately and takes over without delay
   f.click('antigravity');
   assert.equal(f.map.dataset.avTouring, undefined);
   assert.equal(f.map.dataset.target, 'antigravity');
-  f.tick(700); f.tick(550); f.tick(850);
+  assert.equal(f.map.dataset.phase, 'send');
+  f.tick(640); f.tick(480); f.tick(720);
   assert.equal(f.timers.size, 0);
   f.click('antigravity');
   assert.equal(f.map.dataset.target, 'antigravity');
@@ -109,16 +122,42 @@ test('visible entry tours Claude -> Codex -> Antigravity automatically, replays 
   assert.equal(f.interactions(), 2);
 });
 
+test('focusin or leaving during prepare or relay settles cleanly without leaving dangling tour state', () => {
+  const f = fixture();
+  f.visible();
+  assert.equal(f.map.dataset.phase, 'prepare');
+  f.map.dispatchEvent(new Event('focusin'));
+  assert.equal(f.map.dataset.phase, 'idle');
+  assert.equal(f.map.dataset.avTouring, undefined);
+  assert.equal(f.status['aria-live'], 'polite');
+  assert.equal(f.timers.size, 0);
+
+  // Revisit and interrupt during relay between Leg 1 and Leg 2
+  f.controller.activateSlide({ id: 's0' });
+  f.controller.activateSlide(f.slide);
+  f.visible();
+  f.tick(520); f.tick(640); f.tick(480); f.tick(720);
+  assert.equal(f.map.dataset.phase, 'relay');
+  f.map.dispatchEvent(new Event('focusin'));
+  assert.equal(f.map.dataset.phase, 'done');
+  assert.equal(f.note.textContent, '결정과 다음 할 일');
+  assert.match(f.status.textContent, /Codex.*선택/);
+  assert.equal(f.hosts.codex['aria-pressed'], 'true');
+  assert.equal(f.map.dataset.avTouring, undefined);
+  assert.equal(f.timers.size, 0);
+});
+
 test('rapid retargets replace pending timers; leaving, BFCache and motion changes settle a handoff once', () => {
   const f = fixture();
   f.visible();
+  f.tick(520);
   const oldTimer = [...f.timers.values()][0];
   f.click('antigravity');
   oldTimer.action();
   assert.equal(f.map.dataset.phase, 'send');
   assert.equal(f.map.dataset.target, 'antigravity');
   assert.equal(f.map.dataset.avTouring, undefined);
-  f.tick(700);
+  f.tick(640);
   f.controller.activateSlide({ id: 's0' });
   assert.equal(f.timers.size, 0);
   assert.equal(f.map.dataset.phase, 'done');
@@ -148,13 +187,13 @@ test('each host selection ends at that host, including the first click on Claude
   f.click('claude');
   assert.equal(f.map.dataset.source, 'codex');
   assert.equal(f.map.dataset.target, 'claude');
-  f.tick(700); f.tick(550); f.tick(850);
+  f.tick(640); f.tick(480); f.tick(720);
   f.click('antigravity');
-  f.tick(700);
+  f.tick(640);
   f.click('claude');
   assert.equal(f.map.dataset.source, 'antigravity');
   assert.equal(f.map.dataset.target, 'claude');
-  f.tick(700); f.tick(550); f.tick(850);
+  f.tick(640); f.tick(480); f.tick(720);
   assert.equal(f.hosts.claude['aria-pressed'], 'true');
   assert.match(f.status.textContent, /Claude Code.*선택/);
 });
