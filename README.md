@@ -6,7 +6,7 @@
 
 ## 구성
 
-- `src/templates/` — `index.html`(17개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
+- `src/templates/` — `index.html`(18개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
 - `src/css/` — 디자인 토큰(`tokens.css`), 기본 스타일(`base.css`), 컴포넌트(`components.css`, `reference-atlas-slide.css`), 이력서 레이어(`cv-*.css`)
 - `src/js/` — 책임별 ES 모듈(`main.js`, `cv-main.js`, `DeckScreen`, `CvScreen`, `VersionService`, `EntryService`, `AmbientVisuals`, `ActivityCharts`, 공통 유틸리티)
 - `scripts/build.mjs` — 외부 빌드 의존성 없이 내용 해시 정적 자산(`assets/dist/*`), `index.html`, `cv.html`, `version.json`, `pages-manifest.json` 생성
@@ -45,6 +45,8 @@ npm run export:pdf
 exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대 링크를 공개 주소로 변환한 뒤 A4 태그드 PDF(`generateTaggedPDF: true`, `generateDocumentOutline: true`)를 생성하고 자신이 연 탭만 닫습니다. 최신 이력서는 [GitHub Pages의 PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)에서 내려받을 수 있습니다. GitHub Release `v1.0`의 첨부 파일은 이전 발행본입니다.
 
 ## 주요 갱신 기록
+
+- **2026-12-02:** [네이버 블로그 SEO·GEO](https://technoetic.github.io/ax-portfolio/#snaver)에서 Aside의 `/naver-blog` 명령과 AI 인용률 계산 예시를 볼 수 있습니다. [소스와 설치 안내](https://github.com/Technoetic/naver-blog-seo-geo)
 
 - **2026-11-29:** `#sref` 3축 별자리 도식의 플러그인 라벨을 우측 전용 배지(`viewBox 0 0 468 224`)로 재배치해 궤도·연결선 겹침을 제거하고, [Reference Atlas](https://technoetic.github.io/reference-atlas/) 공개 수치(`280`개 출처·`603`건 인용·공통 `40`개·3축 공통 `7`개, `agentic-vault v0.61.0` 기준)를 `#sref`·이력서 카드·`assets/metrics.json`·PDF(3쪽)에 동기화했습니다. `#sav`·`#sxc`·`#sref`·`#smv`·`#sbt`·`#sw6`·`#sctt`에도 `#spg`와 동일한 진입 시 탭 자동 순회(직접 조작·포커스·이탈·`prefers-reduced-motion` 시 즉시 중지)를 적용하고, `#spg`에 SQL 인젝션 시도(`' OR '1'='1` → `공격 차단 · 0행`) 시연과 DB 해킹 방어 문구(자동 `$1` 바인딩과 8개 분류·34개 검토 통제 경계 유지)를 보강했습니다. [Reference Atlas 슬라이드](https://technoetic.github.io/ax-portfolio/#sref) · [Node PG Defense 슬라이드](https://technoetic.github.io/ax-portfolio/#spg)
 - **2026-11-29:** Reference Atlas 소개(`#sref`)·이력서 카드·`assets/metrics.json`·PDF를 [3축 카탈로그(2026-11-28 기준)](https://technoetic.github.io/reference-atlas/)(`agentic-vault` · `semantic-crosscheck` · `node-pg-defense`, 270개 출처·570건 인용·공통 37개·3축 공통 7개)로 갱신했습니다. 우측 인터랙티브 도식을 3허브·4유형(논문·오픈소스·공식 자료·규격)으로 확장하고 최신 공개 커밋의 파일·행 근거를 연결했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#sref) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#reference-atlas)

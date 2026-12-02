@@ -15,21 +15,22 @@
     "source": "https://blog.naver.com/hdc-labs-nova"
   },
   "featuredPlugins": {
-    "value": 6,
-    "asOf": "2026-11-27",
+    "value": 7,
+    "asOf": "2026-12-02",
     "projects": [
       "agentic-vault",
       "semantic-crosscheck",
       "md-viz",
       "webapp6",
       "backtick-check-hook",
-      "node-pg-defense"
+      "node-pg-defense",
+      "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "featuredTools": {
-    "value": 7,
-    "asOf": "2026-11-27",
+    "value": 8,
+    "asOf": "2026-12-02",
     "projects": [
       "agentic-vault",
       "semantic-crosscheck",
@@ -37,7 +38,8 @@
       "webapp6",
       "close-to-tray-helper",
       "backtick-check-hook",
-      "node-pg-defense"
+      "node-pg-defense",
+      "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
@@ -61,6 +63,13 @@
   },
   "pluginReleases": {
     "asOf": "2026-11-23",
+    "naver-blog-seo-geo": {
+      "version": "0.2.0",
+      "asOf": "2026-12-02",
+      "hosts": ["Aside"],
+      "source": "https://github.com/Technoetic/naver-blog-seo-geo/releases/tag/v0.2.0",
+      "commit": "2cef4602a835cdf273781f35f928e716d983b006"
+    },
     "agentic-vault": {
       "asOf": "2026-11-24",
       "version": "0.57.0",
