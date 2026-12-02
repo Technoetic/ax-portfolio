@@ -37,7 +37,7 @@ test('the deck reserves its initial layout before modules load and releases it e
   assert.match(head.slice(0, startup.index), /<style media="screen">\s*html\[data-entry-slide\]\s*\{\s*overflow:\s*hidden;/,
     'the root scrollbar must stay hidden even before the external stylesheet arrives');
 
-  for (const hash of ['', '#sav', '#spg', '#sbt', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
+  for (const hash of ['', '#sav', '#spg', '#sbt', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
     const document = new EventTarget();
     document.documentElement = { dataset: {} };
     runInNewContext(startup[1], { document, location: { hash } });
@@ -47,7 +47,7 @@ test('the deck reserves its initial layout before modules load and releases it e
   }
 });
 
-test('the 17-slide deck groups the SQL projects, preserves the tool slides, and retires #s5/#s4', async () => {
+test('the deck groups related projects, links the Naver writing skill, and retires #s5/#s4', async () => {
   const [indexHtml, cvHtml] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
@@ -57,7 +57,11 @@ test('the 17-slide deck groups the SQL projects, preserves the tool slides, and 
     m => m[1],
   );
   assert.deepEqual(sectionIds, [...SLIDE_IDS]);
-  assert.equal(sectionIds.length, 17);
+  assert.equal(sectionIds.length, 18);
+  const blogIndex = sectionIds.indexOf('s7');
+  assert.equal(sectionIds[blogIndex - 1], 'snaver');
+  const naverSlide = indexHtml.match(/<section\b[^>]*\bid="snaver"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.match(naverSlide, /href="https:\/\/github\.com\/Technoetic\/naver-blog-seo-geo"/);
   const sqlIndex = sectionIds.indexOf('sxc');
   assert.deepEqual(sectionIds.slice(sqlIndex, sqlIndex + 3), ['sxc', 'spg', 'sref']);
   const mdVizIndex = sectionIds.indexOf('smv');
@@ -66,7 +70,7 @@ test('the 17-slide deck groups the SQL projects, preserves the tool slides, and 
   assert.ok(!sectionIds.includes('s5'), '#s5 slide must not exist');
   assert.ok(!sectionIds.includes('s4'), '#s4 slide must not exist');
   const initialCounter = indexHtml.match(/<span class="counter" id="counter">([^<]+)<\/span>/)?.[1];
-  assert.equal(initialCounter, '01 / 17');
+  assert.equal(initialCounter, `01 / ${sectionIds.length}`);
 
   const forbiddenTokens = [
     'id="s5"',

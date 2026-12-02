@@ -295,6 +295,7 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp6/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/close-to-tray-helper/);
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/node-pg-defense)'));
+  assert.ok(latin.includes('/URI (https://github.com/Technoetic/naver-blog-seo-geo)'));
   const metrics = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
   const hookCi = metrics.pluginReleases['backtick-check-hook'].verification.source;
   for (const url of ['https://github.com/Technoetic/backtick-check-hook', hookCi]) {

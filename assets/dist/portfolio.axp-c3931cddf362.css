@@ -475,6 +475,7 @@ html[data-entry-slide="sbcp"]:not(.js) #sbcp,
 html[data-entry-slide="s3"]:not(.js) #s3,
 html[data-entry-slide="scv"]:not(.js) #scv,
 html[data-entry-slide="s6"]:not(.js) #s6,
+html[data-entry-slide="snaver"]:not(.js) #snaver,
 html[data-entry-slide="s7"]:not(.js) #s7,
 html[data-entry-slide="s8"]:not(.js) #s8 {
     display: flex;
@@ -776,6 +777,22 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
 .quote-example-steps p { margin-top: 4px; }
 .quote-source { margin-top: 12px; font-size: 13px; }
 .quote-source a { color: var(--accent-2); text-underline-offset: 3px; }
+
+.blog-citation-rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--s2);
+}
+.blog-citation-rates > div { border-top: 1px solid var(--line); padding-top: var(--s2); }
+.blog-citation-rates dt { font-weight: 600; }
+.blog-citation-rates strong {
+  display: block;
+  color: var(--accent-2);
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.blog-citation-rates dd span { color: var(--fg-dim); font-size: 14px; }
 
 @media (max-width: 700px) {
   .quote-example-steps { grid-template-columns: 1fr; }
@@ -2309,6 +2326,8 @@ a.lg:hover {
   --antigravity: #ba9bff;
   --arrival: var(--codex);
   --departure: var(--claude);
+  --av-ease: cubic-bezier(.22, 1, .36, 1);
+  --av-ease-io: cubic-bezier(.45, 0, .55, 1);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -2325,6 +2344,7 @@ a.lg:hover {
 .av-map[data-source="codex"] { --departure: var(--codex); }
 .av-map[data-source="antigravity"] { --departure: var(--antigravity); }
 .av-map[data-target="claude"] { --arrival: var(--claude); }
+.av-map[data-target="codex"] { --arrival: var(--codex); }
 .av-map[data-target="antigravity"] { --arrival: var(--antigravity); }
 
 .av-hosts, .av-cycle {
@@ -2356,6 +2376,7 @@ a.lg:hover {
 .av-hosts button {
   --host-color: var(--codex);
   position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -2364,16 +2385,28 @@ a.lg:hover {
   min-height: 48px;
   padding: clamp(5px, 1.5cqi, 10px) 1px;
   border-radius: 15px;
-  background: linear-gradient(to top, color-mix(in srgb, var(--host-color) 8%, transparent), transparent 85%);
-  color: #dbe4f4;
+  background: linear-gradient(to top, color-mix(in srgb, var(--host-color) 7%, transparent), transparent 85%);
+  color: #cfd9ec;
   font-size: clamp(12px, 2.65cqi, 16px);
   font-weight: 600;
   line-height: 1.25;
-  transition: transform 180ms ease, color 180ms ease;
+  transition: transform 320ms var(--av-ease), color 340ms var(--av-ease), background-color 320ms var(--av-ease);
 }
 
 .av-hosts [data-av-host="claude"] { --host-color: var(--claude); }
 .av-hosts [data-av-host="antigravity"] { --host-color: var(--antigravity); }
+
+.av-hosts button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--host-color) 16%, transparent), transparent 82%);
+  opacity: 0;
+  transition: opacity 380ms var(--av-ease);
+}
 
 .av-hosts button::after {
   content: "";
@@ -2381,9 +2414,12 @@ a.lg:hover {
   right: 12%;
   bottom: 0;
   left: 12%;
-  height: 1px;
+  height: 1.5px;
+  border-radius: 999px;
   background: linear-gradient(90deg, transparent, var(--host-color), transparent);
-  opacity: .42;
+  opacity: .36;
+  transform: scaleX(.76);
+  transition: opacity 380ms var(--av-ease), transform 380ms var(--av-ease);
 }
 
 .av-hosts svg {
@@ -2395,16 +2431,81 @@ a.lg:hover {
   stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
+  opacity: .84;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 360ms var(--av-ease), filter 360ms var(--av-ease);
 }
 
-.av-hosts button:is([aria-pressed="true"],:focus-visible)::after { opacity: 1; }
-.av-hosts button[aria-pressed="true"] svg { filter: drop-shadow(0 0 5px var(--host-color)); }
+/* Visually highlight whichever host holds or catches the light in the current phase. */
+.av-map:is([data-phase="idle"],[data-phase="relay"],[data-phase="done"]) .av-hosts button[aria-pressed="true"],
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="claude"] [data-av-host="claude"],
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="codex"] [data-av-host="codex"],
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="antigravity"] [data-av-host="antigravity"],
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"],
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"],
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"] {
+  color: #f6faff;
+}
+
+.av-map:is([data-phase="idle"],[data-phase="relay"],[data-phase="done"]) .av-hosts button[aria-pressed="true"]::before,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="claude"] [data-av-host="claude"]::before,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="codex"] [data-av-host="codex"]::before,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="antigravity"] [data-av-host="antigravity"]::before,
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"]::before,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"]::before,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"]::before {
+  opacity: 1;
+}
+
+.av-hosts button:focus-visible::after,
+.av-map:is([data-phase="idle"],[data-phase="relay"],[data-phase="done"]) .av-hosts button[aria-pressed="true"]::after,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="claude"] [data-av-host="claude"]::after,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="codex"] [data-av-host="codex"]::after,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="antigravity"] [data-av-host="antigravity"]::after,
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"]::after,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"]::after,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.av-map:is([data-phase="idle"],[data-phase="relay"],[data-phase="done"]) .av-hosts button[aria-pressed="true"] svg,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="claude"] [data-av-host="claude"] svg,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="codex"] [data-av-host="codex"] svg,
+.av-map:is([data-phase="prepare"],[data-phase="send"])[data-source="antigravity"] [data-av-host="antigravity"] svg,
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"] svg,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"] svg,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"] svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--host-color));
+}
+
+/* Time the receiving host glow-in to meet the ascending light beam on impact. */
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"],
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"],
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"],
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"]::before,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"]::before,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"]::before,
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"]::after,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"]::after,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"]::after,
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"] svg,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"] svg,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"] svg {
+  transition-duration: 300ms;
+  transition-delay: 160ms;
+}
+
+.av-hosts button:focus-visible::after { transition-delay: 0ms; }
 .av-map button:disabled { cursor: default; opacity: 1; }
 @media (hover: hover) {
   .av-hosts button:enabled:hover {
     color: white;
     transform: translateY(-2px);
     background-color: color-mix(in srgb, var(--host-color) 7%, transparent);
+    transition-delay: 0ms;
   }
 }
 
@@ -2420,8 +2521,40 @@ a.lg:hover {
   stroke: #859ec5;
   opacity: .38;
   stroke-width: 1;
-  transition: opacity 180ms ease, stroke 180ms ease;
+  transition: opacity 360ms var(--av-ease), stroke 360ms var(--av-ease), stroke-width 360ms var(--av-ease);
 }
+
+.av-map[data-phase="prepare"][data-source="claude"] [data-wire="claude"],
+.av-map[data-phase="prepare"][data-source="codex"] [data-wire="codex"],
+.av-map[data-phase="prepare"][data-source="antigravity"] [data-wire="antigravity"] {
+  stroke: var(--departure);
+  opacity: .52;
+}
+
+.av-map[data-phase="send"][data-source="claude"] [data-wire="claude"],
+.av-map[data-phase="send"][data-source="codex"] [data-wire="codex"],
+.av-map[data-phase="send"][data-source="antigravity"] [data-wire="antigravity"] {
+  stroke: var(--departure);
+  opacity: .84;
+  stroke-width: 1.5;
+}
+
+.av-map[data-phase="receive"][data-target="claude"] [data-wire="claude"],
+.av-map[data-phase="receive"][data-target="codex"] [data-wire="codex"],
+.av-map[data-phase="receive"][data-target="antigravity"] [data-wire="antigravity"] {
+  stroke: var(--arrival);
+  opacity: .84;
+  stroke-width: 1.5;
+}
+
+.av-map[data-phase="relay"][data-target="claude"] [data-wire="claude"],
+.av-map[data-phase="relay"][data-target="codex"] [data-wire="codex"],
+.av-map[data-phase="relay"][data-target="antigravity"] [data-wire="antigravity"] {
+  stroke: var(--arrival);
+  opacity: .62;
+  stroke-width: 1.25;
+}
+
 .av-map:has([data-av-host="claude"]:is(:hover,:focus-visible)) [data-wire="claude"] {
   stroke: var(--claude); opacity: .9;
 }
@@ -2434,11 +2567,14 @@ a.lg:hover {
 
 .av-wires path, .av-wires use { vector-effect: non-scaling-stroke; }
 .av-wires [data-pulse] {
+  --pulse-dash: .22;
   opacity: 0;
-  stroke-width: 3;
+  stroke-width: 3.4;
   stroke-linecap: round;
-  stroke-dasharray: .16 1;
+  stroke-dasharray: var(--pulse-dash) 1.5;
 }
+/* Give the shorter vertical Codex wire a visually balanced light streak. */
+.av-wires [data-pulse="codex"] { --pulse-dash: .44; }
 
 .av-map[data-phase="send"][data-source="claude"] [data-pulse="claude"],
 .av-map[data-phase="send"][data-source="codex"] [data-pulse="codex"],
@@ -2446,7 +2582,7 @@ a.lg:hover {
   color: var(--departure);
   stroke: currentColor;
   filter: drop-shadow(0 0 3px currentColor);
-  animation: av-packet-in 700ms cubic-bezier(.42,0,.65,1) both;
+  animation: av-packet-in 630ms cubic-bezier(.34, 0, .2, 1) both;
 }
 
 .av-map[data-phase="receive"][data-target="claude"] [data-pulse="claude"],
@@ -2455,13 +2591,21 @@ a.lg:hover {
   color: var(--arrival);
   stroke: currentColor;
   filter: drop-shadow(0 0 3px currentColor);
-  animation: av-packet-in 850ms cubic-bezier(.42,0,.65,1) both reverse;
+  animation: av-packet-out 700ms cubic-bezier(.22, .72, .25, 1) both;
 }
 
 @keyframes av-packet-in {
-  0% { stroke-dashoffset: .17; opacity: 0; }
-  10%, 90% { opacity: 1; }
-  100% { stroke-dashoffset: -1; opacity: 0; }
+  0% { stroke-dashoffset: var(--pulse-dash, .22); opacity: 0; }
+  10% { opacity: 1; }
+  84% { opacity: 1; }
+  96%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes av-packet-out {
+  0% { stroke-dashoffset: -1; opacity: 0; }
+  10% { opacity: 1; }
+  84% { opacity: 1; }
+  96%, 100% { stroke-dashoffset: var(--pulse-dash, .22); opacity: 0; }
 }
 
 .av-vault {
@@ -2501,11 +2645,13 @@ a.lg:hover {
     transparent 48%, color-mix(in srgb, var(--arrival) 18%, transparent) 78%,
     var(--arrival) 92%, transparent 98%);
 }
-.av-map[data-phase="store"] .av-vault::after { animation: av-wave 550ms ease-out both; }
+.av-map[data-phase="store"] .av-vault::after {
+  animation: av-wave 470ms cubic-bezier(.16, .84, .32, 1) both;
+}
 @keyframes av-wave {
-  from { opacity: 0; transform: scale(.28); }
-  26% { opacity: .72; }
-  to { opacity: 0; transform: scale(1.04); }
+  0% { opacity: 0; transform: scale(.3); }
+  28% { opacity: .66; }
+  100% { opacity: 0; transform: scale(1.06); }
 }
 
 .av-core-art {
@@ -2516,37 +2662,90 @@ a.lg:hover {
   overflow: visible;
 }
 
-.av-core-layer, .av-core-ring, .av-core-note, .av-core-sparks {
+.av-core-art > path:first-of-type {
+  transition: stroke 340ms var(--av-ease), stroke-width 340ms var(--av-ease);
+}
+.av-core-art > circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 340ms var(--av-ease), transform 340ms var(--av-ease);
+}
+.av-map[data-phase="send"] .av-core-art > path:first-of-type {
+  stroke: var(--departure);
+  stroke-width: 1.7;
+  transition-delay: 240ms;
+}
+.av-map[data-phase="send"] .av-core-art > circle {
+  fill: var(--departure);
+  transform: scale(1.3);
+  transition-delay: 240ms;
+}
+.av-map:is([data-phase="store"],[data-phase="receive"]) .av-core-art > path:first-of-type {
+  stroke: var(--arrival);
+  stroke-width: 1.7;
+}
+.av-map:is([data-phase="store"],[data-phase="receive"]) .av-core-art > circle {
+  fill: var(--arrival);
+  transform: scale(1.35);
+}
+
+.av-core-halo, .av-core-layer, .av-core-ring, .av-core-note, .av-core-sparks {
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.av-map[data-phase="send"] .av-core-note { animation: av-note-arrive 700ms ease-out both; }
-.av-map[data-phase="store"] .av-core-ring { animation: av-resonance 550ms ease-out both; }
-.av-map[data-phase="store"] .av-core-layer-upper { animation: av-glass-lift 550ms ease-out both; }
-.av-map[data-phase="receive"] .av-core-sparks { animation: av-discharge 850ms ease-out both; }
-.av-map[data-phase="receive"] button[aria-pressed="true"] svg {
-  animation: av-catch 850ms ease-out both;
+.av-core-halo {
+  opacity: .86;
+  transform: scale(1);
+  transition: opacity 400ms var(--av-ease), transform 400ms var(--av-ease);
+}
+.av-map[data-phase="send"] .av-core-halo {
+  opacity: .95;
+  transform: scale(1.04);
+  transition-delay: 200ms;
+}
+.av-map[data-phase="store"] .av-core-halo {
+  opacity: 1;
+  transform: scale(1.11);
+}
+.av-map[data-phase="receive"] .av-core-halo {
+  opacity: .92;
+  transform: scale(1.03);
 }
 
-@keyframes av-note-arrive {
-  from { transform: translateY(-4px); opacity: .72; }
-  to { transform: translateY(0); opacity: 1; }
+.av-core-sparks { opacity: .88; }
+
+.av-map[data-phase="store"] .av-core-ring { animation: av-resonance 470ms var(--av-ease-io) both; }
+.av-map[data-phase="store"] .av-core-layer-upper { animation: av-glass-lift 470ms var(--av-ease-io) both; }
+.av-map[data-phase="store"] .av-core-note { animation: av-note-store 470ms var(--av-ease-io) both; }
+.av-map[data-phase="receive"] .av-core-sparks { animation: av-discharge 700ms var(--av-ease-io) both; }
+.av-map[data-phase="receive"][data-target="claude"] [data-av-host="claude"] svg,
+.av-map[data-phase="receive"][data-target="codex"] [data-av-host="codex"] svg,
+.av-map[data-phase="receive"][data-target="antigravity"] [data-av-host="antigravity"] svg {
+  animation: av-catch 700ms var(--av-ease) both;
 }
+
+/* Every impulse keyframe starts and finishes at rest so phase boundaries never snap. */
 @keyframes av-resonance {
-  from { transform: scale(.82); opacity: .65; }
-  to { transform: scale(1.32); opacity: .12; }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  46% { transform: scale(1.11); opacity: .72; }
 }
 @keyframes av-glass-lift {
-  40% { transform: translateY(-5px); filter: brightness(1.45); }
+  0%, 100% { transform: translateY(0); }
+  44% { transform: translateY(-4.5px); }
+}
+@keyframes av-note-store {
+  0%, 100% { transform: translateY(0) scale(1); }
+  44% { transform: translateY(-4px) scale(1.035); }
 }
 @keyframes av-discharge {
-  from { opacity: 1; transform: scale(.85); }
-  to { opacity: .25; transform: scale(1.25); }
+  0%, 100% { transform: scale(1); opacity: .88; }
+  36% { transform: scale(1.13); opacity: 1; }
+  70% { transform: scale(1.05); opacity: .62; }
 }
 @keyframes av-catch {
-  0%, 65% { transform: scale(1); }
-  84% { transform: scale(1.2); filter: drop-shadow(0 0 7px var(--host-color)); }
+  0%, 36% { transform: scale(1); }
+  66% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
 
@@ -2565,8 +2764,13 @@ a.lg:hover {
 }
 .av-vault [data-av-note] {
   display: block;
+  min-height: 1.5em;
   margin-top: 4px;
   color: #aec1d8;
+  transition: color 320ms var(--av-ease);
+}
+.av-map:is([data-phase="send"],[data-phase="store"],[data-phase="receive"],[data-phase="relay"]) .av-vault [data-av-note] {
+  color: #d4e6fc;
 }
 
 .av-cycle {
@@ -2592,25 +2796,47 @@ a.lg:hover {
   margin: 0 auto 6px;
   border-radius: 50%;
   background: #63718b;
+  transition: background-color 340ms var(--av-ease), box-shadow 340ms var(--av-ease), transform 340ms var(--av-ease);
 }
-.av-map[data-phase="send"] .av-cycle li:first-child::before,
-.av-map[data-phase="store"] .av-cycle li:nth-child(2)::before,
-.av-map:is([data-phase="receive"],[data-phase="done"]) .av-cycle li:last-child::before {
+.av-map[data-phase="prepare"] .av-cycle li:first-child::before {
+  background: color-mix(in srgb, var(--departure) 65%, #defbff);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--departure) 55%, transparent);
+}
+.av-map[data-phase="send"] .av-cycle li:first-child::before {
   background: #defbff;
+  transform: scale(1.2);
+  box-shadow: 0 0 9px 2px var(--departure);
+}
+.av-map[data-phase="store"] .av-cycle li:nth-child(2)::before {
+  background: #defbff;
+  transform: scale(1.2);
+  box-shadow: 0 0 9px 2px #7be8ff;
+}
+.av-map:is([data-phase="receive"],[data-phase="relay"],[data-phase="done"]) .av-cycle li:last-child::before {
+  background: #defbff;
+  transform: scale(1.2);
   box-shadow: 0 0 9px 2px var(--arrival);
 }
 .av-cycle b {
   font-size: clamp(13px, 2.65cqi, 17px);
   font-weight: 650;
-  color: #e0e9fc;
+  color: #c8d6ee;
+  transition: color 340ms var(--av-ease);
+}
+.av-map[data-phase="send"] .av-cycle li:first-child b,
+.av-map[data-phase="store"] .av-cycle li:nth-child(2) b,
+.av-map:is([data-phase="receive"],[data-phase="relay"],[data-phase="done"]) .av-cycle li:last-child b {
+  color: #f6faff;
 }
 .av-cycle span { display: block; color: #9eafc7; }
 
 [data-av-status] {
   width: 100%;
+  min-height: 1.5em;
   margin-top: clamp(12px, 3cqi, 22px);
   color: #bdcce0;
   text-align: center;
+  transition: color 320ms var(--av-ease);
 }
 .av-map:not([data-av-ready="true"]) [data-av-status] { visibility: hidden; }
 html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-status] { display: none; }
@@ -2626,6 +2852,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 
 @media print {
   .av-map, .av-hosts button { background: white; }
+  .av-hosts button::before { display: none; }
   .av-vault-copy strong, .av-cycle b, .av-hosts button { color: #16283c; }
   .av-vault [data-av-note], .av-cycle span { color: #415065; }
   [data-av-status] { display: none; }
