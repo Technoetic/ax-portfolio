@@ -349,7 +349,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['sxc', 'sref', 'smv', 'sbt', 'sw6', 'sctt']) {
+  for (const id of ['sxc', 'sref', 'smv', 'sbt', 'sw6', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -409,6 +409,27 @@ test('each project demo offers native controls, a visual example and a matching 
     }
   }
   assert.doesNotMatch(html, /sxc-animation-toggle/);
+});
+
+test('#snaver offers three writing tasks and explains both citation denominators', async () => {
+  const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
+  const slide = html.match(/<section\b[^>]*\bid="snaver"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(slide);
+  assert.match(slide, /<figure\b[^>]*\bclass="[^"]*\bproject-demo\b/);
+  assert.match(slide, /\/naver-blog\b/);
+  const picker = slide.match(/<fieldset\b[^>]*>([\s\S]*?)<\/fieldset>/)?.[1];
+  assert.ok(picker);
+  const labels = [...picker.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)]
+    .map(([, label]) => label.replace(/<[^>]+>/g, '').trim());
+  assert.equal(labels.length, 3);
+  for (const task of [/초안/, /검토/, /인용/]) assert.ok(labels.some(label => task.test(label)));
+  const readout = slide.split('class="demo-readout"')[1]?.split('</figure>')[0];
+  assert.ok(readout);
+  const citation = readout.match(/<div\b[^>]*\bdata-view="3"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(citation, 'the citation example needs its own result');
+  const text = citation.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text, /2\s*\/\s*8\s*=\s*25\s*%/);
+  assert.match(text, /2\s*\/\s*5\s*=\s*40\s*%/);
 });
 
 test('#sw6 presents the six original principles in order with matching controls and scenes', async () => {
