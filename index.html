@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-c3931cddf362">
+<meta name="app-build-id" content="axp-0cc3a8ac2559">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp6·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -57,7 +57,7 @@
 <!-- 선택적 배경 효과는 비동기·SRI 검증으로 로드하며 탐색을 막지 않습니다. -->
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-c3931cddf362.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-0cc3a8ac2559.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -1203,13 +1203,79 @@
           <span class="linkbtn-label">GitHub에서 보기</span><span class="url">github.com/Technoetic/naver-blog-seo-geo</span><span class="sr-only"> (새 탭)</span>
         </a>
       </div>
-      <figure class="quote-example rise">
-        <figcaption>같은 인용 2건, 인용률은 얼마일까?</figcaption>
-        <p class="quote-inquiry">가상 기록 · 10회 중 접속 오류 2회. 정상 확인한 8회 중 AI 답변이 5회 표시됐고, 그중 2회가 내 글을 직접 연결했습니다.</p>
-        <dl class="blog-citation-rates">
-          <div><dt>유효 관측 기준</dt><dd><strong>25%</strong><span>인용 2회 / 유효 관측 8회</span></dd></div>
-          <div><dt>AI 답변 표시 기준</dt><dd><strong>40%</strong><span>인용 2회 / 답변 표시 5회</span></dd></div>
-        </dl>
+      <figure class="project-demo nb-demo rise" aria-label="네이버 블로그 글쓰기 요청과 답변 예시">
+        <fieldset class="demo-picker">
+          <legend class="sr-only">미리 볼 글쓰기 작업</legend>
+          <label><input type="radio" name="snaver-task" value="1" aria-describedby="snaver-draft" checked><span>초안 작성</span></label>
+          <label><input type="radio" name="snaver-task" value="2" aria-describedby="snaver-review"><span>문단 검토</span></label>
+          <label><input type="radio" name="snaver-task" value="3" aria-describedby="snaver-analysis"><span>인용 분석</span></label>
+        </fieldset>
+        <div class="demo-art">
+          <svg viewBox="0 0 600 226" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <path id="nb-route-draft" pathLength="100" d="M98 7v9c0 14 12 22 28 22h136c24 0 38 12 38 37"/>
+              <path id="nb-route-review" pathLength="100" d="M300 7v68"/>
+              <path id="nb-route-analysis" pathLength="100" d="M502 7v9c0 14-12 22-28 22H338c-24 0-38 12-38 37"/>
+              <radialGradient id="nb-aura"><stop stop-color="#62f0ea" stop-opacity=".45"/><stop offset=".55" stop-color="#539cfc" stop-opacity=".21"/><stop offset="1" stop-color="#6859b8" stop-opacity="0"/></radialGradient>
+              <linearGradient id="nb-page-left" x2=".9" y2="1"><stop stop-color="#c4fff8"/><stop offset=".45" stop-color="#7ac5d2"/><stop offset="1" stop-color="#4776b8"/></linearGradient>
+              <linearGradient id="nb-page-right" x2="1" y2=".7"><stop stop-color="#98abd9"/><stop offset=".42" stop-color="#e4dafa"/><stop offset="1" stop-color="#ab9bdf"/></linearGradient>
+              <linearGradient id="nb-edge"><stop stop-color="#86f9ea"/><stop offset=".5" stop-color="#638acb"/><stop offset="1" stop-color="#c1a5fc"/></linearGradient>
+            </defs>
+            <g class="nb-routes" stroke="#355066" stroke-width="1.4">
+              <use href="#nb-route-draft"/><use href="#nb-route-review"/><use href="#nb-route-analysis"/>
+            </g>
+            <g fill="#102533" stroke="#598497" stroke-width="1.5">
+              <circle cx="98" cy="7" r="3.5"/><circle cx="300" cy="7" r="3.5"/><circle cx="502" cy="7" r="3.5"/>
+            </g>
+            <g data-view="1" class="nb-active-route">
+              <use href="#nb-route-draft"/><use class="nb-packet" href="#nb-route-draft"/><circle cx="98" cy="7" r="3"/>
+            </g>
+            <g data-view="2" class="nb-active-route">
+              <use href="#nb-route-review"/><use class="nb-packet" href="#nb-route-review"/><circle cx="300" cy="7" r="3"/>
+            </g>
+            <g data-view="3" class="nb-active-route">
+              <use href="#nb-route-analysis"/><use class="nb-packet" href="#nb-route-analysis"/><circle cx="502" cy="7" r="3"/>
+            </g>
+            <ellipse class="nb-aura" cx="300" cy="143" rx="155" ry="72" fill="url(#nb-aura)"/>
+            <g class="nb-orbit">
+              <ellipse cx="300" cy="158" rx="128" ry="20" stroke="#8eabdb" opacity=".3"/>
+              <path d="M172 158c0 6 17 12 43 15m167 0c26-4 46-9 46-15" stroke="url(#nb-edge)" stroke-width="1.8"/>
+            </g>
+            <g class="nb-book">
+              <path d="M200 145q49 2 100 25 49-23 100-25l-3 11q-51 5-97 27-45-22-97-27z" fill="#244265" stroke="url(#nb-edge)" stroke-width="1.7"/>
+              <path d="M206 140q54 1 94 29 45-29 94-29v10q-53 4-94 27-40-23-94-27z" fill="#627099" stroke="#b6cbea"/>
+              <path d="M300 94q-27-27-87-31l-8 81q54 4 95 28z" fill="url(#nb-page-left)" stroke="#bff9f2" stroke-width="1.8"/>
+              <path d="M300 94q33-29 87-31l8 81q-54 4-95 28z" fill="url(#nb-page-right)" stroke="#e2d6ff" stroke-width="1.8"/>
+              <path d="M300 97v71m-69-83q29 3 51 15m-52-4q30 3 51 15m-52-4q20 2 32 8" stroke="#395b7e" stroke-width="2.8"/>
+              <g data-view="1" stroke="#534f84" stroke-width="3">
+                <path class="nb-ink" pathLength="100" d="M315 102q22-12 50-15m-49 27q25-12 52-14m-51 26q18-8 32-10"/>
+              </g>
+              <g data-view="2" stroke="#554780" stroke-width="2.8">
+                <path d="M316 103q20-11 42-13m-42 26q22-11 48-15" opacity=".55"/>
+                <path class="nb-ink" pathLength="100" d="m319 122 8 4 20-21m-29 27q20-9 47-13"/>
+              </g>
+              <g data-view="3" transform="matrix(1 -.31 .09 1 318 103)" fill="#625793">
+                <rect x="0" y="15" width="8" height="17" rx="1.5"/><rect x="13" y="8" width="8" height="24" rx="1.5"/><rect x="26" y="0" width="8" height="32" rx="1.5"/>
+              </g>
+            </g>
+            <circle class="nb-inlet" cx="300" cy="75" r="3.4" fill="#d2fffb"/>
+            <text class="nb-command" x="300" y="209" text-anchor="middle">/naver-blog</text>
+          </svg>
+        </div>
+        <div class="demo-readout">
+          <div data-view="1" id="snaver-draft">
+            <p class="nb-request">“폭 90cm 현관에 놓을 신발장 글의 제목을 써 줘.”</p>
+            <strong>폭 90cm 현관, 신발장 문이 열릴까?</strong>
+          </div>
+          <div data-view="2" id="snaver-review">
+            <p class="nb-request">“문을 닫으면 64cm 남아. ‘자리도 넉넉해요’를 고쳐 줘.”</p>
+            <strong>문을 닫았을 때 통로 폭은 64cm입니다.</strong>
+          </div>
+          <div data-view="3" id="snaver-analysis">
+            <p class="nb-request">가상 기록 · 10회 중 오류 2회, 유효 관측 8회, AI 답변 표시 5회, 내 글 직접 인용 2회</p>
+            <strong>유효 관측 2/8 = 25% <span>·</span> 답변 표시 2/5 = 40%</strong>
+          </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -1299,6 +1365,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-c3931cddf362.js"></script>
+<script type="module" src="./assets/dist/main.axp-0cc3a8ac2559.js"></script>
 </body>
 </html>

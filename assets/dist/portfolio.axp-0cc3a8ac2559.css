@@ -475,6 +475,7 @@ html[data-entry-slide="sbcp"]:not(.js) #sbcp,
 html[data-entry-slide="s3"]:not(.js) #s3,
 html[data-entry-slide="scv"]:not(.js) #scv,
 html[data-entry-slide="s6"]:not(.js) #s6,
+html[data-entry-slide="snaver"]:not(.js) #snaver,
 html[data-entry-slide="s7"]:not(.js) #s7,
 html[data-entry-slide="s8"]:not(.js) #s8 {
     display: flex;
@@ -3764,6 +3765,85 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   18%, 78% { opacity: 1; }
   100% { opacity: 0; stroke-dasharray: .16 1; stroke-dashoffset: -1; }
 }
+
+.nb-demo {
+  --demo-accent: #81eee1;
+  --demo-secondary: #baa8ff;
+}
+.nb-demo .demo-picker span {
+  border: 1px solid #374758;
+  border-radius: 12px;
+  background-color: #131e2a;
+}
+.nb-demo .demo-picker input:checked + span {
+  border-color: var(--demo-accent);
+  color: #dafffb;
+  background-color: #153536;
+}
+.nb-demo .demo-picker input:checked + span::after { display: none; }
+.nb-demo .demo-art { margin-block: 0; }
+.nb-active-route {
+  stroke: var(--demo-accent);
+  stroke-width: 1.8;
+}
+.nb-active-route circle { fill: #d5fffa; }
+.nb-active-route .nb-packet {
+  stroke: #f2fffd;
+  stroke-width: 4;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #81fff0);
+}
+.nb-command {
+  fill: #e0f5fc;
+  font: 650 22px/1 ui-monospace, Consolas, monospace;
+}
+.nb-demo .demo-readout {
+  padding: clamp(12px, 3cqi, 20px) clamp(12px, 4cqi, 24px);
+  border-block: 1px solid #394956;
+  background: linear-gradient(105deg, #132e32a8, #182234ad 64%, #28243a99);
+  text-align: left;
+}
+.nb-demo .demo-readout > div { align-self: center; padding: 0; }
+.nb-demo .demo-readout .nb-request { margin: 0 0 6px; max-width: none; color: #c3d4df; }
+.nb-demo .demo-readout strong { font-size: clamp(17px, 3.9cqi, 25px); line-height: 1.4; word-break: keep-all; }
+.nb-demo .demo-readout strong span { color: var(--demo-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-demo[data-playing] .nb-packet {
+    stroke-dasharray: 12 115;
+    animation: nb-send-request 1050ms cubic-bezier(.28,.54,.54,1) 120ms both;
+  }
+  .nb-demo[data-playing] .nb-book {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nb-receive 950ms ease-out 960ms backwards;
+  }
+  .nb-demo[data-playing] .nb-aura { animation: nb-light-paper 1200ms ease-out 960ms backwards; }
+  .nb-demo[data-playing] .nb-ink {
+    stroke-dasharray: 100;
+    animation: nb-write 600ms ease-out 1220ms backwards;
+  }
+  .nb-demo[data-playing] .nb-book rect {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: nb-chart 480ms ease-out 1190ms backwards;
+  }
+  .nb-demo[data-playing] .nb-book rect:nth-child(2) { animation-delay: 1300ms; }
+  .nb-demo[data-playing] .nb-book rect:nth-child(3) { animation-delay: 1410ms; }
+  .nb-demo[data-playing] .demo-readout strong { animation: nb-answer 550ms ease-out 1580ms backwards; }
+}
+@keyframes nb-send-request {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes nb-receive {
+  35% { transform: translateY(-4px); filter: brightness(1.23); }
+}
+@keyframes nb-light-paper { 0% { opacity: .55; } 35% { opacity: 1; filter: brightness(1.8); } }
+@keyframes nb-write { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes nb-chart { from { transform: scaleY(.08); } to { transform: scaleY(1); } }
+@keyframes nb-answer { from { opacity: 0; transform: translateY(5px); } }
 
 /* Deck count-up metrics & scroll animations (compositor-only, progressive enhancement) */
 

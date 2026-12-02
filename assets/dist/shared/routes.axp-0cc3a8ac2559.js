@@ -14,6 +14,7 @@ export const SLIDE_IDS = Object.freeze([
   's3',
   'scv',
   's6',
+  'snaver',
   's7',
   's8',
 ]);

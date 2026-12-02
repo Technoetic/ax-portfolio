@@ -491,22 +491,6 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
 .quote-source { margin-top: 12px; font-size: 13px; }
 .quote-source a { color: var(--accent-2); text-underline-offset: 3px; }
 
-.blog-citation-rates {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: var(--s2);
-}
-.blog-citation-rates > div { border-top: 1px solid var(--line); padding-top: var(--s2); }
-.blog-citation-rates dt { font-weight: 600; }
-.blog-citation-rates strong {
-  display: block;
-  color: var(--accent-2);
-  font-size: clamp(32px, 4vw, 54px);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.blog-citation-rates dd span { color: var(--fg-dim); font-size: 14px; }
-
 @media (max-width: 700px) {
   .quote-example-steps { grid-template-columns: 1fr; }
 }
