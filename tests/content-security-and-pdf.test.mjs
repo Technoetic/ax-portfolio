@@ -73,7 +73,8 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.match(doc, new RegExp(esc(metrics.blogPosts.value)));
     assert.match(doc, /빌딩 HMI 11년/);
     assert.match(doc, /tel:\+821076335021/);
-    assert.match(doc, /github\.com\/Technoetic\/dh-instantquote\/blob\/[a-f0-9]{40}\/README\.md/i);
+    assert.match(doc, /href="https:\/\/github\.com\/Technoetic\/dh-instantquote"/);
+    assert.doesNotMatch(doc, /dh-instantquote\/blob\//, 'dh-instantquote links point at the repository root, not a pinned README');
   }
 
   assert.match(chartsJs, new RegExp(esc(metrics.activityChart.asOf)));
@@ -201,7 +202,7 @@ test('the field case shows a worked quote with a before, automated step, and hum
   assert.match(steps[1], /도입 후/);
   assert.match(steps[2], /담당자[\s\S]*?(검토|확인)/);
   assert.match(example, /가상 문의/);
-  assert.match(example, /href="https:\/\/github\.com\/Technoetic\/dh-instantquote\/blob\/[a-f0-9]{40}\/README\.md"/i);
+  assert.match(example, /href="https:\/\/github\.com\/Technoetic\/dh-instantquote"/);
 });
 
 test('computeInternationalAge updates dynamically on birthday in KST (1988-12-20)', () => {
@@ -288,7 +289,8 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   const pageMatches = latin.match(/\/Type\s*\/Page\b/g) || [];
   assert.equal(pageMatches.length, 3, `Expected 3 A4 pages, found ${pageMatches.length}`);
 
-  assert.match(latin, /https:\/\/github\.com\/Technoetic\/dh-instantquote\/blob\/[a-f0-9]{40}\/README\.md/i);
+  assert.ok(latin.includes('/URI (https://github.com/Technoetic/dh-instantquote)'), 'PDF must link the dh-instantquote repository root');
+  assert.ok(!latin.includes('dh-instantquote/blob/'), 'PDF must not keep the commit-pinned README link');
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/agentic-vault/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/semantic-crosscheck/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/md-viz/);

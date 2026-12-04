@@ -3140,7 +3140,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   z-index: 1;
   width: 7px;
   height: 7px;
-  border: 1px solid #73a49f;
+  border: 1px solid color-mix(in srgb, var(--pg-mint) 60%, #48636d);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: #203c41;
@@ -3204,7 +3204,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 .pg-example[data-pg-view="pqc"] > p { color: #cfe6e2; }
 @media (prefers-reduced-motion: no-preference) {
   .pg-example[data-pg-playing] .pg-step:where(:not(:last-child))::after {
-    background-image: linear-gradient(to bottom, var(--pg-line) 32%, var(--pg-mint) 49%, #d8fff8 52%, var(--pg-line) 68%);
+    background-image: linear-gradient(to bottom, var(--pg-line) 32%, var(--pg-mint) 49%, color-mix(in srgb, var(--pg-mint) 24%, white) 52%, var(--pg-line) 68%);
     background-size: 100% 300%;
     animation: pg-bind-trace 440ms linear var(--pg-travel-delay, 0ms) both;
   }
@@ -3241,7 +3241,12 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   100% { top: calc(100% + 19px); opacity: 0; }
 }
 @keyframes pg-bind-node {
-  35% { background: var(--pg-mint); box-shadow: 0 0 0 4px #75ead42a, 0 0 10px #75ead483; }
+  35% {
+    background: var(--pg-mint);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--pg-mint) 18%, transparent),
+      0 0 10px color-mix(in srgb, var(--pg-mint) 52%, transparent);
+  }
 }
 @keyframes pg-bind-highlight { 40% { color: #fff; text-shadow: 0 0 10px var(--pg-mint); } }
 @media (forced-colors: active) {
