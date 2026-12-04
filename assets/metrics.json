@@ -135,16 +135,17 @@
       }
     },
     "node-pg-defense": {
-      "version": "0.3.0",
-      "asOf": "2026-11-28",
+      "version": "0.9.0",
+      "asOf": "2026-12-04",
       "hosts": ["Claude Code", "Codex", "Antigravity"],
-      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.3.0",
-      "commit": "3677b4bf1e2974c7f51515c78ca62021eeb6cc76",
+      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.9.0",
+      "commit": "cfc4bb5c11ff835255782af970a9200f7d0a4022",
       "controls": {
-        "categories": 8,
-        "total": 34,
-        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.3.0/docs/controls.md"
-      }
+        "categories": 10,
+        "total": 46,
+        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.9.0/docs/controls.md"
+      },
+      "tests": 249
     }
   },
   "utilityReleases": {
