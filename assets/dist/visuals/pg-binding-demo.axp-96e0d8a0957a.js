@@ -1,0 +1,403 @@
+// This slide models both live $1 equality lookup (SQLi defense) and v0.9.0 PQC defense scenarios.
+const PEOPLE = new Map([['min@example.org', 12], ["o'neil@example.org", 27]]);
+const PLAYBACK_MS = 1600;
+// Legacy 3-sample SQLi run: 1700 + 1700 + 1600 = 5000 ms.
+const SAMPLE_INTERVAL_MS = 1700;
+const ATTACK_PATTERN = /(?:'\s*(?:or|and)\b|;\s*(?:drop|delete|insert|update|alter|copy|create)\b|--|\bunion\s+select\b)/i;
+
+const SQLI_CAPTION = '해킹 입력을 넣어도 SQL 본문은 바뀌지 않습니다';
+const PQC_CAPTION = '전송·저장·서명 구간에서 양자 취약 구성을 즉시 탐지합니다';
+
+const SQLI_CODE_TOKENS = Object.freeze([
+  { kind: 'kw', text: 'SELECT' },
+  { kind: 'plain', text: ' id ' },
+  { kind: 'kw', text: 'FROM' },
+  { kind: 'plain', text: ' people\n' },
+  { kind: 'kw', text: 'WHERE' },
+  { kind: 'plain', text: ' email = ' },
+  { kind: 'hl', text: '$1' },
+]);
+
+export const PQC_SCENARIOS = Object.freeze({
+  tls: Object.freeze({
+    step1Label: '탐지된 취약 설정 · postgresql.conf',
+    detected: "ssl_groups = 'X25519Kyber768Draft00'\nssl_min_protocol_version = 'TLSv1.2'",
+    step2Label: 'v0.9.0 권고 전환 · 통제 39 (RFC 10024)',
+    codeTokens: Object.freeze([
+      { kind: 'kw', text: 'ssl_min_protocol_version' },
+      { kind: 'plain', text: " = 'TLSv1.3'\n" },
+      { kind: 'kw', text: 'ssl_groups' },
+      { kind: 'plain', text: " = '" },
+      { kind: 'hl', text: 'X25519MLKEM768:SecP256r1MLKEM768' },
+      { kind: 'plain', text: "'" },
+    ]),
+    step3Label: '검증 판정 · verify-pqc --loopback-tls',
+    verdict: '다운그레이드 차단 · TLS 1.3 PASS',
+    explain: '실험적 Kyber 초안과 TLS 1.2 혼용을 차단하고, RFC 10024 하이브리드 그룹과 256비트 암호군을 루프백 TLS 1.3으로 실증합니다.',
+  }),
+  storage: Object.freeze({
+    step1Label: '탐지된 취약 스키마 · schema.sql',
+    detected: 'CREATE EXTENSION pgcrypto;\nCREATE INDEX ON docs (ml_dsa_sig);',
+    step2Label: 'v0.9.0 권고 전환 · 통제 42 (TOAST·B-tree)',
+    codeTokens: Object.freeze([
+      { kind: 'plain', text: 'ml_dsa_sig ' },
+      { kind: 'kw', text: 'BYTEA' },
+      { kind: 'plain', text: ' ' },
+      { kind: 'hl', text: 'STORAGE EXTERNAL' },
+      { kind: 'plain', text: ' NOT NULL,\nsig_hash ' },
+      { kind: 'kw', text: 'BYTEA GENERATED ALWAYS AS' },
+      { kind: 'plain', text: ' (' },
+      { kind: 'hl', text: 'sha256(ml_dsa_sig)' },
+      { kind: 'plain', text: ') STORED' },
+    ]),
+    step3Label: '검증 판정 · lib/pqc-scan.cjs',
+    verdict: 'pgcrypto 배제 · TOAST/2,704 B 안전',
+    explain: 'pgcrypto(CVE-2026-2005)를 배제하고 앱 계층 AES-256-GCM+AAD 봉투 암호화, STORAGE EXTERNAL, 코어 sha256(32 B) 인덱스로 전환합니다.',
+  }),
+  sign: Object.freeze({
+    step1Label: '탐지된 취약 호출 · auth.js',
+    detected: "crypto.sign('sha256', msg, priv)\nres.cookie('jwt', mlDsaJwt)",
+    step2Label: 'v0.9.0 권고 전환 · 통제 43·45 (FIPS 204)',
+    codeTokens: Object.freeze([
+      { kind: 'kw', text: 'await' },
+      { kind: 'plain', text: ' signAsync(' },
+      { kind: 'hl', text: 'null' },
+      { kind: 'plain', text: ', msg, { key: priv, ' },
+      { kind: 'hl', text: 'context' },
+      { kind: 'plain', text: ' })\n' },
+      { kind: 'kw', text: 'jwtVerify' },
+      { kind: 'plain', text: "(token, pub, { algorithms: ['" },
+      { kind: 'hl', text: 'ML-DSA-65' },
+      { kind: 'plain', text: "'] })" },
+    ]),
+    step3Label: '검증 판정 · verify-pqc --runtime',
+    verdict: '3,309 B 서명 · context·4 KB 준수',
+    explain: 'Pure ML-DSA는 null 해시·255 B 이하 context·비동기 오프로딩이 필수이며, 4.8 KB PQ-JWT는 쿠키 대신 BFF 세션 또는 Bearer 화이트리스트로 격리합니다.',
+  }),
+  kms: Object.freeze({
+    step1Label: '탐지된 취약 경계 · kms.js / openssl.cnf',
+    detected: 'DecapsulateCommand({ CiphertextBlob })\ndefault_properties = fips=yes',
+    step2Label: 'v0.9.0 권고 전환 · 통제 44·46 (FIPS 140-3)',
+    codeTokens: Object.freeze([
+      { kind: 'hl', text: 'SharedSecretCiphertextBlob' },
+      { kind: 'plain', text: ' -> ' },
+      { kind: 'kw', text: 'AES-256-GCM' },
+      { kind: 'plain', text: ' setAAD() 키 확인\n.include ' },
+      { kind: 'hl', text: 'fipsmodule.cnf (#5586)' },
+      { kind: 'plain', text: ' · ACVP · CBOM · KpqC' },
+    ]),
+    step3Label: '검증 판정 · verify-pqc --acvp --cbom',
+    verdict: '암묵적 거부 방어 · 46통제 CBOM PASS',
+    explain: 'AWS KMS 공식 파라미터와 FIPS 203 암묵적 거부 AEAD 확인, OpenSSL 3.5.9(#5586)·ACVP 벡터·KpqC 암호 민첩성을 함께 검증합니다.',
+  }),
+});
+
+// Dual-layer automatic tour finishes at 1100 + 1300 + 1300 + 1300 = 5000 ms.
+const DUAL_TOUR_STEPS = Object.freeze([
+  Object.freeze({ mode: 'sqli', sample: 'min@example.org', ms: 1100 }),
+  Object.freeze({ mode: 'sqli', sample: "' OR '1'='1", ms: 1300 }),
+  Object.freeze({ mode: 'pqc', pqc: 'tls', ms: 1300 }),
+  Object.freeze({ mode: 'pqc', pqc: 'storage', ms: 1300 }),
+]);
+
+export function isInjectionProbe(value) {
+  return typeof value === 'string' && ATTACK_PATTERN.test(value);
+}
+
+export class PgBindingDemo {
+  constructor({ root = document, onInteract } = {}) {
+    this.slide = root.getElementById('spg');
+    this.figure = this.slide?.querySelector('[data-pg-demo]');
+    if (!this.figure) return;
+    this.input = this.figure.querySelector('[data-pg-input]');
+    this.values = this.figure.querySelector('[data-pg-values]');
+    this.result = this.figure.querySelector('[data-pg-result]');
+    this.explain = this.figure.querySelector('[data-pg-explain]');
+    this.caption = this.figure.querySelector('[data-pg-caption]') || null;
+    this.codeEl = this.figure.querySelector('[data-pg-code]') || null;
+    this.step1Label = this.figure.querySelector('[data-pg-step1-label]') || null;
+    this.step2Label = this.figure.querySelector('[data-pg-step2-label]') || null;
+    this.step3Label = this.figure.querySelector('[data-pg-step3-label]') || null;
+    this.samples = this.figure.querySelectorAll('[data-pg-sample]');
+    this.modeButtons = [...(this.figure.querySelectorAll('[data-pg-mode]') || [])];
+    this.pqcSamples = [...(this.figure.querySelectorAll('[data-pg-pqc-sample]') || [])];
+    this.sqliPanel = this.figure.querySelector('[data-pg-panel="sqli"]') || null;
+    this.pqcPanel = this.figure.querySelector('[data-pg-panel="pqc"]') || null;
+    const form = this.figure.querySelector('[data-pg-form]');
+    this.root = root;
+    this.win = root.defaultView;
+    this.motion = this.win.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this.events = new AbortController();
+    this.timer = null;
+    this.tour = null;
+    this.active = false;
+    this.mode = 'sqli';
+    this.pqcKey = 'tls';
+    // previewed: the current visit has already played the examples or the visitor took over.
+    this.previewed = false;
+    // typed: the visitor wrote their own value, which a later visit must not overwrite.
+    this.typed = false;
+    this.pageHidden = false;
+    const options = { signal: this.events.signal };
+
+    const update = (typing = false) => {
+      this.previewed = true;
+      onInteract?.();
+      this.stopTour();
+      this.render();
+      if (typing) {
+        this.stop();
+        if (this.canAnimate && this.input.value !== '') this.timer = this.win.setTimeout(() => this.play(), 180);
+      } else {
+        this.play();
+      }
+    };
+    this.input.addEventListener('input', () => {
+      this.mode = 'sqli';
+      this.typed = true;
+      update(true);
+    }, options);
+    form.addEventListener('focusin', () => {
+      this.previewed = true;
+      onInteract?.();
+      this.pause();
+    }, options);
+    for (const sample of this.samples) {
+      sample.addEventListener('click', () => {
+        this.mode = 'sqli';
+        this.input.value = sample.dataset.pgSample;
+        this.typed = false;
+        update();
+      }, options);
+    }
+    for (const btn of this.modeButtons) {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.pgMode === 'pqc' ? 'pqc' : 'sqli';
+        this.mode = nextMode;
+        update();
+      }, options);
+    }
+    for (const btn of this.pqcSamples) {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pgPqcSample;
+        if (Object.hasOwn(PQC_SCENARIOS, key)) {
+          this.mode = 'pqc';
+          this.pqcKey = key;
+          update();
+        }
+      }, options);
+    }
+    // Enter in the single field still submits the form without a visible button.
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      update();
+    }, options);
+    root.addEventListener('visibilitychange', () => { if (root.hidden) this.pause(); }, options);
+    this.win.addEventListener('pagehide', () => {
+      this.pageHidden = true;
+      this.pause();
+    }, options);
+    this.win.addEventListener('pageshow', () => {
+      this.pageHidden = false;
+      this.render();
+    }, options);
+    const syncMotion = () => {
+      if (!this.motion?.matches) return;
+      this.previewed = true;
+      this.pause();
+    };
+    this.motion?.addEventListener('change', syncMotion, options);
+    syncMotion();
+    if (this.win.IntersectionObserver) {
+      this.observer = new this.win.IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        if (!entry.isIntersecting) this.pause();
+        else if (entry.intersectionRatio >= 0.35 && !this.previewed && this.canAnimate) {
+          this.previewed = true;
+          // A browser can restore form state without sending an input event, so only a sample value replays.
+          if (!this.typed && this.isSample(this.input.value) && !form.contains(root.activeElement)) this.startTour();
+          else this.render();
+        }
+      }, { threshold: [0, 0.35] });
+    }
+    this.render();
+    this.figure.dataset.pgReady = '';
+  }
+
+  renderCodeTokens(tokens) {
+    if (!this.codeEl) return;
+    if (typeof this.root.createElement === 'function' && typeof this.codeEl.replaceChildren === 'function') {
+      const nodes = tokens.map(tok => {
+        if (tok.kind === 'kw' || tok.kind === 'hl') {
+          const el = this.root.createElement(tok.kind === 'kw' ? 'span' : 'b');
+          el.textContent = tok.text;
+          return el;
+        }
+        return this.root.createTextNode ? this.root.createTextNode(tok.text) : tok.text;
+      });
+      this.codeEl.replaceChildren(...nodes);
+      return;
+    }
+    this.codeEl.textContent = tokens.map(tok => tok.text).join('');
+  }
+
+  render() {
+    this.figure.dataset.pgView = this.mode;
+    for (const btn of this.modeButtons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pgMode === this.mode));
+    }
+    if (this.sqliPanel) this.sqliPanel.hidden = this.mode !== 'sqli';
+    if (this.pqcPanel) this.pqcPanel.hidden = this.mode !== 'pqc';
+
+    if (this.mode === 'pqc') {
+      const scenario = PQC_SCENARIOS[this.pqcKey] || PQC_SCENARIOS.tls;
+      if (this.caption) this.caption.textContent = PQC_CAPTION;
+      if (this.step1Label) this.step1Label.textContent = scenario.step1Label;
+      if (this.step2Label) this.step2Label.textContent = scenario.step2Label;
+      if (this.step3Label) this.step3Label.textContent = scenario.step3Label;
+      this.values.textContent = scenario.detected;
+      this.renderCodeTokens(scenario.codeTokens);
+      this.figure.dataset.pgMatch = 'yes';
+      this.figure.dataset.pgAttack = 'no';
+      if (this.result.textContent !== scenario.verdict) this.result.textContent = scenario.verdict;
+      if (this.explain && this.explain.textContent !== scenario.explain) this.explain.textContent = scenario.explain;
+      for (const btn of this.pqcSamples) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.pgPqcSample === this.pqcKey));
+      }
+      return;
+    }
+
+    const email = this.input.value;
+    const id = PEOPLE.get(email);
+    const attack = id === undefined && isInjectionProbe(email);
+    if (this.caption) this.caption.textContent = SQLI_CAPTION;
+    if (this.step1Label) this.step1Label.textContent = '격리된 값 배열';
+    if (this.step2Label) this.step2Label.textContent = '고정된 SQL 본문';
+    if (this.step3Label) this.step3Label.textContent = '예시 조회 결과';
+    this.renderCodeTokens(SQLI_CODE_TOKENS);
+    this.values.textContent = JSON.stringify([email]);
+    this.figure.dataset.pgMatch = id === undefined ? 'no' : 'yes';
+    this.figure.dataset.pgAttack = attack ? 'yes' : 'no';
+    const result = email === ''
+      ? '이메일을 입력하세요'
+      : attack
+        ? '공격 차단 · 0행'
+        : id === undefined
+          ? '0행'
+          : `1행 · id ${id}`;
+    if (this.result.textContent !== result) this.result.textContent = result;
+    if (this.explain) {
+      const note = email === ''
+        ? '이 브라우저의 예시 데이터로 $1 바인딩과 v0.9.0 PQC 방어(통제 39–46) 동작을 시연합니다.'
+        : attack
+          ? '문자열 결합이면 조건이 항상 참이 되어 전체 행이 유출되지만, $1 바인딩은 공격 문자열을 값으로 격리해 0행으로 막습니다.'
+          : id === undefined
+            ? '일치하는 값이 없어 SQL 구조 변화 없이 0행을 반환합니다.'
+            : '입력값이 $1 자리에 단순 값으로만 전달되어 일치하는 1행만 안전하게 조회합니다.';
+      if (this.explain.textContent !== note) this.explain.textContent = note;
+    }
+    for (const sample of this.samples) {
+      sample.setAttribute('aria-pressed', String(email === sample.dataset.pgSample));
+    }
+  }
+
+  isSample(value) {
+    return [...this.samples].some(sample => sample.dataset.pgSample === value);
+  }
+
+  get canAnimate() {
+    return this.active && !this.pageHidden && !this.root.hidden && !this.motion?.matches;
+  }
+
+  activateSlide(slide) {
+    if (!this.figure || this.active === (slide === this.slide)) return;
+    this.active = slide === this.slide;
+    if (this.active) {
+      // Every visit to the slide plays the examples once while it is visible.
+      // A run cut short by scrolling away or hiding the tab starts again on the next visit.
+      this.previewed = Boolean(this.motion?.matches);
+      this.observer?.observe(this.figure);
+    } else {
+      this.observer?.disconnect();
+      this.pause();
+    }
+  }
+
+  play(durationMs = PLAYBACK_MS) {
+    const replay = 'pgPlaying' in this.figure.dataset;
+    this.stop();
+    if (!this.canAnimate || (this.mode === 'sqli' && this.input.value === '')) return;
+    if (replay) void this.figure.offsetWidth;
+    this.figure.dataset.pgPlaying = '';
+    const id = this.win.setTimeout(() => {
+      if (this.timer === id) this.stop();
+    }, durationMs);
+    this.timer = id;
+  }
+
+  stop() {
+    this.win.clearTimeout(this.timer);
+    this.timer = null;
+    delete this.figure.dataset.pgPlaying;
+  }
+
+  startTour() {
+    if (!this.canAnimate || this.tour) return;
+    const tour = this.tour = { timer: null };
+    this.figure.dataset.pgTouring = '';
+    this.result.setAttribute('aria-live', 'off');
+    const useDual = this.modeButtons.length > 0 && this.pqcSamples.length > 0;
+    const steps = useDual
+      ? DUAL_TOUR_STEPS
+      : [...this.samples].map((sample, idx, arr) => ({
+          mode: 'sqli',
+          sample: sample.dataset.pgSample,
+          ms: idx + 1 === arr.length ? PLAYBACK_MS : SAMPLE_INTERVAL_MS,
+        }));
+    const show = index => {
+      if (this.tour !== tour) return;
+      const step = steps[index];
+      this.mode = step.mode;
+      if (step.mode === 'sqli') {
+        this.input.value = step.sample;
+      } else {
+        this.pqcKey = step.pqc;
+      }
+      this.render();
+      this.play(Math.min(PLAYBACK_MS, step.ms));
+      const last = index + 1 === steps.length;
+      tour.timer = this.win.setTimeout(() => {
+        if (this.tour !== tour) return;
+        if (last) {
+          this.stopTour();
+          this.stop();
+        } else {
+          show(index + 1);
+        }
+      }, step.ms);
+    };
+    show(0);
+  }
+
+  stopTour() {
+    if (!this.tour) return;
+    this.win.clearTimeout(this.tour.timer);
+    this.tour = null;
+    delete this.figure.dataset.pgTouring;
+    this.result.setAttribute('aria-live', 'polite');
+  }
+
+  pause() {
+    this.stopTour();
+    this.stop();
+  }
+
+  dispose() {
+    if (!this.figure) return;
+    this.active = false;
+    this.observer?.disconnect();
+    this.pause();
+    this.events.abort();
+    delete this.figure.dataset.pgReady;
+  }
+}

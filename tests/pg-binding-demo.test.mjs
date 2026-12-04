@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { isInjectionProbe, PgBindingDemo } from '../src/js/visuals/pg-binding-demo.js';
+import { isInjectionProbe, PQC_SCENARIOS, PgBindingDemo } from '../src/js/visuals/pg-binding-demo.js';
 
-function setup({ reduced = false } = {}) {
+function setup({ reduced = false, withPqc = false } = {}) {
   const node = () => Object.assign(new EventTarget(), {
-    dataset: {}, textContent: '', setAttribute(name, value) { this[name] = value; },
+    dataset: {}, textContent: '', hidden: false, setAttribute(name, value) { this[name] = value; },
   });
-  const [root, win, figure, form, input, values, result, explain, media] = Array.from({ length: 9 }, node);
+  const [root, win, figure, form, input, values, result, explain, media, caption, codeEl, step1Label, step2Label, step3Label, sqliPanel, pqcPanel] =
+    Array.from({ length: 16 }, node);
   media.matches = reduced;
+  pqcPanel.hidden = true;
   input.defaultValue = input.value = 'min@example.org';
   form.contains = element => element === input;
   const samples = ['min@example.org', "o'neil@example.org", "' OR '1'='1"].map(email => {
@@ -16,16 +18,41 @@ function setup({ reduced = false } = {}) {
     sample.dataset.pgSample = email;
     return sample;
   });
+  const modeButtons = withPqc
+    ? ['sqli', 'pqc'].map(m => {
+        const btn = node();
+        btn.dataset.pgMode = m;
+        return btn;
+      })
+    : [];
+  const pqcSamples = withPqc
+    ? ['tls', 'storage', 'sign', 'kms'].map(k => {
+        const btn = node();
+        btn.dataset.pgPqcSample = k;
+        return btn;
+      })
+    : [];
   const slide = { querySelector: () => figure };
   root.getElementById = () => slide;
   root.defaultView = win;
-  figure.querySelectorAll = () => samples;
+  figure.querySelectorAll = selector => ({
+    '[data-pg-sample]': samples,
+    '[data-pg-mode]': modeButtons,
+    '[data-pg-pqc-sample]': pqcSamples,
+  })[selector] || [];
   figure.querySelector = selector => ({
     '[data-pg-form]': form,
     '[data-pg-input]': input,
     '[data-pg-values]': values,
     '[data-pg-result]': result,
     '[data-pg-explain]': explain,
+    '[data-pg-caption]': withPqc ? caption : null,
+    '[data-pg-code]': withPqc ? codeEl : null,
+    '[data-pg-step1-label]': withPqc ? step1Label : null,
+    '[data-pg-step2-label]': withPqc ? step2Label : null,
+    '[data-pg-step3-label]': withPqc ? step3Label : null,
+    '[data-pg-panel="sqli"]': withPqc ? sqliPanel : null,
+    '[data-pg-panel="pqc"]': withPqc ? pqcPanel : null,
   })[selector];
   win.matchMedia = () => media;
   const timers = new Map();
@@ -55,7 +82,8 @@ function setup({ reduced = false } = {}) {
     now = end;
   };
   const revisit = () => { controller.activateSlide(null); controller.activateSlide(slide); };
-  return { root, win, media, controller, figure, slide, form, input, values, result, explain, samples, timers, edit, advance,
+  return { root, win, media, controller, figure, slide, form, input, values, result, explain, samples, modeButtons, pqcSamples,
+    caption, codeEl, step1Label, step2Label, step3Label, sqliPanel, pqcPanel, timers, edit, advance,
     revisit, interactions: () => interactions,
     seen: ratio => observe([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]) };
 }
@@ -233,7 +261,7 @@ test('reduced motion never starts the examples, even on a new visit', () => {
   assert.equal(f.result.textContent, '1행 · id 12');
 });
 
-test('the published slide has no run or autoplay buttons, only the field and example choices including SQLi', async () => {
+test('the published slide has no run or autoplay buttons, only the field, SQLi choices, and v0.9.0 PQC mode scenarios', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const slide = html.match(/<section\b[^>]*\bid="spg"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(slide, 'missing #spg slide');
@@ -242,6 +270,59 @@ test('the published slide has no run or autoplay buttons, only the field and exa
   assert.match(slide, /<input\b[^>]*\bdata-pg-input\b/);
   assert.equal(slide.match(/\bdata-pg-sample="/g)?.length, 3);
   assert.ok(slide.includes(`data-pg-sample="' OR '1'='1"`));
+  assert.ok(slide.includes('data-pg-mode="sqli"') && slide.includes('data-pg-mode="pqc"'));
+  for (const key of ['tls', 'storage', 'sign', 'kms']) {
+    assert.ok(slide.includes(`data-pg-pqc-sample="${key}"`), `missing PQC scenario button: ${key}`);
+  }
+});
+
+test('dual-layer v0.9.0 mode switches cleanly between SQLi ($1) and all four PQC scenarios and preserves typed input', () => {
+  const f = setup({ withPqc: true });
+  assert.equal(f.figure.dataset.pgView, 'sqli');
+  assert.equal(f.sqliPanel.hidden, false);
+  assert.equal(f.pqcPanel.hidden, true);
+  f.edit('custom@example.org');
+  f.modeButtons[1].dispatchEvent(new Event('click'));
+  assert.equal(f.figure.dataset.pgView, 'pqc');
+  assert.equal(f.modeButtons[1]['aria-pressed'], 'true');
+  assert.equal(f.sqliPanel.hidden, true);
+  assert.equal(f.pqcPanel.hidden, false);
+  assert.equal(f.result.textContent, PQC_SCENARIOS.tls.verdict);
+  assert.match(f.codeEl.textContent, /X25519MLKEM768/);
+  for (const [idx, key] of ['tls', 'storage', 'sign', 'kms'].entries()) {
+    f.pqcSamples[idx].dispatchEvent(new Event('click'));
+    assert.equal(f.pqcSamples[idx]['aria-pressed'], 'true');
+    assert.equal(f.values.textContent, PQC_SCENARIOS[key].detected);
+    assert.equal(f.result.textContent, PQC_SCENARIOS[key].verdict);
+  }
+  // Returning to SQLi mode preserves the visitor's previously typed email
+  f.modeButtons[0].dispatchEvent(new Event('click'));
+  assert.equal(f.figure.dataset.pgView, 'sqli');
+  assert.equal(f.input.value, 'custom@example.org');
+  assert.deepEqual(JSON.parse(f.values.textContent), ['custom@example.org']);
+});
+
+test('dual-layer automatic tour previews SQLi blocking and v0.9.0 PQC defense within 5 seconds without marking dirty', () => {
+  const f = setup({ withPqc: true });
+  f.seen(1);
+  assert.equal(f.figure.dataset.pgTouring, '');
+  assert.equal(f.figure.dataset.pgView, 'sqli');
+  assert.equal(f.result.textContent, '1행 · id 12');
+  f.advance(1100);
+  assert.equal(f.figure.dataset.pgView, 'sqli');
+  assert.equal(f.result.textContent, '공격 차단 · 0행');
+  f.advance(1300);
+  assert.equal(f.figure.dataset.pgView, 'pqc');
+  assert.equal(f.result.textContent, PQC_SCENARIOS.tls.verdict);
+  f.advance(1300);
+  assert.equal(f.figure.dataset.pgView, 'pqc');
+  assert.equal(f.result.textContent, PQC_SCENARIOS.storage.verdict);
+  f.advance(1299);
+  assert.equal(f.figure.dataset.pgTouring, '');
+  f.advance(1);
+  assert.equal(f.figure.dataset.pgTouring, undefined);
+  assert.equal(f.timers.size, 0);
+  assert.equal(f.interactions(), 0);
 });
 
 test('reduced motion and backgrounded pages settle promptly and retain the latest result', () => {

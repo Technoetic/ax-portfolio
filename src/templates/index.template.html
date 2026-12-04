@@ -375,37 +375,54 @@
           <span class="linkbtn-label">GitHub에서 보기</span><span class="url">github.com/Technoetic/node-pg-defense</span><span class="sr-only"> (새 탭)</span>
         </a>
       </div>
-      <figure class="pg-example rise" data-pg-demo aria-labelledby="pg-caption">
-        <figcaption id="pg-caption">해킹 입력을 넣어도 SQL 본문은 바뀌지 않습니다</figcaption>
+      <figure class="pg-example rise" data-pg-demo data-pg-view="sqli" aria-labelledby="pg-caption">
+        <div class="pg-mode-tabs" role="group" aria-label="방어 시연 모드">
+          <button type="button" data-pg-mode="sqli" aria-pressed="true">SQL 인젝션 ($1)</button>
+          <button type="button" data-pg-mode="pqc" aria-pressed="false">PQC 방어 (v0.9.0)</button>
+        </div>
+        <figcaption id="pg-caption" data-pg-caption>해킹 입력을 넣어도 SQL 본문은 바뀌지 않습니다</figcaption>
         <form class="pg-controls" data-pg-form>
-          <label for="pg-email-input">조회할 이메일 <span class="pg-label-hint">(공격 문자열 직접 입력 가능)</span></label>
-          <div class="pg-entry">
-            <input id="pg-email-input" data-pg-input type="text" inputmode="email" value="min@example.org" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="pg-local-note">
+          <div class="pg-panel" data-pg-panel="sqli">
+            <label for="pg-email-input">조회할 이메일 <span class="pg-label-hint">(공격 문자열 직접 입력 가능)</span></label>
+            <div class="pg-entry">
+              <input id="pg-email-input" data-pg-input type="text" inputmode="email" value="min@example.org" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="pg-local-note">
+            </div>
+            <div class="pg-actions">
+              <div class="pg-presets" role="group" aria-label="SQL 예시 입력 선택">
+                <button type="button" data-pg-sample="min@example.org" aria-pressed="true">정상 이메일</button>
+                <button type="button" data-pg-sample="o'neil@example.org" aria-pressed="false">따옴표 포함</button>
+                <button type="button" data-pg-sample="' OR '1'='1" data-pg-attack-preset aria-pressed="false">해킹 시도 (SQLi)</button>
+              </div>
+            </div>
           </div>
-          <div class="pg-actions">
-            <div class="pg-presets" role="group" aria-label="예시 입력 선택">
-              <button type="button" data-pg-sample="min@example.org" aria-pressed="true">정상 이메일</button>
-              <button type="button" data-pg-sample="o'neil@example.org" aria-pressed="false">따옴표 포함</button>
-              <button type="button" data-pg-sample="' OR '1'='1" data-pg-attack-preset aria-pressed="false">해킹 시도 (SQLi)</button>
+          <div class="pg-panel" data-pg-panel="pqc" hidden>
+            <p class="pg-panel-label">PQC 점검 시나리오 <span class="pg-label-hint">(통제 39–46 · 정적 분석·verify-pqc)</span></p>
+            <div class="pg-actions">
+              <div class="pg-presets pg-pqc-presets" role="group" aria-label="PQC 방어 시나리오 선택">
+                <button type="button" data-pg-pqc-sample="tls" aria-pressed="true">하이브리드 TLS</button>
+                <button type="button" data-pg-pqc-sample="storage" aria-pressed="false">봉투 암호·TOAST</button>
+                <button type="button" data-pg-pqc-sample="sign" aria-pressed="false">ML-DSA·PQ-JWT</button>
+                <button type="button" data-pg-pqc-sample="kms" aria-pressed="false">KMS·FIPS·CBOM</button>
+              </div>
             </div>
           </div>
         </form>
         <div class="pg-query">
           <div class="pg-step pg-values">
-            <h3>격리된 값 배열</h3>
+            <h3 data-pg-step1-label>격리된 값 배열</h3>
             <code data-pg-values>["min@example.org"]</code>
           </div>
           <div class="pg-step pg-sql">
-            <h3>고정된 SQL 본문</h3>
-            <pre><code><span>SELECT</span> id <span>FROM</span> people
+            <h3 data-pg-step2-label>고정된 SQL 본문</h3>
+            <pre><code data-pg-code><span>SELECT</span> id <span>FROM</span> people
 <span>WHERE</span> email = <b>$1</b></code></pre>
           </div>
           <div class="pg-step pg-result">
-            <h3>예시 조회 결과</h3>
+            <h3 data-pg-step3-label>예시 조회 결과</h3>
             <output data-pg-result role="status" aria-atomic="true">1행 · id 12</output>
           </div>
         </div>
-        <p id="pg-local-note" data-pg-explain>이 브라우저의 예시 데이터로 <code>$1</code> 바인딩 방어 동작을 시연합니다.</p>
+        <p id="pg-local-note" data-pg-explain>이 브라우저의 예시 데이터로 <code>$1</code> 바인딩과 v0.9.0 PQC 방어(통제 39–46) 동작을 시연합니다.</p>
       </figure>
     </div>
   </section>
