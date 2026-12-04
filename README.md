@@ -46,6 +46,7 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-12-04:** Node PG Defense 소개(`#spg`), 도구 목록(`#scv`), 이력서 카드(`cv.html#node-pg-defense`), `assets/metrics.json`, A4 3쪽 태그드 PDF를 [v0.9.0](https://github.com/Technoetic/node-pg-defense/releases/tag/v0.9.0)(10개 분류·46개 통제, 포스트퀀텀 암호 39–46번 정적 분석, 무의존성 `verify-pqc.cjs` 런타임·루프백 TLS·ACVP·CBOM 검증, 249개 테스트, 3라운드 독립 감사 통과)으로 최신화했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#spg) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#node-pg-defense)
 - **2026-12-02:** [네이버 블로그 SEO·GEO](https://technoetic.github.io/ax-portfolio/#snaver)에서 초안 작성, 문단 검토, 인용 분석을 선택하면 `/naver-blog`가 각 요청을 처리하는 과정을 애니메이션으로 볼 수 있습니다. [소스와 설치 안내](https://github.com/Technoetic/naver-blog-seo-geo)
 
 - **2026-11-29:** `#sref` 3축 별자리 도식의 플러그인 라벨을 우측 전용 배지(`viewBox 0 0 468 224`)로 재배치해 궤도·연결선 겹침을 제거하고, [Reference Atlas](https://technoetic.github.io/reference-atlas/) 공개 수치(`280`개 출처·`603`건 인용·공통 `40`개·3축 공통 `7`개, `agentic-vault v0.61.0` 기준)를 `#sref`·이력서 카드·`assets/metrics.json`·PDF(3쪽)에 동기화했습니다. `#sav`·`#sxc`·`#sref`·`#smv`·`#sbt`·`#sw6`·`#sctt`에도 `#spg`와 동일한 진입 시 탭 자동 순회(직접 조작·포커스·이탈·`prefers-reduced-motion` 시 즉시 중지)를 적용하고, `#spg`에 SQL 인젝션 시도(`' OR '1'='1` → `공격 차단 · 0행`) 시연과 DB 해킹 방어 문구(자동 `$1` 바인딩과 8개 분류·34개 검토 통제 경계 유지)를 보강했습니다. [Reference Atlas 슬라이드](https://technoetic.github.io/ax-portfolio/#sref) · [Node PG Defense 슬라이드](https://technoetic.github.io/ax-portfolio/#spg)
