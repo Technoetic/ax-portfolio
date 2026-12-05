@@ -82,14 +82,15 @@
       "commit": "a478283b71b455e37fe7fef222101abd386c8c37"
     },
     "semantic-crosscheck": {
-      "version": "0.33.0",
-      "asOf": "2026-11-23",
+      "version": "0.43.0",
+      "asOf": "2026-12-05",
       "hosts": [
         "Claude Code",
-        "Codex"
+        "Codex",
+        "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.33.0",
-      "commit": "ad335c06b27abf8608a209a4f3b967805b7a8888",
+      "source": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.43.0",
+      "commit": "d29bd06ee24c2aa05f764e6f310e1411089f86f7",
       "diagramSource": "https://github.com/Technoetic/semantic-crosscheck/tree/9eac5f5a03691db188978a9ecd11dc160a9b6b05/docs/images"
     },
     "md-viz": {
