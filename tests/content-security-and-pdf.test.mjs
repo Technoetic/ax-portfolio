@@ -39,6 +39,8 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.ok(Number.isInteger(metrics.githubPagesRepos.value) && metrics.githubPagesRepos.value > 0);
   assert.ok(Number.isInteger(metrics.blogPosts.value) && metrics.blogPosts.value > 0);
   assert.deepEqual(av.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.deepEqual(sxc.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(sxc.source, `https://github.com/Technoetic/semantic-crosscheck/releases/tag/v${sxc.version}`);
   assert.deepEqual(mv.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.deepEqual(w6.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.deepEqual(hook.hosts, ['Claude Code', 'Codex', 'Antigravity']);
