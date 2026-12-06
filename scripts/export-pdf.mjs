@@ -19,9 +19,12 @@ if (process.platform === 'win32' && !process.env.ASIDE_BOOTSTRAP) {
 const output = args[0] ? resolve(args[0]) : resolve(root, 'jeon-munjun-portfolio.pdf');
 const publicUrl = 'https://technoetic.github.io/ax-portfolio/cv.html';
 
-// The CV uses inline styles; remove external font stylesheet for deterministic local PDF export.
+// The CV uses inline styles; drop the remote font stylesheet for deterministic local PDF export.
+// Match it per line: the tag wraps text containing ">", which a single-tag regex would cut short.
 const cvHtml = (await readFile(resolve(root, 'cv.html'), 'utf8'))
-  .replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']https?:\/\/[^>]*>/gi, '');
+  .split('\n')
+  .filter(line => !/^\s*<link\b[^>]*rel=["']stylesheet["'][^>]*https?:\/\//.test(line))
+  .join('\n');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -67,22 +70,25 @@ try {
     await exec('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', process.env.ASIDE_BOOTSTRAP], { windowsHide: true });
   }
   const url = `http://127.0.0.1:${server.address().port}/cv.html`;
-  const footer = '<div style="width:100%;text-align:center;color:#475569;font:9px Arial,sans-serif"><span class="pageNumber"></span> / <span class="totalPages"></span> · technoetic.github.io/ax-portfolio</div>';
+  const footer = '<div style="width:100%;text-align:center;color:#475569;font:9px Arial,sans-serif"><span class="pageNumber"></span> / <span class="totalPages"></span> 쨌 technoetic.github.io/ax-portfolio</div>';
   const script = `await (async () => {
     await fs.mkdir('./artifacts', {recursive:true});
-    const page=await openTab('about:blank');
+    let page=await openTab('about:blank');
+    await page.evaluate(() => 1);
     try {
-      await page.goto(${JSON.stringify(url)});
+      await page.goto(${JSON.stringify(url)}, { waitUntil: 'domcontentloaded', timeout: 15000 });
+      const nodes = await page.evaluate(() => document.getElementsByTagName('*').length).catch(() => 0);
+      if (nodes < 50) throw new Error('CV page did not render (' + nodes + ' nodes)');
       await page.evaluate(publicUrl => {
         for (const link of document.querySelectorAll('a[href]')) link.href=new URL(link.getAttribute('href'), publicUrl).href;
       }, ${JSON.stringify(publicUrl)});
       await page.evaluate(() => document.fonts.ready);
-      await page.pdf({path:'./artifacts/portfolio-cv.pdf',paperWidth:8.2677165354,paperHeight:11.6929133858,preferCSSPageSize:true,printBackground:true,generateTaggedPDF:true,generateDocumentOutline:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:${JSON.stringify(footer)}});
+      await page.pdf({path:'./artifacts/portfolio-cv.pdf',paperWidth:8.2677165354,paperHeight:11.6929133858,preferCSSPageSize:true,printBackground:true,generateTaggedPDF:true,generateDocumentOutline:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:${JSON.stringify(footer)}, timeout: 60000});
       const pdf=await fs.readFile('./artifacts/portfolio-cv.pdf');
       console.log(JSON.stringify({portfolioPdf:true,data:pdf.toString('base64')}));
     } finally { await closeTab(page).catch(() => {}); }
   })();`;
-  const { stdout } = await exec(process.env.ASIDE_CLI || 'aside', ['repl', script], { windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
+  const { stdout } = await exec(process.env.ASIDE_CLI || 'aside', [...(process.env.ASIDE_ACCOUNT ? ['--account', process.env.ASIDE_ACCOUNT] : []), 'repl', script], { windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
   const receipt = stdout.split(/\r?\n/).map(line => { try { return JSON.parse(line); } catch { return null; } })
     .find(value => value?.portfolioPdf === true);
   if (!receipt || typeof receipt.data !== 'string' || receipt.data.length > 7 * 1024 * 1024
@@ -96,3 +102,4 @@ try {
 } finally {
   await new Promise(accept => server.close(accept));
 }
+

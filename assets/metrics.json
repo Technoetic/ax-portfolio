@@ -21,7 +21,7 @@
       "agentic-vault",
       "semantic-crosscheck",
       "md-viz",
-      "webapp6",
+      "webapp7",
       "backtick-check-hook",
       "node-pg-defense",
       "naver-blog-seo-geo"
@@ -35,7 +35,7 @@
       "agentic-vault",
       "semantic-crosscheck",
       "md-viz",
-      "webapp6",
+      "webapp7",
       "close-to-tray-helper",
       "backtick-check-hook",
       "node-pg-defense",
@@ -104,16 +104,21 @@
       "source": "https://github.com/Technoetic/md-viz/releases/tag/v0.4.0",
       "commit": "b05c1c87f416f0b921f06aa071d68052f1053347"
     },
-    "webapp6": {
-      "version": "0.2.0",
-      "asOf": "2026-11-23",
+    "webapp7": {
+      "version": "0.4.0",
+      "asOf": "2026-12-06",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/webapp6/releases/tag/v0.2.0",
-      "commit": "05a6c35e7b64218f048b57dbc83f2a98d6bb11d5"
+      "source": "https://github.com/Technoetic/webapp7/releases/tag/v0.4.0",
+      "commit": "3ce360ddf0e4aee151f87932bd149a5836a517f6",
+      "rule7": {
+        "title": "Installable web app on iOS and Android (PWA)",
+        "matrixChecks": 20,
+        "packagingTests": 16
+      }
     },
     "backtick-check-hook": {
       "version": "0.1.0",
@@ -168,7 +173,7 @@
     "harness14": {
       "removedAt": "2026-10-31",
       "redirectHash": "#sav",
-      "reason": "웹앱 제작 원칙의 공통 참조는 agentic-vault 및 webapp6로 안내",
+      "reason": "웹앱 제작 원칙의 공통 참조는 agentic-vault 및 webapp7로 안내",
       "previousDisplayedRelease": {
         "asOf": "2026-10-11",
         "version": "4.2.0",
@@ -179,7 +184,7 @@
     "claude-code-commands": {
       "removedAt": "2026-11-17",
       "redirectHash": "#sav",
-      "reason": "개별 슬래시 커맨드 목록(#s5) 대신 대표 플러그인(agentic-vault · semantic-crosscheck · md-viz · webapp6)과 close-to-tray-helper · Reference Atlas 중심으로 구성 집중"
+      "reason": "개별 슬래시 커맨드 목록(#s5) 대신 대표 플러그인(agentic-vault · semantic-crosscheck · md-viz · webapp7)과 close-to-tray-helper · Reference Atlas 중심으로 구성 집중"
     }
   }
 }

@@ -28,7 +28,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   const av = metrics.pluginReleases['agentic-vault'];
   const sxc = metrics.pluginReleases['semantic-crosscheck'];
   const mv = metrics.pluginReleases['md-viz'];
-  const w6 = metrics.pluginReleases['webapp6'];
+  const w6 = metrics.pluginReleases['webapp7'];
   const hook = metrics.pluginReleases['backtick-check-hook'];
   const hookRepo = 'https://github.com/Technoetic/backtick-check-hook';
   const ctt = metrics.utilityReleases['close-to-tray-helper'];
@@ -64,7 +64,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.match(doc, new RegExp(`v${esc(mv.version)}`));
     assert.match(doc, /github\.com\/Technoetic\/md-viz/);
     assert.match(doc, new RegExp(`v${esc(w6.version)}`));
-    assert.match(doc, /github\.com\/Technoetic\/webapp6/);
+    assert.match(doc, /github\.com\/Technoetic\/webapp7/);
     assert.match(doc, new RegExp(`v${esc(ctt.version)}`));
     assert.match(doc, /github\.com\/Technoetic\/close-to-tray-helper/);
     assert.match(doc, /Reference[\s\S]{0,40}Atlas/);
@@ -296,7 +296,7 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/agentic-vault/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/semantic-crosscheck/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/md-viz/);
-  assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp6/);
+  assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp7/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/close-to-tray-helper/);
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/node-pg-defense)'));
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/naver-blog-seo-geo)'));
@@ -439,11 +439,11 @@ test('#snaver offers three writing tasks and explains both citation denominators
 test('#sw6 presents the six original principles in order with matching controls and scenes', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const slide = html.match(/<section\b[^>]*\bid="sw6"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  assert.ok(slide, 'missing webapp6 slide');
+  assert.ok(slide, 'missing webapp7 slide');
   const controls = [...slide.matchAll(/<label>\s*<input\b[^>]*\bvalue="(\d+)"[^>]*>\s*<span>([^<]+)<\/span>/g)];
   const principles = [
     ['JS', /JavaScript/], ['CSS', /CSS/], ['라우팅', /클라이언트 사이드 라우팅/],
-    ['비동기', /비동기/], ['클래스', /클래스/], ['배포', /하드 리프레시/],
+    ['비동기', /비동기/], ['클래스', /클래스/], ['배포', /하드 리프레시/], ['설치형', /설치형 웹앱/],
   ];
   assert.equal(controls.length, principles.length);
   for (const [index, [label, heading]] of principles.entries()) {
@@ -459,4 +459,7 @@ test('#sw6 presents the six original principles in order with matching controls 
   const scenes = art.split(/(?=<g data-view=")/);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="3">')) ?? '', />404</);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="5">')) ?? '', /QuoteView[\s\S]*QuoteService/);
+  assert.match(scenes.find(scene => scene.startsWith('<g data-view="7">')) ?? '', /PWA/);
+  assert.match(slide, /webapp7\/releases\/tag\/v0\.4\.0/);
+  assert.match(slide, /data-countup-target="7"/);
 });
