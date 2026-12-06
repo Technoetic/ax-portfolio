@@ -3491,6 +3491,17 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   :where(.project-demo[data-playing]) .mk-component { --fan-x: 7px; --fan-y: 50px; animation-delay: 760ms; }
 
   :where(.project-demo[data-playing]) .mk-arrival.mk-shield { animation-delay: 1100ms; }
+
+  /* webapp6: the installed copy lands first, then the badge confirms the PWA install. */
+  :where(.project-demo[data-playing]) .mk-arrival.mk-badge { animation-delay: 1900ms; }
+  :where(.project-demo[data-playing]) .mk-install {
+    stroke-dasharray: 1;
+    animation: mk-write-lines 520ms steps(7, end) 1500ms backwards;
+  }
+  :where(.project-demo[data-playing]) .mk-badge-ring {
+    stroke-dasharray: .3 1;
+    animation: mk-run-path 900ms ease-out 2050ms both;
+  }
   :where(.project-demo[data-playing]) .mk-draft {
     filter: drop-shadow(0 0 4px #bdfff580);
     animation: mk-carry-draft 3200ms ease-in-out 100ms both;
