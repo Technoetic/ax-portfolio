@@ -377,7 +377,8 @@
 .project-demo:has(input[value="3"]:checked) [data-view="3"],
 .project-demo:has(input[value="4"]:checked) [data-view="4"],
 .project-demo:has(input[value="5"]:checked) [data-view="5"],
-.project-demo:has(input[value="6"]:checked) [data-view="6"] {
+.project-demo:has(input[value="6"]:checked) [data-view="6"],
+.project-demo:has(input[value="7"]:checked) [data-view="7"] {
   display: revert;
   visibility: visible;
 }

@@ -59,8 +59,7 @@
     animation: mk-write-lines 520ms steps(7, end) 1500ms backwards;
   }
   :where(.project-demo[data-playing]) .mk-badge-ring {
-    stroke-dasharray: .3 1;
-    animation: mk-run-path 900ms ease-out 2050ms both;
+    animation: mk-ring 900ms ease-out 2050ms both;
   }
   :where(.project-demo[data-playing]) .mk-draft {
     filter: drop-shadow(0 0 4px #bdfff580);
@@ -74,6 +73,11 @@
   100% { stroke-dashoffset: -1; opacity: 0; }
 }
 @keyframes mk-write-lines { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mk-ring {
+  0% { opacity: 0; transform: scale(.8); transform-box: fill-box; transform-origin: center; }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35); transform-box: fill-box; transform-origin: center; }
+}
 @keyframes mk-arc { from { stroke-dasharray: 0 100; } to { stroke-dasharray: var(--arc) var(--gap); } }
 @keyframes mk-fan {
   from { translate: var(--fan-x) var(--fan-y); opacity: .3; }
