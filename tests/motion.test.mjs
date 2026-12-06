@@ -285,7 +285,7 @@ test('deck and CV motion respect reduced motion, printing and accessible count-u
   // Index has 11 KPI count-ups across #sav, #smv, #sw6, #scv, #s6, #s7
   const { featuredTools, publicRepos, githubPagesRepos, blogPosts } = JSON.parse(metricsJson);
   const indexCounters = [...indexHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
-  assert.deepEqual(indexCounters, [3, 10, 6, 11, publicRepos.value, featuredTools.value, blogPosts.value,
+  assert.deepEqual(indexCounters, [3, 10, 7, 11, publicRepos.value, featuredTools.value, blogPosts.value,
     publicRepos.value, featuredTools.value, githubPagesRepos.value, blogPosts.value]);
   // CV has 4 KPI count-ups in #about .stats
   const cvCounters = [...cvHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
