@@ -460,6 +460,12 @@ test('#sw6 presents the six original principles in order with matching controls 
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="3">')) ?? '', />404</);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="5">')) ?? '', /QuoteView[\s\S]*QuoteService/);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="7">')) ?? '', /PWA/);
+  const css = await readFile(path.join(APP_ROOT, 'assets/dist', (await readdir(path.join(APP_ROOT, 'assets/dist'))).find(name => /^portfolio\.axp-.*\.css$/.test(name))), 'utf8');
+  for (const value of controls.map(([, v]) => v)) {
+    assert.match(css, new RegExp(`input\\[value="${value}"\\]:checked\\) \\[data-view="${value}"\\]`), `choice ${value} must reveal its own scene`);
+  }
+  const revealRules = new Set(css.match(/:has\(input\[value="\d+"\]:checked\) \[data-view="\d+"\]/g) ?? []);
+  assert.equal(revealRules.size, controls.length, 'every choice needs its own reveal rule');
   assert.match(slide, /webapp7\/releases\/tag\/v0\.4\.0/);
   assert.match(slide, /data-countup-target="7"/);
 });
