@@ -977,6 +977,22 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   padding-inline-start: 2px;
 }
 
+.sw6-principles li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.sw6-principles .sw6-opt {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+  border-radius: 999px;
+  color: var(--accent-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
 .sw6-principles li::marker {
   color: var(--accent-2);
   font-variant-numeric: tabular-nums;
@@ -2904,7 +2920,8 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }
-#sw6 .demo-picker span { font-size: clamp(10px, 2.35cqi, 14px); padding-inline: 2px; }
+#sw6 .demo-picker { gap: clamp(2px, 0.8cqi, 6px); }
+#sw6 .demo-picker span { font-size: clamp(11px, 2.45cqi, 14.5px); padding-inline: 3px; white-space: nowrap; }
 
 #sw6 .project-demo { --demo-accent: #8fd5ff; --demo-secondary: #96a4ff; }
 #sctt .project-demo { --demo-accent: #78edc4; --demo-secondary: #8db8ff; }
@@ -3269,7 +3286,8 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 .project-demo:has(input[value="3"]:checked) [data-view="3"],
 .project-demo:has(input[value="4"]:checked) [data-view="4"],
 .project-demo:has(input[value="5"]:checked) [data-view="5"],
-.project-demo:has(input[value="6"]:checked) [data-view="6"] {
+.project-demo:has(input[value="6"]:checked) [data-view="6"],
+.project-demo:has(input[value="7"]:checked) [data-view="7"] {
   display: revert;
   visibility: visible;
 }
@@ -3479,7 +3497,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   :where(.project-demo[data-playing]) .mk-frame-mid { --fan-x: 19px; --fan-y: 7px; animation: mk-fan 850ms ease-out 670ms backwards; }
   #smv :where(.project-demo[data-playing]) .demo-orbit { animation-delay: 850ms; animation-duration: 1250ms; animation-iteration-count: 2; }
 
-  /* webapp6: independent modules emerge from the core, then the layers unfold. */
+  /* webapp7: independent modules emerge from the core, then the layers unfold. */
   :where(.project-demo[data-playing]) .mk-module { animation: mk-fan 1090ms cubic-bezier(.15,.75,.22,1.08) backwards; }
   :where(.project-demo[data-playing]) .mk-north { --fan-x: 0px; --fan-y: 50px; animation-delay: 180ms; }
   :where(.project-demo[data-playing]) .mk-west  { --fan-x: 111px; --fan-y: -19px; animation-delay: 390ms; }
@@ -3491,17 +3509,6 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   :where(.project-demo[data-playing]) .mk-component { --fan-x: 7px; --fan-y: 50px; animation-delay: 760ms; }
 
   :where(.project-demo[data-playing]) .mk-arrival.mk-shield { animation-delay: 1100ms; }
-
-  /* webapp6: the installed copy lands first, then the badge confirms the PWA install. */
-  :where(.project-demo[data-playing]) .mk-arrival.mk-badge { animation-delay: 1900ms; }
-  :where(.project-demo[data-playing]) .mk-install {
-    stroke-dasharray: 1;
-    animation: mk-write-lines 520ms steps(7, end) 1500ms backwards;
-  }
-  :where(.project-demo[data-playing]) .mk-badge-ring {
-    stroke-dasharray: .3 1;
-    animation: mk-run-path 900ms ease-out 2050ms both;
-  }
   :where(.project-demo[data-playing]) .mk-draft {
     filter: drop-shadow(0 0 4px #bdfff580);
     animation: mk-carry-draft 3200ms ease-in-out 100ms both;

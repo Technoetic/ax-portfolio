@@ -436,7 +436,7 @@ test('#snaver offers three writing tasks and explains both citation denominators
   assert.match(text, /2\s*\/\s*5\s*=\s*40\s*%/);
 });
 
-test('#sw6 presents the six original principles in order with matching controls and scenes', async () => {
+test('#sw6 presents the seven webapp7 principles in order with matching controls and scenes', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const slide = html.match(/<section\b[^>]*\bid="sw6"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(slide, 'missing webapp7 slide');
@@ -459,7 +459,12 @@ test('#sw6 presents the six original principles in order with matching controls 
   const scenes = art.split(/(?=<g data-view=")/);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="3">')) ?? '', />404</);
   assert.match(scenes.find(scene => scene.startsWith('<g data-view="5">')) ?? '', /QuoteView[\s\S]*QuoteService/);
-  assert.match(scenes.find(scene => scene.startsWith('<g data-view="7">')) ?? '', /PWA/);
+  const scene7 = scenes.find(scene => scene.startsWith('<g data-view="7">')) ?? '';
+  assert.match(scene7, />PWA</);
+  assert.match(scene7, />SW</);
+  assert.match(scene7, />iOS</);
+  assert.match(scene7, />Android</);
+  assert.match(scene7, />API · 404</);
   const css = await readFile(path.join(APP_ROOT, 'assets/dist', (await readdir(path.join(APP_ROOT, 'assets/dist'))).find(name => /^portfolio\.axp-.*\.css$/.test(name))), 'utf8');
   for (const value of controls.map(([, v]) => v)) {
     assert.match(css, new RegExp(`input\\[value="${value}"\\]:checked\\) \\[data-view="${value}"\\]`), `choice ${value} must reveal its own scene`);
