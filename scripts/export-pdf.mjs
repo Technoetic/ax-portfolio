@@ -70,7 +70,7 @@ try {
     await exec('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', process.env.ASIDE_BOOTSTRAP], { windowsHide: true });
   }
   const url = `http://127.0.0.1:${server.address().port}/cv.html`;
-  const footer = '<div style="width:100%;text-align:center;color:#475569;font:9px Arial,sans-serif"><span class="pageNumber"></span> / <span class="totalPages"></span> 쨌 technoetic.github.io/ax-portfolio</div>';
+  const footer = '<div style="width:100%;text-align:center;color:#475569;font:9px Arial,sans-serif"><span class="pageNumber"></span> / <span class="totalPages"></span> · technoetic.github.io/ax-portfolio</div>';
   const script = `await (async () => {
     await fs.mkdir('./artifacts', {recursive:true});
     let page=await openTab('about:blank');

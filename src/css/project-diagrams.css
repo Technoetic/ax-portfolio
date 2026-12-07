@@ -12,7 +12,8 @@
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }
-#sw6 .demo-picker span { font-size: clamp(10px, 2.35cqi, 14px); padding-inline: 2px; }
+#sw6 .demo-picker { gap: clamp(2px, 0.8cqi, 6px); }
+#sw6 .demo-picker span { font-size: clamp(11px, 2.45cqi, 14.5px); padding-inline: 3px; white-space: nowrap; }
 
 #sw6 .project-demo { --demo-accent: #8fd5ff; --demo-secondary: #96a4ff; }
 #sctt .project-demo { --demo-accent: #78edc4; --demo-secondary: #8db8ff; }
