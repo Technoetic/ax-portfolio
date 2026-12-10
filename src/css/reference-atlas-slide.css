@@ -11,7 +11,17 @@
 #sref .ref-context { font-size: 14px; color: var(--fg-dim); line-height: 1.7; word-break: keep-all; margin-top: 18px; }
 #sref .ref-context b { color: var(--accent-2); font-weight: 600; }
 #sref .hero-actions { margin-top: 22px; gap: 10px; }
-#sref .ref-boundary { margin-top: 16px; font-size: 12px; line-height: 1.7; word-break: keep-all; }
+#sref .atlas-pill rect { fill: var(--pill-fill, #131b31); stroke: var(--pill-stroke, #43516d); stroke-width: var(--pill-weight, 1); }
+#sref .atlas-pill text { fill: var(--pill-text, #cfd8ef); }
+#sref .project-demo:has(input[value="1"]:checked) [data-axis="vault"],
+#sref .project-demo:has(input[value="2"]:checked) [data-axis="check"],
+#sref .project-demo:has(input[value="3"]:checked) :is([data-axis="vault"], [data-axis="router"]),
+#sref .project-demo:has(input[value="4"]:checked) :is([data-axis="vault"], [data-axis="check"], [data-axis="pg"]) {
+  --pill-fill: #20304a;
+  --pill-stroke: currentColor;
+  --pill-weight: 1.6;
+  --pill-text: #f5f8ff;
+}
 @media (max-width: 1050px) {
   #sref { justify-content: flex-start; }
   #sav .split,
