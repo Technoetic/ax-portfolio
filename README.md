@@ -46,6 +46,8 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-12-11** — [Reference Atlas 슬라이드](https://technoetic.github.io/ax-portfolio/#sref)에 네 번째 축인 Prompt Router를 추가했습니다. 웹 이력서와 PDF에도 2026-12-10 공개 대장 기준 출처 431개·인용 891건을 반영했습니다. [공개 대장 스냅샷](https://github.com/Technoetic/reference-atlas/blob/b3050d2301b48a925f3720c426b97b5884426f1d/data/catalog.json)
+
 - **2026-12-06:** 웹앱 원칙 플러그인을 `webapp7`([v0.4.0](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0))로 개명했습니다. 원칙이 일곱 개가 되어 저장소·플러그인 폴더·스킬 이름(`/webapp7`, `$webapp7:webapp7`)·마켓플레이스 id까지 한 번에 맞췄고, 예전 `Technoetic/webapp6` 주소는 새 주소로 넘어갑니다. `#sw6` 슬라이드와 이력서 카드의 제목·링크·버전을 갱신하고, README에는 md-viz 표준 라이브러리 그림(배너·지표·원칙별 검증 막대·처리 루프)을 더했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#sw6) · [v0.4.0 릴리스](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0)
 
 - **2026-12-04:** Node PG Defense 소개(`#spg`), 도구 목록(`#scv`), 이력서 카드(`cv.html#node-pg-defense`), `assets/metrics.json`, A4 3쪽 태그드 PDF를 [v0.9.0](https://github.com/Technoetic/node-pg-defense/releases/tag/v0.9.0)(10개 분류·46개 통제, 포스트퀀텀 암호 39–46번 정적 분석, 무의존성 `verify-pqc.cjs` 런타임·루프백 TLS·ACVP·CBOM 검증, 249개 테스트, 3라운드 독립 감사 통과)으로 최신화하고, `#spg` 우측 인터랙티브 시연을 **SQL 인젝션(`$1`) + PQC 방어(하이브리드 TLS·봉투 암호/TOAST·ML-DSA/PQ-JWT·KMS/FIPS/CBOM)** 2모드 라이브 시뮬레이터 및 6단계 전체 완주 자동재생(3단계 1.4초 펄스 완주·모드 탭 포커스 중단·백그라운드 탭 복귀 기동)으로 확장했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#spg) · [이력서 카드](https://technoetic.github.io/ax-portfolio/cv.html#node-pg-defense)

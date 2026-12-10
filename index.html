@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-b48a78a990ac">
+<meta name="app-build-id" content="axp-ec344d45a869">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp7·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -57,7 +57,7 @@
 <!-- 선택적 배경 효과는 비동기·SRI 검증으로 로드하며 탐색을 막지 않습니다. -->
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-b48a78a990ac.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-ec344d45a869.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -432,19 +432,19 @@
       <div class="ref-copy">
         <div class="kicker rise">Research · 공개 연구 출처</div>
         <h2 class="rise">Reference <span class="accent">Atlas</span></h2>
-        <p class="lead rise">세 플러그인 개발에 참고한 <b>논문·오픈소스·공식 자료·규격을 연결한 연구 출처 지도</b>입니다.<br>흩어진 근거를 다시 찾고, 같은 출처를 반복해서 추천하는 일을 줄이기 위해 만들었습니다.</p>
+        <p class="lead rise">네 플러그인이 <b>무엇을 읽고 어디에 참고했는지</b> 보여주는 연구 출처 지도입니다. 자료를 고르면 공개 저장소에서 그 자료를 인용한 줄을 확인할 수 있습니다.</p>
         <ul class="ref-features rise">
-          <li><b>검색·분류</b><span>자료 이름·4개 유형·3개 플러그인별로 탐색</span></li>
-          <li><b>3축 연결</b><span>출처와 세 플러그인의 교차 인용(공통 40개 · 3축 공통 7개)을 한눈에</span></li>
-          <li><b>공개 근거</b><span>커밋·파일·행으로 인용 맥락 확인</span></li>
+          <li><b>공개 대장</b><span><b>431개 출처 · 891건 인용</b> (2026.12.10 기준)</span></li>
+          <li><b>자료 유형</b><span>논문 141개 · 오픈소스 126개 · 공식 자료 139개 · 규격 25개</span></li>
+          <li><b>4축 연결</b><span>두 축 이상 공통 50개 중 3축 공통 11개 · 4축 공통 0개</span></li>
         </ul>
-        <p class="ref-context rise"><b>agentic-vault</b>의 기억·인계, <b>semantic-crosscheck</b>의 의미 검증, <b>node-pg-defense</b>의 SQL 방어에 참고한 <b>280개 출처 · 603건 인용</b>(2026.11.29 기준)을 함께 살펴봅니다.</p>
+        <p class="ref-context rise">새로 추가한 <b>Prompt Router</b> 축은 모델 선택·도구 검색·호스트 훅에 참고한 자료 9개를 연결합니다. 이 중 4개는 기존 축과 공유합니다.</p>
         <div class="hero-actions rise">
           <a class="action-link primary" href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">연구 출처 둘러보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+          <a class="action-link" href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-prompt-router" target="_blank" rel="noopener">Prompt Router 출처 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
         </div>
-        <p class="snapshot-note ref-boundary rise">출처 등재는 코드 복사나 논문 성능의 재현을 뜻하지 않습니다.<br>각 플러그인의 공개 문서에 남은 참고 기록을 연결합니다.</p>
       </div>
-      <figure class="project-demo rise" aria-label="Reference Atlas의 공개 출처와 세 플러그인 인용 지도">
+      <figure class="project-demo rise" aria-label="자료 유형별 인용 예시와 네 플러그인의 연결 지도">
         <fieldset class="demo-picker">
           <legend class="sr-only">인용 경로를 살펴볼 자료 유형</legend>
           <label><input type="radio" name="sref-view" value="1" aria-describedby="sref-detail-1" checked><span>논문</span></label>
@@ -458,7 +458,6 @@
               <radialGradient id="atlas-sky"><stop stop-color="#6246b6" stop-opacity=".57"/><stop offset="1" stop-color="#3b3380" stop-opacity="0"/></radialGradient>
               <radialGradient id="atlas-sphere" cx=".35" cy=".27" r=".8"><stop stop-color="#b6abef"/><stop offset=".38" stop-color="#6557a4"/><stop offset=".85" stop-color="#232440"/><stop offset="1" stop-color="#837bc1"/></radialGradient>
               <linearGradient id="atlas-ribbon" x2="1" y2="0"><stop stop-color="#e7c7ff"/><stop offset=".56" stop-color="#b5acff"/><stop offset="1" stop-color="#7bdcff"/></linearGradient>
-              <linearGradient id="atlas-ribbon-pg" x2="1" y2="0"><stop stop-color="#e7c7ff"/><stop offset=".56" stop-color="#d4b5e8"/><stop offset="1" stop-color="#ffbf83"/></linearGradient>
               <path id="atlas-paper-mark" d="M-6-9H3.5l3.5 3.5V9H-6zM3.5-9v4H7M-2.5-1h6m-6 3.5h6m-6 3.5h3.5"/>
               <path id="atlas-code-mark" d="m-4.5-4.5-4.5 4.5 4.5 4.5m9-9 4.5 4.5-4.5 4.5M1.8-7.2l-3.6 14.4"/>
               <path id="atlas-doc-mark" d="M0-6.5c-2.8-1.5-6-1.3-8.5 0v13c2.5-1.3 5.7-1.5 8.5 0 2.8-1.5 6-1.3 8.5 0v-13c-2.5-1.3-5.7-1.5-8.5 0Zm0 0v13"/>
@@ -466,98 +465,90 @@
               <path id="atlas-vault-mark" d="m-8.4-3.3 8.4-4.2 8.4 4.2-8.4 4.2zm0 0v7.6l8.4 4.2 8.4-4.2v-7.6M0 .9v7.6"/>
               <path id="atlas-check-mark" d="M-7.8-5.1h15.6m-15.6 5.1h11.2m-11.2 5.1h6.1m3.4.9 2.6 2.6 6-6.8"/>
               <path id="atlas-pg-mark" d="M0-8.6 7.3-5.1v4.3c0 4.5-3 7.3-7.3 9.2-4.3-1.9-7.3-4.7-7.3-9.2v-4.3zM-2.9.4l2.1 2.1 4.4-4.5"/>
+              <path id="atlas-router-mark" d="M-8 0h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/>
               <g id="atlas-in-stars"><circle r="13" stroke-width="1.1"/><circle r="17.5" stroke-dasharray="1 5.5" opacity=".55"/></g>
               <path id="atlas-paper-route" pathLength="1" d="M58 38 92 50 126 86 166 112"/>
               <path id="atlas-code-route" pathLength="1" d="M58 88 96 95 130 100 166 112"/>
               <path id="atlas-doc-route" pathLength="1" d="M58 136 96 130 130 124 166 112"/>
               <path id="atlas-spec-route" pathLength="1" d="M58 186 92 174 128 137 166 112"/>
-              <path id="atlas-to-vault" pathLength="1" d="M166 112 204 82 238 72 269 46"/>
-              <path id="atlas-to-check" pathLength="1" d="M166 112 206 106 240 115 267 112"/>
-              <path id="atlas-to-pg" pathLength="1" d="M166 112 204 146 238 164 269 178"/>
+              <path id="atlas-to-vault" pathLength="1" d="M166 112 202 76 234 58 268 34"/>
+              <path id="atlas-to-check" pathLength="1" d="M166 112 206 99 239 98 268 86"/>
+              <path id="atlas-to-pg" pathLength="1" d="M166 112 206 125 239 126 268 138"/>
+              <path id="atlas-to-router" pathLength="1" d="M166 112 202 148 234 166 268 190"/>
             </defs>
             <ellipse cx="166" cy="112" rx="146" ry="102" fill="url(#atlas-sky)"/>
             <g fill="#d4d9ff" opacity=".62"><circle cx="16" cy="64" r="1.2"/><circle cx="78" cy="16" r="1.3"/><circle cx="102" cy="40" r="1.3"/><circle cx="130" cy="24" r="1"/><circle cx="222" cy="26" r="1.4"/><circle cx="246" cy="68" r="1.1"/><circle cx="228" cy="198" r="1.3"/><circle cx="108" cy="196" r="1.3"/><circle cx="14" cy="162" r="1.3"/><circle cx="146" cy="208" r="1"/></g>
             <g stroke="#b5b2ef" stroke-opacity=".22"><path d="m78 16 24 24 28-16m92 2 24 42m-138 128 38 12"/><ellipse cx="166" cy="112" rx="88" ry="62" transform="rotate(-18 166 112)" stroke-dasharray="2 6"/></g>
             <g stroke="#8378b2" stroke-width="1.2" opacity=".48">
               <use href="#atlas-paper-route"/><use href="#atlas-code-route"/><use href="#atlas-doc-route"/><use href="#atlas-spec-route"/>
-              <use href="#atlas-to-vault"/><use href="#atlas-to-check"/><use href="#atlas-to-pg"/>
+              <use href="#atlas-to-vault"/><use href="#atlas-to-check"/><use href="#atlas-to-pg"/><use href="#atlas-to-router"/>
               <use href="#atlas-in-stars" x="44" y="34"/><use href="#atlas-in-stars" x="44" y="86"/><use href="#atlas-in-stars" x="44" y="138"/><use href="#atlas-in-stars" x="44" y="190"/>
             </g>
             <g stroke="#bcaddd" stroke-width="1.5"><use href="#atlas-paper-mark" x="44" y="34"/><use href="#atlas-code-mark" x="44" y="86"/><use href="#atlas-doc-mark" x="44" y="138"/><use href="#atlas-spec-mark" x="44" y="190"/></g>
-            <g fill="#151c31" stroke="#8f9cb5"><circle cx="282" cy="40" r="14.5"/><circle cx="282" cy="112" r="14.5"/><circle cx="282" cy="184" r="14.5"/></g>
-            <g stroke="#d4def1" stroke-width="1.5"><use href="#atlas-vault-mark" x="282" y="40"/><use href="#atlas-check-mark" x="282" y="112"/><use href="#atlas-pg-mark" x="282" y="184"/></g>
-            <g class="atlas-labels" font-family="system-ui,sans-serif" font-size="11.5" font-weight="550" text-anchor="start">
-              <g class="atlas-pill" data-axis="vault">
-                <rect x="308" y="26" width="152" height="28" rx="14" fill="#131b31" fill-opacity=".9" stroke="#39496e" stroke-width="1"/>
-                <circle cx="321" cy="40" r="3" fill="#8ce7ff" opacity=".82"/>
-                <text x="331" y="44" fill="#cfd8ef">agentic-vault</text>
+            <g class="atlas-labels" font-family="system-ui,sans-serif" font-size="13" font-weight="600">
+              <g class="atlas-pill" data-axis="vault" data-plugin="agentic-vault" transform="translate(0 34)" color="#8ce7ff">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                <use href="#atlas-vault-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Agentic Vault</text>
               </g>
-              <g class="atlas-pill" data-axis="check">
-                <rect x="308" y="98" width="152" height="28" rx="14" fill="#131b31" fill-opacity=".9" stroke="#39496e" stroke-width="1"/>
-                <circle cx="321" cy="112" r="3" fill="#72efcd" opacity=".82"/>
-                <text x="331" y="116" fill="#cfd8ef">semantic-crosscheck</text>
+              <g class="atlas-pill" data-axis="check" data-plugin="semantic-crosscheck" transform="translate(0 86)" color="#72efcd">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                <use href="#atlas-check-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Semantic Crosscheck</text>
               </g>
-              <g class="atlas-pill" data-axis="pg">
-                <rect x="308" y="170" width="152" height="28" rx="14" fill="#131b31" fill-opacity=".9" stroke="#39496e" stroke-width="1"/>
-                <circle cx="321" cy="184" r="3" fill="#ffbf83" opacity=".82"/>
-                <text x="331" y="188" fill="#cfd8ef">node-pg-defense</text>
+              <g class="atlas-pill" data-axis="pg" data-plugin="node-pg-defense" transform="translate(0 138)" color="#ffbf83">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                <use href="#atlas-pg-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Node PG Defense</text>
+              </g>
+              <g class="atlas-pill" data-axis="router" data-plugin="agentic-vault-prompt-router" transform="translate(0 190)" color="#f5a7d1">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                <use href="#atlas-router-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Prompt Router</text>
               </g>
             </g>
             <g data-view="1" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-paper-route"/><use href="#atlas-to-vault"/>
-              <g class="atlas-beacons" fill="#ede4ff"><circle cx="92" cy="50" r="3"/><circle cx="126" cy="86" r="2"/><circle cx="204" cy="82" r="2"/><circle cx="238" cy="72" r="3"/></g>
-              <use href="#atlas-in-stars" x="44" y="34" stroke="#e8c8ff"/><circle cx="282" cy="40" r="18" stroke="#8ce7ff"/>
-              <rect x="308" y="26" width="152" height="28" rx="14" fill="#182a45" fill-opacity=".55" stroke="#8ce7ff" stroke-width="1.35"/>
-              <circle cx="321" cy="40" r="3.4" fill="#a2f4ff" stroke="none"/>
-              <text x="331" y="44" fill="#eef9ff" stroke="none" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" text-anchor="start">agentic-vault</text>
+              <use href="#atlas-paper-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="50" r="3"/><circle cx="126" cy="86" r="2"/><circle cx="202" cy="76" r="3"/><circle cx="234" cy="58" r="2"/></g>
+              <use href="#atlas-in-stars" x="44" y="34" stroke="#e8c8ff"/>
               <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
                 <use class="optical-packet" href="#atlas-paper-route"/><use class="optical-packet" href="#atlas-to-vault"/>
               </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="40" r="20" stroke="#a2f4ff"/>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="34" r="20" stroke="#8ce7ff"/>
             </g>
             <g data-view="2" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-code-route"/><use href="#atlas-to-check"/>
-              <g class="atlas-beacons" fill="#ede4ff"><circle cx="96" cy="95" r="3"/><circle cx="130" cy="100" r="2"/><circle cx="206" cy="106" r="2"/><circle cx="240" cy="115" r="3"/></g>
-              <use href="#atlas-in-stars" x="44" y="86" stroke="#e8c8ff"/><circle cx="282" cy="112" r="18" stroke="#72efcd"/>
-              <rect x="308" y="98" width="152" height="28" rx="14" fill="#14323b" fill-opacity=".55" stroke="#72efcd" stroke-width="1.35"/>
-              <circle cx="321" cy="112" r="3.4" fill="#8bf5d9" stroke="none"/>
-              <text x="331" y="116" fill="#ecfff9" stroke="none" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" text-anchor="start">semantic-crosscheck</text>
+              <use href="#atlas-code-route"/><use href="#atlas-to-check" stroke="#72efcd"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="95" r="3"/><circle cx="130" cy="100" r="2"/><circle cx="206" cy="99" r="3"/><circle cx="239" cy="98" r="2"/></g>
+              <use href="#atlas-in-stars" x="44" y="86" stroke="#e8c8ff"/>
               <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
                 <use class="optical-packet" href="#atlas-code-route"/><use class="optical-packet" href="#atlas-to-check"/>
               </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="112" r="20" stroke="#8bf5d9"/>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="86" r="20" stroke="#72efcd"/>
             </g>
-            <g data-view="3" stroke="url(#atlas-ribbon-pg)" stroke-width="2">
-              <use href="#atlas-doc-route"/><use href="#atlas-to-pg"/>
-              <g class="atlas-beacons" fill="#ffebd4"><circle cx="96" cy="130" r="3"/><circle cx="130" cy="124" r="2"/><circle cx="204" cy="146" r="2"/><circle cx="238" cy="164" r="3"/></g>
-              <use href="#atlas-in-stars" x="44" y="138" stroke="#e8c8ff"/><circle cx="282" cy="184" r="18" stroke="#ffbf83"/>
-              <rect x="308" y="170" width="152" height="28" rx="14" fill="#352524" fill-opacity=".55" stroke="#ffbf83" stroke-width="1.35"/>
-              <circle cx="321" cy="184" r="3.4" fill="#ffcf9e" stroke="none"/>
-              <text x="331" y="188" fill="#fff5ea" stroke="none" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" text-anchor="start">node-pg-defense</text>
-              <g class="atlas-stream" stroke="#fff2e2" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-doc-route"/><use class="optical-packet" href="#atlas-to-pg"/>
+            <g data-view="3" stroke="url(#atlas-ribbon)" stroke-width="2">
+              <use href="#atlas-doc-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-router" stroke="#f5a7d1"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="130" r="3"/><circle cx="130" cy="124" r="2"/><circle cx="234" cy="58" r="3"/><circle cx="234" cy="166" r="2"/></g>
+              <use href="#atlas-in-stars" x="44" y="138" stroke="#e8c8ff"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
+                <use class="optical-packet" href="#atlas-doc-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-router"/>
               </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="184" r="20" stroke="#ffcf9e"/>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="34" r="20" stroke="#8ce7ff"/>
+              <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="190" r="20" stroke="#f5a7d1"/>
             </g>
             <g data-view="4" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-spec-route"/><use href="#atlas-to-vault"/><use href="#atlas-to-check"/><use href="#atlas-to-pg" stroke="url(#atlas-ribbon-pg)"/>
-              <g class="atlas-beacons" fill="#ede4ff"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="238" cy="72" r="3"/><circle cx="240" cy="115" r="3"/><circle cx="238" cy="164" r="3" fill="#ffebd4"/></g>
+              <use href="#atlas-spec-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-check" stroke="#72efcd"/><use href="#atlas-to-pg" stroke="#ffbf83"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="234" cy="58" r="3"/><circle cx="239" cy="98" r="2"/><circle cx="239" cy="126" r="3"/></g>
               <use href="#atlas-in-stars" x="44" y="190" stroke="#e8c8ff"/>
-              <circle cx="282" cy="40" r="18" stroke="#8ce7ff"/><circle cx="282" cy="112" r="18" stroke="#72efcd"/><circle cx="282" cy="184" r="18" stroke="#ffbf83"/>
-              <rect x="308" y="26" width="152" height="28" rx="14" fill="#182a45" fill-opacity=".5" stroke="#8ce7ff" stroke-width="1.3"/>
-              <rect x="308" y="98" width="152" height="28" rx="14" fill="#14323b" fill-opacity=".5" stroke="#72efcd" stroke-width="1.3"/>
-              <rect x="308" y="170" width="152" height="28" rx="14" fill="#352524" fill-opacity=".5" stroke="#ffbf83" stroke-width="1.3"/>
-              <g stroke="none" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" text-anchor="start">
-                <circle cx="321" cy="40" r="3.4" fill="#a2f4ff"/><text x="331" y="44" fill="#eef9ff">agentic-vault</text>
-                <circle cx="321" cy="112" r="3.4" fill="#8bf5d9"/><text x="331" y="116" fill="#ecfff9">semantic-crosscheck</text>
-                <circle cx="321" cy="184" r="3.4" fill="#ffcf9e"/><text x="331" y="188" fill="#fff5ea">node-pg-defense</text>
-              </g>
               <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg" stroke="#fff2e2"/>
+                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg"/>
               </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="40" r="20" stroke="#a2f4ff"/>
-              <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="112" r="20" stroke="#8bf5d9"/>
-              <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="184" r="20" stroke="#ffcf9e"/>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="34" r="20" stroke="#8ce7ff"/>
+              <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="86" r="20" stroke="#72efcd"/>
+              <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="138" r="20" stroke="#ffbf83"/>
             </g>
             <g transform="rotate(-18 166 112)">
               <circle cx="166" cy="112" r="31" fill="url(#atlas-sphere)" stroke="#d0bfff"/>
@@ -569,10 +560,10 @@
           </svg>
         </div>
         <div class="demo-readout">
-          <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/link-proposals.md#L68" target="_blank" rel="noopener">에이전틱 볼트의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 아이디어의 출처를 확인합니다.</p></div>
-          <div data-view="2" id="sref-detail-2"><strong>W3C의 SHACL 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L199" target="_blank" rel="noopener">semantic-crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>에서 검증에 참고한 테스트 모음의 위치를 확인합니다.</p></div>
-          <div data-view="3" id="sref-detail-3"><strong>PostgreSQL 17 역할 속성 문서</strong><p><a href="https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L58" target="_blank" rel="noopener">Node PG Defense의 출처 기록<span class="sr-only"> (새 탭)</span></a>에서 고위험 역할 속성 점검의 공식 근거를 확인합니다.</p></div>
-          <div data-view="4" id="sref-detail-4"><strong>세 플러그인이 참고한 Unicode UTS #39</strong><p>보이지 않는 제어 문자 보안 기준을 <a href="https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L210" target="_blank" rel="noopener" style="white-space:nowrap">에이전틱 볼트<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L271" target="_blank" rel="noopener" style="white-space:nowrap">semantic-crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L44" target="_blank" rel="noopener" style="white-space:nowrap">Node PG Defense<span class="sr-only"> (새 탭)</span></a>에서 확인합니다.</p></div>
+          <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/link-proposals.md#L68" target="_blank" rel="noopener">Agentic Vault의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 아이디어의 출처를 확인합니다.</p></div>
+          <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/41e0327cbba3624b6ffad9791106b32e61cc4499/THIRD_PARTY.md#L199" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
+          <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Prompt Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
+          <div data-view="4" id="sref-detail-4"><strong>세 플러그인이 참고한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/SECURITY.md#L234" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/41e0327cbba3624b6ffad9791106b32e61cc4499/THIRD_PARTY.md#L271" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L131" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
         </div>
       </figure>
     </div>
@@ -1420,6 +1411,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-b48a78a990ac.js"></script>
+<script type="module" src="./assets/dist/main.axp-ec344d45a869.js"></script>
 </body>
 </html>

@@ -977,6 +977,22 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   padding-inline-start: 2px;
 }
 
+.sw6-principles li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.sw6-principles .sw6-opt {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+  border-radius: 999px;
+  color: var(--accent-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
 .sw6-principles li::marker {
   color: var(--accent-2);
   font-variant-numeric: tabular-nums;
@@ -2855,7 +2871,17 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 #sref .ref-context { font-size: 14px; color: var(--fg-dim); line-height: 1.7; word-break: keep-all; margin-top: 18px; }
 #sref .ref-context b { color: var(--accent-2); font-weight: 600; }
 #sref .hero-actions { margin-top: 22px; gap: 10px; }
-#sref .ref-boundary { margin-top: 16px; font-size: 12px; line-height: 1.7; word-break: keep-all; }
+#sref .atlas-pill rect { fill: var(--pill-fill, #131b31); stroke: var(--pill-stroke, #43516d); stroke-width: var(--pill-weight, 1); }
+#sref .atlas-pill text { fill: var(--pill-text, #cfd8ef); }
+#sref .project-demo:has(input[value="1"]:checked) [data-axis="vault"],
+#sref .project-demo:has(input[value="2"]:checked) [data-axis="check"],
+#sref .project-demo:has(input[value="3"]:checked) :is([data-axis="vault"], [data-axis="router"]),
+#sref .project-demo:has(input[value="4"]:checked) :is([data-axis="vault"], [data-axis="check"], [data-axis="pg"]) {
+  --pill-fill: #20304a;
+  --pill-stroke: currentColor;
+  --pill-weight: 1.6;
+  --pill-text: #f5f8ff;
+}
 @media (max-width: 1050px) {
   #sref { justify-content: flex-start; }
   #sav .split,
@@ -2904,7 +2930,8 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }
-#sw6 .demo-picker span { font-size: clamp(10px, 2.35cqi, 14px); padding-inline: 2px; }
+#sw6 .demo-picker { gap: clamp(2px, 0.8cqi, 6px); }
+#sw6 .demo-picker span { font-size: clamp(11px, 2.45cqi, 14.5px); padding-inline: 3px; white-space: nowrap; }
 
 #sw6 .project-demo { --demo-accent: #8fd5ff; --demo-secondary: #96a4ff; }
 #sctt .project-demo { --demo-accent: #78edc4; --demo-secondary: #8db8ff; }
@@ -3357,7 +3384,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 .sxc-rows > :nth-child(2) { --hit: 1290ms; }
 .sxc-rows > :nth-child(3) { --hit: 2260ms; }
 
-/* The atlas takes an incoming citation, then routes it to one or all three tools. */
+/* The atlas highlights the plugins that cite the selected example. */
 .atlas-stream { --travel: 1250ms; --launch: 160ms; }
 .atlas-stream :nth-child(2) { --launch: 1430ms; }
 .atlas-stream :nth-child(3) { --launch: 1730ms; }
@@ -3480,7 +3507,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   :where(.project-demo[data-playing]) .mk-frame-mid { --fan-x: 19px; --fan-y: 7px; animation: mk-fan 850ms ease-out 670ms backwards; }
   #smv :where(.project-demo[data-playing]) .demo-orbit { animation-delay: 850ms; animation-duration: 1250ms; animation-iteration-count: 2; }
 
-  /* webapp6: independent modules emerge from the core, then the layers unfold. */
+  /* webapp7: independent modules emerge from the core, then the layers unfold. */
   :where(.project-demo[data-playing]) .mk-module { animation: mk-fan 1090ms cubic-bezier(.15,.75,.22,1.08) backwards; }
   :where(.project-demo[data-playing]) .mk-north { --fan-x: 0px; --fan-y: 50px; animation-delay: 180ms; }
   :where(.project-demo[data-playing]) .mk-west  { --fan-x: 111px; --fan-y: -19px; animation-delay: 390ms; }
@@ -3492,16 +3519,6 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   :where(.project-demo[data-playing]) .mk-component { --fan-x: 7px; --fan-y: 50px; animation-delay: 760ms; }
 
   :where(.project-demo[data-playing]) .mk-arrival.mk-shield { animation-delay: 1100ms; }
-
-  /* webapp6: the installed copy lands first, then the badge confirms the PWA install. */
-  :where(.project-demo[data-playing]) .mk-arrival.mk-badge { animation-delay: 1900ms; }
-  :where(.project-demo[data-playing]) .mk-install {
-    stroke-dasharray: 1;
-    animation: mk-write-lines 520ms steps(7, end) 1500ms backwards;
-  }
-  :where(.project-demo[data-playing]) .mk-badge-ring {
-    animation: mk-ring 900ms ease-out 2050ms both;
-  }
   :where(.project-demo[data-playing]) .mk-draft {
     filter: drop-shadow(0 0 4px #bdfff580);
     animation: mk-carry-draft 3200ms ease-in-out 100ms both;
@@ -3514,11 +3531,6 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   100% { stroke-dashoffset: -1; opacity: 0; }
 }
 @keyframes mk-write-lines { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes mk-ring {
-  0% { opacity: 0; transform: scale(.8); transform-box: fill-box; transform-origin: center; }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.35); transform-box: fill-box; transform-origin: center; }
-}
 @keyframes mk-arc { from { stroke-dasharray: 0 100; } to { stroke-dasharray: var(--arc) var(--gap); } }
 @keyframes mk-fan {
   from { translate: var(--fan-x) var(--fan-y); opacity: .3; }

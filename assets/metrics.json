@@ -44,17 +44,26 @@
     "scope": "featured_in_portfolio"
   },
   "referenceAtlas": {
-    "sources": 280,
-    "citations": 603,
-    "shared": 40,
-    "triShared": 7,
+    "sources": 431,
+    "citations": 891,
+    "shared": 50,
+    "triShared": 11,
+    "fourShared": 0,
+    "sourceTypes": {"paper": 141, "project": 126, "article": 139, "format": 25},
     "plugins": [
       "agentic-vault",
       "semantic-crosscheck",
-      "node-pg-defense"
+      "node-pg-defense",
+      "agentic-vault-prompt-router"
     ],
-    "asOf": "2026-11-29",
-    "commit": "d18358ba8f1445e9c03b05695ca41471a3c1b487",
+    "snapshots": {
+      "agentic-vault": {"version": "v0.68.0", "commit": "6ee37746314e9b36f93d7cb5b319d1f2ef295b25"},
+      "semantic-crosscheck": {"version": "v0.46.0", "commit": "41e0327cbba3624b6ffad9791106b32e61cc4499"},
+      "node-pg-defense": {"version": "v0.15.1", "commit": "7bb63f46bcefcaf5109be4b3b80c6113f8f53a38"},
+      "agentic-vault-prompt-router": {"version": "v0.2.1", "commit": "fa2cb2fdcf076e1af636b442f416ae630f853665"}
+    },
+    "asOf": "2026-12-10",
+    "commit": "b3050d2301b48a925f3720c426b97b5884426f1d",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json"
   },
   "activityChart": {

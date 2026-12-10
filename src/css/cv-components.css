@@ -139,9 +139,9 @@ footer .contact-links { margin-top: 10px; }
   .reading a { font-size: 8.8pt; min-height: 20px; }
   .reading .snapshot { margin-top: 4px; }
   .snapshot { font-size: 8pt; }
-  #projects { margin-bottom: 14px; }
-  #projects .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
-  #projects .card { padding-block: 6px; }
+  #projects { margin-bottom: 10px; }
+  #projects .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 5px; }
+  #projects .card { padding-block: 4px; }
   #projects .card.card-wide, #projects .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   #activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   #activity .sec-title { grid-column: 1 / -1; }

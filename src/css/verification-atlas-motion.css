@@ -28,7 +28,7 @@
 .sxc-rows > :nth-child(2) { --hit: 1290ms; }
 .sxc-rows > :nth-child(3) { --hit: 2260ms; }
 
-/* The atlas takes an incoming citation, then routes it to one or all three tools. */
+/* The atlas highlights the plugins that cite the selected example. */
 .atlas-stream { --travel: 1250ms; --launch: 160ms; }
 .atlas-stream :nth-child(2) { --launch: 1430ms; }
 .atlas-stream :nth-child(3) { --launch: 1730ms; }
