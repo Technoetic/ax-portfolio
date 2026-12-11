@@ -6,7 +6,7 @@
 
 ## 구성
 
-- `src/templates/` — `index.html`(18개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
+- `src/templates/` — `index.html`(19개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
 - `src/css/` — 디자인 토큰(`tokens.css`), 기본 스타일(`base.css`), 컴포넌트(`components.css`, `reference-atlas-slide.css`), 이력서 레이어(`cv-*.css`)
 - `src/js/` — 책임별 ES 모듈(`main.js`, `cv-main.js`, `DeckScreen`, `CvScreen`, `VersionService`, `EntryService`, `AmbientVisuals`, `ActivityCharts`, 공통 유틸리티)
 - `scripts/build.mjs` — 외부 빌드 의존성 없이 내용 해시 정적 자산(`assets/dist/*`), `index.html`, `cv.html`, `version.json`, `pages-manifest.json` 생성
@@ -45,6 +45,8 @@ npm run export:pdf
 exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대 링크를 공개 주소로 변환한 뒤 A4 태그드 PDF(`generateTaggedPDF: true`, `generateDocumentOutline: true`)를 생성하고 자신이 연 탭만 닫습니다. 최신 이력서는 [GitHub Pages의 PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)에서 내려받을 수 있습니다. GitHub Release `v1.0`의 첨부 파일은 이전 발행본입니다.
 
 ## 주요 갱신 기록
+
+- **2026-12-11** — [Agentic Vault Prompt Router(`#spr`, v0.2.1)](https://technoetic.github.io/ax-portfolio/#spr) 전용 슬라이드(4경로 인터랙티브 라우팅 시연: Jev 작업 판단 · Gemini 정밀 재평가 · OpenToolSearch 검색/재정렬 · Wiz 저비용 태깅/무차단), 도구 목록(`#scv` 3×3 9종), 이력서 카드(`cv.html#prompt-router`), `assets/metrics.json`, A4 3쪽 태그드 PDF를 추가했습니다. [저장소](https://github.com/Technoetic/agentic-vault-prompt-router) · [v0.2.1 릴리스](https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1)
 
 - **2026-12-11** — [Reference Atlas 슬라이드](https://technoetic.github.io/ax-portfolio/#sref)에 네 번째 축인 Prompt Router를 추가했습니다. 웹 이력서와 PDF에도 2026-12-10 공개 대장 기준 출처 431개·인용 891건을 반영했습니다. [공개 대장 스냅샷](https://github.com/Technoetic/reference-atlas/blob/b3050d2301b48a925f3720c426b97b5884426f1d/data/catalog.json)
 

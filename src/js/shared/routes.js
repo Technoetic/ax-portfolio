@@ -2,6 +2,7 @@ export const SLIDE_IDS = Object.freeze([
   's0',
   'sdhis',
   'sav',
+  'spr',
   'sxc',
   'spg',
   'sref',
