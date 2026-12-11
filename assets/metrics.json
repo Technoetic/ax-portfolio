@@ -15,10 +15,11 @@
     "source": "https://blog.naver.com/hdc-labs-nova"
   },
   "featuredPlugins": {
-    "value": 7,
-    "asOf": "2026-12-02",
+    "value": 8,
+    "asOf": "2026-12-11",
     "projects": [
       "agentic-vault",
+      "agentic-vault-prompt-router",
       "semantic-crosscheck",
       "md-viz",
       "webapp7",
@@ -29,10 +30,11 @@
     "scope": "featured_in_portfolio"
   },
   "featuredTools": {
-    "value": 8,
-    "asOf": "2026-12-02",
+    "value": 9,
+    "asOf": "2026-12-11",
     "projects": [
       "agentic-vault",
+      "agentic-vault-prompt-router",
       "semantic-crosscheck",
       "md-viz",
       "webapp7",
@@ -89,6 +91,23 @@
       ],
       "source": "https://github.com/Technoetic/agentic-vault/releases/tag/v0.57.0",
       "commit": "a478283b71b455e37fe7fef222101abd386c8c37"
+    },
+    "agentic-vault-prompt-router": {
+      "version": "0.2.1",
+      "asOf": "2026-12-10",
+      "hosts": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "models": 5,
+      "tests": 60,
+      "source": "https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1",
+      "commit": "fa2cb2fdcf076e1af636b442f416ae630f853665",
+      "verification": {
+        "source": "https://github.com/Technoetic/agentic-vault-prompt-router/actions/runs/48562670952",
+        "tests": 60
+      }
     },
     "semantic-crosscheck": {
       "version": "0.43.0",

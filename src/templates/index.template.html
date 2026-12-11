@@ -18,12 +18,12 @@
 </script>
 <meta name="app-build-id" content="__BUILD_ID__">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
-<meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp7·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
+<meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·Prompt Router·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp7·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://technoetic.github.io/ax-portfolio/">
 <meta property="og:title" content="전문준 · AX 엔지니어 포트폴리오">
-<meta property="og:description" content="현장 업무를 자동화하는 AX 엔지니어. 실무 AX 사례와 직접 배포한 에이전틱 볼트(v0.57.0)·semantic-crosscheck(v0.43.0)·Node PG Defense(v0.9.0)·md-viz(v0.4.0)·백틱 검사 훅(v0.1.0)·webapp7(v0.4.0)·close-to-tray-helper(v0.2.1)·Reference Atlas·네이버 블로그 SEO·GEO(v0.2.0)를 확인하세요.">
+<meta property="og:description" content="현장 업무를 자동화하는 AX 엔지니어. 실무 AX 사례와 직접 배포한 에이전틱 볼트(v0.57.0)·Prompt Router(v0.2.1)·semantic-crosscheck(v0.43.0)·Node PG Defense(v0.9.0)·md-viz(v0.4.0)·백틱 검사 훅(v0.1.0)·webapp7(v0.4.0)·close-to-tray-helper(v0.2.1)·Reference Atlas·네이버 블로그 SEO·GEO(v0.2.0)를 확인하세요.">
 <meta property="og:image" content="https://technoetic.github.io/ax-portfolio/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -244,6 +244,154 @@
             <li><b>다음 세션 인계</b><span>남은 일 이어가기</span></li>
           </ol>
           <p data-av-status role="status" aria-live="polite" aria-atomic="true">작업을 이어받을 도구를 선택하세요.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="spr" data-title="Prompt Router">
+    <div class="split">
+      <div>
+        <div class="kicker rise">Agentic Vault · Routing · 3호스트 플러그인</div>
+        <div class="bignum-row rise">
+          <div class="bignum"><span class="countup-value cu-d1" data-countup-target="5" aria-hidden="true">5</span><span class="sr-only countup-sr">5</span></div>
+          <span class="vbadge">v0.2.1<i>단일 키 · 5개 모델</i></span>
+        </div>
+        <div class="project-heading rise">
+          <h2>Prompt <span class="accent">Router</span></h2>
+          <span class="vbadge">Claude Code · Codex · Antigravity</span>
+        </div>
+        <p class="lead rise">별도 슬래시 명령 없이 평소 프롬프트를 입력하면 로컬 훅이 의도 표지만 추출해 <b>판단(Jev·Gemini·Wiz)</b>과 <b>도구 검색·재정렬(OpenToolSearch)</b>로 자동 분기합니다. <code>BIZROUTER_API_KEY</code> 하나로 다섯 모델을 연결하고, 실패·초과 시에도 원래 작업을 중단하지 않습니다.</p>
+        <ul class="sxc-checks rise">
+          <li><b>원문 비전송 기본</b><span>사전 정의된 의도 표지만 전송(선택 구간만 명시 허용)</span></li>
+          <li><b>6초 예산·무차단</b><span>키 누락·오류·타임아웃 시 알림 후 호스트 작업 계속</span></li>
+          <li><b>표준 라이브러리·60시험</b><span>Python 3.10+ 무의존성, 3호스트 훅·중복 제출 검증</span></li>
+        </ul>
+        <p class="snapshot-note rise"><a class="accent" href="https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1" target="_blank" rel="noopener">v0.2.1 릴리스<span class="sr-only"> (새 탭)</span></a> · <a class="accent" href="https://github.com/Technoetic/agentic-vault-prompt-router/actions/runs/48562670952" target="_blank" rel="noopener">GitHub Actions 60시험 통과<span class="sr-only"> (새 탭)</span></a></p>
+        <a class="linkbtn rise" href="https://github.com/Technoetic/agentic-vault-prompt-router" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg>
+          <span class="linkbtn-label">GitHub에서 보기</span><span class="url">github.com/Technoetic/agentic-vault-prompt-router</span><span class="sr-only"> (새 탭)</span>
+        </a>
+      </div>
+      <figure class="project-demo pr-demo rise" aria-label="Prompt Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
+        <fieldset class="demo-picker">
+          <legend class="sr-only">살펴볼 라우팅 경로</legend>
+          <label><input type="radio" name="spr-route" value="1" aria-describedby="spr-detail-1" checked><span>작업 판단</span></label>
+          <label><input type="radio" name="spr-route" value="2" aria-describedby="spr-detail-2"><span>정밀 재평가</span></label>
+          <label><input type="radio" name="spr-route" value="3" aria-describedby="spr-detail-3"><span>도구 검색</span></label>
+          <label><input type="radio" name="spr-route" value="4" aria-describedby="spr-detail-4"><span>저비용 태깅</span></label>
+        </fieldset>
+        <div class="demo-art">
+          <svg viewBox="0 0 600 248" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <radialGradient id="pr-aura"><stop stop-color="#4ee6cf" stop-opacity=".42"/><stop offset=".6" stop-color="#3f85d8" stop-opacity=".16"/><stop offset="1" stop-color="#221e42" stop-opacity="0"/></radialGradient>
+              <linearGradient id="pr-hub-fill" x2=".9" y2="1"><stop stop-color="#173842"/><stop offset="1" stop-color="#111d2e"/></linearGradient>
+              <linearGradient id="pr-card-fill" x2="1" y2="1"><stop stop-color="#182536"/><stop offset="1" stop-color="#101826"/></linearGradient>
+              <path id="pr-in-top" pathLength="100" d="M144 79c18 0 18 45 48 45"/>
+              <path id="pr-in-mid" pathLength="100" d="M144 124h48"/>
+              <path id="pr-in-bot" pathLength="100" d="M144 169c18 0 18-45 48-45"/>
+              <path id="pr-to-jev" pathLength="100" d="M328 124c26 0 24-86 56-86"/>
+              <path id="pr-to-gem" pathLength="100" d="M328 124c24 0 26-30 56-30"/>
+              <path id="pr-jev-gem" pathLength="100" d="M485 60v12"/>
+              <path id="pr-to-ots" pathLength="100" d="M328 124c24 0 26 26 56 26"/>
+              <path id="pr-to-wiz" pathLength="100" d="M328 124c26 0 24 82 56 82"/>
+            </defs>
+            <ellipse cx="262" cy="124" rx="146" ry="86" fill="url(#pr-aura)"/>
+            <g stroke="#2f475e" stroke-width="1.5">
+              <use href="#pr-in-top"/><use href="#pr-in-mid"/><use href="#pr-in-bot"/>
+              <use href="#pr-to-jev"/><use href="#pr-to-gem"/><use href="#pr-to-ots"/><use href="#pr-to-wiz"/>
+            </g>
+            <g>
+              <rect x="14" y="61" width="130" height="36" rx="10" fill="url(#pr-card-fill)" stroke="#7c5bc4" stroke-width="1.2"/>
+              <text class="pr-label" x="79" y="83" text-anchor="middle">Claude Code</text>
+              <rect x="14" y="106" width="130" height="36" rx="10" fill="url(#pr-card-fill)" stroke="#7c5bc4" stroke-width="1.2"/>
+              <text class="pr-label" x="79" y="128" text-anchor="middle">Codex CLI</text>
+              <rect x="14" y="151" width="130" height="36" rx="10" fill="url(#pr-card-fill)" stroke="#7c5bc4" stroke-width="1.2"/>
+              <text class="pr-label" x="79" y="173" text-anchor="middle">Antigravity</text>
+            </g>
+            <g class="pr-hub">
+              <rect x="192" y="76" width="136" height="96" rx="14" fill="url(#pr-hub-fill)" stroke="#62d7c4" stroke-width="1.6"/>
+              <text class="pr-label" x="260" y="107" text-anchor="middle">로컬 라우터</text>
+              <text class="pr-sub" x="260" y="127" text-anchor="middle">의도 표지 추출</text>
+              <text class="pr-mono" x="260" y="147" text-anchor="middle">6s 예산 · 단일 키</text>
+            </g>
+            <g>
+              <rect x="384" y="16" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
+              <text class="pr-mono" x="398" y="35">typesafe/jev-latest</text>
+              <text class="pr-sub" x="398" y="51">작업 유형 · Noul/Choice/Score</text>
+              <rect x="384" y="72" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
+              <text class="pr-mono" x="398" y="91">google/gemini-decision-1</text>
+              <text class="pr-sub" x="398" y="107">s &lt; 0.8 재평가 · 명시 정밀 판정</text>
+              <rect x="384" y="128" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
+              <text class="pr-mono" x="398" y="147">opentoolsearch-0.6b</text>
+              <text class="pr-sub" x="398" y="163">embed 후보 탐색 → rerank 정렬</text>
+              <rect x="384" y="184" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
+              <text class="pr-mono" x="398" y="203">bizrouter/wiz</text>
+              <text class="pr-sub" x="398" y="219">저비용 분류표 태깅 · 실패 무차단</text>
+            </g>
+            <g data-view="1">
+              <use class="pr-active-wire" href="#pr-in-mid"/><use class="pr-packet pr-packet-in" href="#pr-in-mid"/>
+              <use class="pr-active-wire" href="#pr-to-jev"/><use class="pr-packet pr-packet-out" href="#pr-to-jev"/>
+              <g class="pr-target">
+                <rect x="384" y="16" width="202" height="44" rx="10" fill="#13343b" stroke="#7ee8d2" stroke-width="2"/>
+                <text class="pr-mono" x="398" y="35">typesafe/jev-latest</text>
+                <text class="pr-sub" x="398" y="51">판단 강도 ≥ 0.8 → 1차 확정</text>
+              </g>
+            </g>
+            <g data-view="2">
+              <use class="pr-active-wire" href="#pr-in-top"/><use class="pr-packet pr-packet-in" href="#pr-in-top"/>
+              <use class="pr-active-wire" href="#pr-to-jev"/><use class="pr-packet pr-packet-out" href="#pr-to-jev"/>
+              <use class="pr-active-wire pr-warn" href="#pr-jev-gem"/><use class="pr-packet pr-warn pr-packet-second" href="#pr-jev-gem"/>
+              <rect x="384" y="16" width="202" height="44" rx="10" fill="#242938" stroke="#ffbb66" stroke-width="1.5"/>
+              <text class="pr-mono" x="398" y="35">typesafe/jev-latest</text>
+              <text class="pr-sub" x="398" y="51">판단 강도 s &lt; 0.8 → 1회 재검토</text>
+              <g class="pr-target">
+                <rect x="384" y="72" width="202" height="44" rx="10" fill="#2e2418" stroke="#ffbb66" stroke-width="2"/>
+                <text class="pr-mono" x="398" y="91">google/gemini-decision-1</text>
+                <text class="pr-sub" x="398" y="107">동일 문항 정밀 재평가 후 반환</text>
+              </g>
+            </g>
+            <g data-view="3">
+              <use class="pr-active-wire pr-search" href="#pr-in-bot"/><use class="pr-packet pr-search pr-packet-in" href="#pr-in-bot"/>
+              <use class="pr-active-wire pr-search" href="#pr-to-ots"/><use class="pr-packet pr-search pr-packet-out" href="#pr-to-ots"/>
+              <g class="pr-target">
+                <rect x="384" y="128" width="202" height="44" rx="10" fill="#102b3e" stroke="#5ec8ff" stroke-width="2"/>
+                <text class="pr-mono" x="398" y="147">embed-0.6b → rerank-0.6b</text>
+                <text class="pr-sub" x="398" y="163">최대 25후보 탐색 · 복수 후보 정렬</text>
+              </g>
+            </g>
+            <g data-view="4">
+              <use class="pr-active-wire" href="#pr-in-mid"/><use class="pr-packet pr-packet-in" href="#pr-in-mid"/>
+              <use class="pr-active-wire" href="#pr-to-wiz"/><use class="pr-packet pr-packet-out" href="#pr-to-wiz"/>
+              <g class="pr-target">
+                <rect x="384" y="184" width="202" height="44" rx="10" fill="#143235" stroke="#7ee8d2" stroke-width="2"/>
+                <text class="pr-mono" x="398" y="203">bizrouter/wiz</text>
+                <text class="pr-sub" x="398" y="219">사용자 분류표 태깅 · 오류 시 통과</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-readout">
+          <div data-view="1" id="spr-detail-1">
+            <p class="pr-prompt">예시 · “안내문을 써 줘” → 로컬 의도 표지 <code>draft or rewrite</code></p>
+            <strong><code>typesafe/jev-latest</code>가 작업 유형을 판단하고 호스트가 작성을 이어갑니다.</strong>
+            <p class="pr-note">원문·이메일·파일 본문은 기본 판단 요청에 보내지 않습니다.</p>
+          </div>
+          <div data-view="2" id="spr-detail-2">
+            <p class="pr-prompt">조건 · Jev 판단 강도 <code>&lt; 0.8</code>(Noul은 <code>max(p, 1−p)</code>) 또는 “정밀 재평가 …”</p>
+            <strong><code>google/gemini-decision-1</code>이 같은 문항을 1회 재평가합니다.</strong>
+            <p class="pr-note">강도가 0.8 이상이면 Gemini 재평가 호출 없이 Jev 판정을 채택합니다.</p>
+          </div>
+          <div data-view="3" id="spr-detail-3">
+            <p class="pr-prompt">예시 · “내일 오전 회의 일정을 찾아 줘” → 도구 카탈로그 검색</p>
+            <strong><code>bizrouter/opentoolsearch-embed-0.6b</code>가 후보를 찾고, 복수 후보를 <code>bizrouter/opentoolsearch-rerank-0.6b</code>로 정렬합니다.</strong>
+            <p class="pr-note">도구 벡터는 내용 해시로 로컬 캐시하고, 2단계 실패 시 1단계 후보를 유지합니다.</p>
+          </div>
+          <div data-view="4" id="spr-detail-4">
+            <p class="pr-prompt">예시 · “저비용 태깅 &lt;route-input&gt;배송 문의&lt;/route-input&gt;” (선택 구간 명시 허용 시)</p>
+            <strong><code>bizrouter/wiz</code>가 분류표 태그를 반환하고, 키 누락·초과 시 원래 작업을 계속합니다.</strong>
+            <p class="pr-note">민감 패턴 감지 시 의도 표지로 되돌리고, 6초 예산을 넘겨도 대화를 막지 않습니다.</p>
+          </div>
         </div>
       </figure>
     </div>
@@ -1138,7 +1286,7 @@
       <div class="cv-stats">
         <div class="cv-stat" data-reveal><div class="n"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span><span class="u">년</span></div><div class="l">빌딩 HMI 경력</div></div>
         <div class="cv-stat" data-reveal data-reveal-stagger="1"><div class="n"><span class="countup-value cu-d3" data-countup-target="165" aria-hidden="true">165</span><span class="sr-only countup-sr">165</span></div><div class="l">GitHub 공개 레포</div></div>
-        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d1" data-countup-target="8" aria-hidden="true">8</span><span class="sr-only countup-sr">8</span></div><div class="l">공개 도구</div></div>
+        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d1" data-countup-target="9" aria-hidden="true">9</span><span class="sr-only countup-sr">9</span></div><div class="l">공개 도구</div></div>
         <div class="cv-stat" data-reveal data-reveal-stagger="3"><div class="n"><span class="countup-value cu-d3" data-countup-target="348" aria-hidden="true">348</span><span class="sr-only countup-sr">348</span></div><div class="l">블로그 글</div></div>
       </div>
       <div class="cv-meta-bar">
@@ -1195,6 +1343,7 @@
         <div class="bt">Projects &amp; Activity</div>
         <div class="cv-tools-grid">
           <a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">에이전틱 볼트</span><span class="ver">v0.57.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
+          <a href="#spr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Prompt Router</span><span class="ver">v0.2.1</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">semantic-crosscheck</span><span class="ver">v0.43.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.4.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.9.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
@@ -1218,7 +1367,7 @@
     <p class="snapshot-note rise">저장소·웹 배포·활동·언어 분포: GitHub 공개 API · 2026.11.23 기준.</p>
     <div class="metrics rise">
       <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="165" aria-hidden="true">165</span><span class="sr-only countup-sr">165</span></div><div class="cap">공개 레포지토리</div></div>
-      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d1" data-countup-target="8" aria-hidden="true">8</span><span class="sr-only countup-sr">8</span></div><div class="cap">공개 도구</div></div>
+      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d1" data-countup-target="9" aria-hidden="true">9</span><span class="sr-only countup-sr">9</span></div><div class="cap">공개 도구</div></div>
       <div class="metric" data-reveal data-reveal-stagger="2"><div class="num"><span class="countup-value cu-d3" data-countup-target="146" aria-hidden="true">146</span><span class="sr-only countup-sr">146</span></div><div class="cap">GitHub Pages 웹 배포</div></div>
     </div>
     <div class="split rise" style="grid-template-columns:1.4fr 1fr;gap:var(--s6)">
@@ -1406,7 +1555,7 @@
 
 <div class="hint"><span class="desktop-only">← →, Space로 이동</span><span class="mobile-only">스와이프 또는 ‹ ›로 이동</span></div>
 <div class="nav">
-  <span class="counter" id="counter">01 / 18</span>
+  <span class="counter" id="counter">01 / 19</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>

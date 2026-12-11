@@ -37,7 +37,7 @@ test('the deck reserves its initial layout before modules load and releases it e
   assert.match(head.slice(0, startup.index), /<style media="screen">\s*html\[data-entry-slide\]\s*\{\s*overflow:\s*hidden;/,
     'the root scrollbar must stay hidden even before the external stylesheet arrives');
 
-  for (const hash of ['', '#sav', '#spg', '#sbt', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
+  for (const hash of ['', '#sav', '#spr', '#spg', '#sbt', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
     const document = new EventTarget();
     document.documentElement = { dataset: {} };
     runInNewContext(startup[1], { document, location: { hash } });
@@ -57,7 +57,8 @@ test('the deck groups related projects, links the Naver writing skill, and retir
     m => m[1],
   );
   assert.deepEqual(sectionIds, [...SLIDE_IDS]);
-  assert.equal(sectionIds.length, 18);
+  assert.equal(sectionIds.length, 19);
+  assert.equal(sectionIds[sectionIds.indexOf('sav') + 1], 'spr', '#spr must follow #sav');
   const blogIndex = sectionIds.indexOf('s7');
   assert.equal(sectionIds[blogIndex - 1], 'snaver');
   const naverSlide = indexHtml.match(/<section\b[^>]*\bid="snaver"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -105,6 +106,12 @@ test('parseSlideHash redirects #s5 and #s4 to #sav and handles deep links & unkn
   assert.deepEqual(parseSlideHash('#s4'), {
     id: 'sav',
     aliased: true,
+    unknown: false,
+    hadHash: true,
+  });
+  assert.deepEqual(parseSlideHash('#spr'), {
+    id: 'spr',
+    aliased: false,
     unknown: false,
     hadHash: true,
   });
