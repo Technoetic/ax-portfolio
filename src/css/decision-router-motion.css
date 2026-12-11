@@ -1,4 +1,4 @@
-/* Prompt Router (#spr): 3 hosts -> local intent router -> 5 BizRouter models. */
+/* Decision Router (#sdr): 3 hosts -> local intent router -> 5 BizRouter models. */
 .pr-demo {
   --demo-accent: #7ee8d2;
   --demo-secondary: #ffbb66;

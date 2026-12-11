@@ -16,7 +16,7 @@
 #sref .project-demo:has(input[value="1"]:checked) [data-axis="vault"],
 #sref .project-demo:has(input[value="2"]:checked) [data-axis="check"],
 #sref .project-demo:has(input[value="3"]:checked) :is([data-axis="vault"], [data-axis="router"]),
-#sref .project-demo:has(input[value="4"]:checked) :is([data-axis="vault"], [data-axis="check"], [data-axis="pg"]) {
+#sref .project-demo:has(input[value="4"]:checked) :is([data-axis="vault"], [data-axis="check"], [data-axis="pg"], [data-axis="router"]) {
   --pill-fill: #20304a;
   --pill-stroke: currentColor;
   --pill-weight: 1.6;
