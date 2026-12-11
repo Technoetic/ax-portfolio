@@ -1911,15 +1911,15 @@ a.lg:hover {
 @media (max-height: 880px) and (min-width: 901px) {
   #sxc .sxc-question,
   #sctt .sxc-question { font-size: 24px; }
-  #spr .bignum-row,
+  #sdr .bignum-row,
   #sxc .sxc-question-row,
   #smv .bignum-row,
   #sw6 .bignum-row,
   #sctt .sxc-question-row { margin-bottom: var(--s2); }
-  #spr .bignum,
+  #sdr .bignum,
   #smv .bignum,
   #sw6 .bignum { font-size: clamp(52px, 6.5vw, 84px); }
-  #spr .lead,
+  #sdr .lead,
   #sxc .lead,
   #spg .lead,
   #smv .lead,
@@ -1927,27 +1927,27 @@ a.lg:hover {
   #sw6 .lead,
   #sctt .lead { font-size: 17px; }
   #sav .sxc-checks,
-  #spr .sxc-checks,
+  #sdr .sxc-checks,
   #sxc .sxc-checks,
   #spg .sxc-checks,
   #smv .sxc-checks,
   #sbt .sxc-checks,
   #sctt .sxc-checks { gap: 8px; margin-top: var(--s2); }
   #sav .sxc-checks li,
-  #spr .sxc-checks li,
+  #sdr .sxc-checks li,
   #sxc .sxc-checks li,
   #spg .sxc-checks li,
   #smv .sxc-checks li,
   #sbt .sxc-checks li,
   #sctt .sxc-checks li { font-size: 14px; }
-  #spr .snapshot-note,
+  #sdr .snapshot-note,
   #sxc .snapshot-note,
   #spg .snapshot-note,
   #smv .snapshot-note,
   #sbt .snapshot-note,
   #sw6 .snapshot-note,
   #sctt .snapshot-note { margin-top: 10px; }
-  #spr .linkbtn,
+  #sdr .linkbtn,
   #sxc .linkbtn,
   #spg .linkbtn,
   #smv .linkbtn,

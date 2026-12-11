@@ -7,7 +7,7 @@
 <script>
   {
     // A fragment may only become :target after the deferred modules finish.
-    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","spr":"spr","sxc":"sxc","spg":"spg","sref":"sref","smv":"smv","sbt":"sbt","sw6":"sw6","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav"};
+    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","sref":"sref","smv":"smv","sbt":"sbt","sw6":"sw6","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav","spr":"sdr"};
     let fragment = '';
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Malformed bookmark: use the cover. */ }
     const root = document.documentElement;
@@ -16,14 +16,14 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-d36c626ef89d">
+<meta name="app-build-id" content="axp-41993897c043">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
-<meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·Prompt Router·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp7·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
+<meta name="description" content="빌딩 HMI 11년의 현장 경험으로 영업 DB·견적 업무와 AI 개발 흐름을 자동화합니다. 전문준의 실무 AX 사례, 에이전틱 볼트·Decision Router·semantic-crosscheck·Node PG Defense·md-viz·백틱 검사 훅·webapp7·close-to-tray-helper·Reference Atlas·네이버 블로그 SEO·GEO와 공개 프로젝트.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://technoetic.github.io/ax-portfolio/">
 <meta property="og:title" content="전문준 · AX 엔지니어 포트폴리오">
-<meta property="og:description" content="현장 업무를 자동화하는 AX 엔지니어. 실무 AX 사례와 직접 배포한 에이전틱 볼트(v0.57.0)·Prompt Router(v0.2.1)·semantic-crosscheck(v0.43.0)·Node PG Defense(v0.9.0)·md-viz(v0.4.0)·백틱 검사 훅(v0.1.0)·webapp7(v0.4.0)·close-to-tray-helper(v0.2.1)·Reference Atlas·네이버 블로그 SEO·GEO(v0.2.0)를 확인하세요.">
+<meta property="og:description" content="현장 업무를 자동화하는 AX 엔지니어. 실무 AX 사례와 직접 배포한 에이전틱 볼트(v0.57.0)·Decision Router(v0.4.0)·semantic-crosscheck(v0.43.0)·Node PG Defense(v0.9.0)·md-viz(v0.4.0)·백틱 검사 훅(v0.1.0)·webapp7(v0.4.0)·close-to-tray-helper(v0.2.1)·Reference Atlas·네이버 블로그 SEO·GEO(v0.2.0)를 확인하세요.">
 <meta property="og:image" content="https://technoetic.github.io/ax-portfolio/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,7 +57,7 @@
 <!-- 선택적 배경 효과는 비동기·SRI 검증으로 로드하며 탐색을 막지 않습니다. -->
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-d36c626ef89d.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-41993897c043.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -249,37 +249,37 @@
     </div>
   </section>
 
-  <section class="slide" id="spr" data-title="Prompt Router">
+  <section class="slide" id="sdr" data-title="Decision Router">
     <div class="split">
       <div>
-        <div class="kicker rise">Agentic Vault · Routing · 3호스트 플러그인</div>
+        <div class="kicker rise">Agentic Vault · Decision Routing · 3호스트 플러그인</div>
         <div class="bignum-row rise">
           <div class="bignum"><span class="countup-value cu-d1" data-countup-target="5" aria-hidden="true">5</span><span class="sr-only countup-sr">5</span></div>
-          <span class="vbadge">v0.2.1<i>단일 키 · 5개 모델</i></span>
+          <span class="vbadge">v0.4.0<i>단일 키 · 5개 모델</i></span>
         </div>
         <div class="project-heading rise">
-          <h2>Prompt <span class="accent">Router</span></h2>
+          <h2>Decision <span class="accent">Router</span></h2>
           <span class="vbadge">Claude Code · Codex · Antigravity</span>
         </div>
-        <p class="lead rise">별도 슬래시 명령 없이 평소 프롬프트를 입력하면 로컬 훅이 의도 표지만 추출해 <b>판단(Jev·Gemini·Wiz)</b>과 <b>도구 검색·재정렬(OpenToolSearch)</b>로 자동 분기합니다. <code>BIZROUTER_API_KEY</code> 하나로 다섯 모델을 연결하고, 실패·초과 시에도 원래 작업을 중단하지 않습니다.</p>
+        <p class="lead rise">별도 슬래시 명령 없이 평소 프롬프트를 입력하면 로컬 훅이 의도 표지만 추출해 <b>보정된 판단(Jev·Gemini·Wiz)</b>과 <b>하이브리드 도구 검색·재정렬(OpenToolSearch)</b>로 자동 분기합니다. <code>BIZROUTER_API_KEY</code> 하나로 다섯 모델을 연결하고, 실패·초과 시에도 원래 작업을 중단하지 않습니다.</p>
         <ul class="sxc-checks rise">
-          <li><b>원문 비전송 기본</b><span>사전 정의된 의도 표지만 전송(선택 구간만 명시 허용)</span></li>
-          <li><b>6초 예산·무차단</b><span>키 누락·오류·타임아웃 시 알림 후 호스트 작업 계속</span></li>
-          <li><b>표준 라이브러리·60시험</b><span>Python 3.10+ 무의존성, 3호스트 훅·중복 제출 검증</span></li>
+          <li><b>원문 비전송·UTS #39</b><span>의도 표지 기본 · 숨은 유니코드 차단 · 선택 구간 3단 최소화</span></li>
+          <li><b>보정 캐스케이드·무차단</b><span>PAVA 등단조 보정 · BM25+RRF·기권 · 6초 예산 무차단</span></li>
+          <li><b>표준 라이브러리·87시험</b><span>Python 3.10+ 무의존성 · 오프라인 평가·3호스트 훅 검증</span></li>
         </ul>
-        <p class="snapshot-note rise"><a class="accent" href="https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1" target="_blank" rel="noopener">v0.2.1 릴리스<span class="sr-only"> (새 탭)</span></a> · <a class="accent" href="https://github.com/Technoetic/agentic-vault-prompt-router/actions/runs/48562670952" target="_blank" rel="noopener">GitHub Actions 60시험 통과<span class="sr-only"> (새 탭)</span></a></p>
-        <a class="linkbtn rise" href="https://github.com/Technoetic/agentic-vault-prompt-router" target="_blank" rel="noopener">
+        <p class="snapshot-note rise"><a class="accent" href="https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0" target="_blank" rel="noopener">v0.4.0 릴리스<span class="sr-only"> (새 탭)</span></a> · <a class="accent" href="https://github.com/Technoetic/agentic-vault-decision-router/actions/runs/48708573818" target="_blank" rel="noopener">GitHub Actions 87시험 통과<span class="sr-only"> (새 탭)</span></a></p>
+        <a class="linkbtn rise" href="https://github.com/Technoetic/agentic-vault-decision-router" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg>
-          <span class="linkbtn-label">GitHub에서 보기</span><span class="url">github.com/Technoetic/agentic-vault-prompt-router</span><span class="sr-only"> (새 탭)</span>
+          <span class="linkbtn-label">GitHub에서 보기</span><span class="url">github.com/Technoetic/agentic-vault-decision-router</span><span class="sr-only"> (새 탭)</span>
         </a>
       </div>
-      <figure class="project-demo pr-demo rise" aria-label="Prompt Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
+      <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
         <fieldset class="demo-picker">
           <legend class="sr-only">살펴볼 라우팅 경로</legend>
-          <label><input type="radio" name="spr-route" value="1" aria-describedby="spr-detail-1" checked><span>작업 판단</span></label>
-          <label><input type="radio" name="spr-route" value="2" aria-describedby="spr-detail-2"><span>정밀 재평가</span></label>
-          <label><input type="radio" name="spr-route" value="3" aria-describedby="spr-detail-3"><span>도구 검색</span></label>
-          <label><input type="radio" name="spr-route" value="4" aria-describedby="spr-detail-4"><span>저비용 태깅</span></label>
+          <label><input type="radio" name="sdr-route" value="1" aria-describedby="sdr-detail-1" checked><span>작업 판단</span></label>
+          <label><input type="radio" name="sdr-route" value="2" aria-describedby="sdr-detail-2"><span>정밀 재평가</span></label>
+          <label><input type="radio" name="sdr-route" value="3" aria-describedby="sdr-detail-3"><span>도구 검색</span></label>
+          <label><input type="radio" name="sdr-route" value="4" aria-describedby="sdr-detail-4"><span>저비용 태깅</span></label>
         </fieldset>
         <div class="demo-art">
           <svg viewBox="0 0 600 248" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
@@ -372,22 +372,22 @@
           </svg>
         </div>
         <div class="demo-readout">
-          <div data-view="1" id="spr-detail-1">
+          <div data-view="1" id="sdr-detail-1">
             <p class="pr-prompt">예시 · “안내문을 써 줘” → 로컬 의도 표지 <code>draft or rewrite</code></p>
             <strong><code>typesafe/jev-latest</code>가 작업 유형을 판단하고 호스트가 작성을 이어갑니다.</strong>
             <p class="pr-note">원문·이메일·파일 본문은 기본 판단 요청에 보내지 않습니다.</p>
           </div>
-          <div data-view="2" id="spr-detail-2">
+          <div data-view="2" id="sdr-detail-2">
             <p class="pr-prompt">조건 · Jev 판단 강도 <code>&lt; 0.8</code>(Noul은 <code>max(p, 1−p)</code>) 또는 “정밀 재평가 …”</p>
             <strong><code>google/gemini-decision-1</code>이 같은 문항을 1회 재평가합니다.</strong>
             <p class="pr-note">강도가 0.8 이상이면 Gemini 재평가 호출 없이 Jev 판정을 채택합니다.</p>
           </div>
-          <div data-view="3" id="spr-detail-3">
+          <div data-view="3" id="sdr-detail-3">
             <p class="pr-prompt">예시 · “내일 오전 회의 일정을 찾아 줘” → 도구 카탈로그 검색</p>
             <strong><code>bizrouter/opentoolsearch-embed-0.6b</code>가 후보를 찾고, 복수 후보를 <code>bizrouter/opentoolsearch-rerank-0.6b</code>로 정렬합니다.</strong>
             <p class="pr-note">도구 벡터는 내용 해시로 로컬 캐시하고, 2단계 실패 시 1단계 후보를 유지합니다.</p>
           </div>
-          <div data-view="4" id="spr-detail-4">
+          <div data-view="4" id="sdr-detail-4">
             <p class="pr-prompt">예시 · “저비용 태깅 &lt;route-input&gt;배송 문의&lt;/route-input&gt;” (선택 구간 명시 허용 시)</p>
             <strong><code>bizrouter/wiz</code>가 분류표 태그를 반환하고, 키 누락·초과 시 원래 작업을 계속합니다.</strong>
             <p class="pr-note">민감 패턴 감지 시 의도 표지로 되돌리고, 6초 예산을 넘겨도 대화를 막지 않습니다.</p>
@@ -582,14 +582,14 @@
         <h2 class="rise">Reference <span class="accent">Atlas</span></h2>
         <p class="lead rise">네 플러그인이 <b>무엇을 읽고 어디에 참고했는지</b> 보여주는 연구 출처 지도입니다. 자료를 고르면 공개 저장소에서 그 자료를 인용한 줄을 확인할 수 있습니다.</p>
         <ul class="ref-features rise">
-          <li><b>공개 대장</b><span><b>431개 출처 · 891건 인용</b> (2026.12.10 기준)</span></li>
-          <li><b>자료 유형</b><span>논문 141개 · 오픈소스 126개 · 공식 자료 139개 · 규격 25개</span></li>
-          <li><b>4축 연결</b><span>두 축 이상 공통 50개 중 3축 공통 11개 · 4축 공통 0개</span></li>
+          <li><b>공개 대장</b><span><b>478개 출처 · 949건 인용</b> (2026.12.11 기준)</span></li>
+          <li><b>자료 유형</b><span>논문 168개 · 오픈소스 137개 · 공식 자료 141개 · 규격 32개</span></li>
+          <li><b>4축 연결</b><span>두 축 이상 공통 55개 중 3축 공통 11개 · 4축 공통 1개</span></li>
         </ul>
-        <p class="ref-context rise">새로 추가한 <b>Prompt Router</b> 축은 모델 선택·도구 검색·호스트 훅에 참고한 자료 9개를 연결합니다. 이 중 4개는 기존 축과 공유합니다.</p>
+        <p class="ref-context rise">네 번째 <b>Decision Router</b> 축은 보정 캐스케이드·하이브리드 도구 검색·호스트 훅에 참고한 자료 38개(43건 인용)를 연결합니다. 이 중 9개는 기존 축과 공유합니다.</p>
         <div class="hero-actions rise">
           <a class="action-link primary" href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">연구 출처 둘러보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
-          <a class="action-link" href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-prompt-router" target="_blank" rel="noopener">Prompt Router 출처 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+          <a class="action-link" href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-decision-router" target="_blank" rel="noopener">Decision Router 출처 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
         </div>
       </div>
       <figure class="project-demo rise" aria-label="자료 유형별 인용 예시와 네 플러그인의 연결 지도">
@@ -652,11 +652,11 @@
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Node PG Defense</text>
               </g>
-              <g class="atlas-pill" data-axis="router" data-plugin="agentic-vault-prompt-router" transform="translate(0 190)" color="#f5a7d1">
+              <g class="atlas-pill" data-axis="router" data-plugin="agentic-vault-decision-router" transform="translate(0 190)" color="#f5a7d1">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
                 <use href="#atlas-router-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
-                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Prompt Router</text>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Decision Router</text>
               </g>
             </g>
             <g data-view="1" stroke="url(#atlas-ribbon)" stroke-width="2">
@@ -688,15 +688,16 @@
               <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="190" r="20" stroke="#f5a7d1"/>
             </g>
             <g data-view="4" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-spec-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-check" stroke="#72efcd"/><use href="#atlas-to-pg" stroke="#ffbf83"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="234" cy="58" r="3"/><circle cx="239" cy="98" r="2"/><circle cx="239" cy="126" r="3"/></g>
+              <use href="#atlas-spec-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-check" stroke="#72efcd"/><use href="#atlas-to-pg" stroke="#ffbf83"/><use href="#atlas-to-router" stroke="#f5a7d1"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="234" cy="58" r="3"/><circle cx="239" cy="98" r="2"/><circle cx="239" cy="126" r="3"/><circle cx="234" cy="166" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="190" stroke="#e8c8ff"/>
               <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg"/>
+                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg"/><use class="optical-packet" href="#atlas-to-router"/>
               </g>
               <circle class="optical-halo atlas-arrival" cx="282" cy="34" r="20" stroke="#8ce7ff"/>
               <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="86" r="20" stroke="#72efcd"/>
               <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="138" r="20" stroke="#ffbf83"/>
+              <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="190" r="20" stroke="#f5a7d1"/>
             </g>
             <g transform="rotate(-18 166 112)">
               <circle cx="166" cy="112" r="31" fill="url(#atlas-sphere)" stroke="#d0bfff"/>
@@ -709,9 +710,9 @@
         </div>
         <div class="demo-readout">
           <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/link-proposals.md#L68" target="_blank" rel="noopener">Agentic Vault의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 아이디어의 출처를 확인합니다.</p></div>
-          <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/41e0327cbba3624b6ffad9791106b32e61cc4499/THIRD_PARTY.md#L199" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
-          <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Prompt Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
-          <div data-view="4" id="sref-detail-4"><strong>세 플러그인이 참고한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/SECURITY.md#L234" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/41e0327cbba3624b6ffad9791106b32e61cc4499/THIRD_PARTY.md#L271" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L131" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
+          <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/THIRD_PARTY.md#L199" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
+          <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Decision Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
+          <div data-view="4" id="sref-detail-4"><strong>네 플러그인이 공통 참고한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/4f69721fd435945ff61b7a4c7485bff0682a2345/docs/references.md#L154" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L38" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
         </div>
       </figure>
     </div>
@@ -1343,7 +1344,7 @@
         <div class="bt">Projects &amp; Activity</div>
         <div class="cv-tools-grid">
           <a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">에이전틱 볼트</span><span class="ver">v0.57.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
-          <a href="#spr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Prompt Router</span><span class="ver">v0.2.1</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#sdr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Decision Router</span><span class="ver">v0.4.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">semantic-crosscheck</span><span class="ver">v0.43.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.4.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.9.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
@@ -1560,6 +1561,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-d36c626ef89d.js"></script>
+<script type="module" src="./assets/dist/main.axp-41993897c043.js"></script>
 </body>
 </html>

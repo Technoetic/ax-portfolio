@@ -2,6 +2,7 @@ export const SLIDE_IDS = Object.freeze([
   's0',
   'sdhis',
   'sav',
+  'sdr',
   'sxc',
   'spg',
   'sref',
@@ -19,10 +20,11 @@ export const SLIDE_IDS = Object.freeze([
   's8',
 ]);
 
-// Retired slide bookmarks (#s4 harness14, #s5 slash-commands) resolve to #sav via replaceState.
+// Retired slide bookmarks (#s4/#s5 -> #sav, #spr -> #sdr) resolve via replaceState.
 export const LEGACY_SLIDE_ALIASES = Object.freeze({
   s4: 'sav',
   s5: 'sav',
+  spr: 'sdr',
 });
 
 export const BOOTSTRAP_PARAM = '_axp';

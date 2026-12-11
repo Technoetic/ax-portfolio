@@ -46,6 +46,8 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-12-11** — `Agentic Vault Prompt Router`의 정식 개명([Agentic Vault Decision Router `#sdr`, v0.4.0](https://technoetic.github.io/ax-portfolio/#sdr), 87시험·구 `#spr` 북마크 자동 리다이렉트)과 최신 [Reference Atlas](https://technoetic.github.io/reference-atlas/)(출처 478개·인용 949건·4축 공통 UTS #39 포함, 스냅샷 `54043d8a`)를 슬라이드·이력서(`cv.html#decision-router`)·`assets/metrics.json`·A4 3쪽 태그드 PDF에 일괄 반영했습니다. [저장소](https://github.com/Technoetic/agentic-vault-decision-router) · [v0.4.0 릴리스](https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0)
+
 - **2026-12-11** — [Agentic Vault Prompt Router(`#spr`, v0.2.1)](https://technoetic.github.io/ax-portfolio/#spr) 전용 슬라이드(4경로 인터랙티브 라우팅 시연: Jev 작업 판단 · Gemini 정밀 재평가 · OpenToolSearch 검색/재정렬 · Wiz 저비용 태깅/무차단), 도구 목록(`#scv` 3×3 9종), 이력서 카드(`cv.html#prompt-router`), `assets/metrics.json`, A4 3쪽 태그드 PDF를 추가했습니다. [저장소](https://github.com/Technoetic/agentic-vault-prompt-router) · [v0.2.1 릴리스](https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1)
 
 - **2026-12-11** — [Reference Atlas 슬라이드](https://technoetic.github.io/ax-portfolio/#sref)에 네 번째 축인 Prompt Router를 추가했습니다. 웹 이력서와 PDF에도 2026-12-10 공개 대장 기준 출처 431개·인용 891건을 반영했습니다. [공개 대장 스냅샷](https://github.com/Technoetic/reference-atlas/blob/b3050d2301b48a925f3720c426b97b5884426f1d/data/catalog.json)

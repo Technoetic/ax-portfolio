@@ -26,7 +26,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   const metrics = JSON.parse(metricsRaw);
 
   const av = metrics.pluginReleases['agentic-vault'];
-  const pr = metrics.pluginReleases['agentic-vault-prompt-router'];
+  const dr = metrics.pluginReleases['agentic-vault-decision-router'];
   const sxc = metrics.pluginReleases['semantic-crosscheck'];
   const mv = metrics.pluginReleases['md-viz'];
   const w6 = metrics.pluginReleases['webapp7'];
@@ -40,8 +40,8 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.ok(Number.isInteger(metrics.githubPagesRepos.value) && metrics.githubPagesRepos.value > 0);
   assert.ok(Number.isInteger(metrics.blogPosts.value) && metrics.blogPosts.value > 0);
   assert.deepEqual(av.hosts, ['Claude Code', 'Codex', 'Antigravity']);
-  assert.deepEqual(pr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
-  assert.equal(pr.source, `https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v${pr.version}`);
+  assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(dr.source, `https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v${dr.version}`);
   assert.deepEqual(sxc.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(sxc.source, `https://github.com/Technoetic/semantic-crosscheck/releases/tag/v${sxc.version}`);
   assert.deepEqual(mv.hosts, ['Claude Code', 'Codex', 'Antigravity']);
@@ -49,7 +49,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.deepEqual(hook.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(hook.source, `${hookRepo}/releases/tag/v${hook.version}`);
   for (const featured of [metrics.featuredPlugins, metrics.featuredTools]) {
-    assert.ok(featured.projects.includes('agentic-vault-prompt-router'));
+    assert.ok(featured.projects.includes('agentic-vault-decision-router'));
     assert.ok(featured.projects.includes('backtick-check-hook'));
     assert.ok(featured.projects.includes('node-pg-defense'));
     assert.equal(featured.value, featured.projects.length);
@@ -63,8 +63,8 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
 
   for (const doc of [indexHtml, cvHtml]) {
     assert.match(doc, new RegExp(`v${esc(av.version)}`));
-    assert.match(doc, new RegExp(`v${esc(pr.version)}`));
-    assert.match(doc, /github\.com\/Technoetic\/agentic-vault-prompt-router/);
+    assert.match(doc, new RegExp(`v${esc(dr.version)}`));
+    assert.match(doc, /github\.com\/Technoetic\/agentic-vault-decision-router/);
     assert.match(doc, /Antigravity/);
     assert.match(doc, new RegExp(`v${esc(sxc.version)}`));
     assert.match(doc, new RegExp(`v${esc(mv.version)}`));
@@ -116,40 +116,40 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.doesNotMatch(sbcp, /Fly\.io 배포/, '#sbcp must not show Fly.io deploy badge without a live demo link');
 });
 
-test('Agentic Vault Prompt Router has reachable deck, CV, and four-route demo entries', async () => {
+test('Agentic Vault Decision Router has reachable deck, CV, and four-route demo entries', async () => {
   const [indexHtml, cvHtml, metricsJson] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
   ]);
-  const pr = JSON.parse(metricsJson).pluginReleases['agentic-vault-prompt-router'];
-  const repo = 'https://github.com/Technoetic/agentic-vault-prompt-router';
-  assert.deepEqual(pr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
-  assert.equal(pr.models, 5);
-  assert.equal(pr.tests, 60);
-  assert.equal(pr.source, `${repo}/releases/tag/v${pr.version}`);
+  const dr = JSON.parse(metricsJson).pluginReleases['agentic-vault-decision-router'];
+  const repo = 'https://github.com/Technoetic/agentic-vault-decision-router';
+  assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(dr.models, 5);
+  assert.equal(dr.tests, 87);
+  assert.equal(dr.source, `${repo}/releases/tag/v${dr.version}`);
 
   const toolList = indexHtml.match(/<section\b[^>]*\bid="scv"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
-  const prTile = [...toolList.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
-    .find(([tag]) => tag.includes('href="#spr"'))?.[0];
-  assert.ok(prTile, 'missing link from #scv project list to #spr');
-  const prLink = prTile.slice(0, prTile.indexOf('>') + 1);
-  assert.match(prLink, /\bdata-slide-target\b/);
-  assert.doesNotMatch(prLink, /\btarget="_blank"/);
-  assert.ok(prTile.includes('Prompt Router'));
-  assert.ok(prTile.includes(`v${pr.version}`));
+  const drTile = [...toolList.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
+    .find(([tag]) => tag.includes('href="#sdr"'))?.[0];
+  assert.ok(drTile, 'missing link from #scv project list to #sdr');
+  const drLink = drTile.slice(0, drTile.indexOf('>') + 1);
+  assert.match(drLink, /\bdata-slide-target\b/);
+  assert.doesNotMatch(drLink, /\btarget="_blank"/);
+  assert.ok(drTile.includes('Decision Router'));
+  assert.ok(drTile.includes(`v${dr.version}`));
 
-  const slide = indexHtml.match(/<section\b[^>]*\bid="spr"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  const card = cvHtml.match(/<article\b[^>]*\bid="prompt-router"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  const slide = indexHtml.match(/<section\b[^>]*\bid="sdr"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const card = cvHtml.match(/<article\b[^>]*\bid="decision-router"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   for (const entry of [slide, card]) {
-    assert.ok(entry, 'missing Agentic Vault Prompt Router entry');
+    assert.ok(entry, 'missing Agentic Vault Decision Router entry');
     assert.ok(entry.includes(`href="${repo}"`));
-    assert.ok(entry.includes(`href="${pr.source}"`));
-    assert.ok(entry.includes(`href="${pr.verification.source}"`));
-    assert.ok(entry.includes(`v${pr.version}`));
+    assert.ok(entry.includes(`href="${dr.source}"`));
+    assert.ok(entry.includes(`href="${dr.verification.source}"`));
+    assert.ok(entry.includes(`v${dr.version}`));
   }
   for (const token of ['typesafe/jev-latest', 'google/gemini-decision-1', 'embed-0.6b', 'rerank-0.6b', 'bizrouter/wiz']) {
-    assert.ok(slide.includes(token), `#spr missing model token ${token}`);
+    assert.ok(slide.includes(token), `#sdr missing model token ${token}`);
   }
 });
 
@@ -189,7 +189,7 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
     readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
   ]);
   const atlas = JSON.parse(metricsRaw).referenceAtlas;
-  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-prompt-router']);
+  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router']);
   assert.deepEqual(Object.keys(atlas.snapshots).sort(), [...atlas.plugins].sort());
   assert.equal(Object.values(atlas.sourceTypes).reduce((sum, count) => sum + count, 0), atlas.sources);
   assert.ok(Number.isInteger(atlas.shared) && atlas.shared > 0);
@@ -213,8 +213,8 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
   assert.ok(slide.includes(`공통 ${atlas.shared}개`) && slide.includes(`3축 공통 ${atlas.triShared}개`));
   assert.ok(slide.includes(`4축 공통 ${atlas.fourShared}개`));
   assert.ok(card.includes(`${atlas.sources} 출처`) && card.includes(`${atlas.citations} 인용`));
-  assert.ok(card.includes(`공통 ${atlas.shared}개`) && card.includes(`3축 ${atlas.triShared}개`));
-  for (const project of ['Agentic Vault', 'Semantic Crosscheck', 'Node PG Defense', 'Prompt Router']) {
+  assert.ok(card.includes(`공통 ${atlas.shared}개(3축 ${atlas.triShared}·4축 ${atlas.fourShared})`));
+  for (const project of ['Agentic Vault', 'Semantic Crosscheck', 'Node PG Defense', 'Decision Router']) {
     assert.ok(card.includes(project), `CV Reference Atlas card missing ${project}`);
   }
   assert.ok(card.includes(atlas.asOf), `CV card missing asOf ${atlas.asOf}`);
@@ -226,7 +226,7 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
     const prefix = `https://github.com/Technoetic/${plugin}/blob/${snapshot.commit}/`;
     assert.ok(evidenceLinks.some(url => url.startsWith(prefix) && /#L\d+$/.test(url)), `Missing pinned source line for ${plugin}`);
   }
-  assert.ok(slide.includes('plugin=agentic-vault-prompt-router'), 'Router hub needs a filtered Atlas destination');
+  assert.ok(slide.includes('plugin=agentic-vault-decision-router'), 'Router hub needs a filtered Atlas destination');
 });
 
 test('the cover links to the quoting case and AI tools without a quote preview', async () => {
@@ -344,8 +344,8 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/dh-instantquote)'), 'PDF must link the dh-instantquote repository root');
   assert.ok(!latin.includes('dh-instantquote/blob/'), 'PDF must not keep the commit-pinned README link');
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/agentic-vault/);
-  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-prompt-router)'));
-  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1)'));
+  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-decision-router)'));
+  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0)'));
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/semantic-crosscheck/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/md-viz/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp7/);
@@ -353,12 +353,12 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/node-pg-defense)'));
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/naver-blog-seo-geo)'));
   const metrics = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
-  const prCi = metrics.pluginReleases['agentic-vault-prompt-router'].verification.source;
+  const drCi = metrics.pluginReleases['agentic-vault-decision-router'].verification.source;
   const hookCi = metrics.pluginReleases['backtick-check-hook'].verification.source;
   for (const url of [
-    'https://github.com/Technoetic/agentic-vault-prompt-router',
-    'https://github.com/Technoetic/agentic-vault-prompt-router/releases/tag/v0.2.1',
-    prCi,
+    'https://github.com/Technoetic/agentic-vault-decision-router',
+    'https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0',
+    drCi,
     'https://github.com/Technoetic/backtick-check-hook',
     hookCi,
   ]) {
@@ -412,7 +412,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['spr', 'sxc', 'sref', 'smv', 'sbt', 'sw6', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'sref', 'smv', 'sbt', 'sw6', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
