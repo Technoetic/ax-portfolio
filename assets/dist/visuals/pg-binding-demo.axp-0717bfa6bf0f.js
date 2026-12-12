@@ -5,8 +5,8 @@ const PLAYBACK_MS = 1600;
 const SAMPLE_INTERVAL_MS = 1700;
 const ATTACK_PATTERN = /(?:'\s*(?:or|and)\b|;\s*(?:drop|delete|insert|update|alter|copy|create)\b|--|\bunion\s+select\b)/i;
 
-const SQLI_CAPTION = '해킹 입력을 넣어도 SQL 본문은 바뀌지 않습니다';
-const PQC_CAPTION = '전송·저장·서명 구간에서 양자 취약 구성을 즉시 탐지합니다';
+const SQLI_CAPTION = '입력값이 달라져도 SQL 문장은 일정합니다';
+const PQC_CAPTION = '전송·저장·서명 단계별로 암호 전환 요건을 비교합니다';
 
 const SQLI_CODE_TOKENS = Object.freeze([
   { kind: 'kw', text: 'SELECT' },
@@ -295,12 +295,12 @@ export class PgBindingDemo {
     if (this.result.textContent !== result) this.result.textContent = result;
     if (this.explain) {
       const note = email === ''
-        ? '이 브라우저의 예시 데이터로 $1 바인딩과 v0.9.0 PQC 방어(통제 39–46) 동작을 시연합니다.'
+        ? '브라우저의 예시 데이터로 $1 바인딩과 v0.9.0의 PQC 점검 항목(39–46번)을 살펴봅니다.'
         : attack
-          ? '문자열 결합이면 조건이 항상 참이 되어 전체 행이 유출되지만, $1 바인딩은 공격 문자열을 값으로 격리해 0행으로 막습니다.'
+          ? '입력 문자열 전체를 $1에 하나의 값으로 전달합니다. SQL 조건은 그대로이며 예시 데이터에 일치하는 행이 없습니다.'
           : id === undefined
-            ? '일치하는 값이 없어 SQL 구조 변화 없이 0행을 반환합니다.'
-            : '입력값이 $1 자리에 단순 값으로만 전달되어 일치하는 1행만 안전하게 조회합니다.';
+            ? '지정한 값과 일치하는 행이 없습니다. SQL 문장은 그대로 유지됩니다.'
+            : '입력값을 $1에 바인딩합니다. 예시 데이터에서 해당 값과 일치하는 한 행을 반환합니다.';
       if (this.explain.textContent !== note) this.explain.textContent = note;
     }
     for (const sample of this.samples) {

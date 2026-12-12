@@ -108,14 +108,14 @@
   "pluginReleases": {
     "asOf": "2026-12-12",
     "naver-blog-seo-geo": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "asOf": "2026-12-12",
       "hosts": [
         "Aside"
       ],
-      "source": "https://github.com/Technoetic/naver-blog-seo-geo/releases/tag/v0.2.0",
-      "commit": "2cef4602a835cdf273781f35f928e716d983b006",
-      "publishedAt": "2026-12-02T09:08:25Z"
+      "source": "https://github.com/Technoetic/naver-blog-seo-geo/releases/tag/v0.3.0",
+      "commit": "ec2237768a7fd2963283d609195ba90948aa8671",
+      "publishedAt": "2026-12-12T09:49:51Z"
     },
     "agentic-vault": {
       "asOf": "2026-12-12",
