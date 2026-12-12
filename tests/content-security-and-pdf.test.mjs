@@ -82,7 +82,10 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.match(doc, /빌딩 HMI 11년/);
     assert.match(doc, /tel:\+821076335021/);
     assert.match(doc, /href="https:\/\/github\.com\/Technoetic\/dh-instantquote"/);
-    assert.doesNotMatch(doc, /dh-instantquote\/blob\//, 'dh-instantquote links point at the repository root, not a pinned README');
+    for (const [, file] of doc.matchAll(/dh-instantquote\/blob\/([^"]+)"/g)) {
+      assert.match(file, /^[a-f0-9]{40}\/src\/lib\/data\/rfqPresets\.ts#L24-L150$/,
+        'Only the source data for the three public examples may be pinned');
+    }
   }
 
   assert.match(chartsJs, new RegExp(esc(metrics.activityChart.asOf)));
@@ -126,7 +129,7 @@ test('Agentic Vault Decision Router has reachable deck, CV, and four-route demo 
   const repo = 'https://github.com/Technoetic/agentic-vault-decision-router';
   assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(dr.models, 5);
-  assert.equal(dr.tests, 87);
+  assert.ok(Number.isSafeInteger(dr.verification.tests) && dr.verification.tests > 0);
   assert.equal(dr.source, `${repo}/releases/tag/v${dr.version}`);
 
   const toolList = indexHtml.match(/<section\b[^>]*\bid="scv"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
@@ -147,6 +150,7 @@ test('Agentic Vault Decision Router has reachable deck, CV, and four-route demo 
     assert.ok(entry.includes(`href="${dr.source}"`));
     assert.ok(entry.includes(`href="${dr.verification.source}"`));
     assert.ok(entry.includes(`v${dr.version}`));
+    assert.ok(entry.includes(`v${dr.verification.version}`) && entry.includes(`${dr.verification.tests}건`));
   }
   for (const token of ['typesafe/jev-latest', 'google/gemini-decision-1', 'embed-0.6b', 'rerank-0.6b', 'bizrouter/wiz']) {
     assert.ok(slide.includes(token), `#sdr missing model token ${token}`);
@@ -163,7 +167,7 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   const repo = 'https://github.com/Technoetic/node-pg-defense';
   assert.deepEqual(pg.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(pg.source, `${repo}/releases/tag/v${pg.version}`);
-  assert.equal(pg.controls.source, `${repo}/blob/v${pg.version}/docs/controls.md`);
+  assert.equal(pg.controls.source, `${repo}/blob/v${pg.verification.version}/docs/controls.md`);
 
   const toolList = indexHtml.match(/<section\b[^>]*\bid="scv"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(toolList);
@@ -178,7 +182,7 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
     assert.match(copy, new RegExp(`${pg.controls.categories}\\s*개\\s*분류`));
     assert.match(copy, new RegExp(`${pg.controls.total}\\s*개`));
   }
-  assert.ok(slide.includes(`href="${pg.source}"`));
+  assert.ok(slide.includes(`href="${pg.verification.source}"`));
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
@@ -221,6 +225,10 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
   assert.ok(slide.includes(atlas.asOf.replaceAll('-', '.')), `#sref missing formatted date for ${atlas.asOf}`);
 
   const evidenceLinks = [...slide.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(Object.keys(atlas.evidence).length, 8);
+  for (const pin of Object.values(atlas.evidence)) assert.ok(evidenceLinks.includes(pin));
+  assert.match(atlas.sha256, /^[a-f0-9]{64}$/);
+  assert.ok(slide.includes(`${atlas.decisionRouter.sources}개(${atlas.decisionRouter.citations}건 인용)`));
   for (const [plugin, snapshot] of Object.entries(atlas.snapshots)) {
     assert.match(snapshot.commit, /^[a-f0-9]{40}$/);
     const prefix = `https://github.com/Technoetic/${plugin}/blob/${snapshot.commit}/`;
@@ -342,10 +350,10 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.equal(pageMatches.length, 3, `Expected 3 A4 pages, found ${pageMatches.length}`);
 
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/dh-instantquote)'), 'PDF must link the dh-instantquote repository root');
+  assert.ok(latin.includes('/URI (https://technoetic.github.io/dh-instantquote/)'), 'PDF must link to the interactive demo');
   assert.ok(!latin.includes('dh-instantquote/blob/'), 'PDF must not keep the commit-pinned README link');
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/agentic-vault/);
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-decision-router)'));
-  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0)'));
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/semantic-crosscheck/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/md-viz/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp7/);
@@ -357,7 +365,11 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   const hookCi = metrics.pluginReleases['backtick-check-hook'].verification.source;
   for (const url of [
     'https://github.com/Technoetic/agentic-vault-decision-router',
-    'https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0',
+    metrics.pluginReleases['agentic-vault-decision-router'].source,
+    ...['agentic-vault', 'semantic-crosscheck', 'md-viz', 'webapp7', 'backtick-check-hook']
+      .map(name => metrics.pluginReleases[name].source),
+    metrics.utilityReleases['close-to-tray-helper'].source,
+    metrics.pluginReleases['node-pg-defense'].controls.source,
     drCi,
     'https://github.com/Technoetic/backtick-check-hook',
     hookCi,
@@ -530,6 +542,9 @@ test('#sw6 presents the seven webapp7 principles in order with matching controls
   }
   const revealRules = new Set(css.match(/:has\(input\[value="\d+"\]:checked\) \[data-view="\d+"\]/g) ?? []);
   assert.equal(revealRules.size, controls.length, 'every choice needs its own reveal rule');
-  assert.match(slide, /webapp7\/releases\/tag\/v0\.4\.0/);
+  const metrics = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
+  const webapp = metrics.pluginReleases.webapp7;
+  assert.ok(slide.includes(`href="${webapp.verification.source}"`));
+  assert.ok(slide.includes(`v${webapp.version}`));
   assert.match(slide, /data-countup-target="7"/);
 });

@@ -1,0 +1,110 @@
+/* The cover and the project map share a baseline on laptop and desktop screens. */
+@media screen and (min-width: 901px) {
+  html.js #deck > #s0:is(.active, .is-entering, .is-leaving),
+  html[data-entry-slide="s0"]:not(.js) #s0 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: safe center;
+    align-items: center;
+    gap: 2vw;
+  }
+}
+
+#s0 .kicker {
+  font-size: clamp(14px, 1.1vw, 18px);
+  letter-spacing: .045em;
+  margin-bottom: clamp(16px, 2.4vh, 28px);
+}
+#s0 h1 {
+  font-size: clamp(34px, 4.23vw, 76px);
+  letter-spacing: -.055em;
+  line-height: 1.16;
+}
+.cover-lead {
+  margin-block: clamp(16px, 2.7vh, 28px) 6px;
+  font-size: clamp(16px, 1.48vw, 23px);
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+.cover-current {
+  color: var(--fg-dim);
+  font-size: clamp(13px, 1.1vw, 16px);
+}
+.cover-facts {
+  display: flex;
+  gap: clamp(20px, 3vw, 58px);
+  margin-top: clamp(18px, 3.6vh, 40px);
+  padding-top: clamp(12px, 2vh, 22px);
+  border-top: 1px solid var(--line);
+  width: fit-content;
+  max-width: 100%;
+}
+.cover-facts div { display: flex; flex-direction: column-reverse; }
+.cover-facts dt { color: var(--fg-dim); font-size: clamp(12px, 1vw, 15px); }
+.cover-facts dd {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.14;
+  letter-spacing: -.04em;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 710;
+  margin-bottom: 6px;
+}
+.cover-facts dd span { font-size: .58em; margin-left: .13em; }
+#s0 .hero-actions { margin-top: clamp(18px, 3.7vh, 36px); }
+#s0 .cover-resources { gap: 0 24px; margin-top: 4px; }
+.nav #share-link {
+  width: 84px;
+  font: 600 13px var(--sans);
+  color: var(--fg-dim);
+  border-radius: 22px;
+}
+
+#sdhis h2 {
+  margin-bottom: 0;
+  font-size: clamp(28px, 3.45vw, 54px);
+  text-wrap: balance;
+}
+#sdhis .kicker { margin-bottom: 8px; }
+#sdhis .hero-actions { margin: 0 0 clamp(14px, 2.4vh, 26px); }
+#sdhis .quote-example {
+  background: linear-gradient(115deg, #101d31, #0e151f);
+  border-color: #2c466c;
+}
+#sdhis .quote-source { text-wrap: pretty; }
+#sdhis .quote-source b { color: #86e4cc; }
+#sdhis .case-grid { margin-bottom: 0; }
+#sdhis .case-card { background: transparent; padding: 12px 16px; }
+#sdhis .case-card h3 { font-size: 16px; margin-bottom: 4px; }
+#sdhis .case-card p { font-size: 14px; }
+.quote-measurement { font-weight: 650; margin-top: 10px; }
+
+@media (min-width: 901px) and (max-width: 1020px) {
+  #s0 .hero-actions .action-link { font-size: 13px; padding-inline: 11px; }
+}
+@media (max-width: 900px) {
+  #s0 { gap: 24px; }
+  #s0 h1 { font-size: clamp(28px, 8.7vw, 54px); }
+  #s0 .cover-copy { width: 100%; }
+  #s0 .cover-facts { gap: 20px; width: 100%; justify-content: space-between; max-width: 430px; }
+}
+@media (max-width: 600px) {
+  #s0 .kicker { margin-bottom: 12px; }
+  #s0 .cover-lead { font-size: clamp(14px, 4.4vw, 17px); margin-top: 14px; }
+  #s0 .cover-facts { margin-top: 18px; padding-top: 14px; gap: 8px; }
+  #s0 .cover-facts dt { font-size: clamp(11px, 3vw, 13px); }
+  #s0 .hero-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  #s0 .hero-actions .action-link { text-align: center; text-wrap: balance; padding: 8px; font-size: clamp(13px, 3.6vw, 15px); }
+  #sdhis .hero-actions .primary { flex-basis: 100%; }
+  #sdhis .hero-actions a { text-align: center; font-size: 13px; }
+  .hint { max-width: calc(100% - 280px); }
+}
+@media (max-width: 355px) {
+  .hint { display: none; }
+  .site-header { gap: 10px; padding-inline: 12px; }
+  .site-header > .section-nav { gap: 8px; }
+  .nav { inset-inline: 16px; justify-content: space-between; }
+}
+@media print {
+  #sdhis .quote-example { background: none; }
+  #sdhis .quote-source b { color: inherit; }
+}

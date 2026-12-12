@@ -125,9 +125,6 @@ select:focus-visible,
   .cell {
     transform: scale(1) !important;
   }
-  #net, #three {
-    display: none !important;
-  }
 }
 
 /* Progressive enhancement: document reading works if scripts fail or are disabled */

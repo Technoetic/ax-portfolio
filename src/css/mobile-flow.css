@@ -1,0 +1,60 @@
+/* On small screens, the document owns the vertical scroll position. */
+@media screen and (max-width: 760px) {
+  html.js {
+    height: auto;
+    overflow-x: clip;
+    overflow-y: auto;
+    scroll-padding-block: var(--header-height) var(--footer-height);
+  }
+
+  html.js body {
+    height: auto;
+    overflow: visible;
+  }
+
+  html.js #deck {
+    height: auto;
+    padding-block: var(--header-height) var(--footer-height);
+  }
+
+  html.js #deck > .slide {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    inset: auto;
+    justify-content: flex-start;
+    padding-block: clamp(32px, 7vw, 48px);
+    overflow: visible;
+    overscroll-behavior: auto;
+    touch-action: auto;
+    scroll-padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  html.js #deck > #s0 { display: flex; }
+  html.js #deck > .slide + .slide {
+    border-top: 1px solid var(--line);
+    background: linear-gradient(90deg, #0a0c10bd, #0a0c1066);
+  }
+
+  html.js #deck > .slide:last-child {
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
+  }
+
+  /* A neighboring chapter is readable before it becomes the current one. */
+  html.js #deck .slide .rise,
+  html.js #deck .slide .reveal-pending,
+  html.js #deck .slide .cell {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js #langs .bar i {
+    transform: scaleX(var(--bar-scale, 1));
+    transition: none;
+  }
+}

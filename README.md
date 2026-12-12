@@ -12,14 +12,17 @@
 - `scripts/build.mjs` — 외부 빌드 의존성 없이 내용 해시 정적 자산(`assets/dist/*`), `index.html`, `cv.html`, `version.json`, `pages-manifest.json` 생성
 - `cv.html`, `jeon-munjun-portfolio.pdf` — 웹 이력서와 검색·북마크·태그를 갖춘 A4 3쪽 PDF
 - `assets/metrics.json` — 공개 수치·릴리스 버전의 출처와 항목별 확인일(`asOf`)
+- [실측치 입력 방법](docs/quote-measurement.md)과 [공개 수치 갱신 방법](docs/public-metrics.md)
 
-## 탐색과 배포 갱신 (웹앱 제작 6원칙)
+## 사례와 탐색
 
-목차, 슬라이드 점, 이전/다음 버튼, 키보드 `←` `→` / `Space` / `PageUp` / `PageDown` / `Home` / `End`, 마우스 휠, 터치 스와이프를 지원합니다. 각 섹션은 고유한 해시 주소(표지 `#s0`, 백틱 검사 훅 `#sbt` 등)로 공유하고 새로고침·뒤로 가기로 복원할 수 있습니다. 은퇴한 이전 섹션 주소(`#s4`, `#s5`)는 `#sav`로, `reference-atlas.html`은 `index.html#sref`로 자동 연결됩니다.
+목차, 슬라이드 점, 이전/다음 버튼, 키보드 `←` `→` / `Space` / `PageUp` / `PageDown` / `Home` / `End`, 마우스 휠로 이동합니다. 화면 폭이 760px 이하이면 19개 장을 한 문서처럼 세로로 읽을 수 있습니다. 스크롤 위치에 맞춰 목차와 주소가 바뀌며, 하단 링크 복사를 누르면 현재 장의 주소만 복사합니다. 각 섹션은 고유한 해시 주소(표지 `#s0`, 백틱 검사 훅 `#sbt` 등)로 공유하고 새로고침·뒤로 가기로 복원할 수 있습니다. 은퇴한 이전 섹션 주소(`#s4`, `#s5`)는 `#sav`로, `reference-atlas.html`은 `index.html#sref`로 자동 연결됩니다.
 
 각 HTML 문서는 빌드 식별자(`<meta name="app-build-id">`)를 내장하고 `version.json`(`cache: 'no-store'`)과 동일성(`serverBuild !== loadedBuild`)으로 배포 변경을 확인합니다. 이미 열린 탭에서 새 배포가 감지되면 강제 새로고침 대신 다음 안전한 화면 이동에서 대상 URL을 전체 문서로 자동 로드합니다.
 
-Three.js와 GSAP은 선택적 배경 효과에만 비동기로 사용하며 SRI(`integrity`)를 검증합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
+첫 화면에서 Reference Atlas와 네 프로젝트의 관계를 보여 줍니다. 캔버스가 지원되지 않아도 SVG 지도와 다섯 개의 링크가 동작합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
+
+[견적 사례](https://technoetic.github.io/ax-portfolio/#sdhis)에서 데이터센터·지하주차장·해상용을 선택하면 각 사양의 샘플 금액과 표준·긴급 납기를 비교할 수 있습니다. 2026-12-12에 [공개 데모](https://technoetic.github.io/dh-instantquote/)에서 세 가지 문의를 실행하고 [해당 버전의 원본 값](https://github.com/Technoetic/dh-instantquote/blob/dc9c34b3548009b5b1b58b15d0a58002395450ee/src/lib/data/rfqPresets.ts#L24-L150)을 대조했습니다. 현장 소요 시간은 `assets/quote-measurement.json`에 측정값을 채운 뒤에만 표시됩니다.
 
 ## 로컬 빌드와 검증
 
@@ -33,18 +36,24 @@ python -m http.server 8000 --bind 127.0.0.1
 
 `npm test`와 GitHub Actions(`verify.yml`)는 빌드 산출물 동기화, `assets/dist/` 보유 빌드 세대 상한(`<= 2`), `#s5` 제거 및 구 해시(`#s4`·`#s5`) 치환, `VersionService`·`EntryService` 배포 전환 상태 기계(A→B 전환·시작 경합·B→A 롤백·루프 방지·입력 보호), 외부 CDN SRI 해시, 내부 자산 참조 무결성, `index.html`↔`cv.html`↔`metrics.json` 동적 수치 정합성, 비밀·로컬 경로 미포함, PDF 구조 무결성을 검증합니다.
 
+`npm run audit:metrics`는 도구 9종의 공개 릴리스와 Atlas 대장, GitHub 저장소 수를 비교합니다. [매일 오전 7시 17분(KST) 검사](.github/workflows/audit-metrics.yml)는 읽기 전용입니다. 변경 내역을 검토한 뒤 `node scripts/sync-metrics.mjs --apply`로 수치 파일을 갱신합니다.
+
 ## PDF 재생성
 
 Aside CLI가 설치되고 브라우저가 준비되어 있어야 합니다. Windows에서는 검토한 시작 helper를 `ASIDE_BOOTSTRAP`에 지정합니다.
 
 ```powershell
 $env:ASIDE_BOOTSTRAP = 'C:/tools/aside-up.ps1'
-npm run export:pdf
+npm run refresh
 ```
+
+`npm run refresh`는 HTML 빌드, PDF 생성, 전체 검증을 차례로 실행합니다. 기존 탭의 캐시를 보호하려면 공개 직전 `npm run retain:assets`로 직전 공개본의 해시를 대조하고 자산을 보존한 뒤 `npm test`를 다시 실행합니다.
 
 exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대 링크를 공개 주소로 변환한 뒤 A4 태그드 PDF(`generateTaggedPDF: true`, `generateDocumentOutline: true`)를 생성하고 자신이 연 탭만 닫습니다. 최신 이력서는 [GitHub Pages의 PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)에서 내려받을 수 있습니다. GitHub Release `v1.0`의 첨부 파일은 이전 발행본입니다.
 
 ## 주요 갱신 기록
+
+- **2026-12-12** 첫 화면 프로젝트 지도, 견적 샘플 세 건, 여섯 묶음의 목차, 모바일 연속 스크롤과 섹션 링크 복사를 추가했습니다. 웹·PDF에 공개 도구 9종과 Reference Atlas 출처 508개, 인용 1,002건을 반영했습니다.
 
 - **2026-12-11** — `Agentic Vault Prompt Router`의 정식 개명([Agentic Vault Decision Router `#sdr`, v0.4.0](https://technoetic.github.io/ax-portfolio/#sdr), 87시험·구 `#spr` 북마크 자동 리다이렉트)과 최신 [Reference Atlas](https://technoetic.github.io/reference-atlas/)(출처 478개·인용 949건·4축 공통 UTS #39 포함, 스냅샷 `54043d8a`)를 슬라이드·이력서(`cv.html#decision-router`)·`assets/metrics.json`·A4 3쪽 태그드 PDF에 일괄 반영했습니다. [저장소](https://github.com/Technoetic/agentic-vault-decision-router) · [v0.4.0 릴리스](https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.4.0)
 

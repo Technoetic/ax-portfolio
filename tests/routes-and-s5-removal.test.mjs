@@ -188,3 +188,17 @@ test('reference-atlas.html redirects to index.html#sref', async () => {
   assert.match(redirectHtml, /url=index\.html#sref/);
   assert.match(redirectHtml, /index\.html#sref/);
 });
+
+test('mobile reading keeps the deck and its neighbors in normal document flow on screen only', async () => {
+  const css = (await readFile(path.join(APP_ROOT, 'src/css/mobile-flow.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(css, /^\s*@media screen and \(max-width:\s*760px\)/);
+  assert.match(css, /html\.js body\s*\{[^}]*height:\s*auto;[^}]*overflow:\s*visible;/);
+  assert.match(css, /html\.js #deck\s*\{[^}]*height:\s*auto;/);
+  const slide = css.match(/html\.js #deck > \.slide\s*\{([^}]+)\}/)?.[1];
+  for (const style of ['display: flex', 'position: relative', 'overflow: visible', 'visibility: visible', 'opacity: 1']) {
+    assert.ok(slide?.includes(style), style);
+  }
+  assert.match(css, /\.slide \.rise,[^{}]*\.slide \.reveal-pending,[^{}]*\{[^{}]*opacity:\s*1;/);
+  assert.match(css, /#deck > #s0\s*\{[^}]*display:\s*flex;/);
+  assert.doesNotMatch(css, /overflow-y:\s*scroll|scroll-snap-type:/);
+});
