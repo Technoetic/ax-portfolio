@@ -1,11 +1,12 @@
-import { syncKoreanAgeElements } from './shared/korean-age.axp-41993897c043.js';
-import { EntryService } from './services/entry-service.axp-41993897c043.js';
-import { VersionService } from './services/version-service.axp-41993897c043.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-41993897c043.js';
-import { AmbientVisuals } from './visuals/ambient-visuals.axp-41993897c043.js';
-import { CountUp } from './visuals/count-up.axp-41993897c043.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-41993897c043.js';
-import { DeckScreen } from './screens/deck-screen.axp-41993897c043.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-0717bfa6bf0f.js';
+import { EntryService } from './services/entry-service.axp-0717bfa6bf0f.js';
+import { VersionService } from './services/version-service.axp-0717bfa6bf0f.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-0717bfa6bf0f.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-0717bfa6bf0f.js';
+import { mountShareLink } from './shared/share-link.axp-0717bfa6bf0f.js';
+import { CountUp } from './visuals/count-up.axp-0717bfa6bf0f.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-0717bfa6bf0f.js';
+import { DeckScreen } from './screens/deck-screen.axp-0717bfa6bf0f.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
@@ -21,24 +22,27 @@ function bootPortfolio() {
 
   const version = new VersionService({ baseUrl, loadedBuild });
   const charts = new ActivityCharts({ root: document, reducedMotion });
-  const visuals = new AmbientVisuals({ root: document, reducedMotion });
   const countUp = new CountUp({ root: document, reducedMotion, mode: 'slide' });
   const reveal = new ScrollReveal({ root: document, reducedMotion, mode: 'slide' });
-  const deck = new DeckScreen({ root: document, version, charts, visuals, countUp, reveal, reducedMotion });
+  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion });
 
   document.body.dataset.buildId = loadedBuild;
   charts.mount();
   deck.mount();
 
-  const startVisuals = () => visuals.start(deck.currentIndex === 0);
-  if (document.readyState === 'complete') startVisuals();
-  else window.addEventListener('load', startVisuals, { once: true });
+  new ProjectOrbit(document).mount();
+  mountShareLink(document);
 
   const entry = new EntryService({
     version,
     currentURL: location.href,
     replace: url => location.replace(url),
-    cleanUrl: url => history.replaceState(history.state, '', url),
+    cleanUrl: url => {
+      // A visitor may have changed chapters while the version check was in flight.
+      const clean = new URL(url, location.href);
+      clean.hash = location.hash;
+      history.replaceState(history.state, '', clean.href);
+    },
   });
 
   entry.start({

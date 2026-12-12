@@ -243,8 +243,8 @@ test('the cover links to the quoting case and AI tools without a quote preview',
   assert.ok(cover, 'missing cover slide');
   const links = [...cover.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(links.slice(0, 2).map(([, href, label]) => [href, label.trim()]), [
-    ['#sdhis', '변압기 제조사 견적 자동화 보기'],
-    ['#sav', '직접 만든 AI 개발 도구 보기'],
+    ['#sdhis', '변압기 견적 자동화 사례'],
+    ['#sav', 'AI 개발 도구 설계'],
   ]);
   assert.doesNotMatch(cover, /\bquote-preview\b/);
 });
