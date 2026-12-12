@@ -237,14 +237,17 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
   assert.ok(slide.includes('plugin=agentic-vault-decision-router'), 'Router hub needs a filtered Atlas destination');
 });
 
-test('the cover links to the quoting case and AI tools without a quote preview', async () => {
+test('the cover connects industrial decision design to the quoting PoC and model verification', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const cover = html.match(/<section\b[^>]*\bid="s0"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(cover, 'missing cover slide');
+  assert.match(cover, /<h1\b[^>]*>[\s\S]*?의사결정[\s\S]*?<\/h1>/);
+  assert.match(cover, /변압기 견적 자동화[\s\S]*?PoC/);
+  assert.match(cover, /제조기업 전산·AX팀[\s\S]*?AX Lead/);
   const links = [...cover.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(links.slice(0, 2).map(([, href, label]) => [href, label.trim()]), [
-    ['#sdhis', '변압기 견적 자동화 사례'],
-    ['#sav', 'AI 개발 도구 설계'],
+    ['#sdhis', '제조 AX 사례'],
+    ['#sxc', '데이터 교차 검증'],
   ]);
   assert.doesNotMatch(cover, /\bquote-preview\b/);
 });
@@ -262,6 +265,7 @@ test('the field case shows a worked quote with a before, automated step, and hum
   assert.match(steps[1], /도입 후/);
   assert.match(steps[2], /담당자[\s\S]*?(검토|확인)/);
   assert.match(example, /가상 문의/);
+  assert.match(example, /PoC.*가상 데이터/);
   assert.match(example, /href="https:\/\/github\.com\/Technoetic\/dh-instantquote"/);
 });
 
