@@ -3,6 +3,8 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LEGACY_SLIDE_ALIASES, SLIDE_IDS } from '../src/js/shared/routes.js';
+import { renderQuoteMeasurement } from './quote-measurement.mjs';
+import { renderMetrics } from './sync-metrics.mjs';
 
 export const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -10,6 +12,7 @@ const DECK_STYLES = [
   'tokens.css', 'base.css', 'components.css', 'vault-diagram.css', 'reference-atlas-slide.css',
   'project-diagrams.css', 'verification-atlas-motion.css', 'maker-motion.css', 'backtick-motion.css', 'tray-motion.css',
   'naver-blog-motion.css', 'decision-router-motion.css', 'motion.css',
+  'project-orbit.css', 'portfolio-focus.css', 'mobile-flow.css',
 ];
 const CV_STYLES = ['cv-tokens.css', 'cv-base.css', 'cv-components.css', 'cv-motion.css'];
 
@@ -58,9 +61,16 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     await Promise.all(CV_STYLES.map(async name => toLf(await readFile(path.join(srcCssDir, name), 'utf8'))))
   ).join('\n');
 
-  const indexTemplate = toLf(await readFile(path.join(templatesDir, 'index.template.html'), 'utf8'))
+  const metrics = JSON.parse(await readFile(path.join(rootDir, 'assets', 'metrics.json'), 'utf8'));
+  const measurement = renderQuoteMeasurement(JSON.parse(await readFile(path.join(rootDir, 'assets', 'quote-measurement.json'), 'utf8')));
+  async function renderTemplate(name) {
+    const source = toLf(await readFile(path.join(templatesDir, name), 'utf8'));
+    return renderMetrics(source, metrics).replace(/^([ \t]*)__FIELD_MEASUREMENT__$/m, (_, indent) =>
+      measurement ? `${indent}<p class="snapshot quote-measurement">${measurement}</p>` : '');
+  }
+  const indexTemplate = (await renderTemplate('index.template.html'))
     .replace('__ENTRY_ROUTES__', JSON.stringify({ ...entryRoutes, ...LEGACY_SLIDE_ALIASES }));
-  const cvTemplate = toLf(await readFile(path.join(templatesDir, 'cv.template.html'), 'utf8'));
+  const cvTemplate = await renderTemplate('cv.template.html');
 
   const fingerprintInput = [
     indexTemplate,

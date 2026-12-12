@@ -37,7 +37,7 @@
 
 @media (max-width: 600px) {
   :root {
-    --header-height: 116px;
-    --footer-height: 76px;
+    --header-height: 64px;
+    --footer-height: 64px;
   }
 }

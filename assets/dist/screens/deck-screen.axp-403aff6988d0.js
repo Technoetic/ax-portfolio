@@ -1,14 +1,13 @@
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-d36c626ef89d.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-d36c626ef89d.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-d36c626ef89d.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-d36c626ef89d.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-403aff6988d0.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-403aff6988d0.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-403aff6988d0.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-403aff6988d0.js';
 
 export class DeckScreen {
   constructor({
     root = document,
     version,
     charts = null,
-    visuals = null,
     countUp = null,
     reveal = null,
     reducedMotion = false,
@@ -18,7 +17,6 @@ export class DeckScreen {
     this.root = root;
     this.version = version;
     this.charts = charts;
-    this.visuals = visuals;
     this.countUp = countUp;
     this.reveal = reveal;
     this.reducedMotion = reducedMotion;
@@ -36,6 +34,8 @@ export class DeckScreen {
     this.hasUserInteracted = false;
     this.editState = { dirty: false, saving: false };
     this.disposed = false;
+    this.flowFrame = null;
+    this.historyTarget = null;
   }
 
   setEditState(patch) {
@@ -62,6 +62,7 @@ export class DeckScreen {
     this.nextBtn = this.root.getElementById('next');
 
     this._buildNavigationControls();
+    this._bindReadingFlow();
     this._bindEvents();
 
     this.root.documentElement.classList.add('js');
@@ -91,15 +92,112 @@ export class DeckScreen {
     this.dots = this.dotsWrap ? [...this.dotsWrap.children] : [];
 
     if (this.sectionSelect) {
-      this.sectionSelect.replaceChildren(
-        ...this.slides.map((slide, index) => new Option(`${index + 1}. ${this._sectionTitle(slide)}`, slide.id)),
-      );
+      this.sectionSelect.replaceChildren();
+      let group;
+      this.slides.forEach((slide, index) => {
+        const label = slide.dataset.group;
+        if (!label) group = null;
+        else if (group?.label !== label) {
+          group = this.root.createElement('optgroup');
+          group.label = label;
+          this.sectionSelect.appendChild(group);
+        }
+        const option = new Option(`${index + 1}. ${this._sectionTitle(slide)}`, slide.id);
+        (group || this.sectionSelect).appendChild(option);
+      });
       this.sectionSelect.addEventListener('change', () => {
         this.hasUserInteracted = true;
         const index = this.slides.findIndex(slide => slide.id === this.sectionSelect.value);
         if (index >= 0) this.navigateToIndex(index);
       }, { signal: this.abort.signal });
     }
+  }
+
+  _bindReadingFlow() {
+    const signal = this.abort.signal;
+    const query = window.matchMedia?.('(max-width: 760px)');
+    this.header = this.root.querySelector('.site-header');
+    this.mobile = Boolean(query?.matches);
+    this.savedRestoration = history.scrollRestoration;
+    this._setReadingMode();
+    query?.addEventListener('change', event => {
+      this.mobile = event.matches;
+      this._setReadingMode();
+      // Do not recreate the form, project tabs or chapter controls across a resize.
+      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true });
+    }, { signal });
+
+    const schedule = () => {
+      if (!this.mobile || this.historyTarget || this.flowFrame != null) return;
+      this.flowFrame = window.requestAnimationFrame(() => {
+        this.flowFrame = null;
+        if (this.mobile && !this.historyTarget && !this.disposed) this._syncReadingPosition();
+      });
+    };
+    window.addEventListener('scroll', schedule, { passive: true, signal });
+    window.addEventListener('resize', schedule, { passive: true, signal });
+  }
+
+  _setReadingMode() {
+    if (this.savedRestoration != null) {
+      history.scrollRestoration = this.mobile ? 'manual' : this.savedRestoration;
+    }
+    if (this.mobile) {
+      // Desktop animations observe each slide as its own scroll container.
+      // Settle pending content before exposing all sections in document order.
+      this.reveal?.revealAll();
+      this.countUp?.finishAll();
+    }
+  }
+
+  _headerBottom() {
+    return this.header?.getBoundingClientRect().bottom ?? 0;
+  }
+
+  _readingInset(headerBottom) {
+    return Math.min(112, Math.max(0, window.innerHeight - headerBottom) / 5);
+  }
+
+  _syncReadingPosition() {
+    // A width reflow can move earlier chapters by more than an entire viewport.
+    // Keep the last reading offset until the new layout has settled.
+    const current = this.slides[this.currentIndex];
+    if (this.readingPosition?.id === current.id && this.readingPosition.width !== window.innerWidth) {
+      this._scrollToSection(current, this.readingPosition);
+      return;
+    }
+    const top = this._headerBottom();
+    const marker = top + this._readingInset(top);
+    let index = 0;
+    if (window.scrollY + window.innerHeight >= this.root.documentElement.scrollHeight - 1) {
+      index = this.total - 1;
+    } else {
+      for (let i = 1; i < this.total && this.slides[i].getBoundingClientRect().top <= marker; i++) index = i;
+    }
+    const slide = this.slides[index];
+    this.readingPosition = { id: slide.id, width: window.innerWidth, offset: top - slide.getBoundingClientRect().top };
+    if (index === this.currentIndex) return;
+    this.hasUserInteracted = true;
+    // Reading is not a navigation request. Never run a deployment check, steal
+    // focus or add a history entry as a section passes the reading line.
+    this.showSlide(index, { historyMode: 'replace', fromScroll: true });
+  }
+
+  _scrollToSection(slide, saved) {
+    const rect = slide.getBoundingClientRect();
+    const header = this._headerBottom();
+    let offset = 0;
+    if (saved?.id === slide.id && Number.isFinite(saved.offset)) {
+      // Keep the reading line inside this chapter after a change in width or
+      // viewport height. One pixel on each edge covers fractional scroll rounding.
+      const inset = this._readingInset(header);
+      const first = Math.min(0, 1 - inset);
+      const last = Math.max(0, rect.height - inset - 1);
+      offset = Math.max(first, Math.min(saved.offset, last));
+    }
+    const top = window.scrollY + rect.top - header;
+    this.readingPosition = { id: slide.id, width: window.innerWidth, offset };
+    window.scrollTo({ top: Math.max(0, top + offset), behavior: 'instant' });
   }
 
   _cleanBaseHref() {
@@ -123,16 +221,23 @@ export class DeckScreen {
     const parsed = parseSlideHash(location.hash, this.slideIds);
     const index = Math.max(0, this.slideIds.indexOf(parsed.id));
     const shouldReplace = parsed.aliased || parsed.unknown;
-    await this.navigateToIndex(index, {
-      historyMode: shouldReplace ? 'replace' : 'none',
-      isHistoryNavigation: true,
-    });
+    const target = location.href;
+    if (this.historyTarget === target) return;
+    this.historyTarget = target;
+    try {
+      await this.navigateToIndex(index, {
+        historyMode: shouldReplace ? 'replace' : 'none',
+        isHistoryNavigation: true,
+      });
+    } finally {
+      if (this.historyTarget === target) this.historyTarget = null;
+    }
   }
 
   async navigateToIndex(targetIndex, { historyMode = 'push', focus = false, isHistoryNavigation = false } = {}) {
     if (this.disposed) return;
     const clamped = Math.max(0, Math.min(this.total - 1, targetIndex));
-    if (!isHistoryNavigation && historyMode === 'push' && clamped === this.currentIndex) return;
+    if (!this.mobile && !isHistoryNavigation && historyMode === 'push' && clamped === this.currentIndex) return;
 
     const targetSlide = this.slides[clamped];
     const targetHref = `${this._cleanBaseHref()}#${encodeURIComponent(targetSlide.id)}`;
@@ -144,6 +249,12 @@ export class DeckScreen {
     this.syncUpdateBanner();
 
     if (decision.kind === 'protect') {
+      // A select changes value before the asynchronous navigation guard runs.
+      const current = this.slides[this.currentIndex];
+      if (this.sectionSelect) this.sectionSelect.value = current.id;
+      if (isHistoryNavigation) {
+        history.replaceState(history.state, '', `#${encodeURIComponent(current.id)}`);
+      }
       if (this.updateBanner) {
         this.updateBanner.hidden = false;
         this.updateBanner.textContent = decision.changed
@@ -163,27 +274,34 @@ export class DeckScreen {
       return;
     }
 
-    this.showSlide(clamped, { historyMode, focus, immediate: false });
+    this.showSlide(clamped, { historyMode, focus, restore: isHistoryNavigation });
   }
 
-  showSlide(index, { historyMode = 'push', focus = false, immediate = false } = {}) {
+  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false } = {}) {
     const previous = this.slides[this.currentIndex];
     const nextIndex = Math.max(0, Math.min(this.total - 1, index));
     const nextSlide = this.slides[nextIndex];
     const changed = previous !== nextSlide;
-    const moveFocus = focus || (changed && previous?.contains(this.root.activeElement));
+    const moveFocus = focus || (!this.mobile && changed && previous?.contains(this.root.activeElement));
+    if (this.mobile && changed && historyMode === 'push') {
+      const offset = this._headerBottom() - previous.getBoundingClientRect().top;
+      history.replaceState({ ...history.state, readingPosition: { id: previous.id, offset } }, '');
+    }
 
     this.currentIndex = nextIndex;
 
-    if (immediate || this.reducedMotion || !changed) {
+    if (this.mobile && fromScroll) {
+      previous.classList.remove('active');
+      nextSlide.classList.add('active');
+    } else if (this.mobile || immediate || this.reducedMotion || !changed) {
       for (const timer of this.leaveTimers.values()) clearTimeout(timer);
       this.leaveTimers.clear();
       this.slides.forEach((slide, idx) => {
         const active = idx === nextIndex;
         slide.classList.remove('is-entering', 'is-leaving');
         slide.classList.toggle('active', active);
-        slide.inert = !active;
-        slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !this.mobile && !active;
+        slide.setAttribute('aria-hidden', String(slide.inert));
       });
     } else {
       if (previous) {
@@ -234,16 +352,19 @@ export class DeckScreen {
 
     const hash = `#${encodeURIComponent(nextSlide.id)}`;
     if (historyMode !== 'none' && location.hash !== hash) {
-      history[historyMode === 'replace' ? 'replaceState' : 'pushState'](history.state, '', hash);
+      const state = this.mobile ? { ...history.state, readingPosition: null } : history.state;
+      history[historyMode === 'replace' ? 'replaceState' : 'pushState'](state, '', hash);
     }
 
+    if (this.mobile && !fromScroll) this._scrollToSection(nextSlide, restore && history.state?.readingPosition);
     if (moveFocus) nextSlide.focus({ preventScroll: true });
-    this.visuals?.setIntensity(nextIndex === 0);
     this.vault?.activateSlide(nextSlide);
     this.projectMotion?.activateSlide(nextSlide);
     this.pgBinding?.activateSlide(nextSlide);
-    this.reveal?.activateSlide(nextSlide);
-    this.countUp?.activateScope(nextSlide);
+    if (!this.mobile) {
+      this.reveal?.activateSlide(nextSlide);
+      this.countUp?.activateScope(nextSlide);
+    }
     if (nextSlide.id === 's6') {
       this.charts?.revealMetrics(nextSlide);
     }
@@ -355,6 +476,7 @@ export class DeckScreen {
 
     window.addEventListener('keydown', event => {
       if (event.defaultPrevented || this._isInteractive(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (this.mobile && ['PageDown', 'PageUp', ' '].includes(event.key)) return;
       if (this._insideHorizontalScroller(event.target) && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) return;
 
       if (event.key === 'ArrowRight') {
@@ -389,7 +511,7 @@ export class DeckScreen {
     let touch = null;
     window.addEventListener('touchstart', event => {
       touch = null;
-      if (event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
+      if (this.mobile || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
       touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, vertical: false };
     }, { passive: true, signal });
 
@@ -421,6 +543,7 @@ export class DeckScreen {
     }, { passive: true, signal });
 
     window.addEventListener('wheel', event => {
+      if (this.mobile) return;
       if (
         this._insideHorizontalScroller(event.target) ||
         this._isInteractive(event.target) ||
@@ -458,6 +581,8 @@ export class DeckScreen {
     this.disposed = true;
     this.navSeq++;
     this.abort.abort();
+    if (this.flowFrame != null) window.cancelAnimationFrame(this.flowFrame);
+    if (this.savedRestoration != null) history.scrollRestoration = this.savedRestoration;
     this.countUp?.dispose();
     this.vault?.dispose();
     this.projectMotion?.dispose();

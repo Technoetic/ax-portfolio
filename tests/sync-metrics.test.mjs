@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { refresh, renderMetrics, summarizeAtlas } from '../scripts/sync-metrics.mjs';
+
+const metrics = JSON.parse(await readFile(new URL('../assets/metrics.json', import.meta.url), 'utf8'));
+const atlas = metrics.referenceAtlas;
+const [av, sx, pg, router] = atlas.plugins;
+const pin = '1'.repeat(40);
+
+function fixture() {
+  const sources = [
+    ['arxiv:2502.12110', 'paper', [[av, 'memory']]],
+    ['github:w3c/data-shapes', 'project', [[sx, 'shacl']]],
+    ['url:https://bizrouter.ai/docs/decisions', 'article', [[av, 'decisions'], [router, 'routing']]],
+    ['url:https://www.unicode.org/reports/tr39', 'format',
+      [[av, 'unicodeVault'], [sx, 'unicodeCrosscheck'], [pg, 'unicodeDefense'], [router, 'unicodeRouter']]],
+  ].map(([id, kind, owners]) => ({
+    id, kind, uses: owners.map(([plugin, name]) => {
+      const url = atlas.evidence[name];
+      const [, file, line] = url.match(/\/blob\/[0-9a-f]{40}\/(.+)#L(\d+)$/);
+      return { plugin, evidence: [{ url, file, line: Number(line) }] };
+    }),
+  }));
+  return {
+    schemaVersion: 1, updatedAt: '2026-12-11T16:00:00Z', snapshots: atlas.snapshots, sources,
+    counts: { paper: 1, project: 1, article: 1, format: 1, total: 4, shared: 2, citations: 8 },
+  };
+}
+
+test('Atlas aggregates distinct projects and every citation, with KST dates and exact pinned examples', () => {
+  const data = fixture();
+  const dr = data.sources[2].uses[1];
+  dr.evidence.push({ file: 'README.md', line: 7 });
+  data.counts.citations++;
+  const summary = summarizeAtlas(data, pin, 'e'.repeat(64));
+  assert.deepEqual(summary.evidence, atlas.evidence);
+  assert.equal(summary.asOf, '2026-12-12');
+  assert.equal(summary.sources, 4);
+  assert.equal(summary.citations, 9);
+  assert.equal(summary.shared, 2);
+  assert.equal(summary.triShared, 0);
+  assert.equal(summary.fourShared, 1);
+  assert.deepEqual(summary.decisionRouter, { sources: 2, citations: 3, shared: 2 });
+});
+
+test('counter drift, duplicate identities and repointed evidence stop an update', () => {
+  const check = data => summarizeAtlas(data, pin, 'e'.repeat(64));
+  const data = fixture();
+  data.counts.shared++;
+  assert.throws(() => check(data), /count mismatch/);
+  data.counts.shared--;
+  data.sources.push(data.sources[0]);
+  assert.throws(() => check(data), /repeated/);
+  data.sources.pop();
+  const line = data.sources[0].uses[0].evidence[0];
+  line.line++;
+  assert.throws(() => check(data), /Broken Atlas pin/);
+  line.historical = true;
+  assert.throws(() => check(data), /Review changed/);
+});
+
+function fakeApi({ moveTag = false, partial = false, rollback = false } = {}) {
+  return async path => {
+    if (path.includes('reference-atlas/commits?')) return JSON.stringify([{ sha: pin }]);
+    if (path.includes('reference-atlas/contents/')) return Buffer.from(JSON.stringify({
+      ...fixture(), updatedAt: atlas.asOf + 'T00:00:00Z',
+    }));
+    if (path === 'users/Technoetic') return JSON.stringify({ public_repos: partial ? 200 : 101 });
+    if (path.startsWith('users/Technoetic/repos?')) {
+      const start = path.endsWith('page=1') ? 0 : 100;
+      return JSON.stringify(Array.from({ length: start ? 1 : 100 }, (_, i) => ({
+        id: start + i, owner: { login: 'Technoetic' }, private: false, has_pages: i === 0,
+      })));
+    }
+    const project = path.split('/')[2];
+    const r = metrics.pluginReleases[project] ?? metrics.utilityReleases[project];
+    const change = project === router && !moveTag;
+    if (path.endsWith('releases/latest')) {
+      const version = change ? (rollback ? 'v0.0.0' : 'v90.0.0') : 'v' + r.version;
+      return JSON.stringify({ tag_name: version, published_at: r.publishedAt,
+        draft: false, prerelease: false, html_url: 'https://github.com/Technoetic/' + project + '/releases/tag/' + version });
+    }
+    if (path.includes('/commits/')) return JSON.stringify({ sha: project === router ? pin : r.commit });
+    throw new Error('Unexpected API request');
+  };
+}
+
+test('refresh pages repositories, preserves independently checked evidence and updates both templates', async () => {
+  const before = structuredClone(metrics);
+  const updated = await refresh(metrics, fakeApi(), '2099-01-01');
+  assert.deepEqual(metrics, before);
+  assert.equal(updated.publicRepos.value, 101);
+  assert.equal(updated.githubPagesRepos.value, 2);
+  assert.equal(updated.pluginReleases[router].version, '90.0.0');
+  assert.deepEqual(updated.pluginReleases[router].verification, metrics.pluginReleases[router].verification);
+  for (const page of ['index', 'cv']) {
+    const template = await readFile(new URL('../src/templates/' + page + '.template.html', import.meta.url), 'utf8');
+    const html = renderMetrics(template, updated);
+    assert.ok(!html.includes('{{'));
+    assert.ok(html.includes('/agentic-vault-decision-router/releases/tag/v90.0.0'));
+    assert.ok(html.includes('v' + metrics.pluginReleases[router].verification.version));
+    assert.ok(html.includes(page === 'index' ? '4개 출처 · 8건 인용' : '4 출처 · 8 인용'));
+  }
+});
+
+test('tag rewrites, incomplete repository lists and unknown template keys fail closed', async () => {
+  await assert.rejects(refresh(metrics, fakeApi({ moveTag: true }), '2099-01-01'), /Release tag moved/);
+  await assert.rejects(refresh(metrics, fakeApi({ rollback: true }), '2099-01-01'), /rollback/);
+  const repinned = { ...metrics, referenceAtlas: { ...atlas, commit: pin } };
+  await assert.rejects(refresh(repinned, fakeApi(), '2099-01-01'), /Atlas content changed/);
+  await assert.rejects(refresh(metrics, fakeApi({ partial: true }), '2099-01-01'), /Incomplete/);
+  assert.throws(() => renderMetrics('{{atlas.missing}}', metrics), /Unknown metric/);
+  assert.equal(renderMetrics('{{updatedAt}}', { ...metrics, updatedAt: '<&">' }), '&lt;&amp;&quot;&gt;');
+});
