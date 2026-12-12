@@ -1,6 +1,6 @@
 # AX 엔지니어 전문준 · 포트폴리오
 
-빌딩 HMI 11년 현장 경험, DHIS 업무 자동화, Claude Code · Codex · Antigravity용 개발 플러그인과 연구 출처 지도를 소개하는 정적 웹 포트폴리오입니다.
+산업 현장에서 시스템이 산출할 범위와 사람이 결정할 조건을 어떻게 나누는지 소개합니다. 빌딩 자동제어 11년의 경험, 변압기 견적 자동화 PoC, 데이터 모델 교차 검증과 설계 근거를 담았습니다.
 
 [포트폴리오](https://technoetic.github.io/ax-portfolio/) · [이력서](https://technoetic.github.io/ax-portfolio/cv.html) · [PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)
 
