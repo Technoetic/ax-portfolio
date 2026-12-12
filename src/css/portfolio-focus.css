@@ -26,7 +26,6 @@
   letter-spacing: -.02em;
   color: var(--fg);
 }
-.cover-facts abbr { text-decoration: none; }
 .cover-facts {
   display: flex;
   gap: clamp(20px, 3vw, 58px);
@@ -82,7 +81,7 @@
   #s0 { gap: 24px; }
   #s0 h1 { font-size: clamp(28px, 8.7vw, 54px); }
   #s0 .cover-copy { width: 100%; }
-  #s0 .cover-facts { gap: 20px; width: 100%; justify-content: space-between; max-width: 430px; }
+  #s0 .cover-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 430px; }
 }
 @media (max-width: 600px) {
   #s0 .kicker { margin-bottom: 12px; }

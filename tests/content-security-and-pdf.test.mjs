@@ -237,13 +237,19 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
   assert.ok(slide.includes('plugin=agentic-vault-decision-router'), 'Router hub needs a filtered Atlas destination');
 });
 
-test('the cover connects industrial decision design to the quoting PoC and model verification', async () => {
+test('the cover highlights experience and leadership while keeping both case links', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const cover = html.match(/<section\b[^>]*\bid="s0"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(cover, 'missing cover slide');
   assert.match(cover, /<h1\b[^>]*>[\s\S]*?의사결정[\s\S]*?<\/h1>/);
-  assert.match(cover, /변압기 견적 자동화[\s\S]*?PoC/);
-  assert.match(cover, /제조기업 전산·AX팀[\s\S]*?AX Lead/);
+  const facts = cover.match(/<dl class="cover-facts\b[^"]*">([\s\S]*?)<\/dl>/)?.[1];
+  assert.ok(facts);
+  assert.deepEqual([...facts.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)]
+    .map(([, label, value]) => [label, value.replace(/<[^>]+>/g, '')]), [
+    ['빌딩 자동제어', '11년'],
+    ['제조기업 전산·AX팀', 'AX Lead'],
+  ]);
+  assert.doesNotMatch(cover, /PoC|변압기 견적 자동화/);
   const links = [...cover.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
   assert.deepEqual(links.slice(0, 2).map(([, href, label]) => [href, label.trim()]), [
     ['#sdhis', '제조 AX 사례'],
