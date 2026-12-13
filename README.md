@@ -14,6 +14,12 @@
 - `assets/metrics.json` — 공개 수치·릴리스 버전의 출처와 항목별 확인일(`asOf`)
 - [실측치 입력 방법](docs/quote-measurement.md)과 [공개 수치 갱신 방법](docs/public-metrics.md)
 
+## 프로젝트 소개 화면
+
+프로젝트 10개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 프로젝트별 시연은 `index.template.html`에 남겨 각 도구의 조작 방식을 유지합니다.
+
+릴리스 배지는 공개 버전을 표시하고 검증 문구와 링크는 시험한 버전을 따로 가리킵니다. Reference Atlas는 대장 기준일을 표시합니다. 세로 공간이 부족한 모바일에서는 고정 탐색 막대와 겹치지 않도록 소개 직후에 외부 링크를 배치합니다.
+
 ## 사례와 탐색
 
 목차, 슬라이드 점, 이전/다음 버튼, 키보드 `←` `→` / `Space` / `PageUp` / `PageDown` / `Home` / `End`, 마우스 휠로 이동합니다. 화면 폭이 760px 이하이면 19개 장을 한 문서처럼 세로로 읽을 수 있습니다. 스크롤 위치에 맞춰 목차와 주소가 바뀌며, 하단 링크 복사를 누르면 현재 장의 주소만 복사합니다. 각 섹션은 고유한 해시 주소(표지 `#s0`, 백틱 검사 훅 `#sbt` 등)로 공유하고 새로고침·뒤로 가기로 복원할 수 있습니다. 은퇴한 이전 섹션 주소(`#s4`, `#s5`)는 `#sav`로, `reference-atlas.html`은 `index.html#sref`로 자동 연결됩니다.
@@ -52,6 +58,8 @@ npm run refresh
 exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대 링크를 공개 주소로 변환한 뒤 A4 태그드 PDF(`generateTaggedPDF: true`, `generateDocumentOutline: true`)를 생성하고 자신이 연 탭만 닫습니다. 최신 이력서는 [GitHub Pages의 PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)에서 내려받을 수 있습니다. GitHub Release `v1.0`의 첨부 파일은 이전 발행본입니다.
 
 ## 주요 갱신 기록
+
+- **2026-12-13** — 프로젝트 10개의 제목·버전·주요 지표·기능·검증 근거와 시연 영역을 통일했습니다. Agentic Vault v0.75.0, Decision Router v0.7.0, Node PG Defense v0.20.0, 백틱 검사 훅 v0.3.0과 Reference Atlas의 출처 511개·인용 1,006건을 포트폴리오와 이력서에 반영했습니다.
 
 - **2026-12-12** 첫 화면 프로젝트 지도, 견적 샘플 세 건, 여섯 묶음의 목차, 모바일 연속 스크롤과 섹션 링크 복사를 추가했습니다. 웹·PDF에 공개 도구 9종과 Reference Atlas 출처 508개, 인용 1,002건을 반영했습니다.
 

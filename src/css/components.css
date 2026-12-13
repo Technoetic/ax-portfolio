@@ -526,52 +526,6 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   margin-bottom: var(--s3);
 }
 
-.bignum-row {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--s2);
-  flex-wrap: wrap;
-  margin-bottom: var(--s3);
-}
-
-.bignum-row .bignum {
-  margin-bottom: 0;
-}
-
-.vbadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
-  padding: 4px 11px;
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  color: var(--accent-2);
-  background: var(--accent-soft);
-  border: 1px solid #3b82f640;
-  border-radius: 999px;
-}
-
-.vbadge i {
-  font-style: normal;
-  color: var(--fg-dim);
-}
-
-.project-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s2);
-  margin-bottom: var(--s2);
-}
-
-.project-heading h2,
-.project-heading .vbadge {
-  margin-bottom: 0;
-}
-
 .linkbtn {
   display: inline-flex;
   align-items: center;
@@ -620,121 +574,11 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   stroke-width: 1.8;
 }
 
-/* Featured projects share the same right-hand frame on desktop. */
-#sav .split,
-#sxc .split,
-#spg .split,
-#smv .split,
-#sbt .split,
-#sw6 .split,
-#sctt .split {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: 48px;
-  align-items: center;
-  width: 100%;
-}
-
 @media (min-width: 1051px) {
   .av-figure.rise,
   .project-demo.rise {
     transform: none;
   }
-}
-
-#sxc h2,
-#spg h2,
-#smv h2,
-#sbt h2,
-#sw6 h2,
-#sctt h2 {
-  font-size: clamp(26px, 3.2vw, 42px);
-  overflow-wrap: anywhere;
-}
-
-.sxc-question {
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--accent-2);
-  margin: 0;
-}
-
-.sxc-checks {
-  list-style: none;
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.sxc-checks li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 15px;
-}
-
-.sxc-checks b {
-  color: var(--fg);
-  min-width: 96px;
-}
-
-.sxc-checks span {
-  color: var(--fg-dim);
-}
-
-.sw6-principles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 20px;
-  margin-top: var(--s2);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.sw6-principles li {
-  margin-inline-start: 1.5em;
-  padding-inline-start: 2px;
-}
-
-.sw6-principles li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.sw6-principles .sw6-opt {
-  display: inline-block;
-  margin-inline-start: 6px;
-  padding: 1px 8px;
-  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
-  border-radius: 999px;
-  color: var(--accent-2);
-  font-size: 11.5px;
-  font-weight: 600;
-  vertical-align: 1px;
-}
-
-.sw6-principles li::marker {
-  color: var(--accent-2);
-  font-variant-numeric: tabular-nums;
-}
-
-#sxc .linkbtn,
-#spg .linkbtn,
-#smv .linkbtn,
-#sbt .linkbtn,
-#sw6 .linkbtn,
-#sctt .linkbtn {
-  margin-top: 20px;
-}
-
-#smv .bignum-row,
-#sw6 .bignum-row {
-  margin-bottom: var(--s2);
-}
-
-#smv .bignum,
-#sw6 .bignum {
-  font-size: clamp(56px, 8.5vw, 108px);
 }
 
 .snapshot-note {
@@ -1915,54 +1759,6 @@ a.lg:hover {
 }
 
 /* Responsive Breakpoints */
-@media (max-height: 880px) and (min-width: 901px) {
-  #sxc .sxc-question,
-  #sctt .sxc-question { font-size: 24px; }
-  #sdr .bignum-row,
-  #sxc .sxc-question-row,
-  #smv .bignum-row,
-  #sw6 .bignum-row,
-  #sctt .sxc-question-row { margin-bottom: var(--s2); }
-  #sdr .bignum,
-  #smv .bignum,
-  #sw6 .bignum { font-size: clamp(52px, 6.5vw, 84px); }
-  #sdr .lead,
-  #sxc .lead,
-  #spg .lead,
-  #smv .lead,
-  #sbt .lead,
-  #sw6 .lead,
-  #sctt .lead { font-size: 17px; }
-  #sav .sxc-checks,
-  #sdr .sxc-checks,
-  #sxc .sxc-checks,
-  #spg .sxc-checks,
-  #smv .sxc-checks,
-  #sbt .sxc-checks,
-  #sctt .sxc-checks { gap: 8px; margin-top: var(--s2); }
-  #sav .sxc-checks li,
-  #sdr .sxc-checks li,
-  #sxc .sxc-checks li,
-  #spg .sxc-checks li,
-  #smv .sxc-checks li,
-  #sbt .sxc-checks li,
-  #sctt .sxc-checks li { font-size: 14px; }
-  #sdr .snapshot-note,
-  #sxc .snapshot-note,
-  #spg .snapshot-note,
-  #smv .snapshot-note,
-  #sbt .snapshot-note,
-  #sw6 .snapshot-note,
-  #sctt .snapshot-note { margin-top: 10px; }
-  #sdr .linkbtn,
-  #sxc .linkbtn,
-  #spg .linkbtn,
-  #smv .linkbtn,
-  #sbt .linkbtn,
-  #sw6 .linkbtn,
-  #sctt .linkbtn { margin-top: 14px; }
-}
-
 @media (max-height: 800px) {
   #s0 .kicker { margin-bottom: var(--s2); }
   #s0 .hero-actions { margin-top: var(--s3); }

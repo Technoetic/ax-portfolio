@@ -1,16 +1,4 @@
-/* Reference Atlas slide (#sref) */
-#sref { justify-content: safe center; }
-#sref .ref-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 48px; align-items: center; width: 100%; }
-#sref .ref-copy { min-width: 0; }
-#sref h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.2; margin-bottom: 20px; word-break: keep-all; }
-#sref .lead { font-size: clamp(16px, 1.45vw, 19px); line-height: 1.75; word-break: keep-all; }
-#sref .ref-features { display: grid; gap: 12px; list-style: none; margin-top: 22px; }
-#sref .ref-features li { display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.6; }
-#sref .ref-features b { color: var(--fg); }
-#sref .ref-features span { color: var(--fg-dim); word-break: keep-all; }
-#sref .ref-context { font-size: 14px; color: var(--fg-dim); line-height: 1.7; word-break: keep-all; margin-top: 18px; }
-#sref .ref-context b { color: var(--accent-2); font-weight: 600; }
-#sref .hero-actions { margin-top: 22px; gap: 10px; }
+/* Connection map highlights for the selected source. */
 #sref .atlas-pill rect { fill: var(--pill-fill, #131b31); stroke: var(--pill-stroke, #43516d); stroke-width: var(--pill-weight, 1); }
 #sref .atlas-pill text { fill: var(--pill-text, #cfd8ef); }
 #sref .project-demo:has(input[value="1"]:checked) [data-axis="vault"],
@@ -21,37 +9,4 @@
   --pill-stroke: currentColor;
   --pill-weight: 1.6;
   --pill-text: #f5f8ff;
-}
-@media (max-width: 1050px) {
-  #sref { justify-content: flex-start; }
-  #sav .split,
-  #sxc .split,
-  #spg .split,
-  #smv .split,
-  #sbt .split,
-  #sw6 .split,
-  #sctt .split,
-  #sref .ref-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; width: 100%; }
-  #sref .ref-copy { max-width: 760px; }
-  #sref .project-demo { width: 100%; max-width: 760px; }
-}
-
-@media (max-width: 600px) {
-  #sref h2 { font-size: 30px; }
-  #sref .ref-features li { grid-template-columns: 96px minmax(0, 1fr); font-size: 13px; gap: 8px; }
-  #sref .ref-context { font-size: 13px; }
-  #sref .hero-actions .action-link { flex: 1 1 120px; padding-inline: 10px; font-size: 13px; }
-}
-
-@media (max-height: 800px) and (min-width: 1051px) {
-  #sref .kicker { margin-bottom: 14px; }
-  #sref h2 { font-size: 36px; margin-bottom: 14px; }
-  #sref .lead { font-size: 17px; line-height: 1.6; }
-  #sref .ref-features { margin-top: 16px; gap: 8px; }
-  #sref .ref-context { margin-top: 14px; }
-  #sref .hero-actions { margin-top: 16px; }
-}
-
-@media print {
-  #sref .ref-layout { margin: 0; grid-template-columns: 1fr 1fr; gap: 24px; }
 }

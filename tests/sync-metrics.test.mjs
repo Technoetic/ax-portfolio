@@ -1,3 +1,4 @@
+import { renderProjectIntros } from '../scripts/project-intro.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -96,7 +97,7 @@ test('refresh pages repositories, preserves independently checked evidence and u
   assert.deepEqual(updated.pluginReleases[router].verification, metrics.pluginReleases[router].verification);
   for (const page of ['index', 'cv']) {
     const template = await readFile(new URL('../src/templates/' + page + '.template.html', import.meta.url), 'utf8');
-    const html = renderMetrics(template, updated);
+    const html = renderMetrics(renderProjectIntros(template), updated);
     assert.ok(!html.includes('{{'));
     assert.ok(html.includes('/agentic-vault-decision-router/releases/tag/v90.0.0'));
     assert.ok(html.includes('v' + metrics.pluginReleases[router].verification.version));
