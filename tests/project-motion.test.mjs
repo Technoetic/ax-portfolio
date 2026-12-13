@@ -89,6 +89,7 @@ function fixture({ tabCount = 3, reduced = false } = {}) {
 
 test('entry automatically tours all tabs in sequence without marking the visitor as dirty, and replays on revisit', () => {
   const f = fixture({ tabCount: 3 });
+  assert.equal(f.observers[0].target, f.first.figure, 'overview remains visible when detailed artwork is collapsed');
   f.visible(0.1);
   assert.equal(f.first.playing(), false);
   assert.equal(f.first.touring(), false);

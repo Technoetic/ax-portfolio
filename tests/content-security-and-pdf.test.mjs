@@ -210,7 +210,7 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
     assert.ok(slide.includes(plugin), `#sref missing plugin ${plugin}`);
   }
   for (const [kind, label] of Object.entries({paper: '논문', project: '오픈소스', article: '공식 자료', format: '규격'})) {
-    assert.ok(slide.includes(`<span>${label}</span>`), `#sref picker missing ${label}`);
+    assert.ok(slide.includes(`</svg>${label}</span>`), `#sref picker missing ${label}`);
     assert.ok(slide.includes(`${label} ${atlas.sourceTypes[kind]}개`));
   }
   assert.ok(slide.includes(`${atlas.sources}개 출처`) && slide.includes(`${atlas.citations}건 인용`));
@@ -457,7 +457,7 @@ test('each project demo offers native controls, a visual example and a matching 
     const readout = figure.slice(readoutStart);
     if (id === 'sbt') {
       assert.equal(values.length, 3, '#sbt demonstrates three shell commands');
-      const artwork = figure.slice(0, readoutStart);
+      const artwork = figure.slice(figure.indexOf('class="demo-art bt-console"'), readoutStart);
       assert.doesNotMatch(figure, /data-demo-replay|다시\s*재생/);
       const examples = [...artwork.matchAll(/<div\b[^>]*\bdata-view="(\d+)"[^>]*>/g)];
       assert.deepEqual(examples.map(([, value]) => value), values, '#sbt needs a code sample for each choice');
@@ -479,7 +479,7 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = figure.match(/<svg\b[^>]*>[\s\S]*?<\/svg>/)?.[0];
+      const art = figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);
       assert.match(art, /<svg\b[^>]*aria-hidden="true"/);
       for (const value of values) {
@@ -521,7 +521,7 @@ test('#sw6 presents the seven webapp7 principles in order with matching controls
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const slide = html.match(/<section\b[^>]*\bid="sw6"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(slide, 'missing webapp7 slide');
-  const controls = [...slide.matchAll(/<label>\s*<input\b[^>]*\bvalue="(\d+)"[^>]*>\s*<span>([^<]+)<\/span>/g)];
+  const controls = [...slide.matchAll(/<label>\s*<input\b[^>]*\bvalue="(\d+)"[^>]*>\s*<span class="map-option"><svg\b[^>]*>[\s\S]*?<\/svg>([^<]+)<\/span>/g)];
   const principles = [
     ['JS', /JavaScript/], ['CSS', /CSS/], ['라우팅', /클라이언트 사이드 라우팅/],
     ['비동기', /비동기/], ['클래스', /클래스/], ['배포', /하드 리프레시/], ['설치형', /설치형 웹앱/],

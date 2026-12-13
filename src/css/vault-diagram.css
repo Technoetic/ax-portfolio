@@ -57,7 +57,7 @@
   justify-items: center;
 }
 
-.av-hosts button {
+.av-hosts :is(button, .map-option) {
   --host-color: var(--codex);
   position: relative;
   isolation: isolate;
@@ -80,7 +80,7 @@
 .av-hosts [data-av-host="claude"] { --host-color: var(--claude); }
 .av-hosts [data-av-host="antigravity"] { --host-color: var(--antigravity); }
 
-.av-hosts button::before {
+.av-hosts :is(button, .map-option)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -92,7 +92,7 @@
   transition: opacity 380ms var(--av-ease);
 }
 
-.av-hosts button::after {
+.av-hosts :is(button, .map-option)::after {
   content: "";
   position: absolute;
   right: 12%;

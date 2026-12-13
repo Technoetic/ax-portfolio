@@ -1,7 +1,7 @@
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-9fac00a1a29a.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-9fac00a1a29a.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-9fac00a1a29a.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-9fac00a1a29a.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-b1e328efdfae.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-b1e328efdfae.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-b1e328efdfae.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-b1e328efdfae.js';
 
 export class DeckScreen {
   constructor({

@@ -2,17 +2,6 @@
   --demo-accent: #81eee1;
   --demo-secondary: #baa8ff;
 }
-.nb-demo .demo-picker span {
-  border: 1px solid #374758;
-  border-radius: 12px;
-  background-color: #131e2a;
-}
-.nb-demo .demo-picker input:checked + span {
-  border-color: var(--demo-accent);
-  color: #dafffb;
-  background-color: #153536;
-}
-.nb-demo .demo-picker input:checked + span::after { display: none; }
 .nb-demo .demo-art { margin-block: 0; }
 .nb-active-route {
   stroke: var(--demo-accent);

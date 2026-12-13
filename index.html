@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-010d3c69cc6f">
+<meta name="app-build-id" content="axp-b1e328efdfae">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-010d3c69cc6f.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-b1e328efdfae.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -289,13 +289,65 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/agentic-vault-decision-router" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.7.0" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">살펴볼 라우팅 경로</legend>
-          <label><input type="radio" name="sdr-route" value="1" aria-describedby="sdr-detail-1" checked><span>작업 판단</span></label>
-          <label><input type="radio" name="sdr-route" value="2" aria-describedby="sdr-detail-2"><span>정밀 재평가</span></label>
-          <label><input type="radio" name="sdr-route" value="3" aria-describedby="sdr-detail-3"><span>도구 검색</span></label>
-          <label><input type="radio" name="sdr-route" value="4" aria-describedby="sdr-detail-4"><span>저비용 태깅</span></label>
+          <label><input type="radio" name="sdr-route" value="1" aria-describedby="sdr-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V14Q5 9 10 9H18M14 5L18 9L14 13M5 4V6M5 11V10M12 9Q17 10 17 16V20M14 17L17 20L20 17"/></svg>작업 판단</span></label>
+          <label><input type="radio" name="sdr-route" value="2" aria-describedby="sdr-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>정밀 재평가</span></label>
+          <label><input type="radio" name="sdr-route" value="3" aria-describedby="sdr-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21"/></svg>도구 검색</span></label>
+          <label><input type="radio" name="sdr-route" value="4" aria-describedby="sdr-detail-4"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H12L21 13L13 21L3 11ZM8 8H8.5"/></svg>저비용 태깅</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M75.00 0C75.00 31 300 10 300 56"/><g data-view="1"><path d="M75.00 0C75.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M75.00 0C75.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M225.00 0C225.00 31 300 10 300 56"/><g data-view="2"><path d="M225.00 0C225.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M225.00 0C225.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M375.00 0C375.00 31 300 10 300 56"/><g data-view="3"><path d="M375.00 0C375.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M375.00 0C375.00 31 300 10 300 56"/></g>
+<path data-wire="4" d="M525.00 0C525.00 31 300 10 300 56"/><g data-view="4"><path d="M525.00 0C525.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M525.00 0C525.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sdr-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sdr-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sdr-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sdr-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sdr-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sdr-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sdr-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sdr-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="rotate(-12 100 59)" opacity="0.55"><ellipse cx="100" cy="59" rx="50" ry="22" fill="none" stroke="var(--violet)" stroke-width="0.6"/></g><g transform="translate(0 0)" opacity="1"><path d="M100 57L60 45" fill="none" stroke="#e4faff" stroke-width="2" /><ellipse cx="60" cy="45" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L139 40" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="139" cy="40" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L136 77" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="136" cy="77" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L63 81" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="63" cy="81" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g><path d="M100 22L127 38V72L100 89L73 72V38Z" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1.2" /><path d="M73 38L100 53L127 38L100 22Z" fill="url(#sdr-flow-edge)" stroke="#e4faff" stroke-width="1" fill-opacity=".65"/><path d="M100 53V89L127 72V38Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.9" fill-opacity=".42"/><g transform="translate(100 53)" opacity="1"><ellipse cx="0" cy="0" rx="17" ry="17" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><g transform="translate(-11 -11) scale(0.9166666666666666)" opacity="1"><path d="M5 21V14Q5 9 10 9H18M14 5L18 9L14 13M5 4V6M5 11V10M12 9Q17 10 17 16V20M14 17L17 20L20 17" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><circle cx="100" cy="22" r="5" fill="var(--fog)"/><circle cx="100" cy="22" r="2" fill="#e4faff"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g>
+<g data-view="2" class="map-shape"><g transform="rotate(-12 100 59)" opacity="0.55"><ellipse cx="100" cy="59" rx="50" ry="22" fill="none" stroke="var(--violet)" stroke-width="0.6"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L60 45" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="60" cy="45" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="1"><path d="M100 57L139 40" fill="none" stroke="#e4faff" stroke-width="2" /><ellipse cx="139" cy="40" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L136 77" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="136" cy="77" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L63 81" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="63" cy="81" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g><path d="M100 22L127 38V72L100 89L73 72V38Z" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1.2" /><path d="M73 38L100 53L127 38L100 22Z" fill="url(#sdr-flow-edge)" stroke="#e4faff" stroke-width="1" fill-opacity=".65"/><path d="M100 53V89L127 72V38Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.9" fill-opacity=".42"/><g transform="translate(100 53)" opacity="1"><ellipse cx="0" cy="0" rx="17" ry="17" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><g transform="translate(-11 -11) scale(0.9166666666666666)" opacity="1"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><circle cx="100" cy="22" r="5" fill="var(--fog)"/><circle cx="100" cy="22" r="2" fill="#e4faff"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g>
+<g data-view="3" class="map-shape"><g transform="rotate(-12 100 59)" opacity="0.55"><ellipse cx="100" cy="59" rx="50" ry="22" fill="none" stroke="var(--violet)" stroke-width="0.6"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L60 45" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="60" cy="45" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L139 40" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="139" cy="40" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="1"><path d="M100 57L136 77" fill="none" stroke="#e4faff" stroke-width="2" /><ellipse cx="136" cy="77" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L63 81" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="63" cy="81" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g><path d="M100 22L127 38V72L100 89L73 72V38Z" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1.2" /><path d="M73 38L100 53L127 38L100 22Z" fill="url(#sdr-flow-edge)" stroke="#e4faff" stroke-width="1" fill-opacity=".65"/><path d="M100 53V89L127 72V38Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.9" fill-opacity=".42"/><g transform="translate(100 53)" opacity="1"><ellipse cx="0" cy="0" rx="17" ry="17" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><g transform="translate(-11 -11) scale(0.9166666666666666)" opacity="1"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><circle cx="100" cy="22" r="5" fill="var(--fog)"/><circle cx="100" cy="22" r="2" fill="#e4faff"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g>
+<g data-view="4" class="map-shape"><g transform="rotate(-12 100 59)" opacity="0.55"><ellipse cx="100" cy="59" rx="50" ry="22" fill="none" stroke="var(--violet)" stroke-width="0.6"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L60 45" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="60" cy="45" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L139 40" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="139" cy="40" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L136 77" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="136" cy="77" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="1"><path d="M100 57L63 81" fill="none" stroke="#e4faff" stroke-width="2" /><ellipse cx="63" cy="81" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g><path d="M100 22L127 38V72L100 89L73 72V38Z" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1.2" /><path d="M73 38L100 53L127 38L100 22Z" fill="url(#sdr-flow-edge)" stroke="#e4faff" stroke-width="1" fill-opacity=".65"/><path d="M100 53V89L127 72V38Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.9" fill-opacity=".42"/><g transform="translate(100 53)" opacity="1"><ellipse cx="0" cy="0" rx="17" ry="17" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><g transform="translate(-11 -11) scale(0.9166666666666666)" opacity="1"><path d="M3 4H12L21 13L13 21L3 11ZM8 8H8.5" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><circle cx="100" cy="22" r="5" fill="var(--fog)"/><circle cx="100" cy="22" r="2" fill="#e4faff"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>Jev로 작업 분류</strong><p data-av-note>요청의 의도를 읽고 다음 작업을 정합니다.</p></div>
+<div data-view="2"><strong>Gemini로 재평가</strong><p data-av-note>첫 판단이 기준에 미달한 경우입니다.</p></div>
+<div data-view="3"><strong>도구 후보 정렬</strong><p data-av-note>요청에 어울리는 도구를 찾습니다.</p></div>
+<div data-view="4"><strong>Wiz로 태그 분류</strong><p data-av-note>사용자가 정한 분류표를 따릅니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>요청 분석</b><span>의도 파악</span></li><li><b>모델 선택</b><span>Jev 분류</span></li><li><b>작업 연결</b><span>초안 작성</span></li></ol><p data-av-status>작업의 종류를 정해 개발 도구로 돌려보냅니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>재검토 대상</b><span>같은 문항</span></li><li><b>판단 모델</b><span>Gemini 검토</span></li><li><b>평가 결과</b><span>판정 반환</span></li></ol><p data-av-status>같은 문항을 한 번 더 평가합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>요청 분석</b><span>검색어 추출</span></li><li><b>도구 검색</b><span>후보 검색</span></li><li><b>후보 정렬</b><span>순위 결정</span></li></ol><p data-av-status>후보가 여러 개면 관련성이 높은 순서로 정렬합니다.</p></div>
+<div data-view="4"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>태그 기준</b><span>분류표 확인</span></li><li><b>모델 선택</b><span>Wiz 판단</span></li><li><b>분류 결과</b><span>태그 부여</span></li></ol><p data-av-status>분류표에서 요청에 맞는 태그를 고릅니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 600 248" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -408,6 +460,7 @@
             <p class="pr-note">민감한 패턴이 감지되면 의도 표지만 전송합니다. 시간 제한을 초과해도 원래 작업은 계속됩니다.</p>
           </div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -424,12 +477,60 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.51.0" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="semantic-crosscheck의 교차 검증 과정">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">살펴볼 검증 단계</legend>
-          <label><input type="radio" name="sxc-view" value="1" aria-describedby="sxc-detail-1" checked><span>모델 생성</span></label>
-          <label><input type="radio" name="sxc-view" value="2" aria-describedby="sxc-detail-2"><span>결과 대조</span></label>
-          <label><input type="radio" name="sxc-view" value="3" aria-describedby="sxc-detail-3"><span>리포트</span></label>
+          <label><input type="radio" name="sxc-view" value="1" aria-describedby="sxc-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16"/></svg>모델 생성</span></label>
+          <label><input type="radio" name="sxc-view" value="2" aria-describedby="sxc-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M5 6H19M5 6L1.5 14Q5 18 8.5 14ZM19 6L15.5 14Q19 18 22.5 14ZM8 21H16"/></svg>결과 대조</span></label>
+          <label><input type="radio" name="sxc-view" value="3" aria-describedby="sxc-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11"/></svg>리포트</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sxc-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sxc-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sxc-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sxc-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sxc-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sxc-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sxc-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sxc-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="translate(100 37) scale(0.7)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><path d="M100 48L67 61M100 48L133 61M65 74H135" fill="none" stroke="var(--active)" stroke-width="1.4" /><g transform="translate(68 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="#e4faff" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(132 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(100 70)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><g transform="translate(100 37) scale(0.7)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><path d="M100 48L67 61M100 48L133 61M65 74H135" fill="none" stroke="var(--active)" stroke-width="1.4" /><g transform="translate(68 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(132 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="#e4faff" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(100 70)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M12 3V21M5 6H19M5 6L1.5 14Q5 18 8.5 14ZM19 6L15.5 14Q19 18 22.5 14ZM8 21H16" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><g transform="translate(100 37) scale(0.7)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><path d="M100 48L67 61M100 48L133 61M65 74H135" fill="none" stroke="var(--active)" stroke-width="1.4" /><g transform="translate(68 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(132 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(100 70)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>하나의 명세, 네 모델</strong><p data-av-note>같은 업무 규칙을 네 가지 방식으로 표현합니다.</p></div>
+<div data-view="2"><strong>기준 SQL과 비교</strong><p data-av-note>같은 데이터에 다른 해석이 있는지 살핍니다.</p></div>
+<div data-view="3"><strong>검증 범위 표시</strong><p data-av-note>실행한 검사와 미확인 항목을 구분합니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>명세 준비</b><span>규칙 정의</span></li><li><b>모델 변환</b><span>모델 생성</span></li><li><b>공통 조건</b><span>입력 고정</span></li></ol><p data-av-status>PostgreSQL, SHACL, OWL, Cube Core의 예시입니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>비교 준비</b><span>데이터 준비</span></li><li><b>기준 SQL</b><span>결과 비교</span></li><li><b>차이 추적</b><span>차이 확인</span></li></ol><p data-av-status>서로 다른 결과가 나온 지점을 추적합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>검사 조건</b><span>가정 확인</span></li><li><b>확인 범위</b><span>판정 구분</span></li><li><b>리포트</b><span>근거 기록</span></li></ol><p data-av-status>확인하지 않은 범위에는 not_proven을 표시합니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 400 220" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -501,6 +602,7 @@
           <div data-view="2" id="sxc-detail-2"><strong>기준 SQL과 대조</strong><p>동일한 질의에 대한 모델별 결과를 독립적으로 작성한 SQL의 결과와 비교합니다.</p></div>
           <div data-view="3" id="sxc-detail-3"><strong>판정과 검증 범위</strong><p>V1–V5 리포트에서 일치·불일치를 확인하고, 검증하지 못한 범위는 <code>not_proven</code>으로 구분합니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -516,12 +618,54 @@
         <p class="project-proof"><b>v0.20.0 검증</b> Windows CI · Node 22.16.0에서 372건 통과, 23건 제외.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/node-pg-defense" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/node-pg-defense/actions/runs/49048632988" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
-      <figure class="pg-example rise" data-pg-demo data-pg-view="sqli" aria-labelledby="pg-caption">
-        <div class="pg-mode-tabs" role="group" aria-label="방어 시연 모드">
-          <button type="button" data-pg-mode="sqli" aria-pressed="true">SQL 인젝션 ($1)</button>
-          <button type="button" data-pg-mode="pqc" aria-pressed="false">PQC 방어 (v0.9.0)</button>
+      <figure class="pg-example rise" data-pg-demo data-pg-view="sqli" aria-label="Node PG Defense 값 바인딩과 PQC 점검">
+        <div class="pg-mode-tabs av-hosts" role="group" aria-label="데이터베이스 시연 모드"><button class="map-option" type="button" data-pg-mode="sqli" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6A8 3 0 1 1 20 6A8 3 0 1 1 4 6M4 6V18A8 3 0 0 0 20 18V6M4 12A8 3 0 0 0 20 12"/></svg>값 바인딩</button>
+          <button class="map-option" type="button" data-pg-mode="pqc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9"/></svg>PQC 검토</button></div>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M150.00 0C150.00 31 300 10 300 56"/><g data-view="1"><path d="M150.00 0C150.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M150.00 0C150.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M450.00 0C450.00 31 300 10 300 56"/><g data-view="2"><path d="M450.00 0C450.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M450.00 0C450.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="spg-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="spg-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="spg-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="spg-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="spg-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#spg-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#spg-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#spg-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><path d="M70 66v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="66" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="78" r="5" fill="var(--fog)"/><circle cx="80" cy="78" r="2" fill="#e4faff"/><circle cx="86" cy="79" r="1" fill="#e4faff"/><path d="M70 49v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="49" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="61" r="5" fill="var(--fog)"/><circle cx="80" cy="61" r="2" fill="#e4faff"/><circle cx="86" cy="62" r="1" fill="#e4faff"/><path d="M70 32v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="32" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="44" r="5" fill="var(--fog)"/><circle cx="80" cy="44" r="2" fill="#e4faff"/><circle cx="86" cy="45" r="1" fill="#e4faff"/><ellipse cx="100" cy="32" rx="18" ry="5" fill="none" stroke="#e4faff" stroke-width="0.75"/><path d="M128 51L146 58V72Q144 86 128 93Q112 86 110 72V58Z" fill="#101e40" stroke="#e4faff" stroke-width="1.2" /><path d="M128 52L145 59V71Q144 84 128 92Z" fill="url(#spg-flow-edge)" stroke="none" stroke-width="1" opacity=".5"/><g transform="translate(117 60) scale(0.9166666666666666)" opacity="1"><path d="M4 6A8 3 0 1 1 20 6A8 3 0 1 1 4 6M4 6V18A8 3 0 0 0 20 18V6M4 12A8 3 0 0 0 20 12" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g>
+<g data-view="2" class="map-shape"><path d="M70 66v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="66" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="78" r="5" fill="var(--fog)"/><circle cx="80" cy="78" r="2" fill="#e4faff"/><circle cx="86" cy="79" r="1" fill="#e4faff"/><path d="M70 49v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="49" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="61" r="5" fill="var(--fog)"/><circle cx="80" cy="61" r="2" fill="#e4faff"/><circle cx="86" cy="62" r="1" fill="#e4faff"/><path d="M70 32v13a30 9 0 0 0 60 0v-13Z" fill="url(#spg-flow-glass)" stroke="var(--active)" stroke-width="1.15" /><ellipse cx="100" cy="32" rx="30" ry="9" fill="url(#spg-flow-edge)" stroke="#e4faff" stroke-width="0.9"/><circle cx="80" cy="44" r="5" fill="var(--fog)"/><circle cx="80" cy="44" r="2" fill="#e4faff"/><circle cx="86" cy="45" r="1" fill="#e4faff"/><ellipse cx="100" cy="32" rx="18" ry="5" fill="none" stroke="#e4faff" stroke-width="0.75"/><path d="M128 51L146 58V72Q144 86 128 93Q112 86 110 72V58Z" fill="#101e40" stroke="#e4faff" stroke-width="1.2" /><path d="M128 52L145 59V71Q144 84 128 92Z" fill="url(#spg-flow-edge)" stroke="none" stroke-width="1" opacity=".5"/><g transform="translate(117 60) scale(0.9166666666666666)" opacity="1"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>쿼리와 입력값 분리</strong><p data-av-note>입력값이 달라져도 SQL 문장은 일정합니다.</p></div>
+<div data-view="2"><strong>암호 전환 점검</strong><p data-av-note>네 가지 구성 예시로 확인할 항목을 살펴봅니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>쿼리</b><span>조회 형식</span></li><li><b>매개변수</b><span>입력값</span></li><li><b>조회 결과</b><span>결과 확인</span></li></ol><p data-av-status>상세 예시에서 입력값을 바꿔 조회 결과를 비교할 수 있습니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>구성 확인</b><span>설정 기록</span></li><li><b>검증 자료</b><span>근거 확인</span></li><li><b>운영 조건</b><span>검토 메모</span></li></ol><p data-av-status>상세 예시에서 구성별 점검 항목을 선택할 수 있습니다.</p></div></div>
         </div>
-        <figcaption id="pg-caption" data-pg-caption>입력값이 달라져도 SQL 문장은 일정합니다</figcaption>
+        <details class="map-detail">
+          <summary><span>상세 예시 · 직접 체험</span><span>흐름으로 돌아가기</span></summary>
+        <h3 id="pg-caption" data-pg-caption>입력값이 달라져도 SQL 문장은 일정합니다</h3>
         <form class="pg-controls" data-pg-form>
           <div class="pg-panel" data-pg-panel="sqli">
             <label for="pg-email-input">조회할 이메일 <span class="pg-label-hint">(예시 선택 또는 직접 입력)</span></label>
@@ -564,6 +708,7 @@
           </div>
         </div>
         <p id="pg-local-note" data-pg-explain>브라우저의 예시 데이터로 <code>$1</code> 바인딩과 v0.9.0의 PQC 점검 항목(39–46번)을 살펴봅니다.</p>
+        </details>
       </figure>
     </div>
   </section>
@@ -580,13 +725,65 @@
         <div class="project-actions"><a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">출처 둘러보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-decision-router" target="_blank" rel="noopener">Router 출처<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="자료 유형별 인용 예시와 네 플러그인의 연결 지도">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">인용 경로를 살펴볼 자료 유형</legend>
-          <label><input type="radio" name="sref-view" value="1" aria-describedby="sref-detail-1" checked><span>논문</span></label>
-          <label><input type="radio" name="sref-view" value="2" aria-describedby="sref-detail-2"><span>오픈소스</span></label>
-          <label><input type="radio" name="sref-view" value="3" aria-describedby="sref-detail-3"><span>공식 자료</span></label>
-          <label><input type="radio" name="sref-view" value="4" aria-describedby="sref-detail-4"><span>규격</span></label>
+          <label><input type="radio" name="sref-view" value="1" aria-describedby="sref-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q16 3 12 6V20"/></svg>논문</span></label>
+          <label><input type="radio" name="sref-view" value="2" aria-describedby="sref-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V16M17 8Q17 14 7 14M9.5 5.5A2.5 2.5 0 1 1 4.5 5.5A2.5 2.5 0 1 1 9.5 5.5M19.5 5.5A2.5 2.5 0 1 1 14.5 5.5A2.5 2.5 0 1 1 19.5 5.5M9.5 18.5A2.5 2.5 0 1 1 4.5 18.5A2.5 2.5 0 1 1 9.5 18.5"/></svg>오픈소스</span></label>
+          <label><input type="radio" name="sref-view" value="3" aria-describedby="sref-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 12H16M8 16H14"/></svg>공식 자료</span></label>
+          <label><input type="radio" name="sref-view" value="4" aria-describedby="sref-detail-4"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M16 12A4 9 0 1 1 8 12A4 9 0 1 1 16 12M3 12H21"/></svg>규격</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M75.00 0C75.00 31 300 10 300 56"/><g data-view="1"><path d="M75.00 0C75.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M75.00 0C75.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M225.00 0C225.00 31 300 10 300 56"/><g data-view="2"><path d="M225.00 0C225.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M225.00 0C225.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M375.00 0C375.00 31 300 10 300 56"/><g data-view="3"><path d="M375.00 0C375.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M375.00 0C375.00 31 300 10 300 56"/></g>
+<path data-wire="4" d="M525.00 0C525.00 31 300 10 300 56"/><g data-view="4"><path d="M525.00 0C525.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M525.00 0C525.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sref-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sref-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sref-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sref-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sref-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sref-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sref-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sref-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><circle cx="100" cy="55" r="35" fill="url(#sref-flow-sphere)" stroke="var(--active)" stroke-width="1.3"/><g transform="rotate(19 100 55)" opacity="0.78"><ellipse cx="100" cy="55" rx="16" ry="35" fill="none" stroke="#e4faff" stroke-width="0.8"/><ellipse cx="100" cy="55" rx="29" ry="35" fill="none" stroke="var(--active)" stroke-width="0.7"/><ellipse cx="100" cy="55" rx="35" ry="13" fill="none" stroke="var(--active)" stroke-width="0.7"/><path d="M65 55H135M100 20V90M70 38Q100 46 130 38M70 72Q100 64 130 72" fill="none" stroke="#e4faff" stroke-width="0.65" /></g><g transform="rotate(-24 100 55)" opacity="1"><path d="M53 55A47 13 0 0 0 147 55" fill="none" stroke="#e4faff" stroke-width="1.2" /><path d="M53 55A47 13 0 0 1 147 55" fill="none" stroke="var(--violet)" stroke-width="0.75" stroke-dasharray="2 3"/></g><circle cx="82" cy="50" r="5" fill="var(--fog)"/><circle cx="82" cy="50" r="2" fill="#e4faff"/><circle cx="113" cy="64" r="5" fill="var(--fog)"/><circle cx="113" cy="64" r="2" fill="#e4faff"/><circle cx="105" cy="35" r="5" fill="var(--fog)"/><circle cx="105" cy="35" r="2" fill="#e4faff"/><g transform="translate(68 37)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M12 6Q8 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q16 3 12 6V20" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><circle cx="100" cy="55" r="35" fill="url(#sref-flow-sphere)" stroke="var(--active)" stroke-width="1.3"/><g transform="rotate(19 100 55)" opacity="0.78"><ellipse cx="100" cy="55" rx="16" ry="35" fill="none" stroke="#e4faff" stroke-width="0.8"/><ellipse cx="100" cy="55" rx="29" ry="35" fill="none" stroke="var(--active)" stroke-width="0.7"/><ellipse cx="100" cy="55" rx="35" ry="13" fill="none" stroke="var(--active)" stroke-width="0.7"/><path d="M65 55H135M100 20V90M70 38Q100 46 130 38M70 72Q100 64 130 72" fill="none" stroke="#e4faff" stroke-width="0.65" /></g><g transform="rotate(-24 100 55)" opacity="1"><path d="M53 55A47 13 0 0 0 147 55" fill="none" stroke="#e4faff" stroke-width="1.2" /><path d="M53 55A47 13 0 0 1 147 55" fill="none" stroke="var(--violet)" stroke-width="0.75" stroke-dasharray="2 3"/></g><circle cx="82" cy="50" r="5" fill="var(--fog)"/><circle cx="82" cy="50" r="2" fill="#e4faff"/><circle cx="113" cy="64" r="5" fill="var(--fog)"/><circle cx="113" cy="64" r="2" fill="#e4faff"/><circle cx="105" cy="35" r="5" fill="var(--fog)"/><circle cx="105" cy="35" r="2" fill="#e4faff"/><g transform="translate(133 38)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M7 8V16M17 8Q17 14 7 14M9.5 5.5A2.5 2.5 0 1 1 4.5 5.5A2.5 2.5 0 1 1 9.5 5.5M19.5 5.5A2.5 2.5 0 1 1 14.5 5.5A2.5 2.5 0 1 1 19.5 5.5M9.5 18.5A2.5 2.5 0 1 1 4.5 18.5A2.5 2.5 0 1 1 9.5 18.5" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><circle cx="100" cy="55" r="35" fill="url(#sref-flow-sphere)" stroke="var(--active)" stroke-width="1.3"/><g transform="rotate(19 100 55)" opacity="0.78"><ellipse cx="100" cy="55" rx="16" ry="35" fill="none" stroke="#e4faff" stroke-width="0.8"/><ellipse cx="100" cy="55" rx="29" ry="35" fill="none" stroke="var(--active)" stroke-width="0.7"/><ellipse cx="100" cy="55" rx="35" ry="13" fill="none" stroke="var(--active)" stroke-width="0.7"/><path d="M65 55H135M100 20V90M70 38Q100 46 130 38M70 72Q100 64 130 72" fill="none" stroke="#e4faff" stroke-width="0.65" /></g><g transform="rotate(-24 100 55)" opacity="1"><path d="M53 55A47 13 0 0 0 147 55" fill="none" stroke="#e4faff" stroke-width="1.2" /><path d="M53 55A47 13 0 0 1 147 55" fill="none" stroke="var(--violet)" stroke-width="0.75" stroke-dasharray="2 3"/></g><circle cx="82" cy="50" r="5" fill="var(--fog)"/><circle cx="82" cy="50" r="2" fill="#e4faff"/><circle cx="113" cy="64" r="5" fill="var(--fog)"/><circle cx="113" cy="64" r="2" fill="#e4faff"/><circle cx="105" cy="35" r="5" fill="var(--fog)"/><circle cx="105" cy="35" r="2" fill="#e4faff"/><g transform="translate(132 73)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 12H16M8 16H14" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="4" class="map-shape"><circle cx="100" cy="55" r="35" fill="url(#sref-flow-sphere)" stroke="var(--active)" stroke-width="1.3"/><g transform="rotate(19 100 55)" opacity="0.78"><ellipse cx="100" cy="55" rx="16" ry="35" fill="none" stroke="#e4faff" stroke-width="0.8"/><ellipse cx="100" cy="55" rx="29" ry="35" fill="none" stroke="var(--active)" stroke-width="0.7"/><ellipse cx="100" cy="55" rx="35" ry="13" fill="none" stroke="var(--active)" stroke-width="0.7"/><path d="M65 55H135M100 20V90M70 38Q100 46 130 38M70 72Q100 64 130 72" fill="none" stroke="#e4faff" stroke-width="0.65" /></g><g transform="rotate(-24 100 55)" opacity="1"><path d="M53 55A47 13 0 0 0 147 55" fill="none" stroke="#e4faff" stroke-width="1.2" /><path d="M53 55A47 13 0 0 1 147 55" fill="none" stroke="var(--violet)" stroke-width="0.75" stroke-dasharray="2 3"/></g><circle cx="82" cy="50" r="5" fill="var(--fog)"/><circle cx="82" cy="50" r="2" fill="#e4faff"/><circle cx="113" cy="64" r="5" fill="var(--fog)"/><circle cx="113" cy="64" r="2" fill="#e4faff"/><circle cx="105" cy="35" r="5" fill="var(--fog)"/><circle cx="105" cy="35" r="2" fill="#e4faff"/><g transform="translate(66 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M16 12A4 9 0 1 1 8 12A4 9 0 1 1 16 12M3 12H21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>A-MEM과 노트 연결</strong><p data-av-note>연구 아이디어가 쓰인 문장을 찾습니다.</p></div>
+<div data-view="2"><strong>SHACL 테스트 모음</strong><p data-av-note>공개 시험 사례가 쓰인 곳을 살핍니다.</p></div>
+<div data-view="3"><strong>Decisions API</strong><p data-av-note>공식 문서를 공유하는 프로젝트를 찾습니다.</p></div>
+<div data-view="4"><strong>Unicode UTS #39</strong><p data-av-note>여러 프로젝트가 공유하는 표준입니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>자료 선택</b><span>A-MEM</span></li><li><b>설계 주제</b><span>노트 연결</span></li><li><b>출처 확인</b><span>인용 문장</span></li></ol><p data-av-status>Agentic Vault의 설계 근거로 이어집니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>공개 자료</b><span>W3C</span></li><li><b>테스트 모음</b><span>공개 예제</span></li><li><b>인용 추적</b><span>참조 위치</span></li></ol><p data-av-status>Semantic Crosscheck의 참조 기록을 보여 줍니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>공식 문서</b><span>문서 선택</span></li><li><b>참조 대상</b><span>두 프로젝트</span></li><li><b>근거 비교</b><span>인용 비교</span></li></ol><p data-av-status>Agentic Vault와 Decision Router가 인용한 자료입니다.</p></div>
+<div data-view="4"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>공통 규격</b><span>표준 선택</span></li><li><b>참조 대상</b><span>네 프로젝트</span></li><li><b>인용 추적</b><span>원문 대조</span></li></ol><p data-av-status>같은 규격을 각 프로젝트가 어떻게 인용했는지 봅니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 468 224" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -701,6 +898,7 @@
           <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/11ecf8fa0c7bbad1e4b20d0f376fe63820520df4/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Decision Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
           <div data-view="4" id="sref-detail-4"><strong>네 프로젝트가 함께 인용한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/11ecf8fa0c7bbad1e4b20d0f376fe63820520df4/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/d10527bd775792431c97aba41bc150fd2ac6d22b/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L42" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -717,12 +915,60 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/md-viz/releases/tag/v0.5.0" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="md-viz README 시각화 미리보기">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">미리 볼 시각화 형식</legend>
-          <label><input type="radio" name="smv-format" value="1" aria-describedby="smv-detail-1" checked><span>흐름도</span></label>
-          <label><input type="radio" name="smv-format" value="2" aria-describedby="smv-detail-2"><span>SVG 차트</span></label>
-          <label><input type="radio" name="smv-format" value="3" aria-describedby="smv-detail-3"><span>루프 GIF</span></label>
+          <label><input type="radio" name="smv-format" value="1" aria-describedby="smv-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H16V8H8ZM12 8V12M5 16V12H19V16M2 16H8V21H2ZM16 16H22V21H16Z"/></svg>흐름도</span></label>
+          <label><input type="radio" name="smv-format" value="2" aria-describedby="smv-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8"/></svg>SVG 차트</span></label>
+          <label><input type="radio" name="smv-format" value="3" aria-describedby="smv-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V21H3ZM3 8L2 4L20 1L21 5ZM8 4L10 7M14 3L16 6M10 12V17L15 14.5Z"/></svg>루프 GIF</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="smv-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="smv-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="smv-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="smv-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="smv-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#smv-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#smv-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#smv-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.15 0 1 68 36)" opacity="1"><path d="M-3 4H66V56H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="68" height="52" rx="4" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H66" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M34 22V30H14V36M34 30H54V36" fill="none" stroke="#e4faff" stroke-width="1.2" /><path d="M24 15H44V23H24ZM6 36H23V44H6ZM46 36H63V44H46Z" fill="url(#smv-flow-edge)" stroke="#e4faff" stroke-width="0.9" /></g></g>
+<g data-view="2" class="map-shape"><path d="M62 49l10 4V81l-10 -4Z" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="0.85" /><path d="M72 53l6 -3V78l-6 3Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.85" /><path d="M62 49l6 -3 10 4-6 3Z" fill="url(#smv-flow-lit)" stroke="#e4faff" stroke-width="0.7" /><path d="M84 34l10 4V86l-10 -4Z" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="0.85" /><path d="M94 38l6 -3V83l-6 3Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.85" /><path d="M84 34l6 -3 10 4-6 3Z" fill="url(#smv-flow-lit)" stroke="#e4faff" stroke-width="0.7" /><path d="M106 53l10 4V81l-10 -4Z" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="0.85" /><path d="M116 57l6 -3V78l-6 3Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.85" /><path d="M106 53l6 -3 10 4-6 3Z" fill="url(#smv-flow-lit)" stroke="#e4faff" stroke-width="0.7" /><path d="M128 24l10 4V86l-10 -4Z" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="0.85" /><path d="M138 28l6 -3V83l-6 3Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.85" /><path d="M128 24l6 -3 10 4-6 3Z" fill="url(#smv-flow-lit)" stroke="#e4faff" stroke-width="0.7" /><path d="M58 43L89 23L112 40L142 17" fill="none" stroke="#e4faff" stroke-width="1.35" /><circle cx="58" cy="43" r="5" fill="var(--fog)"/><circle cx="58" cy="43" r="2" fill="#e4faff"/><circle cx="89" cy="23" r="5" fill="var(--fog)"/><circle cx="89" cy="23" r="2" fill="#e4faff"/><circle cx="112" cy="40" r="5" fill="var(--fog)"/><circle cx="112" cy="40" r="2" fill="#e4faff"/><circle cx="142" cy="17" r="5" fill="var(--fog)"/><circle cx="142" cy="17" r="2" fill="#e4faff"/></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.06 0 1 82 30)" opacity="1"><path d="M-3 4H54V48H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="56" height="44" rx="4" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H54" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.08 0 1 74 38)" opacity="1"><path d="M-3 4H54V48H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="56" height="44" rx="4" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H54" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.15 0 1 66 46)" opacity="1"><path d="M-3 4H54V48H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="56" height="44" rx="4" fill="url(#smv-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H54" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M23 17L38 25L23 33Z" fill="url(#smv-flow-lit)" stroke="#e4faff" stroke-width="1.15" /></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>Mermaid 흐름도</strong><p data-av-note>처리 순서와 분기점을 한눈에 봅니다.</p></div>
+<div data-view="2"><strong>벡터 차트</strong><p data-av-note>숫자의 크기와 차이를 도형으로 표현합니다.</p></div>
+<div data-view="3"><strong>반복 재생 애니메이션</strong><p data-av-note>시간에 따른 변화를 순서대로 보여 줍니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>구성 요소</b><span>단계 나열</span></li><li><b>연결 방식</b><span>관계 연결</span></li><li><b>결과 형식</b><span>흐름도</span></li></ol><p data-av-status>GitHub 문서에서 읽을 수 있는 흐름도 예시입니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>데이터</b><span>수치 입력</span></li><li><b>표현 방식</b><span>비율 계산</span></li><li><b>결과 형식</b><span>SVG 출력</span></li></ol><p data-av-status>화면을 확대해도 차트의 선이 선명하게 유지됩니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>작업 정의</b><span>상태 정의</span></li><li><b>화면 구성</b><span>장면 생성</span></li><li><b>결과 형식</b><span>GIF와 PNG</span></li></ol><p data-av-status>움직이는 예시와 함께 정지 화면을 제공합니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 400 220" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -788,6 +1034,7 @@
           <div data-view="2" id="smv-detail-2"><strong>순수 SVG 차트</strong><p>Python 표준 라이브러리로 막대·도넛·히트맵 등 10종의 차트를 생성합니다.</p></div>
           <div data-view="3" id="smv-detail-3"><strong>반복 재생하는 GIF</strong><p>여러 프레임을 GIF89a로 묶고 정지 화면은 PNG로 함께 내보냅니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -804,12 +1051,60 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/backtick-check-hook" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/backtick-check-hook/actions/runs/48969535065" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="셸 명령별 백틱 검사 예시">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">예상 판정을 살펴볼 예시</legend>
-          <label><input type="radio" name="sbt-case" value="1" aria-describedby="sbt-detail-1" checked><span>Bash 명령</span></label>
-          <label><input type="radio" name="sbt-case" value="2" aria-describedby="sbt-detail-2"><span>릴리스 노트</span></label>
-          <label><input type="radio" name="sbt-case" value="3" aria-describedby="sbt-detail-3"><span>탭 출력</span></label>
+          <label><input type="radio" name="sbt-case" value="1" aria-describedby="sbt-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17"/></svg>Bash 명령</span></label>
+          <label><input type="radio" name="sbt-case" value="2" aria-describedby="sbt-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 12H16M8 16H14"/></svg>릴리스 노트</span></label>
+          <label><input type="radio" name="sbt-case" value="3" aria-describedby="sbt-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 19H21M3 10L6 12L3 14M10 10H21M10 14H21"/></svg>탭 출력</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sbt-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sbt-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sbt-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sbt-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sbt-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sbt-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sbt-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sbt-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.15 0 1 64 37)" opacity="1"><path d="M-3 4H74V55H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="76" height="51" rx="4" fill="url(#sbt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H74" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M11 21L19 28L11 35M23 35H32" fill="none" stroke="#e4faff" stroke-width="2.6" /><path d="M40 20H61M40 26H55M40 32H65" fill="none" stroke="var(--active)" stroke-width="1.2" /><path d="M11 43H60" fill="none" stroke="var(--violet)" stroke-width="1.2" /></g><g transform="translate(132 73)" opacity="1"><ellipse cx="0" cy="0" rx="13" ry="13" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="11" ry="11" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.32 -8.32) scale(0.6933333333333334)" opacity="1"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><g transform="matrix(1 -0.15 0 1 64 37)" opacity="1"><path d="M-3 4H74V55H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="76" height="51" rx="4" fill="url(#sbt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H74" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M11 21L19 28L11 35M23 35H32" fill="none" stroke="#e4faff" stroke-width="2.6" /><path d="M40 20H61M40 26H55M40 32H65" fill="none" stroke="var(--active)" stroke-width="1.2" /><path d="M11 43H60" fill="none" stroke="var(--violet)" stroke-width="1.2" /></g><g transform="translate(132 73)" opacity="1"><ellipse cx="0" cy="0" rx="13" ry="13" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="11" ry="11" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.32 -8.32) scale(0.6933333333333334)" opacity="1"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 12H16M8 16H14" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.15 0 1 64 37)" opacity="1"><path d="M-3 4H74V55H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="76" height="51" rx="4" fill="url(#sbt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H74" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M11 21L19 28L11 35M23 35H32" fill="none" stroke="#e4faff" stroke-width="2.6" /><path d="M40 20H61M40 26H55M40 32H65" fill="none" stroke="var(--active)" stroke-width="1.2" /><path d="M11 43H60" fill="none" stroke="var(--violet)" stroke-width="1.2" /></g><g transform="translate(132 73)" opacity="1"><ellipse cx="0" cy="0" rx="13" ry="13" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="11" ry="11" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.32 -8.32) scale(0.6933333333333334)" opacity="1"><path d="M3 5H21M3 19H21M3 10L6 12L3 14M10 10H21M10 14H21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>Bash 해석 확인</strong><p data-av-note>백틱의 역할은 셸과 인용 문맥에 따라 달라집니다.</p></div>
+<div data-view="2"><strong>릴리스 노트 검사</strong><p data-av-note>PowerShell이 바꿀 수 있는 코드 표기를 찾습니다.</p></div>
+<div data-view="3"><strong>PowerShell 표기</strong><p data-av-note>같은 기호가 다른 방식으로 해석되는 예시입니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>실행 환경</b><span>셸 확인</span></li><li><b>명령 확인</b><span>문맥 판독</span></li><li><b>검사 결과</b><span>실행 전 차단</span></li></ol><p data-av-status>백틱 안의 글자가 명령으로 실행될 수 있어 차단합니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>초안 작성</b><span>게시 문구</span></li><li><b>문구 확인</b><span>백틱 위치</span></li><li><b>검사 결과</b><span>게시 전 차단</span></li></ol><p data-av-status>표기가 변할 수 있는 두 위치를 알려 줍니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>표기 방식</b><span>문자 입력</span></li><li><b>셸 문법</b><span>의미 확인</span></li><li><b>결과 확인</b><span>출력 비교</span></li></ol><p data-av-status>공백과 탭이 다르게 보이는 위치를 확인합니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art bt-console">
           <div class="bt-toolbar"><span class="bt-prompt" aria-hidden="true">›_</span>셸 검사 시뮬레이션</div>
           <div class="bt-case" data-view="1">
@@ -848,6 +1143,7 @@
           <div data-view="2" id="sbt-detail-2"><strong class="bt-verdict">게시 전 차단</strong><p>PowerShell이 백틱을 해석하면 게시 본문은 <code>probe x text</code>가 됩니다. 훅이 짚은 백틱은 1행 61열과 63열에 있습니다.</p></div>
           <div data-view="3" id="sbt-detail-3"><strong class="bt-verdict">출력 통과</strong><p><code>&#96;t</code>는 PowerShell에서 탭 문자입니다. 훅을 통과하면 <code>a</code>와 <code>b</code> 사이에 탭 하나가 출력됩니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -864,16 +1160,80 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/webapp7" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/webapp7/releases/tag/v0.5.0" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="webapp7 웹앱 개발 원칙 탐색">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">살펴볼 웹앱 개발 원칙</legend>
-          <label><input type="radio" name="sw6-rule" value="1" aria-describedby="sw6-detail-1" checked><span>JS</span></label>
-          <label><input type="radio" name="sw6-rule" value="2" aria-describedby="sw6-detail-2"><span>CSS</span></label>
-          <label><input type="radio" name="sw6-rule" value="3" aria-describedby="sw6-detail-3"><span>라우팅</span></label>
-          <label><input type="radio" name="sw6-rule" value="4" aria-describedby="sw6-detail-4"><span>비동기</span></label>
-          <label><input type="radio" name="sw6-rule" value="5" aria-describedby="sw6-detail-5"><span>클래스</span></label>
-          <label><input type="radio" name="sw6-rule" value="6" aria-describedby="sw6-detail-6"><span>배포</span></label>
-          <label><input type="radio" name="sw6-rule" value="7" aria-describedby="sw6-detail-7"><span>설치형</span></label>
+          <label><input type="radio" name="sw6-rule" value="1" aria-describedby="sw6-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21"/></svg>JS</span></label>
+          <label><input type="radio" name="sw6-rule" value="2" aria-describedby="sw6-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16"/></svg>CSS</span></label>
+          <label><input type="radio" name="sw6-rule" value="3" aria-describedby="sw6-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H16Q21 7 21 12T16 17H5M8 13L4 17L8 21M7 4L4 7L7 10"/></svg>라우팅</span></label>
+          <label><input type="radio" name="sw6-rule" value="4" aria-describedby="sw6-detail-4"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9"/></svg>비동기</span></label>
+          <label><input type="radio" name="sw6-rule" value="5" aria-describedby="sw6-detail-5"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>클래스</span></label>
+          <label><input type="radio" name="sw6-rule" value="6" aria-describedby="sw6-detail-6"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V3M6 9L12 3L18 9M3 15V21H21V15"/></svg>배포</span></label>
+          <label><input type="radio" name="sw6-rule" value="7" aria-describedby="sw6-detail-7"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM10 18H14"/></svg>설치형</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M42.86 0C42.86 31 300 10 300 56"/><g data-view="1"><path d="M42.86 0C42.86 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M42.86 0C42.86 31 300 10 300 56"/></g>
+<path data-wire="2" d="M128.57 0C128.57 31 300 10 300 56"/><g data-view="2"><path d="M128.57 0C128.57 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M128.57 0C128.57 31 300 10 300 56"/></g>
+<path data-wire="3" d="M214.29 0C214.29 31 300 10 300 56"/><g data-view="3"><path d="M214.29 0C214.29 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M214.29 0C214.29 31 300 10 300 56"/></g>
+<path data-wire="4" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="4"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="5" d="M385.71 0C385.71 31 300 10 300 56"/><g data-view="5"><path d="M385.71 0C385.71 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M385.71 0C385.71 31 300 10 300 56"/></g>
+<path data-wire="6" d="M471.43 0C471.43 31 300 10 300 56"/><g data-view="6"><path d="M471.43 0C471.43 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M471.43 0C471.43 31 300 10 300 56"/></g>
+<path data-wire="7" d="M557.14 0C557.14 31 300 10 300 56"/><g data-view="7"><path d="M557.14 0C557.14 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M557.14 0C557.14 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sw6-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sw6-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sw6-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sw6-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sw6-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sw6-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sw6-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sw6-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M4 7H16Q21 7 21 12T16 17H5M8 13L4 17L8 21M7 4L4 7L7 10" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M4 7H16Q21 7 21 12T16 17H5M8 13L4 17L8 21M7 4L4 7L7 10" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="4" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="5" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="6" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M12 17V3M6 9L12 3L18 9M3 15V21H21V15" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M12 17V3M6 9L12 3L18 9M3 15V21H21V15" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="7" class="map-shape"><g transform="matrix(1 0.08 0 1 62 29)" opacity="1"><path d="M-3 4H61V47H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="63" height="43" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H61" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/></g><g transform="matrix(1 -0.04 0 1 73 36)" opacity="1"><path d="M-3 4H65V52H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="67" height="48" rx="4" fill="url(#sw6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H65" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><g transform="translate(20 14) scale(1.2083333333333333)" opacity="1"><path d="M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM10 18H14" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><g transform="translate(65 77)" opacity="1"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-7.04 -7.04) scale(0.5866666666666667)" opacity="1"><path d="M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM10 18H14" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>JavaScript 모듈</strong><p data-av-note>기능별로 코드를 나눕니다.</p></div>
+<div data-view="2"><strong>CSS 구성</strong><p data-av-note>색과 간격부터 화면 구성 요소까지 연결합니다.</p></div>
+<div data-view="3"><strong>주소와 화면</strong><p data-av-note>같은 주소로 같은 화면을 다시 엽니다.</p></div>
+<div data-view="4"><strong>응답 순서</strong><p data-av-note>늦게 온 이전 응답을 구분합니다.</p></div>
+<div data-view="5"><strong>역할 분리</strong><p data-av-note>화면 표시와 데이터 처리를 나눕니다.</p></div>
+<div data-view="6"><strong>배포 버전 전환</strong><p data-av-note>작성 중인 내용을 보호하며 새 버전을 엽니다.</p></div>
+<div data-view="7"><strong>설치형 웹앱</strong><p data-av-note>설치와 재방문의 흐름을 확인합니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>시작</b><span>진입점</span></li><li><b>화면 표시</b><span>화면 모듈</span></li><li><b>공통 처리</b><span>공통 함수</span></li></ol><p data-av-status>화면과 공통 함수가 맡는 일을 구분합니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>색과 간격</b><span>토큰</span></li><li><b>기본 표현</b><span>기본 스타일</span></li><li><b>화면 조합</b><span>구성 요소</span></li></ol><p data-av-status>공통 값부터 화면별 표현까지 순서를 정합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>화면 주소</b><span>주소 해석</span></li><li><b>콘텐츠</b><span>화면 선택</span></li><li><b>방문 기록</b><span>이력 복원</span></li></ol><p data-av-status>뒤로 가면 직전에 보던 화면으로 돌아갑니다.</p></div>
+<div data-view="4"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>데이터 요청</b><span>요청 시작</span></li><li><b>응답 비교</b><span>순서 확인</span></li><li><b>화면 표시</b><span>최신 결과</span></li></ol><p data-av-status>가장 최근에 요청한 내용을 화면에 표시합니다.</p></div>
+<div data-view="5"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>입력과 표시</b><span>화면</span></li><li><b>데이터 처리</b><span>서비스</span></li><li><b>재사용</b><span>공통 기능</span></li></ol><p data-av-status>각 역할의 입력과 출력을 따로 확인할 수 있습니다.</p></div>
+<div data-view="6"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>새 버전</b><span>변경 감지</span></li><li><b>작성 중인 글</b><span>초안 보호</span></li><li><b>버전 전환</b><span>다음 이동</span></li></ol><p data-av-status>안전한 이동 시점에 새 문서를 불러옵니다.</p></div>
+<div data-view="7"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>환경 확인</b><span>설치 조건</span></li><li><b>앱 시작</b><span>화면 실행</span></li><li><b>재방문</b><span>다시 열기</span></li></ol><p data-av-status>PWA로 제공할 때 적용하는 추가 원칙입니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 400 220" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -1014,6 +1374,7 @@
           <div data-view="6" id="sw6-detail-6"><strong>하드 리프레시 없는 버전 전환</strong><p>열린 탭의 빌드 ID가 서버의 빌드 ID와 다르면 다음 화면 이동 때 새 버전을 로드합니다. 미저장 초안이 있거나 저장 요청이 진행 중이면 전환을 보류합니다.</p></div>
           <div data-view="7" id="sw6-detail-7"><strong>설치형 웹앱 (iOS·안드로이드 PWA)</strong><p>매니페스트에 고정 <code>id</code>와 설치 아이콘을 지정합니다. 서비스 워커는 서버의 404 응답을 보존합니다. iOS와 안드로이드 기기에서 설치와 버전 전환을 확인합니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -1030,12 +1391,60 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/close-to-tray-helper" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/close-to-tray-helper/releases/tag/v0.4.0" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="브라우저 창과 시스템 트레이의 동작">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">트레이 도우미의 동작 선택</legend>
-          <label><input type="radio" name="tray-view" value="1" aria-describedby="sctt-detail-1" checked><span>창 닫기</span></label>
-          <label><input type="radio" name="tray-view" value="2" aria-describedby="sctt-detail-2"><span>트레이 보관</span></label>
-          <label><input type="radio" name="tray-view" value="3" aria-describedby="sctt-detail-3"><span>창 복원</span></label>
+          <label><input type="radio" name="tray-view" value="1" aria-describedby="sctt-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22V20H2ZM2 9H22M7 6.5H8M10 12L15 17M15 12L10 17"/></svg>창 닫기</span></label>
+          <label><input type="radio" name="tray-view" value="2" aria-describedby="sctt-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13L6 5H18L21 13V20H3ZM3 13H9L10 16H14L15 13H21"/></svg>트레이 보관</span></label>
+          <label><input type="radio" name="tray-view" value="3" aria-describedby="sctt-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15H3V4H16V9M9 9H21V20H9ZM9 13H21"/></svg>창 복원</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sctt-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sctt-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sctt-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sctt-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sctt-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sctt-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sctt-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sctt-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.1 0 1 71 31)" opacity="1"><path d="M-3 4H56V40H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="58" height="36" rx="4" fill="url(#sctt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H56" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M7 17H38M7 23H26" fill="none" stroke="#e4faff" stroke-width="1.3" /><g transform="translate(38 13) scale(0.7083333333333334)" opacity="1"><path d="M2 4H22V20H2ZM2 9H22M7 6.5H8M10 12L15 17M15 12L10 17" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><path d="M60 79L69 66H131L140 79V88L100 98L60 88Z" fill="url(#sctt-flow-glass)" stroke="var(--active)" stroke-width="1.2" /><path d="M60 79L86 84L92 90H108L114 84L140 79" fill="none" stroke="#e4faff" stroke-width="1.5" /><path d="M100 57V78M94 72L100 78L106 72" fill="none" stroke="#e4faff" stroke-width="2.4" /></g>
+<g data-view="2" class="map-shape"><g transform="matrix(1 -0.1 0 1 71 50)" opacity="1"><path d="M-3 4H56V40H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="58" height="36" rx="4" fill="url(#sctt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H56" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M7 17H38M7 23H26" fill="none" stroke="#e4faff" stroke-width="1.3" /><g transform="translate(38 13) scale(0.7083333333333334)" opacity="1"><path d="M3 13L6 5H18L21 13V20H3ZM3 13H9L10 16H14L15 13H21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><path d="M60 79L69 66H131L140 79V88L100 98L60 88Z" fill="url(#sctt-flow-glass)" stroke="var(--active)" stroke-width="1.2" /><path d="M60 79L86 84L92 90H108L114 84L140 79" fill="none" stroke="#e4faff" stroke-width="1.5" /><path d="M100 57V78M94 72L100 78L106 72" fill="none" stroke="#e4faff" stroke-width="2.4" /></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.1 0 1 71 27)" opacity="1"><path d="M-3 4H56V40H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="58" height="36" rx="4" fill="url(#sctt-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H56" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M7 17H38M7 23H26" fill="none" stroke="#e4faff" stroke-width="1.3" /><g transform="translate(38 13) scale(0.7083333333333334)" opacity="1"><path d="M9 15H3V4H16V9M9 9H21V20H9ZM9 13H21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><path d="M60 79L69 66H131L140 79V88L100 98L60 88Z" fill="url(#sctt-flow-glass)" stroke="var(--active)" stroke-width="1.2" /><path d="M60 79L86 84L92 90H108L114 84L140 79" fill="none" stroke="#e4faff" stroke-width="1.5" /><path d="M100 80V60M94 66L100 60L106 66" fill="none" stroke="#e4faff" stroke-width="2.4" /></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>닫기 요청 감지</strong><p data-av-note>창을 닫을 때 실행 중인 작업을 보존합니다.</p></div>
+<div data-view="2"><strong>트레이에서 대기</strong><p data-av-note>작업을 계속할 수 있게 세션을 유지합니다.</p></div>
+<div data-view="3"><strong>기존 창으로 복귀</strong><p data-av-note>이전에 사용하던 세션과 다시 연결합니다.</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>닫기 동작</b><span>요청 감지</span></li><li><b>창 상태</b><span>창 숨김</span></li><li><b>작업 상태</b><span>세션 유지</span></li></ol><p data-av-status>창을 숨긴 뒤에도 기존 세션이 이어집니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>브라우저</b><span>창 숨김</span></li><li><b>트레이</b><span>아이콘 표시</span></li><li><b>작업 상태</b><span>복원 대기</span></li></ol><p data-av-status>트레이 아이콘에서 기존 창을 다시 열 수 있습니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>사용자 동작</b><span>아이콘 선택</span></li><li><b>브라우저</b><span>창 복원</span></li><li><b>작업 상태</b><span>작업 재개</span></li></ol><p data-av-status>처음부터 다시 시작할 필요 없이 작업을 이어 갑니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 400 220" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -1107,6 +1516,7 @@
           <div data-view="2" id="sctt-detail-2"><strong>자동화 세션 유지</strong><p>창을 숨긴 뒤에도 브라우저 프로세스와 aside-repl 연결이 유지됩니다.</p></div>
           <div data-view="3" id="sctt-detail-3"><strong>같은 창으로 복귀</strong><p>시스템 트레이 아이콘을 누르면 기존 브라우저 창이 다시 나타납니다.</p></div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -1332,12 +1742,60 @@
         <div class="project-actions"><a href="https://github.com/Technoetic/naver-blog-seo-geo" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/naver-blog-seo-geo/blob/v0.3.0/docs/trial-v0.3.0.md" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo nb-demo rise" aria-label="네이버 블로그 글쓰기 요청과 답변 예시">
-        <fieldset class="demo-picker">
+        <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">미리 볼 글쓰기 작업</legend>
-          <label><input type="radio" name="snaver-task" value="1" aria-describedby="snaver-draft" checked><span>초안 작성</span></label>
-          <label><input type="radio" name="snaver-task" value="2" aria-describedby="snaver-review"><span>문단 검토</span></label>
-          <label><input type="radio" name="snaver-task" value="3" aria-describedby="snaver-analysis"><span>인용 분석</span></label>
+          <label><input type="radio" name="snaver-task" value="1" aria-describedby="snaver-draft" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4L20 8L8 20L3 21ZM13 7L17 11M12 21H21"/></svg>초안 작성</span></label>
+          <label><input type="radio" name="snaver-task" value="2" aria-describedby="snaver-review"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11"/></svg>문단 검토</span></label>
+          <label><input type="radio" name="snaver-task" value="3" aria-describedby="snaver-analysis"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8"/></svg>인용 분석</span></label>
         </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="snaver-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="snaver-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="snaver-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="snaver-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="snaver-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#snaver-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#snaver-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#snaver-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><path d="M57 42L100 54L143 42V81L100 96L57 81Z" fill="url(#snaver-flow-glass)" stroke="var(--violet)" stroke-width="1.3" /><path d="M100 50Q86 35 62 35V75Q85 76 100 90Z" fill="url(#snaver-flow-edge)" stroke="#e4faff" stroke-width="1.15" /><path d="M100 50Q114 35 138 35V75Q115 76 100 90Z" fill="url(#snaver-flow-glass)" stroke="#e4faff" stroke-width="1.15" /><g transform="matrix(1 .28 0 1 69 47)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><g transform="matrix(1 -.28 0 1 108 55)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><path d="M111 61L116 48L143 20L152 28L125 56Z" fill="url(#snaver-flow-lit)" stroke="#e4faff" stroke-width="1.2" /><path d="M116 48L125 56M139 26L147 33" fill="none" stroke="#101e40" stroke-width="1.15" /></g>
+<g data-view="2" class="map-shape"><path d="M57 42L100 54L143 42V81L100 96L57 81Z" fill="url(#snaver-flow-glass)" stroke="var(--violet)" stroke-width="1.3" /><path d="M100 50Q86 35 62 35V75Q85 76 100 90Z" fill="url(#snaver-flow-edge)" stroke="#e4faff" stroke-width="1.15" /><path d="M100 50Q114 35 138 35V75Q115 76 100 90Z" fill="url(#snaver-flow-glass)" stroke="#e4faff" stroke-width="1.15" /><g transform="matrix(1 .28 0 1 69 47)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><g transform="matrix(1 -.28 0 1 108 55)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><g transform="translate(130 47)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><path d="M57 42L100 54L143 42V81L100 96L57 81Z" fill="url(#snaver-flow-glass)" stroke="var(--violet)" stroke-width="1.3" /><path d="M100 50Q86 35 62 35V75Q85 76 100 90Z" fill="url(#snaver-flow-edge)" stroke="#e4faff" stroke-width="1.15" /><path d="M100 50Q114 35 138 35V75Q115 76 100 90Z" fill="url(#snaver-flow-glass)" stroke="#e4faff" stroke-width="1.15" /><g transform="matrix(1 .28 0 1 69 47)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><g transform="matrix(1 -.28 0 1 108 55)" opacity="1"><path d="M0 0H21M0 5H16M0 10H23M0 15H12" fill="none" stroke="#e4faff" stroke-width="1.45" /></g><g transform="translate(130 47)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>검색 질문에서 출발</strong><p data-av-note>폭 90cm 현관, 신발장 문이 열릴까?</p></div>
+<div data-view="2"><strong>주장과 근거 대조</strong><p data-av-note>문을 닫았을 때 통로 폭은 64cm입니다.</p></div>
+<div data-view="3"><strong>같은 인용, 다른 비율</strong><p data-av-note>유효 관측 2/8 = 25% · 답변 표시 2/5 = 40%</p></div></div>
+          </div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>독자 분석</b><span>검색 의도</span></li><li><b>글의 순서</b><span>질문 구성</span></li><li><b>작성 결과</b><span>초안 작성</span></li></ol><p data-av-status>독자가 궁금해하는 질문을 제목과 본문에 연결합니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>주장 검토</b><span>수치 확인</span></li><li><b>근거 대조</b><span>조건 확인</span></li><li><b>원고 수정</b><span>표현 수정</span></li></ol><p data-av-status>치수를 측정한 조건을 문장에 함께 표시합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>유효 표본</b><span>관측 8건</span></li><li><b>AI 답변</b><span>답변 5건</span></li><li><b>인용 횟수</b><span>인용 2건</span></li></ol><p data-av-status>어떤 관측을 분모로 썼는지 함께 보여 주는 예시입니다.</p></div></div>
+        </div>
+        <details class="map-detail">
+          <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
         <div class="demo-art">
           <svg viewBox="0 0 600 226" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -1404,6 +1862,7 @@
             <strong>유효 관측 기준 2/8 = 25% <span>·</span> 답변 표시 기준 2/5 = 40%</strong>
           </div>
         </div>
+        </details>
       </figure>
     </div>
   </section>
@@ -1495,6 +1954,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-010d3c69cc6f.js"></script>
+<script type="module" src="./assets/dist/main.axp-b1e328efdfae.js"></script>
 </body>
 </html>
