@@ -32,7 +32,7 @@ function connections(choices) {
   return `<svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true">${paths.join('\n')}</svg>`;
 }
 
-function renderMap(id) {
+function renderMap(id, inlineExample) {
   const spec = maps[id];
   if (!spec || spec.choices.length < 2 || spec.choices.length > 7) throw new Error('Invalid project map ' + id);
   const titles = [], outcomes = [];
@@ -40,9 +40,14 @@ function renderMap(id) {
     if (steps.length !== 3) throw new Error('Incomplete steps for ' + id);
     const items = steps.map(([stage, value]) =>
       `<li><b>${escapeText(stage)}</b><span>${escapeText(value)}</span></li>`);
-    titles.push(`<div data-view="${index + 1}"><strong>${escapeText(title)}</strong><p data-av-note>${escapeText(note)}</p></div>`);
-    outcomes.push(`<div data-view="${index + 1}"><ol class="av-cycle" role="list" aria-label="작동 예시">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
+    const caption = `<p data-av-note>${escapeText(note)}</p>`;
+    titles.push(`<div data-view="${index + 1}"><strong>${escapeText(title)}</strong>${inlineExample ? '' : caption}</div>`);
+    outcomes.push(`<div data-view="${index + 1}">${inlineExample ? caption : ''}<ol class="av-cycle" role="list" aria-label="작동 예시">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
   });
+  const steps = `<div class="map-stack">${outcomes.join('\n')}</div>`;
+  const lower = inlineExample
+    ? `<div class="map-examples">${steps}${inlineExample}</div>`
+    : steps;
   return `${picker(id, spec)}
         <div class="av-map project-map" data-av-ready="true" data-phase="done">
           ${connections(spec.choices)}
@@ -50,11 +55,13 @@ function renderMap(id) {
             ${illustration(id, spec.choices)}
             <div class="av-vault-copy map-stack">${titles.join('\n')}</div>
           </div>
-          <div class="map-stack">${outcomes.join('\n')}</div>
+          ${lower}
         </div>`;
 }
 
 // Share the native selection with the original detailed illustrations and PG form.
 export function renderProjectMaps(source) {
-  return source.replace(/__MAP_([a-z0-9]+)__/g, (_, id) => renderMap(id));
+  // An optional example shares the illustration and takes the place of its explanation.
+  return source.replace(/__MAP_([a-z0-9]+)__(?:\s*<template data-inline-example>([\s\S]*?)<\/template>)?/g,
+    (_, id, example) => renderMap(id, example));
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ProjectMotion } from '../src/js/visuals/project-motion.js';
 
-function scene({ isConsole = false, tabCount = 3 } = {}) {
+function scene({ isConsole = false, tabCount = 3, inline = false } = {}) {
   const radios = Array.from({ length: tabCount }, (_, i) => ({ type: 'radio', checked: i === 0 }));
   const art = Object.assign(new EventTarget(), {
     classList: { contains: name => isConsole && name === 'bt-console' },
@@ -15,7 +15,8 @@ function scene({ isConsole = false, tabCount = 3 } = {}) {
     removeAttribute: name => attributes.delete(name),
     contains: node => radios.includes(node),
     querySelector(key) {
-      if (key === '.demo-art') return art;
+      if (key === '.demo-art') return inline ? null : art;
+      if (key === '.project-map') return inline ? art : null;
       if (key === 'input:checked') return radios.find(radio => radio.checked) ?? null;
       return null;
     },
@@ -269,5 +270,21 @@ test('without a viewport observer, only an explicit selection starts the scene',
   f.win.dispatchEvent(new Event('pageshow'));
   assert.equal(second.playing(), false);
   assert.equal(f.timers.size, 0);
+  f.controller.dispose();
+});
+
+test('inline examples share one illustration and yield to disclosure focus', () => {
+  const f = fixture();
+  const single = scene({ inline: true });
+  f.controller.activateSlide(single.slide);
+  f.visible(1);
+  assert.equal(single.touring(), true);
+  single.figure.dispatchEvent(new Event('focusin'));
+  assert.equal(single.touring(), false);
+  single.choose(2, 'change');
+  assert.equal(single.playing(), true);
+  f.advance(4800);
+  assert.equal(single.checkedIndex(), 2);
+  assert.equal(single.playing(), false);
   f.controller.dispose();
 });

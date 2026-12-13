@@ -62,7 +62,8 @@ export class ProjectMotion {
     this.inView = false;
     this.canAutoplay = false;
     this.previewed = Boolean(this.motion?.matches);
-    if (!this.art) return;
+    // Inline details keep the map illustration instead of mounting a second scene.
+    if (!this.art && !next?.querySelector('.project-map')) return;
 
     this.slideEvents = new AbortController();
     const options = { signal: this.slideEvents.signal };
@@ -82,8 +83,8 @@ export class ProjectMotion {
     }, options);
     next.addEventListener('click', select, options);
     next.addEventListener('change', select, options);
-    this.art.addEventListener('pointermove', event => this.tilt(event), options);
-    this.art.addEventListener('pointerleave', () => this.resetTilt(), options);
+    this.art?.addEventListener('pointermove', event => this.tilt(event), options);
+    this.art?.addEventListener('pointerleave', () => this.resetTilt(), options);
 
     if (!this.win.IntersectionObserver) {
       // Selection still plays on demand in browsers without a viewport observer.
@@ -91,7 +92,7 @@ export class ProjectMotion {
       return;
     }
     // Let visitors reach the command before its first timed reveal on a scrolling slide.
-    const isConsole = this.art.classList.contains('bt-console');
+    const isConsole = this.art?.classList.contains('bt-console');
     const autoplayRatio = isConsole ? CONSOLE_ENTRY_RATIO : ENTRY_RATIO;
     this.observer = new this.win.IntersectionObserver((entries, observer) => {
       if (observer !== this.observer) return;
