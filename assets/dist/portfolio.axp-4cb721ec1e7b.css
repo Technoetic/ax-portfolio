@@ -4479,6 +4479,11 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-map .av-wires { height: 32px; }
   .project-map .av-cycle, .project-map [data-av-status] { margin-top: 12px; }
   .map-detail { margin-top: 0; }
+  /* Keep the interactive form and the lower slide controls apart on short screens. */
+  .project-layout > figure:has(.map-detail[open]) { padding-block: 0; }
+  .pg-example .pg-step { padding-block: 7px; }
+  .pg-example .pg-presets button { padding-inline: 7px; }
+  .pg-example .pg-panel { gap: 4px; }
 }
 @media (forced-colors: active) {
   .av-hosts .map-option[aria-pressed="true"] { outline: 2px solid Highlight; }
