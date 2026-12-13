@@ -12,20 +12,10 @@
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }
-#sw6 .demo-picker { gap: clamp(2px, 0.8cqi, 6px); }
-#sw6 .demo-picker span { font-size: clamp(11px, 2.45cqi, 14.5px); padding-inline: 3px; white-space: nowrap; }
-
 #sw6 .project-demo { --demo-accent: #8fd5ff; --demo-secondary: #96a4ff; }
 #sctt .project-demo { --demo-accent: #78edc4; --demo-secondary: #8db8ff; }
 
-.demo-picker {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(2px, 1.3cqi, 9px);
-  border: 0;
-  min-width: 0;
-}
+.demo-picker { border: 0; min-width: 0; }
 .demo-picker label { position: relative; display: grid; min-width: 0; }
 .demo-picker input {
   position: absolute;
@@ -36,37 +26,6 @@
   opacity: 0;
   cursor: pointer;
 }
-.demo-picker span {
-  position: relative;
-  display: grid;
-  align-content: center;
-  min-height: 44px;
-  padding: 4px;
-  border-radius: 12px;
-  text-align: center;
-  color: #b7c5d9;
-  font-size: clamp(12px, 2.9cqi, 16px);
-  font-weight: 600;
-  line-height: 1.3;
-}
-.demo-picker input:checked + span {
-  color: #f5f8ff;
-  background: linear-gradient(to top, color-mix(in srgb, var(--demo-accent) 15%, transparent), transparent);
-}
-.demo-picker input:checked + span::after {
-  content: "";
-  position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--demo-accent), transparent);
-}
-.demo-picker input:focus-visible + span { outline: 2px solid var(--demo-accent); outline-offset: 2px; }
-@media (hover: hover) {
-  .demo-picker input:hover + span { color: white; background-color: #a7caff0c; }
-}
-
 .demo-art {
   position: relative;
   isolation: isolate;
@@ -131,37 +90,8 @@
   --pg-line: #374f6b;
 }
 .pg-mode-tabs { display: none; }
-.pg-example[data-pg-ready] .pg-mode-tabs {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 4px;
-  padding: 3px;
-  margin-bottom: 10px;
-  border: 1px solid var(--pg-line);
-  border-radius: 11px;
-  background: #0d1622;
-}
-.pg-mode-tabs button {
-  padding: 5px 12px;
-  min-height: 30px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #a9bccb;
-  font: 600 12.5px/1.3 var(--sans);
-}
-.pg-mode-tabs button[aria-pressed="true"] {
-  border-color: #5bb5a2;
-  background: #15362e;
-  color: #c7ffee;
-}
-.pg-mode-tabs button[data-pg-mode="pqc"][aria-pressed="true"] {
-  border-color: #61b7ea;
-  background: #14304a;
-  color: #d6f0ff;
-}
-.pg-example figcaption {
+.pg-example[data-pg-ready] .pg-mode-tabs { display: grid; }
+.pg-example [data-pg-caption] {
   margin-bottom: var(--s2);
   color: var(--fg);
   font-size: clamp(18px, 3.85cqi, 24px);
@@ -180,7 +110,7 @@
 }
 .pg-label-hint { color: #8da5b3; font-weight: 500; font-size: 12px; }
 .pg-entry { display: grid; }
-.pg-entry input, .pg-example button {
+.pg-entry input, .pg-controls button {
   border: 1px solid var(--pg-line);
   border-radius: 9px;
   color: var(--fg);
@@ -192,7 +122,7 @@
   font: 500 16px/1.4 var(--pg-mono);
   caret-color: var(--pg-mint);
 }
-.pg-example button { cursor: pointer; font: 600 13px/1.3 var(--sans); }
+.pg-controls button { cursor: pointer; font: 600 13px/1.3 var(--sans); }
 .pg-actions, .pg-presets { display: flex; flex-wrap: wrap; }
 .pg-actions { align-items: center; gap: 4px 8px; }
 .pg-presets { gap: 4px; }
@@ -224,7 +154,7 @@
 }
 .pg-example :is(input, button):focus-visible { outline: 2px solid var(--pg-mint); outline-offset: 2px; }
 @media (pointer: coarse), (max-width: 600px) {
-  .pg-example button { min-height: 44px; }
+  .pg-controls button { min-height: 44px; }
 }
 @media (hover: hover) {
   .pg-presets button:hover { border-color: var(--pg-mint); }
@@ -310,9 +240,9 @@
   background: #122c42;
   color: #bfe9ff;
 }
-.pg-example > p { margin-top: 8px; color: var(--fg-dim); font-size: 13px; line-height: 1.5; }
-.pg-example[data-pg-attack="yes"] > p,
-.pg-example[data-pg-view="pqc"] > p { color: #cfe6e2; }
+.pg-example [data-pg-explain] { margin-top: 8px; color: var(--fg-dim); font-size: 13px; line-height: 1.5; }
+.pg-example[data-pg-attack="yes"] [data-pg-explain],
+.pg-example[data-pg-view="pqc"] [data-pg-explain] { color: #cfe6e2; }
 @media (prefers-reduced-motion: no-preference) {
   .pg-example[data-pg-playing] .pg-step:where(:not(:last-child))::after {
     background-image: linear-gradient(to bottom, var(--pg-line) 32%, var(--pg-mint) 49%, color-mix(in srgb, var(--pg-mint) 24%, white) 52%, var(--pg-line) 68%);
@@ -367,12 +297,14 @@
   .pg-example[data-pg-ready] .pg-mode-tabs,
   .pg-example[data-pg-ready] .pg-controls { display: none; }
   .pg-query { print-color-adjust: exact; break-inside: avoid; }
-  .pg-example figcaption, .pg-example > p { color: #172c43; }
+  .pg-example [data-pg-caption], .pg-example [data-pg-explain] { color: #172c43; }
 }
 
 /* Keep all descriptions in the same grid cell so longer choices never move the controls. */
-.demo-art [data-view] { display: none; }
-.demo-readout [data-view] { visibility: hidden; }
+.demo-art [data-view], .project-map svg [data-view] { display: none; }
+.demo-readout [data-view], .map-stack [data-view] { visibility: hidden; }
+.pg-example[data-pg-view="sqli"] [data-view="1"],
+.pg-example[data-pg-view="pqc"] [data-view="2"],
 .project-demo:has(input[value="1"]:checked) [data-view="1"],
 .project-demo:has(input[value="2"]:checked) [data-view="2"],
 .project-demo:has(input[value="3"]:checked) [data-view="3"],
@@ -411,15 +343,6 @@
 @keyframes project-grow { from { transform: scaleY(.08); } to { transform: scaleY(1); } }
 @keyframes project-orbit { from { transform: rotate(0); } to { transform: rotate(1turn); } }
 
-@container (max-width: 480px) {
-  .demo-picker:has(label:nth-of-type(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@container (max-width: 350px) {
-  .demo-picker:has(label:nth-of-type(4)):not(:has(label:nth-of-type(5))) {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @supports not selector(:has(*)) {
   .demo-picker { display: none; }
   .project-demo [data-view="1"] { display: revert; visibility: visible; }

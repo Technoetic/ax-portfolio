@@ -5,19 +5,6 @@
   --pr-host: #c084fc;
   --pr-search: #5ec8ff;
 }
-.pr-demo .demo-picker span {
-  border: 1px solid #324457;
-  border-radius: 12px;
-  background-color: #111c28;
-  font-size: clamp(11.5px, 2.55cqi, 14.5px);
-  padding-inline: 5px;
-}
-.pr-demo .demo-picker input:checked + span {
-  border-color: var(--demo-accent);
-  color: #e4fff8;
-  background-color: #133135;
-}
-.pr-demo .demo-picker input:checked + span::after { display: none; }
 .pr-demo .demo-art { margin-block: 6px; }
 .pr-label {
   fill: #e4f3ff;
@@ -131,16 +118,6 @@
   from { opacity: 0; transform: translateY(5px); }
 }
 @media print {
-  .pr-demo .demo-picker span {
-    border-color: #cbd5e1;
-    background-color: #f7f9fc;
-    color: #172c43;
-  }
-  .pr-demo .demo-picker input:checked + span {
-    border-color: #174f93;
-    background-color: #e6f0fb;
-    color: #174f93;
-  }
   .pr-demo .demo-readout { border-color: #cbd5e1; background: #f7f9fc; }
   .pr-demo .demo-readout strong {
     animation: none !important;

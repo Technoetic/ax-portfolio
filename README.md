@@ -16,7 +16,9 @@
 
 ## 프로젝트 소개 화면
 
-프로젝트 10개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 프로젝트별 시연은 `index.template.html`에 남겨 각 도구의 조작 방식을 유지합니다.
+프로젝트 10개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 에이전틱 볼트의 무테 캔버스를 기준으로 다른 아홉 프로젝트의 선택 아이콘, 연결선, 입체 그림과 세 단계 결과를 맞췄습니다.
+
+`src/templates/project-maps.mjs`에서 32개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다.
 
 릴리스 배지는 공개 버전을 표시하고 검증 문구와 링크는 시험한 버전을 따로 가리킵니다. Reference Atlas는 대장 기준일을 표시합니다. 세로 공간이 부족한 모바일에서는 고정 탐색 막대와 겹치지 않도록 소개 직후에 외부 링크를 배치합니다.
 
