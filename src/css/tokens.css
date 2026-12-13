@@ -26,6 +26,9 @@
   --s8: 64px;
   --header-height: 76px;
   --footer-height: 78px;
+  --project-heading: clamp(30px, 2.9vw, 46px);
+  --project-gap: clamp(32px, 4vw, 68px);
+  --project-inset: clamp(16px, 1.5vw, 26px);
   --motion-countup-duration: 1400ms;
   --motion-reveal-duration: 520ms;
   --motion-reveal-stagger: 55ms;
