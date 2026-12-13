@@ -434,7 +434,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['sdr', 'sxc', 'sref', 'smv', 'sbt', 'sw6', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -517,9 +517,9 @@ test('#snaver offers three writing tasks and explains both citation denominators
   assert.match(text, /2\s*\/\s*5\s*=\s*40\s*%/);
 });
 
-test('#sw6 presents the seven webapp7 principles in order with matching controls and scenes', async () => {
+test('#sw7 presents the seven webapp7 principles in order with matching controls and scenes', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
-  const slide = html.match(/<section\b[^>]*\bid="sw6"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const slide = html.match(/<section\b[^>]*\bid="sw7"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(slide, 'missing webapp7 slide');
   const controls = [...slide.matchAll(/<label>\s*<input\b[^>]*\bvalue="(\d+)"[^>]*>\s*<span class="map-option"><svg\b[^>]*>[\s\S]*?<\/svg>([^<]+)<\/span>/g)];
   const principles = [
@@ -531,7 +531,7 @@ test('#sw6 presents the seven webapp7 principles in order with matching controls
     const number = index + 1;
     assert.equal(controls[index][1], String(number));
     assert.equal(controls[index][2], label);
-    const detail = slide.match(new RegExp(`\\bid="sw6-detail-${number}"[^>]*>\\s*<strong>([^<]+)</strong>`));
+    const detail = slide.match(new RegExp(`\\bid="sw7-detail-${number}"[^>]*>\\s*<strong>([^<]+)</strong>`));
     assert.ok(detail, `missing heading for principle ${number}`);
     assert.match(detail[1], heading);
   }

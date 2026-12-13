@@ -37,7 +37,7 @@ test('the deck reserves its initial layout before modules load and releases it e
   assert.match(head.slice(0, startup.index), /<style media="screen">\s*html\[data-entry-slide\]\s*\{\s*overflow:\s*hidden;/,
     'the root scrollbar must stay hidden even before the external stylesheet arrives');
 
-  for (const hash of ['', '#sav', '#sdr', '#spr', '#spg', '#sbt', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
+  for (const hash of ['', '#sav', '#sdr', '#spr', '#spg', '#sbt', '#sw7', '#sw6', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
     const document = new EventTarget();
     document.documentElement = { dataset: {} };
     runInNewContext(startup[1], { document, location: { hash } });
@@ -66,7 +66,7 @@ test('the deck groups related projects, links the Naver writing skill, and retir
   const sqlIndex = sectionIds.indexOf('sxc');
   assert.deepEqual(sectionIds.slice(sqlIndex, sqlIndex + 3), ['sxc', 'spg', 'sref']);
   const mdVizIndex = sectionIds.indexOf('smv');
-  assert.deepEqual(sectionIds.slice(mdVizIndex, mdVizIndex + 3), ['smv', 'sbt', 'sw6']);
+  assert.deepEqual(sectionIds.slice(mdVizIndex, mdVizIndex + 3), ['smv', 'sbt', 'sw7']);
   assert.ok(sectionIds.includes('sctt'), '#sctt slide must exist');
   assert.ok(!sectionIds.includes('s5'), '#s5 slide must not exist');
   assert.ok(!sectionIds.includes('s4'), '#s4 slide must not exist');
@@ -140,9 +140,16 @@ test('parseSlideHash redirects #s5 and #s4 to #sav and handles deep links & unkn
     unknown: false,
     hadHash: true,
   });
-  assert.deepEqual(parseSlideHash('#sw6'), {
-    id: 'sw6',
+  assert.equal(LEGACY_SLIDE_ALIASES.sw6, 'sw7');
+  assert.deepEqual(parseSlideHash('#sw7'), {
+    id: 'sw7',
     aliased: false,
+    unknown: false,
+    hadHash: true,
+  });
+  assert.deepEqual(parseSlideHash('#sw6'), {
+    id: 'sw7',
+    aliased: true,
     unknown: false,
     hadHash: true,
   });

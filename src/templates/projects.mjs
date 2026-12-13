@@ -82,7 +82,7 @@ export const projects = {
     ],
     note: 'Windows CI {{hookExecutions}}건 통과. Codex와 Antigravity의 실제 대화 차단은 미확인.',
   },
-  sw6: {
+  sw7: {
     repo: 'webapp7', name: 'webapp7', area: 'Web Architecture · 웹 애플리케이션 설계',
     intro: '사용자가 작성하던 초안을 지키면서 새 배포를 적용할 수 있도록 화면과 서비스의 책임을 나눕니다.',
     stats: [['7', '설계 원칙'], ['{{releases.webapp7.rule7.matrixChecks}}', '앱 검증 기준'], ['3', '지원 도구']],
