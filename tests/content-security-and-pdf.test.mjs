@@ -479,7 +479,9 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
+      const art = id === 'snaver'
+        ? figure.match(/<svg class="av-core-art"[^>]*>[\s\S]*?<\/svg>/)?.[0]
+        : figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);
       assert.match(art, /<svg\b[^>]*aria-hidden="true"/);
       for (const value of values) {

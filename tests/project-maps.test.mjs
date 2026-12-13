@@ -25,7 +25,9 @@ for (const [id, count] of Object.entries(counts)) {
     const figure = section.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/)?.[0];
     assert.ok(figure && !figure.split('>')[0].includes('<div'));
     const [overview, detail] = figure.split('<details class="map-detail">');
-    assert.match(detail, /^\s*<summary>.*상세 예시.*흐름으로 돌아가기.*<\/summary>/);
+    assert.match(detail, id === 'snaver'
+      ? /^\s*<summary>.*상세 예시 보기.*상세 예시 닫기.*<\/summary>/
+      : /^\s*<summary>.*상세 예시.*흐름으로 돌아가기.*<\/summary>/);
     assert.match(detail, id === 'spg' ? /data-pg-form/ : /class="demo-readout"/);
     assert.doesNotMatch(detail, /type="radio"|data-pg-mode=/);
     const { choices } = maps[id];
@@ -48,3 +50,16 @@ for (const [id, count] of Object.entries(counts)) {
     }
   });
 }
+
+test('Naver disclosure keeps its picker, book and title outside the switching text', () => {
+  const section = html.split('id="snaver"')[1].split('</section>')[0];
+  const [header, panel] = section.split('<div class="map-examples">');
+  assert.equal(header.match(/class="av-core-art"/g)?.length, 1);
+  assert.match(header, /av-vault-copy map-stack/);
+  assert.doesNotMatch(section, /data-inline-example|nb-book|class="demo-art"/);
+  assert.doesNotMatch(panel, /<svg\b|<fieldset\b/);
+  assert.match(panel, /<ol class="av-cycle"[\s\S]*<details class="map-detail">/);
+  assert.match(panel, /<dt>제목<\/dt>[\s\S]*<dt>첫 문장<\/dt>/);
+  assert.match(panel, /<dt>수정 전<\/dt>[\s\S]*<dt>수정 후<\/dt>/);
+  assert.match(panel, /오류 2건[\s\S]*유효 관측[\s\S]*2\/8 = 25%[\s\S]*AI 답변 표시[\s\S]*2\/5 = 40%/);
+});
