@@ -145,8 +145,8 @@ export const maps = {
       },
     ],
   },
-  sw6: {
-    group: 'sw6-rule', legend: '살펴볼 웹앱 개발 원칙',
+  sw7: {
+    group: 'sw7-rule', legend: '살펴볼 웹앱 개발 원칙',
     choices: [
       {
         label: 'JS', icon: 'code', title: 'JavaScript 모듈',

@@ -5,7 +5,7 @@ import { renderProjectMaps } from '../scripts/project-maps.mjs';
 import { maps } from '../src/templates/project-maps.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const counts = { sdr: 4, sxc: 3, spg: 2, sref: 4, smv: 3, sbt: 3, sw6: 7, sctt: 3, snaver: 3 };
+const counts = { sdr: 4, sxc: 3, spg: 2, sref: 4, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
 
 test('nine overview maps complement the vault and use local, unique SVG paint servers', () => {
   assert.deepEqual(Object.keys(maps), Object.keys(counts));

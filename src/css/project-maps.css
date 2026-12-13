@@ -70,7 +70,7 @@
   .av-hosts:has(> :is(label, button):nth-of-type(6):hover) + .project-map [data-wire="6"] { stroke: var(--option-6); opacity: .8; }
   .av-hosts:has(> :is(label, button):nth-of-type(7):hover) + .project-map [data-wire="7"] { stroke: var(--option-7); opacity: .8; }
 }
-#sw6 .map-option {
+#sw7 .map-option {
   font-size: clamp(11px, 2.45cqi, 14px);
   letter-spacing: -.045em;
   white-space: nowrap;
@@ -165,7 +165,7 @@
 }
 @container (max-width: 360px) {
   .av-hosts .map-option { width: 98%; font-size: 11px; }
-  #sw6 .map-option svg { width: 18px; }
+  #sw7 .map-option svg { width: 18px; }
   .map-stack .av-cycle span { font-size: 11px; line-height: 1.35; padding-top: 4px; }
 }
 @media (min-width: 1051px) and (max-height: 810px) {

@@ -80,7 +80,7 @@ function draw(id, k, icon) {
    return [[62,49],[84,34],[106,53],[128,24]].map(([x,y],i)=>path('M'+x+' '+y+'l10 4V'+(81+i%2*5)+'l-10 -4Z',glass,white,.85)+path('M'+(x+10)+' '+(y+4)+'l6 -3V'+(78+i%2*5)+'l-6 3Z',purple,cyan,.85)+path('M'+x+' '+y+'l6 -3 10 4-6 3Z',lit,white,.7)).join('')+path('M58 43L89 23L112 40L142 17','none',white,1.35)+point(58,43)+point(89,23)+point(112,40)+point(142,17)
  }
  if(id==='sbt')return panel(64,37,76,51,path('M11 21L19 28L11 35M23 35H32','none',white,2.6)+path('M40 20H61M40 26H55M40 32H65','none',cyan,1.2)+path('M11 43H60','none',purple,1.2))+badge(132,73,13);
- if(id==='sw6')return panel(62,29,63,43,'',.08)+panel(73,36,67,48,mark(20,14,29),-.04)+badge(65,77,11);
+ if(id==='sw7')return panel(62,29,63,43,'',.08)+panel(73,36,67,48,mark(20,14,29),-.04)+badge(65,77,11);
  if(id==='sctt'){
    const h=[25,44,21][k];
    return panel(71,h+6,58,36,path('M7 17H38M7 23H26','none',white,1.3)+mark(38,13,17),-.1)+

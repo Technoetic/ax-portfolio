@@ -103,7 +103,8 @@ export class ProjectMotion {
       this.canAutoplay = canAutoplay;
       this.syncPlayback();
     }, { threshold: isConsole ? [0, ENTRY_RATIO, autoplayRatio] : [0, ENTRY_RATIO] });
-    this.observer.observe(this.art);
+    // The overview and detailed artwork alternate inside the same visible figure.
+    this.observer.observe(next);
   }
 
   syncPlayback() {
@@ -151,7 +152,7 @@ export class ProjectMotion {
     if (this.figure.hasAttribute('data-playing')) {
       this.figure.removeAttribute('data-playing');
       // Flush the reset so tapping a selected radio or advancing a tour retraces from frame 0.
-      void this.art.offsetWidth;
+      void this.figure.offsetWidth;
     }
     this.figure.setAttribute('data-playing', '');
     this.timer = this.win.setTimeout(() => {
