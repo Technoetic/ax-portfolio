@@ -209,3 +209,22 @@ test('mobile reading keeps the deck and its neighbors in normal document flow on
   assert.match(css, /#deck > #s0\s*\{[^}]*display:\s*flex;/);
   assert.doesNotMatch(css, /overflow-y:\s*scroll|scroll-snap-type:/);
 });
+
+test('#s6 activity chart fits without horizontal scroll container or fixed min-width', async () => {
+  const [css, html] = await Promise.all([
+    readFile(path.join(APP_ROOT, 'src/css/components.css'), 'utf8'),
+    readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
+  ]);
+  const grassWrap = css.match(/\.grass-wrap\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.ok(grassWrap, 'missing .grass-wrap rule');
+  assert.doesNotMatch(grassWrap, /overflow(?:-x)?:\s*(?:auto|scroll)/);
+  const grass = css.match(/\.grass\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.ok(grass, 'missing .grass rule');
+  assert.match(grass, /grid-auto-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(grass, /min-width:\s*0/);
+  assert.doesNotMatch(grass, /min-width:\s*\d+px/);
+  const s6 = html.match(/<section\b[^>]*\bid="s6"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.ok(s6, 'missing #s6 slide');
+  assert.match(s6, /<div class="grass-wrap" role="region" aria-label="GitHub 활동 차트">/);
+  assert.doesNotMatch(s6, /가로 스크롤|class="grass-wrap"[^>]*tabindex="0"/);
+});
