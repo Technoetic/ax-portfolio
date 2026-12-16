@@ -13,6 +13,7 @@ export const icons = {
   branch: 'M7 8V16M17 8Q17 14 7 14M9.5 5.5A2.5 2.5 0 1 1 4.5 5.5A2.5 2.5 0 1 1 9.5 5.5M19.5 5.5A2.5 2.5 0 1 1 14.5 5.5A2.5 2.5 0 1 1 19.5 5.5M9.5 18.5A2.5 2.5 0 1 1 4.5 18.5A2.5 2.5 0 1 1 9.5 18.5',
   doc: 'M14 3H5V21H19V8ZM14 3V8H19M8 12H16M8 16H14',
   globe: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M16 12A4 9 0 1 1 8 12A4 9 0 1 1 16 12M3 12H21',
+  clock: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 6V12L16 14',
   flow: 'M8 3H16V8H8ZM12 8V12M5 16V12H19V16M2 16H8V21H2ZM16 16H22V21H16Z',
   chart: 'M3 3V21H22M8 16V11M13 16V5M18 16V8',
   movie: 'M3 8H21V21H3ZM3 8L2 4L20 1L21 5ZM8 4L10 7M14 3L16 6M10 12V17L15 14.5Z',
@@ -66,8 +67,22 @@ function draw(id, k, icon) {
      path('M128 51L146 58V72Q144 86 128 93Q112 86 110 72V58Z',night,white,1.2)+
      path('M128 52L145 59V71Q144 84 128 92Z',edge,'none',1,'opacity=".5"')+mark(117,60,22)
  }
+ if(id==='spgt'){
+   // A serialized parcel on a forked conveyor, a shipment clock, and a measurement receipt.
+   const parcel = path('M64 38L98 22L133 38V73L98 90L64 73Z',glass,white,1.2)+
+     path('M64 38L98 54L133 38L98 22Z',edge,white,1,'fill-opacity=".68"')+
+     path('M98 54V90L133 73V38Z',purple,cyan,.85,'fill-opacity=".38"')+
+     path('M80 30L115 46V57L122 54V43L87 27Z',cyan,white,.65,'fill-opacity=".8"')+
+     group('matrix(1 .48 0 1 70 51)',path('M0 0H21V13H0Z',white,white,.6)+
+       path('M3 2V11M6 2V11M8 2V11M12 2V11M15 2V11M17 2V11','none',night,1.4));
+   if(k===0)return path('M46 71L96 94L154 68M46 65L96 88L154 62','none',cyan,1.1)+
+     point(46,71)+point(154,68)+parcel+badge(132,75,15);
+   if(k===1)return parcel+path('M124 45A23 23 0 0 1 145 81','none',cyan,1.4,'stroke-dasharray="2 4"')+badge(126,68,19);
+   return panel(63,35,69,57,path('M5 34H14L19 24L25 43L32 16L40 34H63','none',cyan,1.6)+
+     path('M6 49H42M6 53H29','none',white,1.1))+badge(130,71,17);
+ }
  if(id==='sref'){
-   const panes=[[68,37],[133,38],[132,73],[66,77]];
+   const panes=[[68,37],[133,38],[132,73],[66,77],[100,80]];
    return '<circle cx="100" cy="55" r="35" fill="url(#flow-sphere)" stroke="'+cyan+'" stroke-width="1.3"/>'+
      group('rotate(19 100 55)',ellipse(100,55,16,35,'none',white,.8)+ellipse(100,55,29,35,'none',cyan,.7)+ellipse(100,55,35,13,'none',cyan,.7)+path('M65 55H135M100 20V90M70 38Q100 46 130 38M70 72Q100 64 130 72','none',white,.65),.78)+
      group('rotate(-24 100 55)',path('M53 55A47 13 0 0 0 147 55','none',white,1.2)+path('M53 55A47 13 0 0 1 147 55','none',purple,.75,'stroke-dasharray="2 3"'))+

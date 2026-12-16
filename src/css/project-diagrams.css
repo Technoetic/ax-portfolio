@@ -9,6 +9,7 @@
   align-self: center;
 }
 #sxc .project-demo { --demo-accent: #6de9d4; --demo-secondary: #6b97f4; }
+#spgt .project-demo { --demo-accent: #ffafce; --demo-secondary: #89e3ff; }
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }

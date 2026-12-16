@@ -13,7 +13,7 @@ export const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)
 const DECK_STYLES = [
   'tokens.css', 'base.css', 'components.css', 'vault-diagram.css', 'reference-atlas-slide.css',
   'project-diagrams.css', 'verification-atlas-motion.css', 'maker-motion.css', 'backtick-motion.css', 'tray-motion.css',
-  'naver-blog-motion.css', 'decision-router-motion.css', 'motion.css',
+  'inline-examples.css', 'decision-router-motion.css', 'motion.css',
   'project-orbit.css', 'portfolio-focus.css', 'project-layout.css', 'project-maps.css', 'mobile-flow.css',
 ];
 const CV_STYLES = ['cv-tokens.css', 'cv-base.css', 'cv-components.css', 'cv-motion.css'];

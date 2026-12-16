@@ -6,7 +6,7 @@ import { refresh, renderMetrics, summarizeAtlas } from '../scripts/sync-metrics.
 
 const metrics = JSON.parse(await readFile(new URL('../assets/metrics.json', import.meta.url), 'utf8'));
 const atlas = metrics.referenceAtlas;
-const [av, sx, pg, router] = atlas.plugins;
+const [av, sx, pg, router, trace] = atlas.plugins;
 const pin = '1'.repeat(40);
 
 function fixture() {
@@ -16,6 +16,7 @@ function fixture() {
     ['url:https://bizrouter.ai/docs/decisions', 'article', [[av, 'decisions'], [router, 'routing']]],
     ['url:https://www.unicode.org/reports/tr39', 'format',
       [[av, 'unicodeVault'], [sx, 'unicodeCrosscheck'], [pg, 'unicodeDefense'], [router, 'unicodeRouter']]],
+    ['url:https://ref.gs1.org/standards/epcis/2.0.1', 'format', [[trace, 'epcis']]],
   ].map(([id, kind, owners]) => ({
     id, kind, uses: owners.map(([plugin, name]) => {
       const url = atlas.evidence[name];
@@ -25,7 +26,14 @@ function fixture() {
   }));
   return {
     schemaVersion: 1, updatedAt: '2026-12-11T16:00:00Z', snapshots: atlas.snapshots, sources,
-    counts: { paper: 1, project: 1, article: 1, format: 1, total: 4, shared: 2, citations: 8 },
+    counts: { paper: 1, project: 1, article: 1, format: 2, total: 5, shared: 2, citations: 9 },
+    countsByPlugin: {
+      [av]: { total: 3, shared: 2, citations: 3 },
+      [sx]: { total: 2, shared: 1, citations: 2 },
+      [pg]: { total: 1, shared: 1, citations: 1 },
+      [router]: { total: 2, shared: 2, citations: 2 },
+      [trace]: { total: 1, shared: 0, citations: 1 },
+    },
   };
 }
 
@@ -34,15 +42,44 @@ test('Atlas aggregates distinct projects and every citation, with KST dates and 
   const dr = data.sources[2].uses[1];
   dr.evidence.push({ file: 'README.md', line: 7 });
   data.counts.citations++;
+  data.countsByPlugin[router].citations++;
   const summary = summarizeAtlas(data, pin, 'e'.repeat(64));
   assert.deepEqual(summary.evidence, atlas.evidence);
   assert.equal(summary.asOf, '2026-12-12');
-  assert.equal(summary.sources, 4);
-  assert.equal(summary.citations, 9);
+  assert.equal(summary.sources, 5);
+  assert.equal(summary.citations, 10);
   assert.equal(summary.shared, 2);
   assert.equal(summary.triShared, 0);
   assert.equal(summary.fourShared, 1);
+  assert.equal(summary.fiveShared, 0);
+  assert.deepEqual(summary.traceability, { sources: 1, citations: 1, shared: 0 });
   assert.deepEqual(summary.decisionRouter, { sources: 2, citations: 3, shared: 2 });
+});
+
+test('a source shared by all five projects is counted once, even with multiple citations', () => {
+  const data = fixture();
+  data.sources[3].uses.push({ plugin: trace, evidence: [{ line: 42 }, { line: 43 }] });
+  data.counts.citations += 2;
+  data.countsByPlugin[trace] = { total: 2, shared: 1, citations: 3 };
+  const summary = summarizeAtlas(data, pin, 'e'.repeat(64));
+  assert.deepEqual(summary.traceability, { sources: 2, shared: 1, citations: 3 });
+  assert.equal(summary.fourShared, 0);
+  assert.equal(summary.fiveShared, 1);
+  assert.equal(summary.shared, 2);
+  assert.equal(summary.citations, 11);
+});
+
+test('missing trace snapshot, stale plugin counts or an unknown owner stop synchronization', () => {
+  const check = data => summarizeAtlas(data, pin, 'e'.repeat(64));
+  const data = structuredClone(fixture());
+  delete data.snapshots[trace];
+  assert.throws(() => check(data), /project list changed/);
+  const stale = fixture();
+  stale.countsByPlugin[trace].shared++;
+  assert.throws(() => check(stale), /project count mismatch/);
+  const unknown = fixture();
+  unknown.sources[4].uses[0].plugin = 'not-a-plugin';
+  assert.throws(() => check(unknown), /Unknown Atlas project/);
 });
 
 test('counter drift, duplicate identities and repointed evidence stop an update', () => {
@@ -101,7 +138,7 @@ test('refresh pages repositories, preserves independently checked evidence and u
     assert.ok(!html.includes('{{'));
     assert.ok(html.includes('/agentic-vault-decision-router/releases/tag/v90.0.0'));
     assert.ok(html.includes('v' + metrics.pluginReleases[router].verification.version));
-    assert.ok(html.includes(page === 'index' ? '4개 출처 · 8건 인용' : '4 출처 · 8 인용'));
+    assert.ok(html.includes(page === 'index' ? '5개 출처 · 9건 인용' : '5 출처 · 9 인용'));
   }
 });
 

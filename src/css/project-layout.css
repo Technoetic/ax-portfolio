@@ -82,13 +82,14 @@ a.project-version:hover { border-color: var(--accent-2); }
 .project-features > div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; }
 .project-features dt { font-weight: 700; }
 .project-features dd { color: #b7c3d3; }
-.project-features a { color: var(--accent-2); text-underline-offset: .2em; }
+.project-features a, .project-proof a { color: var(--accent-2); text-underline-offset: .2em; }
 .project-proof {
   margin-top: auto;
   color: #a2b1c7;
   line-height: 1.55;
   font-size: 13px;
 }
+.project-proof a { white-space: nowrap; }
 .project-proof b { color: #c7d9ee; margin-right: 6px; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .project-actions a {
@@ -133,6 +134,14 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-features { gap: 9px; padding-bottom: 0; }
   .project-intro { font-size: 16px; }
   .project-layout > figure { max-width: 552px; }
+}
+@media (min-width: 1051px) and (max-height: 710px) {
+  :is(#spgt, #sref) { padding-block: calc(var(--header-height) + 12px) calc(var(--footer-height) + 12px); }
+  :is(#spgt, #sref) .project-layout { min-height: 0; --project-inset: 6px; }
+  :is(#spgt, #sref) .project-copy { gap: 9px; }
+  :is(#spgt, #sref) .project-features { font-size: 14px; gap: 7px; }
+  :is(#spgt, #sref) .project-stats { padding-block: 9px; }
+  #sref .demo-art { max-width: 69vh; margin-block: 5px; }
 }
 @media (max-width: 1050px) {
   .project-layout {
