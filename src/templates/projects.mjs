@@ -57,6 +57,17 @@ export const projects = {
     ],
     note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/epcis/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습 받기<span class="sr-only"> (HTML 파일)</span></a>',
   },
+  svb6: {
+    repo: 'vb6-recovery', name: 'VB6 Recovery', area: 'Legacy Modernization · VB6 소스 복원',
+    intro: '소스가 사라진 VB6 프로그램을 실행하지 않고 분석해, 이관할 코드와 사람이 확인할 부분을 구분합니다.',
+    stats: [['{{releases.vb6-recovery.verification.passes}}', '검토 관점'], ['2', '코드 형식'], ['3', '지원 호스트']],
+    features: [
+      ['분석 시작', '분석 권한이 있는 EXE·DLL·OCX 파일 하나를 Recover.cmd에 끌어다 놓습니다.'],
+      ['코드 검토', '폼과 함수 호출을 따라가며 <a href="{{releases.vb6-recovery.verification.guide}}" target="_blank" rel="noopener">{{releases.vb6-recovery.verification.passes}}가지 관점<span class="sr-only"> (새 탭)</span></a>으로 추출본과 보정 내역을 대조합니다.'],
+      ['이관 준비', '검토용 VB6 프로젝트를 만듭니다. 컴파일과 동작 일치는 별도 확인이 필요합니다.'],
+    ],
+    note: 'Windows 테스트 {{releases.vb6-recovery.verification.windowsTests}}건 통과 · <a href="https://github.com/Technoetic/vb6-recovery/releases/download/{{verified.vb6-recovery}}/vb6-recovery-{{verified.vb6-recovery}}-win-x64.zip">Windows x64용 ZIP 받기</a>',
+  },
   sref: {
     name: 'Reference Atlas', area: 'Research · 설계 근거와 인용 관계',
     intro: '설계에 참고한 문헌을 고르면 {{atlas.plugins.length}}개 프로젝트가 인용한 문장과 원문을 확인할 수 있습니다.',

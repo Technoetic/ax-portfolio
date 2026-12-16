@@ -81,6 +81,23 @@ function draw(id, k, icon) {
    return panel(63,35,69,57,path('M5 34H14L19 24L25 43L32 16L40 34H63','none',cyan,1.6)+
      path('M6 49H42M6 53H29','none',white,1.1))+badge(130,71,17);
  }
+ if(id==='svb6'){
+   // The recovered assignment, the missing procedure body and a changed manifest row.
+   if(k===0)return panel(60,32,80,57,
+     path('M8 18H24M28 18H47M8 49H19M23 49H36','none',white,1.8)+
+     path('M14 27H70V42H14Z',night,cyan,.9)+path('M19 35H36M40 33H46M40 37H46','none',white,1.5)+
+     path('M55 30L51 36H58M56 32V39M61 31Q67 28 67 33L61 39H68','none',cyan,1.7))+
+     badge(133,75,15);
+   if(k===1)return panel(60,30,75,58,
+     path('M8 19H28M32 19H56M8 49H21M25 49H37','none',white,1.85)+
+     path('M14 26H65V42H14Z',night,'#ffc38e',1.3,'stroke-dasharray="3 3"')+
+     dot(34,34,1.4,'#ffc38e')+dot(40,34,1.4,'#ffc38e')+dot(46,34,1.4,'#ffc38e'))+
+     badge(127,69,19);
+   const digest=(x,y,changed)=>panel(x,y,46,55,
+     path('M8 17H28M8 23H21M25 23H36M8 38H31M8 44H19M23 44H31','none',white,1.45)+
+     path(changed?'M8 30H15M19 30H37':'M8 30H23M27 30H32','none',changed?'#ffc38e':cyan,2.8));
+   return digest(54,30,false)+digest(100,38,true)+badge(101,77,14);
+ }
  if(id==='sref'){
    const panes=[[68,37],[133,38],[132,73],[66,77],[100,80]];
    return '<circle cx="100" cy="55" r="35" fill="url(#flow-sphere)" stroke="'+cyan+'" stroke-width="1.3"/>'+

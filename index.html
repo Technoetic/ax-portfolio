@@ -7,7 +7,7 @@
 <script>
   {
     // A fragment may only become :target after the deferred modules finish.
-    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","spgt":"spgt","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
+    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","spgt":"spgt","svb6":"svb6","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
     let fragment = '';
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Malformed bookmark: use the cover. */ }
     const root = document.documentElement;
@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-9b4cda9f9a18">
+<meta name="app-build-id" content="axp-2d1981e1258b">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-9b4cda9f9a18.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-2d1981e1258b.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -616,12 +616,12 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Database Security · 쿼리와 권한 검증</div>
-        <div class="project-title"><h2>Node PG Defense</h2><a class="project-version" href="https://github.com/Technoetic/node-pg-defense/releases/tag/v0.22.0" target="_blank" rel="noopener">v0.22.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>Node PG Defense</h2><a class="project-version" href="https://github.com/Technoetic/node-pg-defense/releases/tag/v0.23.0" target="_blank" rel="noopener">v0.23.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">Node.js와 PostgreSQL 사이에서 쿼리와 권한을 점검하고, 운영 환경에서 확인할 조건을 구분합니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>71</strong><span>점검 항목</span></li><li><strong>11</strong><span>분류</span></li><li><strong>31</strong><span>PQC 항목</span></li></ul>
-        <dl class="project-features"><div><dt>값 바인딩</dt><dd>단순 pg 조회를 SQL 본문과 값 배열로 분리합니다.</dd></div><div><dt>접근 권한</dt><dd>11개 분류의 <a href="https://github.com/Technoetic/node-pg-defense/blob/v0.22.0/docs/controls.md" target="_blank" rel="noopener">71개 항목<span class="sr-only"> (새 탭)</span></a>에서 행 수준 보안과 인증 등을 확인합니다.</dd></div><div><dt>암호 전환</dt><dd>하이브리드 TLS 설정과 키 관리 방식을 점검합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.22.0 검증</b> Windows CI · Node 22.16.0에서 389건 통과, 23건 제외.</p>
-        <div class="project-actions"><a href="https://github.com/Technoetic/node-pg-defense" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/node-pg-defense/actions/runs/49429006806" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>73</strong><span>점검 항목</span></li><li><strong>12</strong><span>분류</span></li><li><strong>33</strong><span>PQC 항목</span></li></ul>
+        <dl class="project-features"><div><dt>값 바인딩</dt><dd>단순 pg 조회를 SQL 본문과 값 배열로 분리합니다.</dd></div><div><dt>접근 권한</dt><dd>12개 분류의 <a href="https://github.com/Technoetic/node-pg-defense/blob/v0.23.0/docs/controls.md" target="_blank" rel="noopener">73개 항목<span class="sr-only"> (새 탭)</span></a>에서 행 수준 보안과 인증 등을 확인합니다.</dd></div><div><dt>암호 전환</dt><dd>하이브리드 TLS 설정과 키 관리 방식을 점검합니다.</dd></div></dl>
+        <p class="project-proof"><b>v0.23.0 검증</b> Windows CI · Node 22.16.0에서 396건 통과, 23건 제외.</p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/node-pg-defense" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/node-pg-defense/actions/runs/49742592063" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="pg-example rise" data-pg-demo data-pg-view="sqli" aria-label="Node PG Defense 값 바인딩과 PQC 점검">
         <div class="pg-mode-tabs av-hosts" role="group" aria-label="데이터베이스 시연 모드"><button class="map-option" type="button" data-pg-mode="sqli" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6A8 3 0 1 1 20 6A8 3 0 1 1 4 6M4 6V18A8 3 0 0 0 20 18V6M4 12A8 3 0 0 0 20 12"/></svg>값 바인딩</button>
@@ -814,15 +814,110 @@
     </div>
   </section>
 
+  <section class="slide" id="svb6" data-title="VB6 Recovery" data-group="AI 도구와 연구">
+    <div class="project-layout">
+      <div class="project-copy">
+        <div class="project-category">Legacy Modernization · VB6 소스 복원</div>
+        <div class="project-title"><h2>VB6 Recovery</h2><a class="project-version" href="https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0<span class="sr-only"> (새 탭)</span></a></div>
+        <p class="project-intro">소스가 사라진 VB6 프로그램을 실행하지 않고 분석해, 이관할 코드와 사람이 확인할 부분을 구분합니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>28</strong><span>검토 관점</span></li><li><strong>2</strong><span>코드 형식</span></li><li><strong>3</strong><span>지원 호스트</span></li></ul>
+        <dl class="project-features"><div><dt>분석 시작</dt><dd>분석 권한이 있는 EXE·DLL·OCX 파일 하나를 Recover.cmd에 끌어다 놓습니다.</dd></div><div><dt>코드 검토</dt><dd>폼과 함수 호출을 따라가며 <a href="https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/docs/recovery-28.md" target="_blank" rel="noopener">28가지 관점<span class="sr-only"> (새 탭)</span></a>으로 추출본과 보정 내역을 대조합니다.</dd></div><div><dt>이관 준비</dt><dd>검토용 VB6 프로젝트를 만듭니다. 컴파일과 동작 일치는 별도 확인이 필요합니다.</dd></div></dl>
+        <p class="project-proof"><b>v0.1.0 검증</b> Windows 테스트 36건 통과 · <a href="https://github.com/Technoetic/vb6-recovery/releases/download/v0.1.0/vb6-recovery-v0.1.0-win-x64.zip">Windows x64용 ZIP 받기</a></p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/vb6-recovery" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/vb6-recovery/actions/runs/49751289976" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+      </div>
+      <figure class="project-demo inline-demo rise" aria-label="합성 VB6 예제에서 확인한 복원 결과와 한계">
+        <fieldset class="demo-picker av-hosts">
+          <legend class="sr-only">합성 VB6 예제로 살펴보는 복원과 검증</legend>
+          <label><input type="radio" name="svb6-view" value="1" aria-describedby="svb6-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21"/></svg>P-Code</span></label>
+          <label><input type="radio" name="svb6-view" value="2" aria-describedby="svb6-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21"/></svg>Native</span></label>
+          <label><input type="radio" name="svb6-view" value="3" aria-describedby="svb6-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>파일 검증</span></label>
+        </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="svb6-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="svb6-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="svb6-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="svb6-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="svb6-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#svb6-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#svb6-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#svb6-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.15 0 1 60 32)" opacity="1"><path d="M-3 4H78V61H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="80" height="57" rx="4" fill="url(#svb6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H78" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M8 18H24M28 18H47M8 49H19M23 49H36" fill="none" stroke="#e4faff" stroke-width="1.8" /><path d="M14 27H70V42H14Z" fill="#101e40" stroke="var(--active)" stroke-width="0.9" /><path d="M19 35H36M40 33H46M40 37H46" fill="none" stroke="#e4faff" stroke-width="1.5" /><path d="M55 30L51 36H58M56 32V39M61 31Q67 28 67 33L61 39H68" fill="none" stroke="var(--active)" stroke-width="1.7" /></g><g transform="translate(133 75)" opacity="1"><ellipse cx="0" cy="0" rx="15" ry="15" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="13" ry="13" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-9.6 -9.6) scale(0.7999999999999999)" opacity="1"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><g transform="matrix(1 -0.15 0 1 60 30)" opacity="1"><path d="M-3 4H73V62H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="75" height="58" rx="4" fill="url(#svb6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H73" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M8 19H28M32 19H56M8 49H21M25 49H37" fill="none" stroke="#e4faff" stroke-width="1.85" /><path d="M14 26H65V42H14Z" fill="#101e40" stroke="#ffc38e" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="34" cy="34" r="1.4" fill="#ffc38e"/><circle cx="40" cy="34" r="1.4" fill="#ffc38e"/><circle cx="46" cy="34" r="1.4" fill="#ffc38e"/></g><g transform="translate(127 69)" opacity="1"><ellipse cx="0" cy="0" rx="19" ry="19" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="17" ry="17" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-12.16 -12.16) scale(1.0133333333333334)" opacity="1"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.15 0 1 54 30)" opacity="1"><path d="M-3 4H44V59H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="46" height="55" rx="4" fill="url(#svb6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H44" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M8 17H28M8 23H21M25 23H36M8 38H31M8 44H19M23 44H31" fill="none" stroke="#e4faff" stroke-width="1.45" /><path d="M8 30H23M27 30H32" fill="none" stroke="var(--active)" stroke-width="2.8" /></g><g transform="matrix(1 -0.15 0 1 100 38)" opacity="1"><path d="M-3 4H44V59H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="46" height="55" rx="4" fill="url(#svb6-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H44" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M8 17H28M8 23H21M25 23H36M8 38H31M8 44H19M23 44H31" fill="none" stroke="#e4faff" stroke-width="1.45" /><path d="M8 30H15M19 30H37" fill="none" stroke="#ffc38e" stroke-width="2.8" /></g><g transform="translate(101 77)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>함수에 어떤 값이 남아 있을까?</strong></div>
+<div data-view="2"><strong>본문을 복원하지 못했다면?</strong></div>
+<div data-view="3"><strong>결과를 한 줄 고쳤다면?</strong></div></div>
+          </div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>합성 P-Code 예제에서 수량을 다루는 코드를 찾습니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>모듈</b><span>Calculator</span></li><li><b>프로시저</b><span>Quantity</span></li><li><b>대입 값</b><span>42</span></li></ol><p data-av-status>복원한 코드에서 var_14 = 42를 확인할 수 있습니다.</p></div>
+<div data-view="2"><p data-av-note>합성 Native 예제에는 본문이 비어 있는 프로시저가 있습니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>분석 형식</b><span>Native</span></li><li><b>빈 본문</b><span>1곳</span></li><li><b>검토 표시</b><span>empty-body</span></li></ol><p data-av-status>빈 본문의 위치를 기록해 이관 전에 검토할 수 있게 합니다.</p></div>
+<div data-view="3"><p data-av-note>저장한 검토본에 주석을 한 줄 추가한 뒤 다시 검사합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>첫 검사</b><span>일치</span></li><li><b>주석 추가</b><span>1줄</span></li><li><b>다시 검사</b><span>불일치</span></li></ol><p data-av-status>verify가 파일의 SHA-256 변경을 감지합니다.</p></div></div>
+          <details class="map-detail">
+            <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
+            <div class="demo-readout">
+              <div data-view="1" id="svb6-detail-1">
+                <p><a href="https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs#L41-L54" target="_blank" rel="noopener">P-Code 테스트<span class="sr-only"> (새 탭)</span></a>에서 확인한 검토본입니다.</p>
+                <dl class="example-pair">
+                  <dt>모듈 열기</dt><dd>Calculator.bas에서 Quantity를 선택합니다.</dd>
+                  <dt>대입문</dt><dd><code>var_14 = 42</code>가 보입니다. 원래 변수 이름은 확인할 수 없습니다.</dd>
+                </dl>
+              </div>
+              <div data-view="2" id="svb6-detail-2">
+                <p><a href="https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs#L135-L141" target="_blank" rel="noopener">Native 테스트<span class="sr-only"> (새 탭)</span></a>에서 본문이 빈 곳을 찾습니다.</p>
+                <dl class="example-pair">
+                  <dt>검토 목록</dt><dd>issues.csv에 Calculator.cls의 빈 본문을 <code>empty-body</code>로 표시합니다.</dd>
+                  <dt>엄격 모드</dt><dd><code>--strict</code> 실행 시 결과를 보존하고 종료 코드 4로 검토가 필요함을 알립니다.</dd>
+                </dl>
+              </div>
+              <div data-view="3" id="svb6-detail-3">
+                <p><a href="https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs#L143-L157" target="_blank" rel="noopener">파일 변경 테스트<span class="sr-only"> (새 탭)</span></a>로 검증 범위를 확인합니다.</p>
+                <dl class="example-pair">
+                  <dt>기준</dt><dd>최초 생성 시점의 파일별 해시를 SHA256SUMS에 보관합니다.</dd>
+                  <dt>변경 후</dt><dd>Calculator.bas에 주석을 추가하면 <code>verify</code>가 종료 코드 3을 반환합니다.</dd>
+                </dl>
+              </div>
+            </div>
+          </details>
+        </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <section class="slide" id="sref" data-title="Reference Atlas" data-group="AI 도구와 연구">
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Research · 설계 근거와 인용 관계</div>
         <div class="project-title"><h2>Reference Atlas</h2><time class="project-version" datetime="2026-12-16">2026.12.16</time></div>
         <p class="project-intro">설계에 참고한 문헌을 고르면 5개 프로젝트가 인용한 문장과 원문을 확인할 수 있습니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>608</strong><span>고유 출처</span></li><li><strong>1192</strong><span>인용</span></li><li><strong>5</strong><span>프로젝트</span></li></ul>
-        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 237개 · 오픈소스 171개 · 공식 자료 158개 · 규격 42개</dd></div><div><dt>출처 공유</dt><dd>공통 60개 중 3축 19개 · 4축 3개 · 5축 0개</dd></div><div><dt>인용 사례</dt><dd>Decision Router 109개(171건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS<span class="sr-only"> (새 탭)</span></a> 35개(39건 인용)</dd></div></dl>
-        <p class="project-proof"><b>집계</b> 공개 대장 기준 608개 출처 · 1192건 인용. 각 인용은 고정된 커밋에 연결됩니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>651</strong><span>고유 출처</span></li><li><strong>1265</strong><span>인용</span></li><li><strong>5</strong><span>프로젝트</span></li></ul>
+        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 244개 · 오픈소스 188개 · 공식 자료 165개 · 규격 54개</dd></div><div><dt>출처 공유</dt><dd>공통 62개 중 3축 17개 · 4축 5개 · 5축 0개</dd></div><div><dt>인용 사례</dt><dd>Decision Router 109개(171건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS<span class="sr-only"> (새 탭)</span></a> 35개(39건 인용)</dd></div></dl>
+        <p class="project-proof"><b>집계</b> 공개 대장 기준 651개 출처 · 1265건 인용. 각 인용은 고정된 커밋에 연결됩니다.</p>
         <div class="project-actions"><a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">출처 둘러보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-decision-router" target="_blank" rel="noopener">Router 출처<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="자료별 인용 예시와 5개 프로젝트의 연결 지도">
@@ -1019,7 +1114,7 @@
           <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L68" target="_blank" rel="noopener">Agentic Vault의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 방식과 논문의 관계를 확인합니다.</p></div>
           <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L199" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
           <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Decision Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
-          <div data-view="4" id="sref-detail-4"><strong>네 프로젝트가 함께 인용한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
+          <div data-view="4" id="sref-detail-4"><strong>네 프로젝트가 함께 인용한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/be416b1ce0c8732f5b84287a8e898b8115e3eaa8/docs/references.md#L215" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
           <div data-view="5" id="sref-detail-5"><strong>GS1 EPCIS 2.0.1 인용 사례</strong><p><a href="https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md#L38" target="_blank" rel="noopener">EPCIS 플러그인 설계 기록<span class="sr-only"> (새 탭)</span></a>에서 다섯 가지 사건 유형과 조회 조건을 확인하고 <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">출처 35개<span class="sr-only"> (새 탭)</span></a>를 살펴봅니다.</p></div>
         </div>
         </details>
@@ -1755,8 +1850,8 @@
       </div>
       <div class="cv-stats">
         <div class="cv-stat" data-reveal><div class="n"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span><span class="u">년</span></div><div class="l">빌딩 HMI 경력</div></div>
-        <div class="cv-stat" data-reveal data-reveal-stagger="1"><div class="n"><span class="countup-value cu-d3" data-countup-target="172" aria-hidden="true">172</span><span class="sr-only countup-sr">172</span></div><div class="l">GitHub 공개 저장소</div></div>
-        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d2" data-countup-target="10" aria-hidden="true">10</span><span class="sr-only countup-sr">10</span></div><div class="l">공개 도구</div></div>
+        <div class="cv-stat" data-reveal data-reveal-stagger="1"><div class="n"><span class="countup-value cu-d3" data-countup-target="173" aria-hidden="true">173</span><span class="sr-only countup-sr">173</span></div><div class="l">GitHub 공개 저장소</div></div>
+        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span></div><div class="l">공개 도구</div></div>
         <div class="cv-stat" data-reveal data-reveal-stagger="3"><div class="n"><span class="countup-value cu-d3" data-countup-target="348" aria-hidden="true">348</span><span class="sr-only countup-sr">348</span></div><div class="l">기술 블로그 글</div></div>
       </div>
       <div class="cv-meta-bar">
@@ -1816,8 +1911,9 @@
           <a href="#sdr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Decision Router</span><span class="ver">v0.13.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">semantic-crosscheck</span><span class="ver">v0.54.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
-          <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.22.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.23.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS</span><span class="ver">v0.4.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#svb6" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">VB6 Recovery</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#snaver" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">네이버 블로그 SEO·GEO</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#sbt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">백틱 검사 훅</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="https://github.com/Technoetic/webapp7" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">webapp7</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
@@ -1825,7 +1921,7 @@
         </div>
         <div class="cv-activity-grid">
           <a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span class="pn">Reference Atlas · 연구 출처 지도</span><span class="pr"><span class="pm">Atlas 열기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
-          <a href="https://github.com/Technoetic" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">GitHub 172 repos</span><span class="pr"><span class="pm">GitHub에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
+          <a href="https://github.com/Technoetic" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">GitHub 173 repos</span><span class="pr"><span class="pm">GitHub에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
           <a href="https://blog.naver.com/hdc-labs-nova" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 16V8l6 8V8"/></svg><span class="pn">기술 블로그 348편</span><span class="pr"><span class="pm">블로그에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
         </div>
       </div>
@@ -1837,8 +1933,8 @@
     <h2 class="rise">개발 활동과 기술 구성</h2>
     <p class="snapshot-note rise">GitHub 공개 API로 저장소와 Pages 설정은 2026.12.16 기준, 개발 활동과 언어 분포는 2026.11.23 기준으로 집계했습니다.</p>
     <div class="metrics rise">
-      <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="172" aria-hidden="true">172</span><span class="sr-only countup-sr">172</span></div><div class="cap">공개 저장소</div></div>
-      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="10" aria-hidden="true">10</span><span class="sr-only countup-sr">10</span></div><div class="cap">공개 도구</div></div>
+      <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="173" aria-hidden="true">173</span><span class="sr-only countup-sr">173</span></div><div class="cap">공개 저장소</div></div>
+      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span></div><div class="cap">공개 도구</div></div>
       <div class="metric" data-reveal data-reveal-stagger="2"><div class="num"><span class="countup-value cu-d3" data-countup-target="148" aria-hidden="true">148</span><span class="sr-only countup-sr">148</span></div><div class="cap">GitHub Pages 설정</div></div>
     </div>
     <div class="split rise" style="grid-template-columns:1.4fr 1fr;gap:var(--s6)">
@@ -2033,11 +2129,11 @@
 <div class="nav">
   <button type="button" id="share-link" aria-label="현재 섹션 링크 복사">링크 복사</button>
   <span class="sr-only" id="share-status" role="status"></span>
-  <span class="counter" id="counter">01 / 20</span>
+  <span class="counter" id="counter">01 / 21</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-9b4cda9f9a18.js"></script>
+<script type="module" src="./assets/dist/main.axp-2d1981e1258b.js"></script>
 </body>
 </html>

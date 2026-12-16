@@ -574,6 +574,43 @@
     </div>
   </section>
 
+  <section class="slide" id="svb6" data-title="VB6 Recovery" data-group="AI 도구와 연구">
+    <div class="project-layout">
+      __PROJECT_svb6__
+      <figure class="project-demo inline-demo rise" aria-label="합성 VB6 예제에서 확인한 복원 결과와 한계">
+        __MAP_svb6__
+        <template data-inline-example>
+          <details class="map-detail">
+            <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
+            <div class="demo-readout">
+              <div data-view="1" id="svb6-detail-1">
+                <p><a href="{{releases.vb6-recovery.verification.scenarios}}#L41-L54" target="_blank" rel="noopener">P-Code 테스트<span class="sr-only"> (새 탭)</span></a>에서 확인한 검토본입니다.</p>
+                <dl class="example-pair">
+                  <dt>모듈 열기</dt><dd>Calculator.bas에서 Quantity를 선택합니다.</dd>
+                  <dt>대입문</dt><dd><code>var_14 = 42</code>가 보입니다. 원래 변수 이름은 확인할 수 없습니다.</dd>
+                </dl>
+              </div>
+              <div data-view="2" id="svb6-detail-2">
+                <p><a href="{{releases.vb6-recovery.verification.scenarios}}#L135-L141" target="_blank" rel="noopener">Native 테스트<span class="sr-only"> (새 탭)</span></a>에서 본문이 빈 곳을 찾습니다.</p>
+                <dl class="example-pair">
+                  <dt>검토 목록</dt><dd>issues.csv에 Calculator.cls의 빈 본문을 <code>empty-body</code>로 표시합니다.</dd>
+                  <dt>엄격 모드</dt><dd><code>--strict</code> 실행 시 결과를 보존하고 종료 코드 4로 검토가 필요함을 알립니다.</dd>
+                </dl>
+              </div>
+              <div data-view="3" id="svb6-detail-3">
+                <p><a href="{{releases.vb6-recovery.verification.scenarios}}#L143-L157" target="_blank" rel="noopener">파일 변경 테스트<span class="sr-only"> (새 탭)</span></a>로 검증 범위를 확인합니다.</p>
+                <dl class="example-pair">
+                  <dt>기준</dt><dd>최초 생성 시점의 파일별 해시를 SHA256SUMS에 보관합니다.</dd>
+                  <dt>변경 후</dt><dd>Calculator.bas에 주석을 추가하면 <code>verify</code>가 종료 코드 3을 반환합니다.</dd>
+                </dl>
+              </div>
+            </div>
+          </details>
+        </template>
+      </figure>
+    </div>
+  </section>
+
   <section class="slide" id="sref" data-title="Reference Atlas" data-group="AI 도구와 연구">
     <div class="project-layout">
       __PROJECT_sref__
@@ -1253,6 +1290,7 @@
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">{{tags.md-viz}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">{{tags.node-pg-defense}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS</span><span class="ver">{{tags.epcis}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#svb6" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">VB6 Recovery</span><span class="ver">{{tags.vb6-recovery}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#snaver" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">네이버 블로그 SEO·GEO</span><span class="ver">{{tags.naver-blog-seo-geo}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#sbt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">백틱 검사 훅</span><span class="ver">{{tags.backtick-check-hook}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="https://github.com/Technoetic/webapp7" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">webapp7</span><span class="ver">{{tags.webapp7}}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
@@ -1410,7 +1448,7 @@
 <div class="nav">
   <button type="button" id="share-link" aria-label="현재 섹션 링크 복사">링크 복사</button>
   <span class="sr-only" id="share-status" role="status"></span>
-  <span class="counter" id="counter">01 / 20</span>
+  <span class="counter" id="counter">01 / 21</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>

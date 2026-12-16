@@ -136,11 +136,11 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-layout > figure { max-width: 552px; }
 }
 @media (min-width: 1051px) and (max-height: 710px) {
-  :is(#spgt, #sref) { padding-block: calc(var(--header-height) + 12px) calc(var(--footer-height) + 12px); }
-  :is(#spgt, #sref) .project-layout { min-height: 0; --project-inset: 6px; }
-  :is(#spgt, #sref) .project-copy { gap: 9px; }
-  :is(#spgt, #sref) .project-features { font-size: 14px; gap: 7px; }
-  :is(#spgt, #sref) .project-stats { padding-block: 9px; }
+  :is(#spgt, #svb6, #sref) { padding-block: calc(var(--header-height) + 12px) calc(var(--footer-height) + 12px); }
+  :is(#spgt, #svb6, #sref) .project-layout { min-height: 0; --project-inset: 6px; }
+  :is(#spgt, #svb6, #sref) .project-copy { gap: 9px; }
+  :is(#spgt, #svb6, #sref) .project-features { font-size: 14px; gap: 7px; }
+  :is(#spgt, #svb6, #sref) .project-stats { padding-block: 9px; }
   #sref .demo-art { max-width: 69vh; margin-block: 5px; }
 }
 @media (max-width: 1050px) {

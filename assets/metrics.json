@@ -1,6 +1,6 @@
 {
   "publicRepos": {
-    "value": 172,
+    "value": 173,
     "asOf": "2026-12-16",
     "source": "https://api.github.com/users/Technoetic"
   },
@@ -15,7 +15,7 @@
     "source": "https://blog.naver.com/hdc-labs-nova"
   },
   "featuredPlugins": {
-    "value": 9,
+    "value": 10,
     "asOf": "2026-12-16",
     "projects": [
       "agentic-vault",
@@ -26,12 +26,13 @@
       "backtick-check-hook",
       "node-pg-defense",
       "epcis",
+      "vb6-recovery",
       "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "featuredTools": {
-    "value": 10,
+    "value": 11,
     "asOf": "2026-12-16",
     "projects": [
       "agentic-vault",
@@ -43,22 +44,23 @@
       "backtick-check-hook",
       "node-pg-defense",
       "epcis",
+      "vb6-recovery",
       "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "referenceAtlas": {
-    "sources": 608,
-    "citations": 1192,
-    "shared": 60,
-    "triShared": 19,
-    "fourShared": 3,
+    "sources": 651,
+    "citations": 1265,
+    "shared": 62,
+    "triShared": 17,
+    "fourShared": 5,
     "fiveShared": 0,
     "sourceTypes": {
-      "paper": 237,
-      "project": 171,
-      "article": 158,
-      "format": 42
+      "paper": 244,
+      "project": 188,
+      "article": 165,
+      "format": 54
     },
     "decisionRouter": {
       "sources": 109,
@@ -68,7 +70,7 @@
     "traceability": {
       "sources": 35,
       "citations": 39,
-      "shared": 5
+      "shared": 6
     },
     "plugins": [
       "agentic-vault",
@@ -87,8 +89,8 @@
         "commit": "39452e6974a2fd014e7154ccda34c353fc45f8ff"
       },
       "node-pg-defense": {
-        "version": "v0.19.0",
-        "commit": "b21e98d6f77afd645034c6d1c9f1011f89598b5c"
+        "version": "v0.23.0",
+        "commit": "be416b1ce0c8732f5b84287a8e898b8115e3eaa8"
       },
       "agentic-vault-decision-router": {
         "version": "v0.13.0",
@@ -100,8 +102,8 @@
       }
     },
     "asOf": "2026-12-16",
-    "commit": "91bac1929e9c964973e1ac8cbd2c413aff63867b",
-    "sha256": "dc7199baa20452cbfc6ede760738cc91d8591f292d46cd11d8c02c0a2b0ddb9b",
+    "commit": "3ed91205e03c74b7ab3b7627f18e12db2ecbe54e",
+    "sha256": "c24ec9509b55a4cfd86fd8932e958bc2eef260add2208986fef4550eca306573",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L68",
@@ -110,7 +112,7 @@
       "routing": "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
       "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3",
       "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59",
-      "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164",
+      "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/be416b1ce0c8732f5b84287a8e898b8115e3eaa8/docs/references.md#L215",
       "epcis": "https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md#L38",
       "unicodeRouter": "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74"
     }
@@ -260,26 +262,26 @@
       "publishedAt": "2026-12-12T11:39:32Z"
     },
     "node-pg-defense": {
-      "version": "0.22.0",
+      "version": "0.23.0",
       "asOf": "2026-12-16",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.22.0",
-      "commit": "16ee2223d475c889c0884de4db5ed754be898d73",
+      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.23.0",
+      "commit": "be416b1ce0c8732f5b84287a8e898b8115e3eaa8",
       "controls": {
-        "categories": 11,
-        "total": 71,
-        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.22.0/docs/controls.md",
-        "pqc": 31
+        "categories": 12,
+        "total": 73,
+        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.23.0/docs/controls.md",
+        "pqc": 33
       },
-      "publishedAt": "2026-12-15T00:26:13Z",
+      "publishedAt": "2026-12-16T07:18:56Z",
       "verification": {
-        "version": "0.22.0",
-        "tests": 389,
-        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/49429006806",
+        "version": "0.23.0",
+        "tests": 396,
+        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/49742592063",
         "skipped": 23,
         "node": "22.16.0"
       }
@@ -305,6 +307,26 @@
         "source": "https://github.com/Technoetic/epcis/actions/runs/49730938073",
         "guide": "https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/upgrade-0.2.md",
         "scenarios": "https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/scripts/verify-scenarios.cjs"
+      }
+    },
+    "vb6-recovery": {
+      "version": "0.1.0",
+      "asOf": "2026-12-16",
+      "hosts": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "source": "https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0",
+      "commit": "642f4b58931fa7a4ab41e39e960a213153efe611",
+      "publishedAt": "2026-12-16T08:16:59Z",
+      "verification": {
+        "version": "0.1.0",
+        "passes": 28,
+        "windowsTests": 36,
+        "source": "https://github.com/Technoetic/vb6-recovery/actions/runs/49751289976",
+        "guide": "https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/docs/recovery-28.md",
+        "scenarios": "https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs"
       }
     }
   },
