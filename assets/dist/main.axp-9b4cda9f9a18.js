@@ -1,12 +1,12 @@
-import { syncKoreanAgeElements } from './shared/korean-age.axp-aa82b9a11268.js';
-import { EntryService } from './services/entry-service.axp-aa82b9a11268.js';
-import { VersionService } from './services/version-service.axp-aa82b9a11268.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-aa82b9a11268.js';
-import { ProjectOrbit } from './visuals/project-orbit.axp-aa82b9a11268.js';
-import { mountShareLink } from './shared/share-link.axp-aa82b9a11268.js';
-import { CountUp } from './visuals/count-up.axp-aa82b9a11268.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-aa82b9a11268.js';
-import { DeckScreen } from './screens/deck-screen.axp-aa82b9a11268.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-9b4cda9f9a18.js';
+import { EntryService } from './services/entry-service.axp-9b4cda9f9a18.js';
+import { VersionService } from './services/version-service.axp-9b4cda9f9a18.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-9b4cda9f9a18.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-9b4cda9f9a18.js';
+import { mountShareLink } from './shared/share-link.axp-9b4cda9f9a18.js';
+import { CountUp } from './visuals/count-up.axp-9b4cda9f9a18.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-9b4cda9f9a18.js';
+import { DeckScreen } from './screens/deck-screen.axp-9b4cda9f9a18.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';

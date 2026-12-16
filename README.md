@@ -18,7 +18,7 @@
 
 프로젝트 11개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 에이전틱 볼트의 무테 캔버스를 기준으로 다른 열 프로젝트의 선택 아이콘, 연결선, 입체 그림과 세 단계 결과를 맞췄습니다.
 
-`src/templates/project-maps.mjs`에서 36개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. PG Traceability와 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
+`src/templates/project-maps.mjs`에서 36개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. EPCIS와 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
 
 릴리스 배지는 공개 버전을 표시하고 검증 문구와 링크는 시험한 버전을 따로 가리킵니다. Reference Atlas는 대장 기준일을 표시합니다. 세로 공간이 부족한 모바일에서는 고정 탐색 막대와 겹치지 않도록 소개 직후에 외부 링크를 배치합니다.
 
@@ -30,7 +30,7 @@
 
 첫 화면에서 Reference Atlas와 다섯 프로젝트의 관계를 보여 줍니다. 캔버스가 지원되지 않아도 SVG 지도와 여섯 개의 링크가 동작합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
 
-[PG Traceability](https://technoetic.github.io/ax-portfolio/#spgt)에서 합성 데이터로 원료 한 로트가 쓰인 완제품과 출하처를 찾습니다. ‘출하 시점’의 상세 예시에서는 부품을 뗀 시각에 따라 출하품의 구성이 어떻게 달라지는지 확인합니다. ‘재전송’에서는 같은 측정 ID로 다른 값이 들어온 상황을 다룹니다. [저장소](https://github.com/Technoetic/pg-traceability) · [검증 기록](https://github.com/Technoetic/pg-traceability/actions/runs/49690997574) · [제조 이력 추적 출처](https://technoetic.github.io/reference-atlas/?view=sources&plugin=pg-traceability)
+[EPCIS](https://technoetic.github.io/ax-portfolio/#spgt)에서 합성 데이터로 원료 한 로트가 쓰인 완제품과 출하처를 찾습니다. ‘출하 시점’의 상세 예시에서는 부품을 뗀 시각에 따라 출하품의 구성이 어떻게 달라지는지 확인합니다. ‘재전송’에서는 같은 측정 ID로 다른 값이 들어온 상황을 다룹니다. [저장소](https://github.com/Technoetic/epcis) · [검증 기록](https://github.com/Technoetic/epcis/actions/runs/49730938073) · [제조 이력 추적 출처](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis)
 
 [견적 사례](https://technoetic.github.io/ax-portfolio/#sdhis)에서 데이터센터·지하주차장·해상용을 선택하면 각 사양의 샘플 금액과 표준·긴급 납기를 비교할 수 있습니다. 2026-12-12에 [공개 데모](https://technoetic.github.io/dh-instantquote/)에서 세 가지 문의를 실행하고 [해당 버전의 원본 값](https://github.com/Technoetic/dh-instantquote/blob/dc9c34b3548009b5b1b58b15d0a58002395450ee/src/lib/data/rfqPresets.ts#L24-L150)을 대조했습니다. 현장 소요 시간은 `assets/quote-measurement.json`에 측정값을 채운 뒤에만 표시됩니다.
 
@@ -63,7 +63,8 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
-- **2026-12-16** — PG Traceability v0.2.0을 `#spgt`에 추가했습니다. 표지와 Reference Atlas 지도를 5개 프로젝트로 늘리고, 제조 이력 추적의 출처 35개와 인용 39건을 포함한 전체 출처 580개와 인용 1,134건을 반영했습니다. GS1 EPCIS 2.0.1 인용 예시와 웹·PDF 이력서의 추적 예시 링크도 추가했습니다.
+- **2026-12-16** — [EPCIS v0.4.0](https://github.com/Technoetic/epcis/releases/tag/v0.4.0)으로 이름과 공개 근거를 갱신했습니다. PostgreSQL 17에서 Full 36건과 Lite 8건이 통과했습니다. 기존 `#spgt`와 이전 이력서 링크도 유지합니다.
+- **2026-12-16** — EPCIS v0.2.0을 `#spgt`에 추가했습니다. 표지와 Reference Atlas 지도를 5개 프로젝트로 늘리고, 제조 이력 추적의 출처 35개와 인용 39건을 포함한 전체 출처 580개와 인용 1,134건을 반영했습니다. GS1 EPCIS 2.0.1 인용 예시와 웹·PDF 이력서의 추적 예시 링크도 추가했습니다.
 
 - **2026-12-13** — 프로젝트 10개의 제목·버전·주요 지표·기능·검증 근거와 시연 영역을 통일했습니다. Agentic Vault v0.75.0, Decision Router v0.7.0, Node PG Defense v0.20.0, 백틱 검사 훅 v0.3.0과 Reference Atlas의 출처 511개·인용 1,006건을 포트폴리오와 이력서에 반영했습니다.
 
