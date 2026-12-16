@@ -1,4 +1,4 @@
-import { parseSlideHash } from './routes.axp-aa82b9a11268.js';
+import { parseSlideHash } from './routes.axp-9b4cda9f9a18.js';
 
 const PUBLIC_DECK = 'https://technoetic.github.io/ax-portfolio/';
 

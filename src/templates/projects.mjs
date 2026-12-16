@@ -47,15 +47,15 @@ export const projects = {
     note: 'Windows CI · Node {{releases.node-pg-defense.verification.node}}에서 {{releases.node-pg-defense.verification.tests}}건 통과, {{releases.node-pg-defense.verification.skipped}}건 제외.',
   },
   spgt: {
-    repo: 'pg-traceability', name: 'PG Traceability', area: 'Manufacturing · 제조 이력 추적',
-    intro: '문제가 된 원료가 어떤 제품에 들어가 어디로 출하됐는지 로트 번호로 추적합니다.',
-    stats: [['{{releases.pg-traceability.verification.postgres}}', 'PostgreSQL'], ['{{releases.pg-traceability.verification.controls}}', '정적 점검 항목'], ['{{releases.pg-traceability.verification.tests}}', 'DB 검증 시나리오']],
+    repo: 'epcis', name: 'EPCIS', area: 'Manufacturing · 제조 이력 추적',
+    intro: 'GS1 EPCIS 2.0 사건 기록으로 원료 한 로트가 쓰인 제품과 출하처를 추적합니다.',
+    stats: [['{{releases.epcis.verification.postgres}}', 'PostgreSQL'], ['{{releases.epcis.verification.controls}}', '정적 점검 항목'], ['{{releases.epcis.verification.tests}}', 'DB 검증 시나리오']],
     features: [
       ['회수 범위', '원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.'],
       ['시점 비교', '부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.'],
       ['재전송', '같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.'],
     ],
-    note: '합성 데이터 시험 Full {{releases.pg-traceability.verification.full}}건 · Lite {{releases.pg-traceability.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=pg-traceability" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a>',
+    note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/epcis/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습 받기<span class="sr-only"> (HTML 파일)</span></a>',
   },
   sref: {
     name: 'Reference Atlas', area: 'Research · 설계 근거와 인용 관계',
@@ -64,7 +64,7 @@ export const projects = {
     features: [
       ['자료 유형', '논문 {{atlas.sourceTypes.paper}}개 · 오픈소스 {{atlas.sourceTypes.project}}개 · 공식 자료 {{atlas.sourceTypes.article}}개 · 규격 {{atlas.sourceTypes.format}}개'],
       ['출처 공유', '공통 {{atlas.shared}}개 중 3축 {{atlas.triShared}}개 · 4축 {{atlas.fourShared}}개 · 5축 {{atlas.fiveShared}}개'],
-      ['인용 사례', 'Decision Router {{atlas.decisionRouter.sources}}개({{atlas.decisionRouter.citations}}건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=pg-traceability" target="_blank" rel="noopener">PG Traceability<span class="sr-only"> (새 탭)</span></a> {{atlas.traceability.sources}}개({{atlas.traceability.citations}}건 인용)'],
+      ['인용 사례', 'Decision Router {{atlas.decisionRouter.sources}}개({{atlas.decisionRouter.citations}}건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS<span class="sr-only"> (새 탭)</span></a> {{atlas.traceability.sources}}개({{atlas.traceability.citations}}건 인용)'],
     ],
     note: '공개 대장 기준 {{atlas.sources}}개 출처 · {{atlas.citations}}건 인용. 각 인용은 고정된 커밋에 연결됩니다.',
     links: [['출처 둘러보기', 'https://technoetic.github.io/reference-atlas/'],

@@ -1,6 +1,6 @@
 // Keep links in the document. The canvas draws only light, orbits and the rotating atlas.
 const TAU = Math.PI * 2;
-const TONES = { vault: '#68aaff', router: '#bf9dff', check: '#54e2c2', pg: '#ffad67' };
+const TONES = { vault: '#68aaff', router: '#bf9dff', check: '#54e2c2', pg: '#ffad67', trace: '#ff9dc2' };
 
 function disc(ctx, x, y, radius, color, alpha) {
   ctx.fillStyle = color;
@@ -150,7 +150,7 @@ export class ProjectOrbit {
         }
         const t = (time * (.188 + i * .011) + .19 * i + .09) % 1;
         comet(ctx, trace, t, Math.min(t, .24), tone, power);
-        comet(ctx, outer, angle * 1.7 + i * TAU / 4 + .47, .41, tone, power);
+        comet(ctx, outer, angle * 1.7 + i * TAU / routes.length + .47, .41, tone, power);
       }
       globe(ctx, r, time, slant, active === 'atlas');
       // The foreground half of this ring grazes the globe. Its far half passes behind it.
@@ -194,8 +194,8 @@ export class ProjectOrbit {
         const key = node.dataset.orbit;
         const x = node.offsetLeft - width / 2, y = node.offsetTop - height / 2;
         const side = key === 'vault' || key === 'pg';
-        const cx = Math.sign(x) * width * (side ? .28 : -.032);
-        const cy = Math.sign(y) * height * (side ? -.114 : .324);
+        const cx = width * (key === 'trace' ? -.12 : Math.sign(x) * (side ? .28 : -.032));
+        const cy = height * (key === 'trace' ? -.20 : Math.sign(y) * (side ? -.114 : .324));
         const trace = t => {
           const v = 1 - t;
           return [v * (v * x + 2 * t * cx), v * (v * y + 2 * t * cy)];

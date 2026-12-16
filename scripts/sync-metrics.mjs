@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const metricsPath = fileURLToPath(new URL('../assets/metrics.json', import.meta.url));
 const owner = 'Technoetic';
 const router = 'agentic-vault-decision-router';
-const trace = 'pg-traceability';
+const trace = 'epcis';
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
 const examplePins = {
   memory: ['arxiv:2502.12110', plugins[0], 'docs/link-proposals.md'],

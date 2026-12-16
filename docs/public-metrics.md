@@ -24,6 +24,6 @@ GitHub 공개 API로 소개한 도구 10종의 최신 정식 릴리스와 태그
 ## 수치의 범위
 
 - Atlas는 `data/catalog.json`을 마지막으로 바꾼 커밋에 고정하고 원문 SHA-256을 기록합니다. 고유 출처 수와 분류는 `sources`, 인용은 각 출처의 모든 공개 `uses[].evidence` 건수로 다시 계산합니다. 두 축 이상 공통은 서로 다른 플러그인이 2개 이상인 출처입니다. 3축·4축·5축은 각각 해당 개수의 프로젝트에서 인용한 출처만 셉니다. 한 출처가 다섯 프로젝트 모두에 쓰인 적이 없으면 5축 공통은 0개입니다. 각 프로젝트의 고유 출처·공통 출처·인용 건수를 `countsByPlugin`과 대조하고, 지도의 인용 예시 아홉 건은 스냅샷의 커밋·문서·원본 행까지 확인합니다.
-- [PG Traceability](https://github.com/Technoetic/pg-traceability/releases/tag/v0.2.0)의 [PostgreSQL 17 시험](https://github.com/Technoetic/pg-traceability/actions/runs/49690997574)은 Full 25건과 Lite 8건입니다. 정적 점검 24항목은 별도로 표시합니다. 회수 범위와 시점 비교는 공개 합성 시나리오를 따르고, 온도는 재전송 규칙을 설명하는 가상 값입니다.
+- [EPCIS](https://github.com/Technoetic/epcis/releases/tag/v0.4.0)의 [PostgreSQL 17 시험](https://github.com/Technoetic/epcis/actions/runs/49730938073)은 Full 36건과 Lite 8건입니다. 정적 점검 24항목은 별도로 표시합니다. 회수 범위와 시점 비교는 공개 합성 시나리오를 따르고, 온도는 재전송 규칙을 설명하는 가상 값입니다.
 - 공개 저장소는 소유자 계정의 공개 저장소 전체이며 포크를 포함합니다. Pages 수는 `has_pages`가 참인 저장소 수입니다. 개별 사이트의 가동 여부를 측정하지 않습니다.
 - 블로그 편수와 활동·언어 분포 차트는 별도의 수집일을 유지합니다. 정기 감사가 이 항목을 새로 수집하지 않습니다. 프로젝트 시험 결과는 공개 릴리스 및 CI 기록에 근거하며 이 감사가 직접 재실행하지 않습니다.
