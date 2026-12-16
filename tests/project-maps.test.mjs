@@ -5,14 +5,14 @@ import { renderProjectMaps } from '../scripts/project-maps.mjs';
 import { maps } from '../src/templates/project-maps.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
+const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, svb6: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
 
-test('ten overview maps complement the vault and use local, unique SVG paint servers', () => {
+test('eleven overview maps complement the vault and use local, unique SVG paint servers', () => {
   assert.deepEqual(Object.keys(maps), Object.keys(counts));
   assert.doesNotMatch(html, /__MAP_|__ART__|url\(#flow-/);
   assert.throws(() => renderProjectMaps('__MAP_missing__'), /Invalid project map/);
   assert.equal(html.match(/class="av-map project-map"/g)?.length, Object.keys(counts).length);
-  assert.equal(html.match(/class="map-option"/g)?.length, 36);
+  assert.equal(html.match(/class="map-option"/g)?.length, Object.values(counts).reduce((sum, n) => sum + n, 0));
   const ids = [...html.matchAll(/\bid="([\w-]+-flow-[\w-]+)"/g)].map(m => m[1]);
   assert.ok(ids.length > 0);
   assert.equal(new Set(ids).size, ids.length);
@@ -25,7 +25,7 @@ for (const [id, count] of Object.entries(counts)) {
     const figure = section.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/)?.[0];
     assert.ok(figure && !figure.split('>')[0].includes('<div'));
     const [overview, detail] = figure.split('<details class="map-detail">');
-    assert.match(detail, ['spgt', 'snaver'].includes(id)
+    assert.match(detail, ['spgt', 'svb6', 'snaver'].includes(id)
       ? /^\s*<summary>.*상세 예시 보기.*상세 예시 닫기.*<\/summary>/
       : /^\s*<summary>.*상세 예시.*흐름으로 돌아가기.*<\/summary>/);
     assert.match(detail, id === 'spg' ? /data-pg-form/ : /class="demo-readout"/);

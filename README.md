@@ -6,7 +6,7 @@
 
 ## 구성
 
-- `src/templates/` — `index.html`(20개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
+- `src/templates/` — `index.html`(21개 섹션 덱)과 `cv.html`(웹 이력서) 원본 템플릿
 - `src/css/` — 디자인 토큰(`tokens.css`), 기본 스타일(`base.css`), 컴포넌트(`components.css`, `reference-atlas-slide.css`), 이력서 레이어(`cv-*.css`)
 - `src/js/` — 책임별 ES 모듈(`main.js`, `cv-main.js`, `DeckScreen`, `CvScreen`, `VersionService`, `EntryService`, `AmbientVisuals`, `ActivityCharts`, 공통 유틸리티)
 - `scripts/build.mjs` — 외부 빌드 의존성 없이 내용 해시 정적 자산(`assets/dist/*`), `index.html`, `cv.html`, `version.json`, `pages-manifest.json` 생성
@@ -16,21 +16,23 @@
 
 ## 프로젝트 소개 화면
 
-프로젝트 11개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 에이전틱 볼트의 무테 캔버스를 기준으로 다른 열 프로젝트의 선택 아이콘, 연결선, 입체 그림과 세 단계 결과를 맞췄습니다.
+프로젝트 12개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 에이전틱 볼트의 무테 캔버스를 기준으로 다른 11개 프로젝트의 선택 아이콘, 연결선, 입체 그림과 세 단계 결과를 맞췄습니다.
 
-`src/templates/project-maps.mjs`에서 36개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. EPCIS와 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
+`src/templates/project-maps.mjs`에서 39개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. EPCIS, VB6 Recovery, 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
 
 릴리스 배지는 공개 버전을 표시하고 검증 문구와 링크는 시험한 버전을 따로 가리킵니다. Reference Atlas는 대장 기준일을 표시합니다. 세로 공간이 부족한 모바일에서는 고정 탐색 막대와 겹치지 않도록 소개 직후에 외부 링크를 배치합니다.
 
 ## 사례와 탐색
 
-목차, 슬라이드 점, 이전/다음 버튼, 키보드 `←` `→` / `Space` / `PageUp` / `PageDown` / `Home` / `End`, 마우스 휠로 이동합니다. 화면 폭이 760px 이하이면 20개 장을 한 문서처럼 세로로 읽을 수 있습니다. 스크롤 위치에 맞춰 목차와 주소가 바뀌며, 하단 링크 복사를 누르면 현재 장의 주소만 복사합니다. 각 섹션은 고유한 해시 주소(표지 `#s0`, 백틱 검사 훅 `#sbt` 등)로 공유하고 새로고침·뒤로 가기로 복원할 수 있습니다. 은퇴한 이전 섹션 주소(`#s4`, `#s5`)는 `#sav`로, `reference-atlas.html`은 `index.html#sref`로 자동 연결됩니다.
+목차, 슬라이드 점, 이전/다음 버튼, 키보드 `←` `→` / `Space` / `PageUp` / `PageDown` / `Home` / `End`, 마우스 휠로 이동합니다. 화면 폭이 760px 이하이면 21개 장을 한 문서처럼 세로로 읽을 수 있습니다. 스크롤 위치에 맞춰 목차와 주소가 바뀌며, 하단 링크 복사를 누르면 현재 장의 주소만 복사합니다. 각 섹션은 고유한 해시 주소(표지 `#s0`, 백틱 검사 훅 `#sbt` 등)로 공유하고 새로고침·뒤로 가기로 복원할 수 있습니다. 은퇴한 이전 섹션 주소(`#s4`, `#s5`)는 `#sav`로, `reference-atlas.html`은 `index.html#sref`로 자동 연결됩니다.
 
 각 HTML 문서는 빌드 식별자(`<meta name="app-build-id">`)를 내장하고 `version.json`(`cache: 'no-store'`)과 동일성(`serverBuild !== loadedBuild`)으로 배포 변경을 확인합니다. 이미 열린 탭에서 새 배포가 감지되면 강제 새로고침 대신 다음 안전한 화면 이동에서 대상 URL을 전체 문서로 자동 로드합니다.
 
 첫 화면에서 Reference Atlas와 다섯 프로젝트의 관계를 보여 줍니다. 캔버스가 지원되지 않아도 SVG 지도와 여섯 개의 링크가 동작합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
 
 [EPCIS](https://technoetic.github.io/ax-portfolio/#spgt)에서 합성 데이터로 원료 한 로트가 쓰인 완제품과 출하처를 찾습니다. ‘출하 시점’의 상세 예시에서는 부품을 뗀 시각에 따라 출하품의 구성이 어떻게 달라지는지 확인합니다. ‘재전송’에서는 같은 측정 ID로 다른 값이 들어온 상황을 다룹니다. [저장소](https://github.com/Technoetic/epcis) · [검증 기록](https://github.com/Technoetic/epcis/actions/runs/49730938073) · [제조 이력 추적 출처](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis)
+
+[VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6)에서 공개 합성 예제로 VB6 이관 검토 과정을 살펴봅니다. P-Code에서 읽은 `var_14 = 42`, Native에서 복원되지 않은 빈 본문, 검토 파일 변경 시의 해시 불일치를 비교합니다. ‘상세 예시 보기’에서 각 검증 코드를 확인할 수 있습니다. 직접 분석하려면 [Windows x64용 ZIP](https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0)을 풀고 분석 권한이 있는 파일을 `Recover.cmd`에 끌어다 놓습니다. [검토 가이드](https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/docs/recovery-28.md) · [이력서](https://technoetic.github.io/ax-portfolio/cv.html#vb6-recovery)
 
 [견적 사례](https://technoetic.github.io/ax-portfolio/#sdhis)에서 데이터센터·지하주차장·해상용을 선택하면 각 사양의 샘플 금액과 표준·긴급 납기를 비교할 수 있습니다. 2026-12-12에 [공개 데모](https://technoetic.github.io/dh-instantquote/)에서 세 가지 문의를 실행하고 [해당 버전의 원본 값](https://github.com/Technoetic/dh-instantquote/blob/dc9c34b3548009b5b1b58b15d0a58002395450ee/src/lib/data/rfqPresets.ts#L24-L150)을 대조했습니다. 현장 소요 시간은 `assets/quote-measurement.json`에 측정값을 채운 뒤에만 표시됩니다.
 
@@ -46,7 +48,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 `npm test`와 GitHub Actions(`verify.yml`)는 빌드 산출물 동기화, `assets/dist/` 보유 빌드 세대 상한(`<= 2`), `#s5` 제거 및 구 해시(`#s4`·`#s5`) 치환, `VersionService`·`EntryService` 배포 전환 상태 기계(A→B 전환·시작 경합·B→A 롤백·루프 방지·입력 보호), 외부 CDN SRI 해시, 내부 자산 참조 무결성, `index.html`↔`cv.html`↔`metrics.json` 동적 수치 정합성, 비밀·로컬 경로 미포함, PDF 구조 무결성을 검증합니다.
 
-`npm run audit:metrics`는 도구 10종의 공개 릴리스와 Atlas 대장, GitHub 저장소 수를 비교합니다. [매일 오전 7시 17분(KST) 검사](.github/workflows/audit-metrics.yml)는 읽기 전용입니다. 변경 내역을 검토한 뒤 `node scripts/sync-metrics.mjs --apply`로 수치 파일을 갱신합니다.
+`npm run audit:metrics`는 도구 11종의 공개 릴리스와 Atlas 대장, GitHub 저장소 수를 비교합니다. [매일 오전 7시 17분(KST) 검사](.github/workflows/audit-metrics.yml)는 읽기 전용입니다. 변경 내역을 검토한 뒤 `node scripts/sync-metrics.mjs --apply`로 수치 파일을 갱신합니다.
 
 ## PDF 재생성
 
@@ -63,6 +65,7 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-12-16** — [VB6 Recovery v0.1.0](https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0)을 `#svb6`와 도구 목록, 웹·PDF 이력서에 추가했습니다. 공개 도구는 11종이며 Reference Atlas의 5개 프로젝트에서 출처 651개와 인용 1,265건을 집계했습니다. Node PG Defense v0.23.0의 점검 항목과 Windows 시험 기록도 갱신했습니다.
 - **2026-12-16** — [EPCIS v0.4.0](https://github.com/Technoetic/epcis/releases/tag/v0.4.0)으로 이름과 공개 근거를 갱신했습니다. PostgreSQL 17에서 Full 36건과 Lite 8건이 통과했습니다. 기존 `#spgt`와 이전 이력서 링크도 유지합니다.
 - **2026-12-16** — EPCIS v0.2.0을 `#spgt`에 추가했습니다. 표지와 Reference Atlas 지도를 5개 프로젝트로 늘리고, 제조 이력 추적의 출처 35개와 인용 39건을 포함한 전체 출처 580개와 인용 1,134건을 반영했습니다. GS1 EPCIS 2.0.1 인용 예시와 웹·PDF 이력서의 추적 예시 링크도 추가했습니다.
 

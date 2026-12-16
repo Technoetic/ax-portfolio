@@ -53,6 +53,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.ok(featured.projects.includes('backtick-check-hook'));
     assert.ok(featured.projects.includes('node-pg-defense'));
     assert.ok(featured.projects.includes('epcis'));
+    assert.ok(featured.projects.includes('vb6-recovery'));
     assert.equal(featured.value, featured.projects.length);
     assert.equal(new Set(featured.projects).size, featured.value);
   }
@@ -185,6 +186,43 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   }
   assert.ok(slide.includes(`href="${pg.verification.source}"`));
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
+});
+
+test('VB6 Recovery links reviewed examples, the portable ZIP and the CV without adding a research axis', async () => {
+  const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
+    .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
+  const { pluginReleases, referenceAtlas } = JSON.parse(raw);
+  const release = pluginReleases['vb6-recovery'];
+  const proof = release.verification;
+  const repo = 'https://github.com/Technoetic/vb6-recovery';
+  const slide = index.split('id="svb6"')[1].split('</section>')[0];
+  const card = cv.split('id="vb6-recovery"')[1].split('</article>')[0];
+  assert.ok(slide.includes('data-title="VB6 Recovery"') && card.includes('VB6 Recovery · VB6 소스 복원'));
+  assert.deepEqual(release.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(release.source, repo + '/releases/tag/v' + release.version);
+  assert.equal(referenceAtlas.plugins.includes('vb6-recovery'), false);
+  assert.equal(index.split('class="cv-tools-grid"')[1].split('</div>')[0].split('href="#svb6"').length, 2);
+  assert.ok(card.includes('href="./#svb6"'));
+  assert.equal(proof.passes, 28);
+  assert.equal(proof.windowsTests, 36);
+  for (const item of [slide, card]) {
+    for (const text of [repo, proof.source, 'v' + release.version, 'v' + proof.version,
+      'Windows 테스트 ' + proof.windowsTests + '건 통과', 'P-Code', 'Native']) assert.ok(item.includes(text), text);
+  }
+  assert.ok(slide.includes(repo + '/releases/download/v' + proof.version + '/vb6-recovery-v' + proof.version + '-win-x64.zip'));
+  assert.ok(slide.includes(proof.guide) && slide.includes('Recover.cmd'));
+  assert.ok(slide.includes('컴파일과 동작 일치는 별도 확인'));
+  assert.doesNotMatch(slide, /type="file"|<form\b/);
+  const pin = repo + '/blob/' + release.commit + '/';
+  if (release.version === proof.version) {
+    assert.equal(proof.guide, pin + 'docs/recovery-28.md');
+    assert.equal(proof.scenarios, pin + 'test/cli.test.mjs');
+  }
+  for (const [i, hash, example] of [[1, '#L41-L54', 'var_14 = 42'],
+    [2, '#L135-L141', 'empty-body'], [3, '#L143-L157', 'SHA256SUMS']]) {
+    const detail = slide.split('id="svb6-detail-' + i + '"')[1].split('</div>')[0];
+    assert.ok(detail.includes(proof.scenarios + hash) && detail.includes(example));
+  }
 });
 
 test('EPCIS links its three synthetic examples to the checked release, Atlas and CV', async () => {
@@ -432,6 +470,9 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
     'https://technoetic.github.io/ax-portfolio/#spgt',
     'https://github.com/Technoetic/epcis',
     metrics.pluginReleases['epcis'].verification.source,
+    'https://technoetic.github.io/ax-portfolio/#svb6',
+    'https://github.com/Technoetic/vb6-recovery',
+    metrics.pluginReleases['vb6-recovery'].verification.source,
     'https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis',
     drCi,
     'https://github.com/Technoetic/backtick-check-hook',
@@ -487,7 +528,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['sdr', 'sxc', 'spgt', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'spgt', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -532,7 +573,7 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = ['spgt', 'snaver'].includes(id)
+      const art = ['spgt', 'svb6', 'snaver'].includes(id)
         ? figure.match(/<svg class="av-core-art"[^>]*>[\s\S]*?<\/svg>/)?.[0]
         : figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);

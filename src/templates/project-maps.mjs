@@ -93,6 +93,29 @@ export const maps = {
       },
     ],
   },
+  svb6: {
+    group: 'svb6-view', legend: '합성 VB6 예제로 살펴보는 복원과 검증',
+    choices: [
+      {
+        label: 'P-Code', icon: 'code', title: '함수에 어떤 값이 남아 있을까?',
+        note: '합성 P-Code 예제에서 수량을 다루는 코드를 찾습니다.',
+        steps: [['모듈', 'Calculator'], ['프로시저', 'Quantity'], ['대입 값', '42']],
+        result: '복원한 코드에서 var_14 = 42를 확인할 수 있습니다.',
+      },
+      {
+        label: 'Native', icon: 'search', title: '본문을 복원하지 못했다면?',
+        note: '합성 Native 예제에는 본문이 비어 있는 프로시저가 있습니다.',
+        steps: [['분석 형식', 'Native'], ['빈 본문', '1곳'], ['검토 표시', 'empty-body']],
+        result: '빈 본문의 위치를 기록해 이관 전에 검토할 수 있게 합니다.',
+      },
+      {
+        label: '파일 검증', icon: 'scan', title: '결과를 한 줄 고쳤다면?',
+        note: '저장한 검토본에 주석을 한 줄 추가한 뒤 다시 검사합니다.',
+        steps: [['첫 검사', '일치'], ['주석 추가', '1줄'], ['다시 검사', '불일치']],
+        result: 'verify가 파일의 SHA-256 변경을 감지합니다.',
+      },
+    ],
+  },
   sref: {
     group: 'sref-view', legend: '인용 경로를 살펴볼 자료',
     choices: [
