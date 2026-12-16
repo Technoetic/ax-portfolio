@@ -70,8 +70,31 @@ export const maps = {
       },
     ],
   },
+  spgt: {
+    group: 'spgt-view', legend: '제조 이력 추적 예시',
+    choices: [
+      {
+        label: '회수 범위', icon: 'flow', title: '어디까지 출하됐을까?',
+        note: '분할 전 원료 로트로 완제품을 찾는 예시입니다.',
+        steps: [['원료 로트', 'SPLIT'], ['완제품', '2개'], ['출하처', 'CUST-A']],
+        result: '1개는 이미 출하됐고, 공장에 남은 1개만 보류할 수 있습니다.',
+      },
+      {
+        label: '출하 시점', icon: 'clock', title: '출하할 때도 이 부품이 있었을까?',
+        note: '오전 10시, 출하와 동시에 부품을 뗀 경우입니다.',
+        steps: [['출하 직전', '장착'], ['10시 정각', '탈거'], ['현재', '미장착']],
+        result: '과거 사용 이력은 남고, 출하 시점의 부품 목록에서는 빠집니다.',
+      },
+      {
+        label: '재전송', icon: 'sync', title: '같은 측정 ID를 또 받았다면?',
+        note: '같은 시각에 측정한 온도가 세 번 도착한 예시입니다.',
+        steps: [['최초 24°C', '저장'], ['다시 24°C', '중복 확인'], ['다시 28°C', '충돌 격리']],
+        result: '저장한 24°C를 유지하고 28°C는 따로 보관합니다.',
+      },
+    ],
+  },
   sref: {
-    group: 'sref-view', legend: '인용 경로를 살펴볼 자료 유형',
+    group: 'sref-view', legend: '인용 경로를 살펴볼 자료',
     choices: [
       {
         label: '논문', icon: 'book', title: 'A-MEM과 노트 연결',
@@ -92,10 +115,16 @@ export const maps = {
         result: 'Agentic Vault와 Decision Router가 인용한 자료입니다.',
       },
       {
-        label: '규격', icon: 'globe', title: 'Unicode UTS #39',
+        label: '보안 규격', icon: 'globe', title: 'Unicode UTS #39',
         note: '여러 프로젝트가 공유하는 표준입니다.',
         steps: [['공통 규격', '표준 선택'], ['참조 대상', '네 프로젝트'], ['인용 추적', '원문 대조']],
         result: '같은 규격을 각 프로젝트가 어떻게 인용했는지 봅니다.',
+      },
+      {
+        label: 'EPCIS', icon: 'flow', title: 'GS1 EPCIS 2.0.1',
+        note: '원료가 어떤 제품으로 바뀌었는지 기록하는 규격입니다.',
+        steps: [['제조 규격', 'GS1'], ['변환 기록', '투입과 산출'], ['인용 추적', '구현 근거']],
+        result: 'PG Traceability가 변환 이력을 설계할 때 참고한 규격입니다.',
       },
     ],
   },

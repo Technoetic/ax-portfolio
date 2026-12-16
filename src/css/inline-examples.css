@@ -1,6 +1,6 @@
-/* The disclosure switches the text under a single book. Reserve the taller
+/* The disclosure switches the text under the same illustration. Reserve the taller
    example in the grid so neither the controls nor the title move. */
-.nb-demo .map-examples {
+.inline-demo .map-examples {
   position: relative;
   display: grid;
   width: 100%;
@@ -8,9 +8,9 @@
   padding-bottom: 50px;
   text-align: center;
 }
-.nb-demo .map-examples > * { grid-area: 1 / 1; margin: 0; min-width: 0; }
-.nb-demo .map-detail::details-content { content-visibility: visible; }
-.nb-demo .map-detail summary {
+.inline-demo .map-examples > * { grid-area: 1 / 1; margin: 0; min-width: 0; }
+.inline-demo .map-detail::details-content { content-visibility: visible; }
+.inline-demo .map-detail summary {
   position: absolute;
   bottom: 0;
   inset-inline: 0;
@@ -18,11 +18,11 @@
   min-width: 9.5em;
   -webkit-tap-highlight-color: transparent;
 }
-.nb-demo .map-detail summary:focus-visible { outline-color: var(--active); }
-.nb-demo .map-detail summary:hover { text-decoration: none; color: white; }
-.nb-demo .map-detail summary::after { transform: rotate(45deg); margin-bottom: 3px; }
-.nb-demo .map-detail[open] summary::after { transform: rotate(225deg); }
-.nb-demo .map-examples [data-av-note], .nb-demo .demo-readout p {
+.inline-demo .map-detail summary:focus-visible { outline-color: var(--active); }
+.inline-demo .map-detail summary:hover { text-decoration: none; color: white; }
+.inline-demo .map-detail summary::after { transform: rotate(45deg); margin-bottom: 3px; }
+.inline-demo .map-detail[open] summary::after { transform: rotate(225deg); }
+.inline-demo .map-examples [data-av-note], .inline-demo .demo-readout p {
   font-size: clamp(12px, 2.25cqi, 14px);
   line-height: 1.5;
   margin: 4px auto 0;
@@ -31,9 +31,9 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
-.nb-demo .demo-readout > div { padding: 0; }
-.nb-demo .demo-readout p:last-child { color: #bdcce0; margin-top: clamp(10px, 2.6cqi, 18px); }
-.nb-pair {
+.inline-demo .demo-readout > div { padding: 0; }
+.inline-demo .demo-readout p:last-child { color: #bdcce0; margin-top: clamp(10px, 2.6cqi, 18px); }
+.example-pair {
   display: grid;
   align-items: baseline;
   grid-template-columns: auto minmax(0, 1fr);
@@ -46,9 +46,9 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
-.nb-pair:not(.nb-rates) { width: fit-content; max-width: 94%; }
-.nb-pair dt { color: var(--active); font-size: .93em; font-weight: 650; }
-.nb-pair dd { color: #eef5ff; font-weight: 550; }
+.example-pair:not(.nb-rates) { width: fit-content; max-width: 94%; }
+.example-pair dt { color: var(--active); font-size: .93em; font-weight: 650; }
+.example-pair dd { color: #eef5ff; font-weight: 550; }
 .nb-rates dd {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 6em;
@@ -68,30 +68,32 @@
   transform-origin: left;
 }
 .nb-rates dd:last-of-type .nb-track::before { width: 40%; }
-.nb-demo .map-stack:has(+ .map-detail[open]),
-.nb-demo .map-detail:not([open]) .demo-readout {
+.inline-demo .map-stack:has(+ .map-detail[open]),
+.inline-demo .map-detail:not([open]) .demo-readout {
   opacity: 0;
   pointer-events: none;
 }
 /* Hide the selected text from assistive technology when the other layer is shown. */
-.nb-demo .map-stack:has(+ .map-detail[open]) [data-view],
-.nb-demo .map-detail:not([open]) .demo-readout [data-view] { visibility: hidden; }
+.inline-demo .map-stack:has(+ .map-detail[open]) [data-view],
+.inline-demo .map-detail:not([open]) .demo-readout [data-view] { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .nb-demo .map-examples > .map-stack, .nb-demo .demo-readout {
+  .inline-demo .map-examples > .map-stack, .inline-demo .demo-readout {
     transition: opacity 180ms ease 85ms, transform 230ms var(--av-ease) 65ms;
   }
-  .nb-demo .map-stack:has(+ .map-detail[open]), .nb-demo .map-detail:not([open]) .demo-readout {
+  .inline-demo .map-stack:has(+ .map-detail[open]), .inline-demo .map-detail:not([open]) .demo-readout {
     transform: translateY(4px);
     transition: opacity 100ms ease, transform 120ms ease;
   }
-  .nb-demo .map-stack:has(+ .map-detail[open]) [data-view],
-  .nb-demo .map-detail:not([open]) .demo-readout [data-view] { transition: visibility 0s linear 100ms; }
-  .nb-demo .map-detail summary::after { transition: transform 220ms var(--av-ease); }
-  .nb-demo .map-detail[open] .nb-track::before { animation: nb-fill 380ms 90ms var(--av-ease) both; }
+  /* A closed source link must leave the tab order immediately, even while fading. */
+  .inline-demo:not(:has(.demo-readout a)) :is(.map-stack:has(+ .map-detail[open]), .map-detail:not([open]) .demo-readout) [data-view] {
+    transition: visibility 0s linear 100ms;
+  }
+  .inline-demo .map-detail summary::after { transition: transform 220ms var(--av-ease); }
+  .inline-demo .map-detail[open] .nb-track::before { animation: nb-fill 380ms 90ms var(--av-ease) both; }
 }
 @keyframes nb-fill { from { transform: scaleX(0); } }
 @container (max-width: 360px) {
-  .nb-pair, .nb-pair:not(.nb-rates) { width: 100%; max-width: none; }
+  .example-pair, .example-pair:not(.nb-rates) { width: 100%; max-width: none; }
   .nb-rates dd { grid-template-columns: minmax(0, 1fr) 5.5em; }
 }
 @media (forced-colors: active) {

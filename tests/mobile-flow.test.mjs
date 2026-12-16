@@ -138,10 +138,10 @@ test('scroll updates chapter controls once per frame without changing focus, che
   window.scrollTo({ top: 6400 });
   assert.equal(frames.size, 1);
   frame();
-  assert.equal(controls['section-select'].value, 'sref');
-  assert.equal(controls.counter.textContent, '07 / 19');
+  assert.equal(controls['section-select'].value, 'spgt');
+  assert.equal(controls.counter.textContent, '07 / 20');
   assert.equal(controls.dots.children[6]['aria-current'], 'step');
-  assert.equal(location.hash, '#sref');
+  assert.equal(location.hash, '#spgt');
   assert.equal(entries.length, 0);
   assert.equal(checks.length, 0);
   assert.equal(slides.filter(slide => slide.classList.contains('active')).length, 1);
@@ -176,8 +176,9 @@ test('explicit chapter navigation preserves the reading offset on back and ignor
   controls['section-select'].emit('change');
   await settle();
   frame();
-  assert.equal(window.scrollY, 6000);
+  assert.equal(window.scrollY, 7000);
   assert.equal(location.hash, '#sref');
+  assert.equal(controls.counter.textContent, '08 / 20');
   assert.equal(entries.length, 1);
   history.back();
   await settle();

@@ -1,12 +1,12 @@
 {
   "publicRepos": {
-    "value": 169,
-    "asOf": "2026-12-12",
+    "value": 172,
+    "asOf": "2026-12-16",
     "source": "https://api.github.com/users/Technoetic"
   },
   "githubPagesRepos": {
-    "value": 146,
-    "asOf": "2026-12-12",
+    "value": 148,
+    "asOf": "2026-12-16",
     "source": "https://api.github.com/users/Technoetic/repos"
   },
   "blogPosts": {
@@ -15,8 +15,8 @@
     "source": "https://blog.naver.com/hdc-labs-nova"
   },
   "featuredPlugins": {
-    "value": 8,
-    "asOf": "2026-12-12",
+    "value": 9,
+    "asOf": "2026-12-16",
     "projects": [
       "agentic-vault",
       "agentic-vault-decision-router",
@@ -25,13 +25,14 @@
       "webapp7",
       "backtick-check-hook",
       "node-pg-defense",
+      "pg-traceability",
       "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "featuredTools": {
-    "value": 9,
-    "asOf": "2026-12-12",
+    "value": 10,
+    "asOf": "2026-12-16",
     "projects": [
       "agentic-vault",
       "agentic-vault-decision-router",
@@ -41,64 +42,77 @@
       "close-to-tray-helper",
       "backtick-check-hook",
       "node-pg-defense",
+      "pg-traceability",
       "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "referenceAtlas": {
-    "sources": 511,
-    "citations": 1006,
-    "shared": 55,
-    "triShared": 13,
-    "fourShared": 1,
+    "sources": 580,
+    "citations": 1134,
+    "shared": 59,
+    "triShared": 18,
+    "fourShared": 3,
+    "fiveShared": 0,
     "sourceTypes": {
-      "paper": 184,
-      "project": 146,
-      "article": 143,
-      "format": 38
+      "paper": 221,
+      "project": 160,
+      "article": 157,
+      "format": 42
     },
     "decisionRouter": {
-      "sources": 43,
-      "citations": 48,
-      "shared": 9
+      "sources": 79,
+      "citations": 113,
+      "shared": 15
+    },
+    "traceability": {
+      "sources": 35,
+      "citations": 39,
+      "shared": 5
     },
     "plugins": [
       "agentic-vault",
       "semantic-crosscheck",
       "node-pg-defense",
-      "agentic-vault-decision-router"
+      "agentic-vault-decision-router",
+      "pg-traceability"
     ],
     "snapshots": {
       "agentic-vault": {
-        "version": "v0.75.0",
-        "commit": "11ecf8fa0c7bbad1e4b20d0f376fe63820520df4"
+        "version": "v0.76.0",
+        "commit": "6709b989d46dc2ab6dfb17b87feda5d5d8165c21"
       },
       "semantic-crosscheck": {
-        "version": "v0.51.0",
-        "commit": "d10527bd775792431c97aba41bc150fd2ac6d22b"
+        "version": "v0.52.0",
+        "commit": "39452e6974a2fd014e7154ccda34c353fc45f8ff"
       },
       "node-pg-defense": {
         "version": "v0.19.0",
         "commit": "b21e98d6f77afd645034c6d1c9f1011f89598b5c"
       },
       "agentic-vault-decision-router": {
-        "version": "v0.6.0",
-        "commit": "53f1e3ca9382637cca061b759578cd87d23ae12d"
+        "version": "v0.11.0",
+        "commit": "f69cdcf21087f74dadaa9693620acb1fbf329185"
+      },
+      "pg-traceability": {
+        "version": "v0.2.0",
+        "commit": "942f41ef799ef5c28a5a1d514477d9197398b28c"
       }
     },
-    "asOf": "2026-12-13",
-    "commit": "bcd6ca0b6e1a68620c3d51911ef5d5e15b71f672",
-    "sha256": "e5e770d5c3a31a6a92863c6ece727393fbe69026d11c5fa503f2aeab0c00fcf6",
+    "asOf": "2026-12-16",
+    "commit": "5d5aab73b8b13871ce7a47b84c5fe91335526475",
+    "sha256": "731c01639c3d972edb9912e87b798a072a71831159882de2fd58c7c1bc67873b",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
     "evidence": {
-      "memory": "https://github.com/Technoetic/agentic-vault/blob/11ecf8fa0c7bbad1e4b20d0f376fe63820520df4/docs/link-proposals.md#L68",
-      "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/d10527bd775792431c97aba41bc150fd2ac6d22b/THIRD_PARTY.md#L199",
-      "decisions": "https://github.com/Technoetic/agentic-vault/blob/11ecf8fa0c7bbad1e4b20d0f376fe63820520df4/docs/releases/v0.51.0.md#L43",
-      "routing": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-      "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/11ecf8fa0c7bbad1e4b20d0f376fe63820520df4/docs/releases/v0.54.1.md#L3",
-      "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/d10527bd775792431c97aba41bc150fd2ac6d22b/docs/releases/v0.31.1.md#L59",
+      "memory": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L68",
+      "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L199",
+      "decisions": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.51.0.md#L43",
+      "routing": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+      "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3",
+      "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59",
       "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164",
-      "unicodeRouter": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L42"
+      "epcis": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+      "unicodeRouter": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L58"
     }
   },
   "activityChart": {
@@ -106,7 +120,7 @@
     "asOf": "2026-11-23"
   },
   "pluginReleases": {
-    "asOf": "2026-12-13",
+    "asOf": "2026-12-16",
     "naver-blog-seo-geo": {
       "version": "0.3.0",
       "asOf": "2026-12-12",
@@ -123,57 +137,57 @@
       }
     },
     "agentic-vault": {
-      "asOf": "2026-12-13",
-      "version": "0.75.0",
+      "asOf": "2026-12-16",
+      "version": "0.78.0",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/agentic-vault/releases/tag/v0.75.0",
-      "commit": "11ecf8fa0c7bbad1e4b20d0f376fe63820520df4",
-      "publishedAt": "2026-12-13T01:58:52Z",
+      "source": "https://github.com/Technoetic/agentic-vault/releases/tag/v0.78.0",
+      "commit": "ca5b0b7db9b9dc637165b36da46aab30e3630930",
+      "publishedAt": "2026-12-16T02:11:01Z",
       "verification": {
-        "version": "0.75.0",
-        "tests": 4946,
-        "source": "https://github.com/Technoetic/agentic-vault/releases/download/v0.75.0/verification.json",
-        "skipped": 54
+        "version": "0.78.0",
+        "tests": 5100,
+        "source": "https://github.com/Technoetic/agentic-vault/actions/runs/49694687190/job/153076866047",
+        "skipped": 21
       }
     },
     "agentic-vault-decision-router": {
-      "version": "0.7.0",
-      "asOf": "2026-12-13",
+      "version": "0.12.0",
+      "asOf": "2026-12-16",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
       "models": 5,
-      "source": "https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.7.0",
-      "commit": "ab1ec4b72a59d9a02be7e883bd3ee11a9af847e4",
+      "source": "https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.12.0",
+      "commit": "d5c5f11eecf1f5e62d7bfefa9939bd9166143e93",
       "verification": {
-        "version": "0.7.0",
-        "tests": 187,
-        "source": "https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.7.0"
+        "version": "0.12.0",
+        "tests": 534,
+        "source": "https://github.com/Technoetic/agentic-vault-decision-router/actions/runs/49422403172"
       },
-      "publishedAt": "2026-12-13T02:00:13Z"
+      "publishedAt": "2026-12-14T23:44:52Z"
     },
     "semantic-crosscheck": {
-      "version": "0.51.0",
-      "asOf": "2026-12-12",
+      "version": "0.54.0",
+      "asOf": "2026-12-16",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.51.0",
-      "commit": "d10527bd775792431c97aba41bc150fd2ac6d22b",
+      "source": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.54.0",
+      "commit": "acc51f45303ac975543f8e350a202e10179938d8",
       "diagramSource": "https://github.com/Technoetic/semantic-crosscheck/tree/9eac5f5a03691db188978a9ecd11dc160a9b6b05/docs/images",
-      "publishedAt": "2026-12-12T04:39:06Z",
+      "publishedAt": "2026-12-15T02:15:46Z",
       "verification": {
-        "version": "0.51.0",
-        "tests": 2639,
-        "source": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.51.0"
+        "version": "0.54.0",
+        "tests": 2689,
+        "source": "https://github.com/Technoetic/semantic-crosscheck/actions/runs/49440892246"
       }
     },
     "md-viz": {
@@ -246,49 +260,72 @@
       "publishedAt": "2026-12-12T11:39:32Z"
     },
     "node-pg-defense": {
-      "version": "0.20.0",
-      "asOf": "2026-12-13",
+      "version": "0.22.0",
+      "asOf": "2026-12-16",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.20.0",
-      "commit": "8d6c8a391a55a59fa46d97af884c34f54e6e27cd",
+      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.22.0",
+      "commit": "16ee2223d475c889c0884de4db5ed754be898d73",
       "controls": {
-        "categories": 10,
-        "total": 66,
-        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.20.0/docs/controls.md",
-        "pqc": 28
+        "categories": 11,
+        "total": 71,
+        "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.22.0/docs/controls.md",
+        "pqc": 31
       },
-      "publishedAt": "2026-12-13T00:59:39Z",
+      "publishedAt": "2026-12-15T00:26:13Z",
       "verification": {
-        "version": "0.20.0",
-        "tests": 372,
-        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/49048632988",
+        "version": "0.22.0",
+        "tests": 389,
+        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/49429006806",
         "skipped": 23,
         "node": "22.16.0"
+      }
+    },
+    "pg-traceability": {
+      "version": "0.2.0",
+      "asOf": "2026-12-16",
+      "hosts": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "source": "https://github.com/Technoetic/pg-traceability/releases/tag/v0.2.0",
+      "commit": "942f41ef799ef5c28a5a1d514477d9197398b28c",
+      "publishedAt": "2026-12-16T01:17:38Z",
+      "verification": {
+        "version": "0.2.0",
+        "postgres": 17,
+        "controls": 24,
+        "full": 25,
+        "lite": 8,
+        "tests": 33,
+        "source": "https://github.com/Technoetic/pg-traceability/actions/runs/49690997574",
+        "guide": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md",
+        "scenarios": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/scripts/verify-scenarios.cjs"
       }
     }
   },
   "utilityReleases": {
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-16",
     "close-to-tray-helper": {
-      "version": "0.4.0",
-      "asOf": "2026-12-12",
+      "version": "0.4.1",
+      "asOf": "2026-12-16",
       "platform": "Windows",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/close-to-tray-helper/releases/tag/v0.4.0",
-      "commit": "62ab30b027cb28c1cfbf195cbd2c411e2a88fb02",
-      "publishedAt": "2026-12-12T05:14:39Z",
+      "source": "https://github.com/Technoetic/close-to-tray-helper/releases/tag/v0.4.1",
+      "commit": "2c900e5754a8403a4a699b655c8e620f3384324e",
+      "publishedAt": "2026-12-13T03:33:46Z",
       "verification": {
-        "version": "0.4.0",
+        "version": "0.4.1",
         "tests": 46,
-        "source": "https://github.com/Technoetic/close-to-tray-helper/releases/tag/v0.4.0"
+        "source": "https://github.com/Technoetic/close-to-tray-helper/actions/runs/49061961513"
       }
     }
   },
@@ -310,5 +347,5 @@
       "reason": "개별 슬래시 커맨드 목록(#s5) 대신 대표 플러그인(agentic-vault · semantic-crosscheck · md-viz · webapp7)과 close-to-tray-helper · Reference Atlas 중심으로 구성 집중"
     }
   },
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-16"
 }

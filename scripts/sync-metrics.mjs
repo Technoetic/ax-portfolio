@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const metricsPath = fileURLToPath(new URL('../assets/metrics.json', import.meta.url));
 const owner = 'Technoetic';
 const router = 'agentic-vault-decision-router';
-const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router];
+const trace = 'pg-traceability';
+const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
 const examplePins = {
   memory: ['arxiv:2502.12110', plugins[0], 'docs/link-proposals.md'],
   shacl: ['github:w3c/data-shapes', plugins[1], 'THIRD_PARTY.md'],
@@ -17,6 +18,7 @@ const examplePins = {
   unicodeVault: ['url:https://www.unicode.org/reports/tr39', plugins[0], 'docs/releases/v0.54.1.md'],
   unicodeCrosscheck: ['url:https://www.unicode.org/reports/tr39', plugins[1], 'docs/releases/v0.31.1.md'],
   unicodeDefense: ['url:https://www.unicode.org/reports/tr39', plugins[2], 'docs/references.md'],
+  epcis: ['url:https://ref.gs1.org/standards/epcis/2.0.1', trace, 'docs/references.md'],
   unicodeRouter: ['url:https://www.unicode.org/reports/tr39', router, 'docs/references.md'],
 };
 const requireValue = (condition, reason) => { if (!condition) throw new Error(reason); };
@@ -35,8 +37,8 @@ export function summarizeAtlas(data, commit, sha256) {
   }
   const sourceTypes = { paper: 0, project: 0, article: 0, format: 0 };
   const byId = new Map();
-  const decisionRouter = { sources: 0, citations: 0, shared: 0 };
-  let shared = 0, triShared = 0, fourShared = 0, citations = 0;
+  const byProject = new Map(plugins.map(id => [id, { sources: 0, citations: 0, shared: 0 }]));
+  let shared = 0, triShared = 0, fourShared = 0, fiveShared = 0, citations = 0;
   for (const source of data.sources) {
     requireValue(Object.hasOwn(sourceTypes, source.kind) && source.id && !byId.has(source.id), 'Unknown or repeated Atlas source');
     byId.set(source.id, source);
@@ -45,21 +47,29 @@ export function summarizeAtlas(data, commit, sha256) {
     if (owners.size > 1) shared++;
     if (owners.size === 3) triShared++;
     if (owners.size === 4) fourShared++;
-    if (owners.has(router)) {
-      decisionRouter.sources++;
-      if (owners.size > 1) decisionRouter.shared++;
-    }
+    if (owners.size === 5) fiveShared++;
     requireValue(owners.size > 0, 'Unattributed Atlas entry');
+    for (const id of owners) {
+      const summary = byProject.get(id);
+      requireValue(summary, 'Unknown Atlas project: ' + id);
+      summary.sources++;
+      if (owners.size > 1) summary.shared++;
+    }
     for (const use of source.uses) {
-      requireValue(plugins.includes(use.plugin) && Array.isArray(use.evidence) && use.evidence.length, 'Missing Atlas evidence');
+      requireValue(Array.isArray(use.evidence) && use.evidence.length, 'Missing Atlas evidence');
       citations += use.evidence.length;
-      if (use.plugin === router) decisionRouter.citations += use.evidence.length;
+      byProject.get(use.plugin).citations += use.evidence.length;
     }
   }
   const sources = byId.size;
   const counts = { ...sourceTypes, total: sources, shared, citations };
   for (const [key, value] of Object.entries(counts)) {
     requireValue(data.counts[key] === value, 'Atlas count mismatch: ' + key);
+  }
+  for (const [id, summary] of byProject) {
+    const recorded = data.countsByPlugin?.[id];
+    requireValue(recorded?.total === summary.sources && recorded.citations === summary.citations &&
+      recorded.shared === summary.shared, 'Atlas project count mismatch: ' + id);
   }
   const evidence = {};
   for (const [name, [id, project, file]] of Object.entries(examplePins)) {
@@ -71,7 +81,8 @@ export function summarizeAtlas(data, commit, sha256) {
     requireValue(Number.isSafeInteger(line) && line > 0 && url === expected, 'Broken Atlas pin: ' + name);
     evidence[name] = expected;
   }
-  return { sources, citations, shared, triShared, fourShared, sourceTypes, decisionRouter, plugins, snapshots,
+  return { sources, citations, shared, triShared, fourShared, fiveShared, sourceTypes,
+    decisionRouter: byProject.get(router), traceability: byProject.get(trace), plugins, snapshots,
     asOf: koreanDate(data.updatedAt), commit, sha256, source: 'https://technoetic.github.io/reference-atlas/data/catalog.json', evidence };
 }
 

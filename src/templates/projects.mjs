@@ -10,7 +10,7 @@ export const projects = {
       ['작업 인계', '다음 세션에서 미완료 작업과 주의점을 불러옵니다.'],
       ['근거 추적', '검색 결과에서 원문과 해당 행까지 따라갑니다.'],
     ],
-    note: 'Windows 경로별 {{releases.agentic-vault.verification.tests}}건 통과, {{releases.agentic-vault.verification.skipped}}건 제외. 세 도구 격리 설치 확인.',
+    note: 'Windows CI · Python 3.12에서 {{releases.agentic-vault.verification.tests}}건 통과, {{releases.agentic-vault.verification.skipped}}건 제외.',
   },
   sdr: {
     repo: 'agentic-vault-decision-router', name: 'Decision Router', area: 'Decision Routing · 모델 선택과 재평가',
@@ -33,7 +33,7 @@ export const projects = {
       ['추론과 집계', 'HermiT의 추론 결과와 Cube Core의 집계값을 확인합니다.'],
       ['검증 범위', '검사한 범위만 PASS로, 미확인 범위는 not_proven으로 표시합니다.'],
     ],
-    note: '통합 시험 {{releases.semantic-crosscheck.verification.tests}}건 통과. Windows 임시 프로필에서 세 도구의 설치 확인.',
+    note: 'PostgreSQL 17을 포함한 통합 시험 {{releases.semantic-crosscheck.verification.tests}}건 통과.',
   },
   spg: {
     repo: 'node-pg-defense', name: 'Node PG Defense', area: 'Database Security · 쿼리와 권한 검증',
@@ -46,14 +46,25 @@ export const projects = {
     ],
     note: 'Windows CI · Node {{releases.node-pg-defense.verification.node}}에서 {{releases.node-pg-defense.verification.tests}}건 통과, {{releases.node-pg-defense.verification.skipped}}건 제외.',
   },
+  spgt: {
+    repo: 'pg-traceability', name: 'PG Traceability', area: 'Manufacturing · 제조 이력 추적',
+    intro: '문제가 된 원료가 어떤 제품에 들어가 어디로 출하됐는지 로트 번호로 추적합니다.',
+    stats: [['{{releases.pg-traceability.verification.postgres}}', 'PostgreSQL'], ['{{releases.pg-traceability.verification.controls}}', '정적 점검 항목'], ['{{releases.pg-traceability.verification.tests}}', 'DB 검증 시나리오']],
+    features: [
+      ['회수 범위', '원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.'],
+      ['시점 비교', '부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.'],
+      ['재전송', '같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.'],
+    ],
+    note: '합성 데이터 시험 Full {{releases.pg-traceability.verification.full}}건 · Lite {{releases.pg-traceability.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=pg-traceability" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a>',
+  },
   sref: {
     name: 'Reference Atlas', area: 'Research · 설계 근거와 인용 관계',
-    intro: '설계에 참고한 문헌을 고르면 네 프로젝트에서 인용한 문장과 원문을 확인할 수 있습니다.',
-    stats: [['{{atlas.sources}}', '고유 출처'], ['{{atlas.citations}}', '인용'], ['4', '프로젝트']],
+    intro: '설계에 참고한 문헌을 고르면 {{atlas.plugins.length}}개 프로젝트가 인용한 문장과 원문을 확인할 수 있습니다.',
+    stats: [['{{atlas.sources}}', '고유 출처'], ['{{atlas.citations}}', '인용'], ['{{atlas.plugins.length}}', '프로젝트']],
     features: [
       ['자료 유형', '논문 {{atlas.sourceTypes.paper}}개 · 오픈소스 {{atlas.sourceTypes.project}}개 · 공식 자료 {{atlas.sourceTypes.article}}개 · 규격 {{atlas.sourceTypes.format}}개'],
-      ['출처 공유', '공통 {{atlas.shared}}개 중 3축 공통 {{atlas.triShared}}개 · 4축 공통 {{atlas.fourShared}}개'],
-      ['판단과 검색', 'Decision Router의 참고 자료 {{atlas.decisionRouter.sources}}개({{atlas.decisionRouter.citations}}건 인용) 중 {{atlas.decisionRouter.shared}}개를 다른 프로젝트와 공유합니다.'],
+      ['출처 공유', '공통 {{atlas.shared}}개 중 3축 {{atlas.triShared}}개 · 4축 {{atlas.fourShared}}개 · 5축 {{atlas.fiveShared}}개'],
+      ['인용 사례', 'Decision Router {{atlas.decisionRouter.sources}}개({{atlas.decisionRouter.citations}}건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=pg-traceability" target="_blank" rel="noopener">PG Traceability<span class="sr-only"> (새 탭)</span></a> {{atlas.traceability.sources}}개({{atlas.traceability.citations}}건 인용)'],
     ],
     note: '공개 대장 기준 {{atlas.sources}}개 출처 · {{atlas.citations}}건 인용. 각 인용은 고정된 커밋에 연결됩니다.',
     links: [['출처 둘러보기', 'https://technoetic.github.io/reference-atlas/'],
@@ -103,7 +114,7 @@ export const projects = {
       ['작업 복원', '트레이 아이콘에서 기존 브라우저 창을 다시 엽니다.'],
       ['도구 연동', 'Claude Code·Codex·Antigravity에 aside-repl을 연결합니다.'],
     ],
-    note: '격리된 Windows 데스크톱에서 {{releases.close-to-tray-helper.verification.tests}}건 통과. CI는 대화형 시험 1건 제외.',
+    note: 'Windows CI에서 {{releases.close-to-tray-helper.verification.tests}}건 통과, 대화형 시험 1건 제외.',
   },
   snaver: {
     repo: 'naver-blog-seo-geo', name: '네이버 블로그 SEO·GEO', area: 'Technical Writing · 검색과 인용 분석',

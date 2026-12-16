@@ -52,6 +52,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.ok(featured.projects.includes('agentic-vault-decision-router'));
     assert.ok(featured.projects.includes('backtick-check-hook'));
     assert.ok(featured.projects.includes('node-pg-defense'));
+    assert.ok(featured.projects.includes('pg-traceability'));
     assert.equal(featured.value, featured.projects.length);
     assert.equal(new Set(featured.projects).size, featured.value);
   }
@@ -186,19 +187,54 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
-test('Reference Atlas slide and CV use the same four-axis snapshot and link to pinned evidence', async () => {
+test('PG Traceability links its three synthetic examples to the checked release, Atlas and CV', async () => {
+  const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
+    .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
+  const { pluginReleases, referenceAtlas } = JSON.parse(raw);
+  const release = pluginReleases['pg-traceability'];
+  const proof = release.verification;
+  const repo = 'https://github.com/Technoetic/pg-traceability';
+  const catalog = 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=pg-traceability';
+  const slide = index.split('id="spgt"')[1].split('</section>')[0];
+  const entry = cv.split('id="pg-traceability"')[1].split('</article>')[0];
+  assert.deepEqual(release.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(release.source, repo + '/releases/tag/v' + release.version);
+  assert.equal(proof.tests, proof.full + proof.lite);
+  assert.ok(proof.source.startsWith(repo + '/actions/runs/'));
+  for (const body of [slide, entry]) {
+    assert.ok(body.includes('href="' + repo + '"') && body.includes('href="' + proof.source + '"'));
+    assert.ok(body.includes('v' + release.version) && body.includes('v' + proof.version));
+    assert.ok(body.includes('합성 데이터') && body.includes(String(proof.tests)));
+  }
+  assert.equal(index.split('class="cv-tools-grid"')[1].split('</div>')[0].split('href="#spgt"').length, 2);
+  assert.ok(entry.includes('href="./#spgt"') && cv.includes(catalog));
+  assert.ok(slide.includes(catalog) && slide.includes('설계 출처 ' + referenceAtlas.traceability.sources + '개'));
+  assert.match(slide, /SPLIT[\s\S]*출하품 1개[\s\S]*재고 1개/);
+  assert.match(slide, /09:59:59[\s\S]*10:00:00[\s\S]*10:00:01/);
+  assert.match(slide, /24°C 재전송[\s\S]*28°C 재전송/);
+  assert.equal(slide.match(/class="av-core-art"/g)?.length, 1);
+  assert.ok(slide.includes('class="map-examples"'));
+  for (const source of [proof.scenarios, proof.guide]) {
+    assert.ok(source.startsWith(repo + '/blob/') && /\/blob\/[a-f0-9]{40}\//.test(source));
+    assert.ok(slide.includes('href="' + source + '#L'));
+  }
+});
+
+test('Reference Atlas slide and CV use the same five-axis snapshot and link to pinned evidence', async () => {
   const [indexHtml, cvHtml, metricsRaw] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
   ]);
   const atlas = JSON.parse(metricsRaw).referenceAtlas;
-  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router']);
+  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'pg-traceability']);
   assert.deepEqual(Object.keys(atlas.snapshots).sort(), [...atlas.plugins].sort());
   assert.equal(Object.values(atlas.sourceTypes).reduce((sum, count) => sum + count, 0), atlas.sources);
   assert.ok(Number.isInteger(atlas.shared) && atlas.shared > 0);
   assert.ok(Number.isInteger(atlas.triShared) && atlas.triShared > 0 && atlas.triShared <= atlas.shared);
   assert.ok(Number.isInteger(atlas.fourShared) && atlas.fourShared >= 0 && atlas.triShared + atlas.fourShared <= atlas.shared);
+  assert.ok(Number.isInteger(atlas.fiveShared) && atlas.fiveShared >= 0);
+  assert.ok(atlas.triShared + atlas.fourShared + atlas.fiveShared <= atlas.shared);
   assert.match(atlas.commit, /^[a-f0-9]{40}$/);
 
   const slide = indexHtml.match(/<section\b[^>]*\bid="sref"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -210,22 +246,29 @@ test('Reference Atlas slide and CV use the same four-axis snapshot and link to p
     assert.ok(slide.includes(plugin), `#sref missing plugin ${plugin}`);
   }
   for (const [kind, label] of Object.entries({paper: '논문', project: '오픈소스', article: '공식 자료', format: '규격'})) {
-    assert.ok(slide.includes(`</svg>${label}</span>`), `#sref picker missing ${label}`);
+    const picker = kind === 'format' ? '보안 규격' : label;
+    assert.ok(slide.includes(`</svg>${picker}</span>`), `#sref picker missing ${picker}`);
     assert.ok(slide.includes(`${label} ${atlas.sourceTypes[kind]}개`));
   }
   assert.ok(slide.includes(`${atlas.sources}개 출처`) && slide.includes(`${atlas.citations}건 인용`));
-  assert.ok(slide.includes(`공통 ${atlas.shared}개`) && slide.includes(`3축 공통 ${atlas.triShared}개`));
-  assert.ok(slide.includes(`4축 공통 ${atlas.fourShared}개`));
+  assert.ok(slide.includes(`공통 ${atlas.shared}개`) && slide.includes(`3축 ${atlas.triShared}개`));
+  assert.ok(slide.includes(`4축 ${atlas.fourShared}개 · 5축 ${atlas.fiveShared}개`));
+  assert.ok(slide.includes(`<strong>${atlas.plugins.length}</strong><span>프로젝트</span>`));
+  assert.ok(slide.includes('data-axis="trace" data-plugin="pg-traceability"'));
+  assert.ok(slide.includes(`${atlas.traceability.sources}개(${atlas.traceability.citations}건 인용)`));
+  const epcis = slide.split('id="sref-detail-5"')[1].split('</div>')[0];
+  assert.ok(epcis.includes(atlas.evidence.epcis) && epcis.includes('plugin=pg-traceability'));
+  assert.ok(slide.includes('</svg>EPCIS</span>'));
   assert.ok(card.includes(`${atlas.sources} 출처`) && card.includes(`${atlas.citations} 인용`));
-  assert.ok(card.includes(`공통 ${atlas.shared}개(3축 ${atlas.triShared}·4축 ${atlas.fourShared})`));
-  for (const project of ['Agentic Vault', 'Semantic Crosscheck', 'Node PG Defense', 'Decision Router']) {
+  assert.ok(card.includes(`공통 ${atlas.shared}개(3축 ${atlas.triShared}·4축 ${atlas.fourShared}·5축 ${atlas.fiveShared})`));
+  for (const project of ['Agentic Vault', 'Semantic Crosscheck', 'Node PG Defense', 'Decision Router', 'PG Traceability']) {
     assert.ok(card.includes(project), `CV Reference Atlas card missing ${project}`);
   }
   assert.ok(card.includes(atlas.asOf), `CV card missing asOf ${atlas.asOf}`);
   assert.ok(slide.includes(atlas.asOf.replaceAll('-', '.')), `#sref missing formatted date for ${atlas.asOf}`);
 
   const evidenceLinks = [...slide.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(Object.keys(atlas.evidence).length, 8);
+  assert.equal(Object.keys(atlas.evidence).length, 9);
   for (const pin of Object.values(atlas.evidence)) assert.ok(evidenceLinks.includes(pin));
   assert.match(atlas.sha256, /^[a-f0-9]{64}$/);
   assert.ok(slide.includes(`${atlas.decisionRouter.sources}개(${atlas.decisionRouter.citations}건 인용)`));
@@ -380,6 +423,10 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
       .map(name => metrics.pluginReleases[name].source),
     metrics.utilityReleases['close-to-tray-helper'].source,
     metrics.pluginReleases['node-pg-defense'].controls.source,
+    'https://technoetic.github.io/ax-portfolio/#spgt',
+    'https://github.com/Technoetic/pg-traceability',
+    metrics.pluginReleases['pg-traceability'].verification.source,
+    'https://technoetic.github.io/reference-atlas/?view=sources&plugin=pg-traceability',
     drCi,
     'https://github.com/Technoetic/backtick-check-hook',
     hookCi,
@@ -434,7 +481,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['sdr', 'sxc', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'spgt', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -479,7 +526,7 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = id === 'snaver'
+      const art = ['spgt', 'snaver'].includes(id)
         ? figure.match(/<svg class="av-core-art"[^>]*>[\s\S]*?<\/svg>/)?.[0]
         : figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);
