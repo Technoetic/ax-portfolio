@@ -239,7 +239,10 @@ test('EPCIS & CBV keeps the product name and legacy routes consistent', async ()
   assert.ok(atlas.includes(`>${name}</text>`) && atlas.includes(`>${name} 설계 기록`));
   assert.ok(atlas.includes('GS1 EPCIS 2.0.1 인용 사례'), 'keep the original GS1 standard title');
   assert.ok(cv.split('id="epcis"')[1].includes(`id="pg-traceability">${name} · 제조 이력 추적</h3>`));
-  for (const page of [index, cv]) assert.doesNotMatch(page, /EPCIS &amp;amp; CBV/);
+  for (const page of [index, cv]) {
+    assert.doesNotMatch(page, /EPCIS &amp;amp; CBV/);
+    assert.doesNotMatch(page, /github\.com\/Technoetic\/epcis(?:\/|")/);
+  }
 });
 
 test('EPCIS & CBV links the exercises and three synthetic examples to the checked release, Atlas and CV', async () => {
@@ -248,7 +251,7 @@ test('EPCIS & CBV links the exercises and three synthetic examples to the checke
   const { pluginReleases, referenceAtlas } = JSON.parse(raw);
   const release = pluginReleases['epcis'];
   const proof = release.verification;
-  const repo = 'https://github.com/Technoetic/epcis';
+  const repo = 'https://github.com/Technoetic/EPCIS-CBV';
   const catalog = 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis';
   const slide = index.split('id="spgt"')[1].split('</section>')[0];
   const entry = cv.split('id="epcis"')[1].split('</article>')[0];
@@ -336,7 +339,8 @@ test('Reference Atlas slide and CV use the same five-axis snapshot and link to p
   assert.ok(slide.includes(`${atlas.decisionRouter.sources}개(${atlas.decisionRouter.citations}건 인용)`));
   for (const [plugin, snapshot] of Object.entries(atlas.snapshots)) {
     assert.match(snapshot.commit, /^[a-f0-9]{40}$/);
-    const prefix = `https://github.com/Technoetic/${plugin}/blob/${snapshot.commit}/`;
+    const repo = plugin === 'epcis' ? 'EPCIS-CBV' : plugin;
+    const prefix = `https://github.com/Technoetic/${repo}/blob/${snapshot.commit}/`;
     assert.ok(evidenceLinks.some(url => url.startsWith(prefix) && /#L\d+$/.test(url)), `Missing pinned source line for ${plugin}`);
   }
   assert.ok(slide.includes('plugin=agentic-vault-decision-router'), 'Router hub needs a filtered Atlas destination');
@@ -486,7 +490,7 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
     metrics.utilityReleases['close-to-tray-helper'].source,
     metrics.pluginReleases['node-pg-defense'].controls.source,
     'https://technoetic.github.io/ax-portfolio/#spgt',
-    'https://github.com/Technoetic/epcis',
+    'https://github.com/Technoetic/EPCIS-CBV',
     metrics.pluginReleases['epcis'].verification.source,
     'https://technoetic.github.io/ax-portfolio/#svb6',
     'https://github.com/Technoetic/vb6-recovery',

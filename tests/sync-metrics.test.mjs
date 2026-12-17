@@ -82,6 +82,27 @@ test('missing trace snapshot, stale plugin counts or an unknown owner stop synch
   assert.throws(() => check(unknown), /Unknown Atlas project/);
 });
 
+test('EPCIS & CBV accepts the original Atlas link only at the pinned file, line and commit', () => {
+  const data = fixture();
+  const source = data.sources.find(s => s.id === 'url:https://ref.gs1.org/standards/epcis/2.0.1');
+  const citation = source.uses[0].evidence[0];
+  const canonical = citation.url;
+  assert.ok(canonical.startsWith('https://github.com/Technoetic/EPCIS-CBV/blob/'));
+  const previous = canonical.replace('/EPCIS-CBV/', '/epcis/');
+  citation.url = previous;
+  const check = () => summarizeAtlas(data, pin, 'e'.repeat(64));
+  assert.equal(check().evidence.epcis, canonical);
+  for (const other of [
+    previous.replace('/epcis/', '/elsewhere/'),
+    previous.replace(atlas.snapshots.epcis.commit, '0'.repeat(40)),
+    previous.replace(citation.file, 'README.md'),
+    previous + '1',
+  ]) {
+    citation.url = other;
+    assert.throws(check, /Broken Atlas pin/);
+  }
+});
+
 test('counter drift, duplicate identities and repointed evidence stop an update', () => {
   const check = data => summarizeAtlas(data, pin, 'e'.repeat(64));
   const data = fixture();
@@ -111,13 +132,15 @@ function fakeApi({ moveTag = false, partial = false, rollback = false } = {}) {
         id: start + i, owner: { login: 'Technoetic' }, private: false, has_pages: i === 0,
       })));
     }
-    const project = path.split('/')[2];
+    const repository = path.split('/')[2];
+    assert.notEqual(repository, 'epcis', 'fetch the renamed GitHub repository directly');
+    const project = repository === 'EPCIS-CBV' ? 'epcis' : repository;
     const r = metrics.pluginReleases[project] ?? metrics.utilityReleases[project];
     const change = project === router && !moveTag;
     if (path.endsWith('releases/latest')) {
       const version = change ? (rollback ? 'v0.0.0' : 'v90.0.0') : 'v' + r.version;
       return JSON.stringify({ tag_name: version, published_at: r.publishedAt,
-        draft: false, prerelease: false, html_url: 'https://github.com/Technoetic/' + project + '/releases/tag/' + version });
+        draft: false, prerelease: false, html_url: 'https://github.com/Technoetic/' + repository + '/releases/tag/' + version });
     }
     if (path.includes('/commits/')) return JSON.stringify({ sha: project === router ? pin : r.commit });
     throw new Error('Unexpected API request');
@@ -132,6 +155,8 @@ test('refresh pages repositories, preserves independently checked evidence and u
   assert.equal(updated.githubPagesRepos.value, 2);
   assert.equal(updated.pluginReleases[router].version, '90.0.0');
   assert.deepEqual(updated.pluginReleases[router].verification, metrics.pluginReleases[router].verification);
+  assert.deepEqual(updated.pluginReleases.epcis, metrics.pluginReleases.epcis);
+  assert.ok(updated.pluginReleases.epcis.source.startsWith('https://github.com/Technoetic/EPCIS-CBV/releases/'));
   for (const page of ['index', 'cv']) {
     const template = await readFile(new URL('../src/templates/' + page + '.template.html', import.meta.url), 'utf8');
     const html = renderMetrics(renderProjectIntros(template), updated);

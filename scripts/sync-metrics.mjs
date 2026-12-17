@@ -9,6 +9,9 @@ const metricsPath = fileURLToPath(new URL('../assets/metrics.json', import.meta.
 const owner = 'Technoetic';
 const router = 'agentic-vault-decision-router';
 const trace = 'epcis';
+// The plugin ID is stable across repository renames, including in Atlas snapshots.
+const repositoryName = project => project === trace ? 'EPCIS-CBV' : project;
+const repositoryUrl = project => 'https://github.com/' + owner + '/' + repositoryName(project);
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
 const examplePins = {
   memory: ['arxiv:2502.12110', plugins[0], 'docs/link-proposals.md'],
@@ -77,8 +80,10 @@ export function summarizeAtlas(data, commit, sha256) {
       .flatMap(use => use.evidence).filter(e => e.file === file && !e.historical);
     requireValue(lines?.length === 1, 'Review changed Atlas example: ' + name);
     const { line, url } = lines[0];
-    const expected = 'https://github.com/' + owner + '/' + project + '/blob/' + snapshots[project].commit + '/' + file + '#L' + line;
-    requireValue(Number.isSafeInteger(line) && line > 0 && url === expected, 'Broken Atlas pin: ' + name);
+    const path = '/blob/' + snapshots[project].commit + '/' + file + '#L' + line;
+    const expected = repositoryUrl(project) + path;
+    const previous = project === trace && url === 'https://github.com/' + owner + '/epcis' + path;
+    requireValue(Number.isSafeInteger(line) && line > 0 && (url === expected || previous), 'Broken Atlas pin: ' + name);
     evidence[name] = expected;
   }
   return { sources, citations, shared, triShared, fourShared, fiveShared, sourceTypes,
@@ -109,10 +114,10 @@ export async function refresh(previous, get = github, today = koreanDate(new Dat
     requireValue(/^[a-z0-9-]+$/.test(project), 'Invalid project');
     const group = next.featuredPlugins.projects.includes(project) ? next.pluginReleases : next.utilityReleases;
     const row = group[project];
-    const repo = 'repos/' + owner + '/' + project;
+    const repo = 'repos/' + owner + '/' + repositoryName(project);
     const release = await json(repo + '/releases/latest');
     const version = release.tag_name;
-    const source = 'https://github.com/' + owner + '/' + project + '/releases/tag/' + version;
+    const source = repositoryUrl(project) + '/releases/tag/' + version;
     requireValue(release.draft === false && release.prerelease === false && tag(version) && release.html_url === source, 'Invalid release for ' + project);
     const { sha: commit } = await json(repo + '/commits/' + version);
     requireValue(sha(commit), 'Invalid release commit for ' + project);
@@ -156,12 +161,13 @@ export async function refresh(previous, get = github, today = koreanDate(new Dat
 
 export function renderMetrics(template, metrics) {
   const releases = { ...metrics.pluginReleases, ...metrics.utilityReleases };
+  const repositories = Object.fromEntries(metrics.featuredTools.projects.map(p => [p, repositoryUrl(p)]));
   const tags = Object.fromEntries(metrics.featuredTools.projects.map(p => [p, 'v' + releases[p].version]));
   const verified = Object.fromEntries(Object.entries(releases)
     .filter(([, r]) => r.verification).map(([p, r]) => [p, 'v' + r.verification.version]));
   const atlas = metrics.referenceAtlas;
   const context = {
-    ...metrics, tags, verified, releases, atlas,
+    ...metrics, tags, verified, releases, repositories, atlas,
     atlasDate: atlas.asOf.replaceAll('-', '.'),
     repoDate: metrics.publicRepos.asOf.replaceAll('-', '.'),
     blogDate: metrics.blogPosts.asOf.replaceAll('-', '.'),
