@@ -4,6 +4,7 @@ import test from 'node:test';
 import { renderProjectMaps } from '../scripts/project-maps.mjs';
 import { maps } from '../src/templates/project-maps.mjs';
 
+const htmlText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, svb6: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
 
@@ -38,14 +39,14 @@ for (const [id, count] of Object.entries(counts)) {
     assert.equal(overview.match(/data-av-status/g)?.length, count);
     for (const [index, choice] of choices.entries()) {
       const value = index + 1;
-      assert.ok(overview.includes('</svg>' + choice.label + '<'));
+      assert.ok(overview.includes('</svg>' + htmlText(choice.label) + '<'));
       assert.ok(overview.includes('data-wire="' + value + '"'));
       const parts = overview.split('data-view="' + value + '"');
       assert.equal(parts.length, 5, 'wire, illustration, caption, and steps');
       assert.ok(parts[1].includes('class="map-beam"'));
       assert.ok(parts[2].includes('class="map-shape"'));
-      assert.ok(parts[3].includes('<strong>' + choice.title + '</strong>'));
-      assert.ok(parts[4].includes(choice.result));
+      assert.ok(parts[3].includes('<strong>' + htmlText(choice.title) + '</strong>'));
+      assert.ok(parts[4].includes(htmlText(choice.result)));
       if (id !== 'spg') assert.ok(detail.includes('data-view="' + value + '"'));
     }
   });
