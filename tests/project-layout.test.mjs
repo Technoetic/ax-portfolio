@@ -41,7 +41,8 @@ for (const id of ids) {
       const row = releases[repo];
       assert.ok(intro.includes('href="' + row.source + '"'));
       assert.ok(intro.includes('v' + row.verification.version + ' 검증'));
-      assert.equal(targets[0][1], 'https://github.com/Technoetic/' + repo);
+      const githubRepo = repo === 'epcis' ? 'EPCIS-CBV' : repo;
+      assert.equal(targets[0][1], 'https://github.com/Technoetic/' + githubRepo);
       assert.equal(targets[1][1], row.verification.source);
     } else {
       assert.ok(intro.includes('datetime="' + metrics.referenceAtlas.asOf + '"'));

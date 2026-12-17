@@ -14,7 +14,7 @@ function projectIntro(id) {
     ? `<a class="project-version" href="{{releases.${repo}.source}}" ${external}>{{tags.${repo}}}${hint}</a>`
     : '<time class="project-version" datetime="{{atlas.asOf}}">{{atlasDate}}</time>';
   const links = item.links ?? [
-    ['GitHub에서 보기', 'https://github.com/Technoetic/' + repo],
+    ['GitHub에서 보기', `{{repositories.${repo}}}`],
     ['검증 기록', `{{releases.${repo}.verification.source}}`],
   ];
   const facts = stats.map(([value, label], index) => {

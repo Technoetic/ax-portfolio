@@ -55,7 +55,7 @@ export const projects = {
       ['시점 비교', '부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.'],
       ['재전송', '같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.'],
     ],
-    note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/epcis/releases/download/{{verified.epcis}}/epcis-cbv-{{verified.epcis}}.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="https://github.com/Technoetic/epcis/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>',
+    note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-cbv-{{verified.epcis}}.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>',
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: 'Legacy Modernization · VB6 소스 복원',

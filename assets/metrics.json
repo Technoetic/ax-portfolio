@@ -113,7 +113,7 @@
       "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3",
       "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59",
       "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/be416b1ce0c8732f5b84287a8e898b8115e3eaa8/docs/references.md#L215",
-      "epcis": "https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md#L38",
+      "epcis": "https://github.com/Technoetic/EPCIS-CBV/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md#L38",
       "unicodeRouter": "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74"
     }
   },
@@ -294,7 +294,7 @@
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/epcis/releases/tag/v0.5.0",
+      "source": "https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.5.0",
       "commit": "9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b",
       "publishedAt": "2026-12-16T11:06:18Z",
       "verification": {
@@ -304,9 +304,9 @@
         "full": 37,
         "lite": 8,
         "tests": 45,
-        "source": "https://github.com/Technoetic/epcis/actions/runs/49781784465",
-        "guide": "https://github.com/Technoetic/epcis/blob/9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b/docs/upgrade-0.2.md",
-        "scenarios": "https://github.com/Technoetic/epcis/blob/9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b/scripts/verify-scenarios.cjs",
+        "source": "https://github.com/Technoetic/EPCIS-CBV/actions/runs/49781784465",
+        "guide": "https://github.com/Technoetic/EPCIS-CBV/blob/9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b/docs/upgrade-0.2.md",
+        "scenarios": "https://github.com/Technoetic/EPCIS-CBV/blob/9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b/scripts/verify-scenarios.cjs",
         "terms": 180
       }
     },
