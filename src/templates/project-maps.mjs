@@ -144,10 +144,10 @@ export const maps = {
         result: '같은 규격을 각 프로젝트가 어떻게 인용했는지 봅니다.',
       },
       {
-        label: 'EPCIS', icon: 'flow', title: 'GS1 EPCIS 2.0.1',
+        label: 'EPCIS & CBV', icon: 'flow', title: 'GS1 EPCIS 2.0.1',
         note: '원료가 어떤 제품으로 바뀌었는지 기록하는 규격입니다.',
         steps: [['제조 규격', 'GS1'], ['변환 기록', '투입과 산출'], ['인용 추적', '구현 근거']],
-        result: 'EPCIS 플러그인이 사건 수집과 조회를 설계할 때 참고한 규격입니다.',
+        result: 'EPCIS & CBV의 사건 수집과 조회 기능을 설계할 때 참고한 규격입니다.',
       },
     ],
   },
