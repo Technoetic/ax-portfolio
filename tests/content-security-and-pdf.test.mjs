@@ -130,7 +130,7 @@ test('Decision Router has reachable deck, CV, and four-route demo entries', asyn
   const dr = JSON.parse(metricsJson).pluginReleases['decision-router'];
   const repo = 'https://github.com/Technoetic/decision-router';
   assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
-  assert.equal(dr.models, 5);
+  assert.equal(dr.models, 6);
   assert.ok(Number.isSafeInteger(dr.verification.tests) && dr.verification.tests > 0);
   assert.equal(dr.source, `${repo}/releases/tag/v${dr.version}`);
 
@@ -154,7 +154,7 @@ test('Decision Router has reachable deck, CV, and four-route demo entries', asyn
     assert.ok(entry.includes(`v${dr.version}`));
     assert.ok(entry.includes(`v${dr.verification.version}`) && entry.includes(`${dr.verification.tests}건`));
   }
-  for (const token of ['typesafe/jev-latest', 'google/gemini-decision-1', 'embed-0.6b', 'rerank-0.6b', 'bizrouter/wiz']) {
+  for (const token of ['typesafe/jev-latest', 'google/gemini-decision-1', 'perplexity/pplx-decider-v1.3', 'embed-0.6b', 'rerank-0.6b', 'bizrouter/wiz']) {
     assert.ok(slide.includes(token), `#sdr missing model token ${token}`);
   }
 });
