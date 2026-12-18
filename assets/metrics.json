@@ -50,26 +50,26 @@
     "scope": "featured_in_portfolio"
   },
   "referenceAtlas": {
-    "sources": 720,
-    "citations": 1410,
+    "sources": 736,
+    "citations": 1431,
     "shared": 63,
     "triShared": 17,
     "fourShared": 5,
     "fiveShared": 0,
     "sourceTypes": {
-      "paper": 275,
-      "project": 202,
-      "article": 173,
+      "paper": 282,
+      "project": 205,
+      "article": 179,
       "format": 70
     },
     "decisionRouter": {
-      "sources": 114,
-      "citations": 183,
+      "sources": 115,
+      "citations": 186,
       "shared": 17
     },
     "traceability": {
-      "sources": 54,
-      "citations": 66,
+      "sources": 57,
+      "citations": 69,
       "shared": 7
     },
     "plugins": [
@@ -89,32 +89,32 @@
         "commit": "2c18c73548979129bb4a4fda7b8d9e350220cb1b"
       },
       "node-pg-defense": {
-        "version": "v0.24.0",
-        "commit": "a9bdc74f40838250956d362ebade17007d2452b5"
+        "version": "v0.25.0",
+        "commit": "eb7a7111cd84b5fbe1c354ea6876c62000c9d0db"
       },
       "decision-router": {
-        "version": "v0.15.0",
-        "commit": "cce7c226b2d9577defff203fdc0fc1157034ab9e"
+        "version": "v0.16.0",
+        "commit": "fb98af9f244b8580a02c7428bc2265266fd28843"
       },
       "epcis": {
-        "version": "v0.6.0",
-        "commit": "bdca9861dcf9dbdc18b3ac4f63690df46f5b2496"
+        "version": "v0.7.0",
+        "commit": "d102aa993f8d60d86b72ee90d2f880173763b641"
       }
     },
     "asOf": "2026-12-18",
-    "commit": "f126d12a7c49fd16dbabdf7f5a17a90712934a6c",
-    "sha256": "cbd63b3e92bb42e8d443c6ade6e082db59db0f735857c642dc59724d582766ba",
+    "commit": "d14cf5ded3a55c921aac3c8d21882eae6cbd3e95",
+    "sha256": "4598b75fc26c1f46afbcbfdca12c5d53df9dfaed2d4b40105a232f6c6a86313f",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/link-proposals.md#L68",
       "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/2c18c73548979129bb4a4fda7b8d9e350220cb1b/THIRD_PARTY.md#L227",
       "decisions": "https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/releases/v0.51.0.md#L43",
-      "routing": "https://github.com/Technoetic/decision-router/blob/cce7c226b2d9577defff203fdc0fc1157034ab9e/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+      "routing": "https://github.com/Technoetic/decision-router/blob/fb98af9f244b8580a02c7428bc2265266fd28843/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
       "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/releases/v0.54.1.md#L3",
       "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/2c18c73548979129bb4a4fda7b8d9e350220cb1b/docs/releases/v0.31.1.md#L59",
-      "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/a9bdc74f40838250956d362ebade17007d2452b5/docs/references.md#L231",
-      "epcis": "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L65",
-      "unicodeRouter": "https://github.com/Technoetic/decision-router/blob/cce7c226b2d9577defff203fdc0fc1157034ab9e/docs/references.md#L79"
+      "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/eb7a7111cd84b5fbe1c354ea6876c62000c9d0db/docs/references.md#L245",
+      "epcis": "https://github.com/Technoetic/EPCIS-CBV/blob/d102aa993f8d60d86b72ee90d2f880173763b641/docs/references.md#L65",
+      "unicodeRouter": "https://github.com/Technoetic/decision-router/blob/fb98af9f244b8580a02c7428bc2265266fd28843/docs/references.md#L79"
     }
   },
   "activityChart": {
@@ -157,22 +157,22 @@
       }
     },
     "decision-router": {
-      "version": "0.15.0",
+      "version": "0.16.0",
       "asOf": "2026-12-18",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "models": 5,
-      "source": "https://github.com/Technoetic/decision-router/releases/tag/v0.15.0",
-      "commit": "cce7c226b2d9577defff203fdc0fc1157034ab9e",
+      "models": 6,
+      "source": "https://github.com/Technoetic/decision-router/releases/tag/v0.16.0",
+      "commit": "fb98af9f244b8580a02c7428bc2265266fd28843",
       "verification": {
-        "version": "0.15.0",
-        "tests": 583,
-        "source": "https://github.com/Technoetic/decision-router/actions/runs/50187310390"
+        "version": "0.16.0",
+        "tests": 601,
+        "source": "https://github.com/Technoetic/decision-router/actions/runs/50198013113"
       },
-      "publishedAt": "2026-12-17T23:57:29Z"
+      "publishedAt": "2026-12-18T01:07:20Z"
     },
     "semantic-crosscheck": {
       "version": "0.56.0",
@@ -262,22 +262,22 @@
       "publishedAt": "2026-12-12T11:39:32Z"
     },
     "node-pg-defense": {
-      "version": "0.24.0",
+      "version": "0.25.0",
       "asOf": "2026-12-18",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.24.0",
-      "commit": "a9bdc74f40838250956d362ebade17007d2452b5",
+      "source": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.25.0",
+      "commit": "eb7a7111cd84b5fbe1c354ea6876c62000c9d0db",
       "controls": {
         "categories": 12,
         "total": 73,
         "source": "https://github.com/Technoetic/node-pg-defense/blob/v0.23.0/docs/controls.md",
         "pqc": 33
       },
-      "publishedAt": "2026-12-17T03:07:57Z",
+      "publishedAt": "2026-12-18T00:18:10Z",
       "verification": {
         "version": "0.23.0",
         "tests": 396,
@@ -287,16 +287,16 @@
       }
     },
     "epcis": {
-      "version": "0.6.0",
+      "version": "0.7.0",
       "asOf": "2026-12-18",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.6.0",
-      "commit": "bdca9861dcf9dbdc18b3ac4f63690df46f5b2496",
-      "publishedAt": "2026-12-17T03:32:58Z",
+      "source": "https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.7.0",
+      "commit": "d102aa993f8d60d86b72ee90d2f880173763b641",
+      "publishedAt": "2026-12-18T00:22:07Z",
       "verification": {
         "version": "0.5.0",
         "postgres": 17,

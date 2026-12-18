@@ -283,10 +283,10 @@ test('deck and CV motion respect reduced motion, printing and accessible count-u
     assert.doesNotMatch(css, /visibility\s*:\s*hidden/i);
   }
   // Index has 12 KPI count-ups across #sav, #sdr, #smv, #sw7, #scv, #s6, #s7
-  const { featuredTools, publicRepos, githubPagesRepos, blogPosts } = JSON.parse(metricsJson);
+  const { featuredTools, publicRepos, githubPagesRepos, blogPosts, pluginReleases } = JSON.parse(metricsJson);
   const indexCounters = [...indexHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
-  assert.deepEqual(indexCounters, [3, 5, 10, 7, 11, publicRepos.value, featuredTools.value, blogPosts.value,
-    publicRepos.value, featuredTools.value, githubPagesRepos.value, blogPosts.value]);
+  assert.deepEqual(indexCounters, [3, pluginReleases['decision-router'].models, 10, 7, 11, publicRepos.value,
+    featuredTools.value, blogPosts.value, publicRepos.value, featuredTools.value, githubPagesRepos.value, blogPosts.value]);
   // CV has 4 KPI count-ups in #about .stats
   const cvCounters = [...cvHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
   assert.deepEqual(cvCounters, [11, featuredTools.value, publicRepos.value, blogPosts.value]);

@@ -277,7 +277,7 @@
   <section class="slide" id="sdr" data-title="Decision Router" data-group="AI 도구와 연구">
     <div class="project-layout">
       __PROJECT_sdr__
-      <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
+      <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 여섯 모델 경로 시연">
         __MAP_sdr__
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>흐름으로 돌아가기</span></summary>
@@ -321,7 +321,7 @@
               <text class="pr-sub" x="398" y="51">작업 유형 · Noul/Choice/Score</text>
               <rect x="384" y="72" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
               <text class="pr-mono" x="398" y="91">google/gemini-decision-1</text>
-              <text class="pr-sub" x="398" y="107">s &lt; 0.8 재평가 · 명시 정밀 판정</text>
+              <text class="pr-sub" x="398" y="107">재평가 · pplx-decider-v1.3 중재</text>
               <rect x="384" y="128" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
               <text class="pr-mono" x="398" y="147">opentoolsearch-0.6b</text>
               <text class="pr-sub" x="398" y="163">embed 후보 탐색 → rerank 정렬</text>
@@ -380,7 +380,7 @@
           <div data-view="2" id="sdr-detail-2">
             <p class="pr-prompt">조건 · Jev 판단 강도 <code>&lt; 0.8</code>(Noul은 <code>max(p, 1−p)</code>) 또는 “정밀 재평가 …”</p>
             <strong><code>google/gemini-decision-1</code>이 같은 문항을 1회 재평가합니다.</strong>
-            <p class="pr-note">기본 경로에서는 판단 강도가 0.8 이상이면 Jev의 결과를 채택합니다.</p>
+            <p class="pr-note">기본 경로에서는 판단 강도가 0.8 이상이면 Jev의 결과를 채택합니다. 선택 설정으로 <code>perplexity/pplx-decider-v1.3</code> 특화 분기와 2-of-3 충돌 타이브레이커를 켤 수 있습니다.</p>
           </div>
           <div data-view="3" id="sdr-detail-3">
             <p class="pr-prompt">예시 · “내일 오전 회의 일정을 조회해 주세요.” → 도구 카탈로그 검색</p>
