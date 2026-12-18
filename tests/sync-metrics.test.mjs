@@ -161,7 +161,7 @@ test('refresh pages repositories, preserves independently checked evidence and u
     const template = await readFile(new URL('../src/templates/' + page + '.template.html', import.meta.url), 'utf8');
     const html = renderMetrics(renderProjectIntros(template), updated);
     assert.ok(!html.includes('{{'));
-    assert.ok(html.includes('/agentic-vault-decision-router/releases/tag/v90.0.0'));
+    assert.ok(html.includes('/decision-router/releases/tag/v90.0.0'));
     assert.ok(html.includes('v' + metrics.pluginReleases[router].verification.version));
     assert.ok(html.includes(page === 'index' ? '5개 출처 · 9건 인용' : '5 출처 · 9 인용'));
   }

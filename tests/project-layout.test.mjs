@@ -47,7 +47,7 @@ for (const id of ids) {
     } else {
       assert.ok(intro.includes('datetime="' + metrics.referenceAtlas.asOf + '"'));
       assert.equal(targets[0][1], 'https://technoetic.github.io/reference-atlas/');
-      assert.match(targets[1][1], /plugin=agentic-vault-decision-router/);
+      assert.match(targets[1][1], /plugin=decision-router/);
     }
   });
 }

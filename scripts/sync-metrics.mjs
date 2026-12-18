@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const metricsPath = fileURLToPath(new URL('../assets/metrics.json', import.meta.url));
 const owner = 'Technoetic';
-const router = 'agentic-vault-decision-router';
+const router = 'decision-router';
 const trace = 'epcis';
 // The plugin ID is stable across repository renames, including in Atlas snapshots.
 const repositoryName = project => project === trace ? 'EPCIS-CBV' : project;
@@ -15,13 +15,13 @@ const repositoryUrl = project => 'https://github.com/' + owner + '/' + repositor
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
 const examplePins = {
   memory: ['arxiv:2502.12110', plugins[0], 'docs/link-proposals.md'],
-  shacl: ['github:w3c/data-shapes', plugins[1], 'THIRD_PARTY.md'],
+  shacl: ['github:w3c/data-shapes', plugins[1], 'THIRD_PARTY.md', 'W3C SHACL test suite'],
   decisions: ['url:https://bizrouter.ai/docs/decisions', plugins[0], 'docs/releases/v0.51.0.md'],
   routing: ['url:https://bizrouter.ai/docs/decisions', router, 'docs/superpowers/specs/2026-12-10-prompt-routing-design.md'],
   unicodeVault: ['url:https://www.unicode.org/reports/tr39', plugins[0], 'docs/releases/v0.54.1.md'],
   unicodeCrosscheck: ['url:https://www.unicode.org/reports/tr39', plugins[1], 'docs/releases/v0.31.1.md'],
   unicodeDefense: ['url:https://www.unicode.org/reports/tr39', plugins[2], 'docs/references.md'],
-  epcis: ['url:https://ref.gs1.org/standards/epcis/2.0.1', trace, 'docs/references.md'],
+  epcis: ['url:https://ref.gs1.org/standards/epcis/2.0.1', trace, 'docs/references.md', 'GS1 EPCIS 2.0.1'],
   unicodeRouter: ['url:https://www.unicode.org/reports/tr39', router, 'docs/references.md'],
 };
 const requireValue = (condition, reason) => { if (!condition) throw new Error(reason); };
@@ -75,9 +75,9 @@ export function summarizeAtlas(data, commit, sha256) {
       recorded.shared === summary.shared, 'Atlas project count mismatch: ' + id);
   }
   const evidence = {};
-  for (const [name, [id, project, file]] of Object.entries(examplePins)) {
+  for (const [name, [id, project, file, needle]] of Object.entries(examplePins)) {
     const lines = byId.get(id)?.uses.filter(use => use.plugin === project)
-      .flatMap(use => use.evidence).filter(e => e.file === file && !e.historical);
+      .flatMap(use => use.evidence).filter(e => e.file === file && !e.historical && (!needle || e.excerpt == null || e.excerpt.includes(needle)));
     requireValue(lines?.length === 1, 'Review changed Atlas example: ' + name);
     const { line, url } = lines[0];
     const path = '/blob/' + snapshots[project].commit + '/' + file + '#L' + line;

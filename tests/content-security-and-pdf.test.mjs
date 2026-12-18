@@ -26,7 +26,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   const metrics = JSON.parse(metricsRaw);
 
   const av = metrics.pluginReleases['agentic-vault'];
-  const dr = metrics.pluginReleases['agentic-vault-decision-router'];
+  const dr = metrics.pluginReleases['decision-router'];
   const sxc = metrics.pluginReleases['semantic-crosscheck'];
   const mv = metrics.pluginReleases['md-viz'];
   const w6 = metrics.pluginReleases['webapp7'];
@@ -41,7 +41,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.ok(Number.isInteger(metrics.blogPosts.value) && metrics.blogPosts.value > 0);
   assert.deepEqual(av.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
-  assert.equal(dr.source, `https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v${dr.version}`);
+  assert.equal(dr.source, `https://github.com/Technoetic/decision-router/releases/tag/v${dr.version}`);
   assert.deepEqual(sxc.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(sxc.source, `https://github.com/Technoetic/semantic-crosscheck/releases/tag/v${sxc.version}`);
   assert.deepEqual(mv.hosts, ['Claude Code', 'Codex', 'Antigravity']);
@@ -49,7 +49,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.deepEqual(hook.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(hook.source, `${hookRepo}/releases/tag/v${hook.version}`);
   for (const featured of [metrics.featuredPlugins, metrics.featuredTools]) {
-    assert.ok(featured.projects.includes('agentic-vault-decision-router'));
+    assert.ok(featured.projects.includes('decision-router'));
     assert.ok(featured.projects.includes('backtick-check-hook'));
     assert.ok(featured.projects.includes('node-pg-defense'));
     assert.ok(featured.projects.includes('epcis'));
@@ -66,7 +66,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   for (const doc of [indexHtml, cvHtml]) {
     assert.match(doc, new RegExp(`v${esc(av.version)}`));
     assert.match(doc, new RegExp(`v${esc(dr.version)}`));
-    assert.match(doc, /github\.com\/Technoetic\/agentic-vault-decision-router/);
+    assert.match(doc, /github\.com\/Technoetic\/decision-router/);
     assert.match(doc, /Antigravity/);
     assert.match(doc, new RegExp(`v${esc(sxc.version)}`));
     assert.match(doc, new RegExp(`v${esc(mv.version)}`));
@@ -121,14 +121,14 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.doesNotMatch(sbcp, /Fly\.io 배포/, '#sbcp must not show Fly.io deploy badge without a live demo link');
 });
 
-test('Agentic Vault Decision Router has reachable deck, CV, and four-route demo entries', async () => {
+test('Decision Router has reachable deck, CV, and four-route demo entries', async () => {
   const [indexHtml, cvHtml, metricsJson] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
   ]);
-  const dr = JSON.parse(metricsJson).pluginReleases['agentic-vault-decision-router'];
-  const repo = 'https://github.com/Technoetic/agentic-vault-decision-router';
+  const dr = JSON.parse(metricsJson).pluginReleases['decision-router'];
+  const repo = 'https://github.com/Technoetic/decision-router';
   assert.deepEqual(dr.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(dr.models, 5);
   assert.ok(Number.isSafeInteger(dr.verification.tests) && dr.verification.tests > 0);
@@ -147,7 +147,7 @@ test('Agentic Vault Decision Router has reachable deck, CV, and four-route demo 
   const slide = indexHtml.match(/<section\b[^>]*\bid="sdr"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const card = cvHtml.match(/<article\b[^>]*\bid="decision-router"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   for (const entry of [slide, card]) {
-    assert.ok(entry, 'missing Agentic Vault Decision Router entry');
+    assert.ok(entry, 'missing Decision Router entry');
     assert.ok(entry.includes(`href="${repo}"`));
     assert.ok(entry.includes(`href="${dr.source}"`));
     assert.ok(entry.includes(`href="${dr.verification.source}"`));
@@ -292,7 +292,7 @@ test('Reference Atlas slide and CV use the same five-axis snapshot and link to p
     readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'),
   ]);
   const atlas = JSON.parse(metricsRaw).referenceAtlas;
-  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'epcis']);
+  assert.deepEqual(atlas.plugins, ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis']);
   assert.deepEqual(Object.keys(atlas.snapshots).sort(), [...atlas.plugins].sort());
   assert.equal(Object.values(atlas.sourceTypes).reduce((sum, count) => sum + count, 0), atlas.sources);
   assert.ok(Number.isInteger(atlas.shared) && atlas.shared > 0);
@@ -343,7 +343,7 @@ test('Reference Atlas slide and CV use the same five-axis snapshot and link to p
     const prefix = `https://github.com/Technoetic/${repo}/blob/${snapshot.commit}/`;
     assert.ok(evidenceLinks.some(url => url.startsWith(prefix) && /#L\d+$/.test(url)), `Missing pinned source line for ${plugin}`);
   }
-  assert.ok(slide.includes('plugin=agentic-vault-decision-router'), 'Router hub needs a filtered Atlas destination');
+  assert.ok(slide.includes('plugin=decision-router'), 'Router hub needs a filtered Atlas destination');
 });
 
 test('the cover highlights experience and leadership while keeping both case links', async () => {
@@ -472,7 +472,8 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.ok(latin.includes('/URI (https://technoetic.github.io/dh-instantquote/)'), 'PDF must link to the interactive demo');
   assert.ok(!latin.includes('dh-instantquote/blob/'), 'PDF must not keep the commit-pinned README link');
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/agentic-vault/);
-  assert.ok(latin.includes('/URI (https://github.com/Technoetic/agentic-vault-decision-router)'));
+  assert.ok(latin.includes('/URI (https://github.com/Technoetic/decision-router)'));
+  assert.ok(!latin.includes('agentic-vault-decision-router'), 'PDF must not keep pre-rename decision-router URI');
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/semantic-crosscheck/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/md-viz/);
   assert.match(latin, /https:\/\/github\.com\/Technoetic\/webapp7/);
@@ -480,11 +481,11 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/node-pg-defense)'));
   assert.ok(latin.includes('/URI (https://github.com/Technoetic/naver-blog-seo-geo)'));
   const metrics = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
-  const drCi = metrics.pluginReleases['agentic-vault-decision-router'].verification.source;
+  const drCi = metrics.pluginReleases['decision-router'].verification.source;
   const hookCi = metrics.pluginReleases['backtick-check-hook'].verification.source;
   for (const url of [
-    'https://github.com/Technoetic/agentic-vault-decision-router',
-    metrics.pluginReleases['agentic-vault-decision-router'].source,
+    'https://github.com/Technoetic/decision-router',
+    metrics.pluginReleases['decision-router'].source,
     ...['agentic-vault', 'semantic-crosscheck', 'md-viz', 'webapp7', 'backtick-check-hook']
       .map(name => metrics.pluginReleases[name].source),
     metrics.utilityReleases['close-to-tray-helper'].source,

@@ -13,16 +13,16 @@ export const projects = {
     note: 'Windows CI · Python 3.12에서 {{releases.agentic-vault.verification.tests}}건 통과, {{releases.agentic-vault.verification.skipped}}건 제외.',
   },
   sdr: {
-    repo: 'agentic-vault-decision-router', name: 'Decision Router', area: 'Decision Routing · 모델 선택과 재평가',
+    repo: 'decision-router', name: 'Decision Router', area: 'Decision Routing · 모델 선택과 재평가',
     intro: '요청에 맞춰 판단과 도구 검색을 나눕니다. Jev의 판단이 기준에 미달하면 Gemini가 다시 평가합니다.',
-    stats: [['{{releases.agentic-vault-decision-router.models}}', '연결 모델'], ['1', 'API 키'], ['6초', '응답 제한']],
+    stats: [['{{releases.decision-router.models}}', '연결 모델'], ['1', 'API 키'], ['6초', '응답 제한']],
     count: true,
     features: [
       ['입력 최소화', '기본 설정에서는 로컬에서 추출한 의도 표지만 보냅니다.'],
       ['도구 선택', '키워드와 벡터 검색 결과를 합쳐 순위를 정합니다.'],
       ['장애 대응', '모델 호출에 실패해도 원래 작업을 이어 갑니다.'],
     ],
-    note: 'Linux 오프라인 시험 {{releases.agentic-vault-decision-router.verification.tests}}건 통과. Claude Code · Codex · Antigravity 지원.',
+    note: 'Linux 오프라인 시험 {{releases.decision-router.verification.tests}}건 통과. Claude Code · Codex · Antigravity 지원.',
   },
   sxc: {
     repo: 'semantic-crosscheck', name: 'semantic-<wbr>crosscheck', area: 'Semantic Validation · 의미 일관성 검증',
@@ -79,7 +79,7 @@ export const projects = {
     ],
     note: '공개 대장 기준 {{atlas.sources}}개 출처 · {{atlas.citations}}건 인용. 각 인용은 고정된 커밋에 연결됩니다.',
     links: [['출처 둘러보기', 'https://technoetic.github.io/reference-atlas/'],
-      ['Router 출처', 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-decision-router']],
+      ['Router 출처', 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=decision-router']],
   },
   smv: {
     repo: 'md-viz', name: 'md-viz', area: 'Technical Documentation · 문서 시각화',
