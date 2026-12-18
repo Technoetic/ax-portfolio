@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-efb1649b863c">
+<meta name="app-build-id" content="axp-b84b164bae71">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-efb1649b863c.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-b84b164bae71.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -120,7 +120,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
         <span>Agentic Vault</span>
       </a>
-      <a class="orbit-node" data-orbit="router" href="#sdr" data-slide-target aria-label="Agentic Vault Decision Router">
+      <a class="orbit-node" data-orbit="router" href="#sdr" data-slide-target aria-label="Decision Router">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5c5 0 4-6 9-6h6m-3-3 3 3-3 3M7 12c5 0 4 6 9 6h6m-3-3 3 3-3 3"/></svg>
         <span>Decision Router</span>
       </a>
@@ -183,7 +183,7 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Project Memory · 설계 결정과 인계</div>
-        <div class="project-title"><h2>에이전틱 볼트</h2><a class="project-version" href="https://github.com/Technoetic/agentic-vault/releases/tag/v0.78.0" target="_blank" rel="noopener">v0.78.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>에이전틱 볼트</h2><a class="project-version" href="https://github.com/Technoetic/agentic-vault/releases/tag/v0.81.0" target="_blank" rel="noopener">v0.81.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">개발 도구를 바꿔도 이전 결정의 근거와 남은 작업을 같은 Markdown 문서에서 이어 봅니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="3" aria-hidden="true">3</span><span class="sr-only countup-sr">3</span></strong><span>지원 도구</span></li><li><strong>Markdown</strong><span>기록 형식</span></li><li><strong>Git</strong><span>변경 이력</span></li></ul>
         <dl class="project-features"><div><dt>결정 기록</dt><dd>선택한 설계안과 그 이유를 함께 저장합니다.</dd></div><div><dt>작업 인계</dt><dd>다음 세션에서 미완료 작업과 주의점을 불러옵니다.</dd></div><div><dt>근거 추적</dt><dd>검색 결과에서 원문과 해당 행까지 따라갑니다.</dd></div></dl>
@@ -286,12 +286,12 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Decision Routing · 모델 선택과 재평가</div>
-        <div class="project-title"><h2>Decision Router</h2><a class="project-version" href="https://github.com/Technoetic/agentic-vault-decision-router/releases/tag/v0.13.0" target="_blank" rel="noopener">v0.13.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>Decision Router</h2><a class="project-version" href="https://github.com/Technoetic/decision-router/releases/tag/v0.15.0" target="_blank" rel="noopener">v0.15.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">요청에 맞춰 판단과 도구 검색을 나눕니다. Jev의 판단이 기준에 미달하면 Gemini가 다시 평가합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="5" aria-hidden="true">5</span><span class="sr-only countup-sr">5</span></strong><span>연결 모델</span></li><li><strong>1</strong><span>API 키</span></li><li><strong>6초</strong><span>응답 제한</span></li></ul>
         <dl class="project-features"><div><dt>입력 최소화</dt><dd>기본 설정에서는 로컬에서 추출한 의도 표지만 보냅니다.</dd></div><div><dt>도구 선택</dt><dd>키워드와 벡터 검색 결과를 합쳐 순위를 정합니다.</dd></div><div><dt>장애 대응</dt><dd>모델 호출에 실패해도 원래 작업을 이어 갑니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.13.0 검증</b> Linux 오프라인 시험 558건 통과. Claude Code · Codex · Antigravity 지원.</p>
-        <div class="project-actions"><a href="https://github.com/Technoetic/agentic-vault-decision-router" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/agentic-vault-decision-router/actions/runs/49729815140" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+        <p class="project-proof"><b>v0.15.0 검증</b> Linux 오프라인 시험 583건 통과. Claude Code · Codex · Antigravity 지원.</p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/decision-router" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/decision-router/actions/runs/50187310390" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 다섯 모델 경로 시연">
         <fieldset class="demo-picker av-hosts">
@@ -474,7 +474,7 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Semantic Validation · 의미 일관성 검증</div>
-        <div class="project-title"><h2>semantic-<wbr>crosscheck</h2><a class="project-version" href="https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.54.0" target="_blank" rel="noopener">v0.54.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>semantic-<wbr>crosscheck</h2><a class="project-version" href="https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.56.0" target="_blank" rel="noopener">v0.56.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">같은 업무 규칙을 서로 다른 모델로 구현하고, 각 결과를 독립적으로 작성한 기준 SQL과 대조합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>4</strong><span>비교 모델</span></li><li><strong>SQL</strong><span>판정 기준</span></li><li><strong>3</strong><span>지원 도구</span></li></ul>
         <dl class="project-features"><div><dt>관계와 제약</dt><dd>재귀 쿼리와 RDF·OWL의 관계, SHACL 제약을 대조합니다.</dd></div><div><dt>추론과 집계</dt><dd>HermiT의 추론 결과와 Cube Core의 집계값을 확인합니다.</dd></div><div><dt>검증 범위</dt><dd>검사한 범위만 PASS로, 미확인 범위는 not_proven으로 표시합니다.</dd></div></dl>
@@ -616,7 +616,7 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Database Security · 쿼리와 권한 검증</div>
-        <div class="project-title"><h2>Node PG Defense</h2><a class="project-version" href="https://github.com/Technoetic/node-pg-defense/releases/tag/v0.23.0" target="_blank" rel="noopener">v0.23.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>Node PG Defense</h2><a class="project-version" href="https://github.com/Technoetic/node-pg-defense/releases/tag/v0.24.0" target="_blank" rel="noopener">v0.24.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">Node.js와 PostgreSQL 사이에서 쿼리와 권한을 점검하고, 운영 환경에서 확인할 조건을 구분합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>73</strong><span>점검 항목</span></li><li><strong>12</strong><span>분류</span></li><li><strong>33</strong><span>PQC 항목</span></li></ul>
         <dl class="project-features"><div><dt>값 바인딩</dt><dd>단순 pg 조회를 SQL 본문과 값 배열로 분리합니다.</dd></div><div><dt>접근 권한</dt><dd>12개 분류의 <a href="https://github.com/Technoetic/node-pg-defense/blob/v0.23.0/docs/controls.md" target="_blank" rel="noopener">73개 항목<span class="sr-only"> (새 탭)</span></a>에서 행 수준 보안과 인증 등을 확인합니다.</dd></div><div><dt>암호 전환</dt><dd>하이브리드 TLS 설정과 키 관리 방식을 점검합니다.</dd></div></dl>
@@ -722,11 +722,11 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Manufacturing · 제조 이력 추적</div>
-        <div class="project-title"><h2>EPCIS &amp; CBV</h2><a class="project-version" href="https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.5.0" target="_blank" rel="noopener">v0.5.0<span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>EPCIS &amp; CBV</h2><a class="project-version" href="https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.6.0" target="_blank" rel="noopener">v0.6.0<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">CBV 표준 어휘 180개로 EPCIS 사건을 검사하고, 원료 한 로트가 쓰인 제품과 출하처를 추적합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>17</strong><span>PostgreSQL</span></li><li><strong>24</strong><span>정적 점검 항목</span></li><li><strong>45</strong><span>DB 검증 시나리오</span></li></ul>
         <dl class="project-features"><div><dt>회수 범위</dt><dd>원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.</dd></div><div><dt>시점 비교</dt><dd>부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.</dd></div><div><dt>재전송</dt><dd>같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.5.0 검증</b> 합성 데이터 시험 Full 37건 · Lite 8건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 35개<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-cbv-v0.5.0.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-r7-v0.5.0.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a></p>
+        <p class="project-proof"><b>v0.5.0 검증</b> 합성 데이터 시험 Full 37건 · Lite 8건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 54개<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-cbv-v0.5.0.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-r7-v0.5.0.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a></p>
         <div class="project-actions"><a href="https://github.com/Technoetic/EPCIS-CBV" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/EPCIS-CBV/actions/runs/49781784465" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo inline-demo rise" aria-label="합성 데이터로 살펴보는 부품 추적과 측정값 처리">
@@ -913,12 +913,12 @@
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Research · 설계 근거와 인용 관계</div>
-        <div class="project-title"><h2>Reference Atlas</h2><time class="project-version" datetime="2026-12-16">2026.12.16</time></div>
+        <div class="project-title"><h2>Reference Atlas</h2><time class="project-version" datetime="2026-12-18">2026.12.18</time></div>
         <p class="project-intro">설계에 참고한 문헌을 고르면 5개 프로젝트가 인용한 문장과 원문을 확인할 수 있습니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>651</strong><span>고유 출처</span></li><li><strong>1265</strong><span>인용</span></li><li><strong>5</strong><span>프로젝트</span></li></ul>
-        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 244개 · 오픈소스 188개 · 공식 자료 165개 · 규격 54개</dd></div><div><dt>출처 공유</dt><dd>공통 62개 중 3축 17개 · 4축 5개 · 5축 0개</dd></div><div><dt>인용 사례</dt><dd>Decision Router 109개(171건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS &amp; CBV<span class="sr-only"> (새 탭)</span></a> 35개(39건 인용)</dd></div></dl>
-        <p class="project-proof"><b>집계</b> 공개 대장 기준 651개 출처 · 1265건 인용. 각 인용은 고정된 커밋에 연결됩니다.</p>
-        <div class="project-actions"><a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">출처 둘러보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=agentic-vault-decision-router" target="_blank" rel="noopener">Router 출처<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>720</strong><span>고유 출처</span></li><li><strong>1410</strong><span>인용</span></li><li><strong>5</strong><span>프로젝트</span></li></ul>
+        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 275개 · 오픈소스 202개 · 공식 자료 173개 · 규격 70개</dd></div><div><dt>출처 공유</dt><dd>공통 63개 중 3축 17개 · 4축 5개 · 5축 0개</dd></div><div><dt>인용 사례</dt><dd>Decision Router 114개(183건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS &amp; CBV<span class="sr-only"> (새 탭)</span></a> 54개(66건 인용)</dd></div></dl>
+        <p class="project-proof"><b>집계</b> 공개 대장 기준 720개 출처 · 1410건 인용. 각 인용은 고정된 커밋에 연결됩니다.</p>
+        <div class="project-actions"><a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">출처 둘러보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=decision-router" target="_blank" rel="noopener">Router 출처<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="자료별 인용 예시와 5개 프로젝트의 연결 지도">
         <fieldset class="demo-picker av-hosts">
@@ -1039,7 +1039,7 @@
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Node PG Defense</text>
               </g>
-              <g class="atlas-pill" data-axis="router" data-plugin="agentic-vault-decision-router" transform="translate(0 155)" color="#f5a7d1">
+              <g class="atlas-pill" data-axis="router" data-plugin="decision-router" transform="translate(0 155)" color="#f5a7d1">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
                 <use href="#atlas-router-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
@@ -1111,11 +1111,11 @@
           </svg>
         </div>
         <div class="demo-readout">
-          <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L68" target="_blank" rel="noopener">Agentic Vault의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 방식과 논문의 관계를 확인합니다.</p></div>
-          <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L199" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
-          <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Decision Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
-          <div data-view="4" id="sref-detail-4"><strong>네 프로젝트가 함께 인용한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/be416b1ce0c8732f5b84287a8e898b8115e3eaa8/docs/references.md#L215" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
-          <div data-view="5" id="sref-detail-5"><strong>GS1 EPCIS 2.0.1 인용 사례</strong><p><a href="https://github.com/Technoetic/EPCIS-CBV/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md#L38" target="_blank" rel="noopener">EPCIS &amp; CBV 설계 기록<span class="sr-only"> (새 탭)</span></a>에서 다섯 가지 사건 유형과 조회 조건을 확인하고 <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">출처 35개<span class="sr-only"> (새 탭)</span></a>를 살펴봅니다.</p></div>
+          <div data-view="1" id="sref-detail-1"><strong>A-MEM 논문과 노트 연결</strong><p><a href="https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/link-proposals.md#L68" target="_blank" rel="noopener">Agentic Vault의 링크 제안 문서<span class="sr-only"> (새 탭)</span></a>에서 관련 노트를 연결하는 방식과 논문의 관계를 확인합니다.</p></div>
+          <div data-view="2" id="sref-detail-2"><strong>W3C SHACL 오픈소스 테스트 모음</strong><p><a href="https://github.com/Technoetic/semantic-crosscheck/blob/2c18c73548979129bb4a4fda7b8d9e350220cb1b/THIRD_PARTY.md#L227" target="_blank" rel="noopener">Semantic Crosscheck의 출처 기록<span class="sr-only"> (새 탭)</span></a>은 SHACL 검증에 참고한 W3C 테스트 저장소를 가리킵니다.</p></div>
+          <div data-view="3" id="sref-detail-3"><strong>두 플러그인이 인용한 BizRouter Decisions API</strong><p>같은 판단 API 문서를 <a href="https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/releases/v0.51.0.md#L43" target="_blank" rel="noopener">Agentic Vault 릴리스 기록<span class="sr-only"> (새 탭)</span></a>과 <a href="https://github.com/Technoetic/decision-router/blob/cce7c226b2d9577defff203fdc0fc1157034ab9e/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47" target="_blank" rel="noopener">Decision Router 설계 문서<span class="sr-only"> (새 탭)</span></a>에서 각각 인용합니다.</p></div>
+          <div data-view="4" id="sref-detail-4"><strong>네 프로젝트가 함께 인용한 Unicode UTS #39</strong><p>유니코드 보안 규격을 인용한 <a href="https://github.com/Technoetic/agentic-vault/blob/1aed5e37a396ffd6a577cdad01d11fc8e70feb0b/docs/releases/v0.54.1.md#L3" target="_blank" rel="noopener">Agentic Vault<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/semantic-crosscheck/blob/2c18c73548979129bb4a4fda7b8d9e350220cb1b/docs/releases/v0.31.1.md#L59" target="_blank" rel="noopener">Semantic Crosscheck<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/node-pg-defense/blob/a9bdc74f40838250956d362ebade17007d2452b5/docs/references.md#L231" target="_blank" rel="noopener">Node PG Defense<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/decision-router/blob/cce7c226b2d9577defff203fdc0fc1157034ab9e/docs/references.md#L79" target="_blank" rel="noopener">Decision Router<span class="sr-only"> (새 탭)</span></a>의 근거를 확인할 수 있습니다.</p></div>
+          <div data-view="5" id="sref-detail-5"><strong>GS1 EPCIS 2.0.1 인용 사례</strong><p><a href="https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L65" target="_blank" rel="noopener">EPCIS &amp; CBV 설계 기록<span class="sr-only"> (새 탭)</span></a>에서 다섯 가지 사건 유형과 조회 조건을 확인하고 <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">출처 54개<span class="sr-only"> (새 탭)</span></a>를 살펴봅니다.</p></div>
         </div>
         </details>
       </figure>
@@ -1907,12 +1907,12 @@
       <div class="cv-block cv-proj">
         <div class="bt">Projects &amp; Activity</div>
         <div class="cv-tools-grid">
-          <a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">에이전틱 볼트</span><span class="ver">v0.78.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
-          <a href="#sdr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Decision Router</span><span class="ver">v0.13.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
-          <a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">semantic-crosscheck</span><span class="ver">v0.54.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
+          <a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">에이전틱 볼트</span><span class="ver">v0.81.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
+          <a href="#sdr" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/></svg><span class="pn">Decision Router</span><span class="ver">v0.15.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">semantic-crosscheck</span><span class="ver">v0.56.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
-          <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.23.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
-          <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS &amp; CBV</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.24.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS &amp; CBV</span><span class="ver">v0.6.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#svb6" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">VB6 Recovery</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#snaver" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">네이버 블로그 SEO·GEO</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#sbt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">백틱 검사 훅</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
@@ -2134,6 +2134,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-efb1649b863c.js"></script>
+<script type="module" src="./assets/dist/main.axp-b84b164bae71.js"></script>
 </body>
 </html>

@@ -65,6 +65,7 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
+- **2026-12-18** — `agentic-vault-decision-router`의 정식 개명([Decision Router `#sdr`, v0.15.0](https://technoetic.github.io/ax-portfolio/#sdr), 583시험)과 최신 [Reference Atlas](https://technoetic.github.io/reference-atlas/)(출처 720개·인용 1,410건, 스냅샷 `f126d12a`) 및 공개 릴리스 지표(`agentic-vault` v0.81.0 · `semantic-crosscheck` v0.56.0 · `node-pg-defense` v0.24.0 · `EPCIS & CBV` v0.6.0)를 슬라이드·이력서(`cv.html#decision-router`)·`assets/metrics.json`·태그드 A4 PDF에 반영했습니다. [저장소](https://github.com/Technoetic/decision-router) · [v0.15.0 릴리스](https://github.com/Technoetic/decision-router/releases/tag/v0.15.0)
 - **2026-12-17** — 표지, 제조 이력 추적 상세, 도구 목록, Reference Atlas 소개와 웹·PDF 이력서에 [EPCIS & CBV v0.5.0](https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.5.0)을 반영했습니다. CBV 어휘 실습을 추가하고 PostgreSQL 17 검증 기록을 Full 37건과 Lite 8건으로 갱신했습니다.
 - **2026-12-16** — [VB6 Recovery v0.1.0](https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0)을 `#svb6`와 도구 목록, 웹·PDF 이력서에 추가했습니다. 공개 도구는 11종이며 Reference Atlas의 5개 프로젝트에서 출처 651개와 인용 1,265건을 집계했습니다. Node PG Defense v0.23.0의 점검 항목과 Windows 시험 기록도 갱신했습니다.
 - **2026-12-16** — [EPCIS v0.4.0](https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.4.0)으로 이름과 공개 근거를 갱신했습니다. PostgreSQL 17에서 Full 36건과 Lite 8건이 통과했습니다. 기존 `#spgt`와 이전 이력서 링크도 유지합니다.
