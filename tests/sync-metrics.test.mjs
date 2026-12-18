@@ -9,6 +9,11 @@ const atlas = metrics.referenceAtlas;
 const [av, sx, pg, router, trace] = atlas.plugins;
 const pin = '1'.repeat(40);
 
+const fixtureExcerpts = {
+  shacl: '| [W3C SHACL test suite](https://github.com/w3c/data-shapes) (`data-shapes-test-suite/tests/core`) |',
+  epcis: '| [GS1 EPCIS 2.0.1](https://ref.gs1.org/standards/epcis/2.0.1/) | 7.4절의 다섯 사건 |',
+};
+
 function fixture() {
   const sources = [
     ['arxiv:2502.12110', 'paper', [[av, 'memory']]],
@@ -21,7 +26,9 @@ function fixture() {
     id, kind, uses: owners.map(([plugin, name]) => {
       const url = atlas.evidence[name];
       const [, file, line] = url.match(/\/blob\/[0-9a-f]{40}\/(.+)#L(\d+)$/);
-      return { plugin, evidence: [{ url, file, line: Number(line) }] };
+      const row = { url, file, line: Number(line) };
+      if (Object.hasOwn(fixtureExcerpts, name)) row.excerpt = fixtureExcerpts[name];
+      return { plugin, evidence: [row] };
     }),
   }));
   return {
@@ -175,4 +182,42 @@ test('tag rewrites, incomplete repository lists and unknown template keys fail c
   await assert.rejects(refresh(metrics, fakeApi({ partial: true }), '2099-01-01'), /Incomplete/);
   assert.throws(() => renderMetrics('{{atlas.missing}}', metrics), /Unknown metric/);
   assert.equal(renderMetrics('{{updatedAt}}', { ...metrics, updatedAt: '<&">' }), '&lt;&amp;&quot;&gt;');
+});
+
+test('example pin needle disambiguates same-file citations and fails closed on missing or duplicate excerpts', () => {
+  const digest = '2'.repeat(64);
+  // Multi-row same-file disambiguation selects only the single row matching the needle.
+  const multi = fixture();
+  const shaclRow = multi.sources[1].uses[0].evidence[0];
+  multi.sources[1].uses[0].evidence.push({
+    ...shaclRow,
+    line: shaclRow.line + 1,
+    url: shaclRow.url.replace(`#L${shaclRow.line}`, `#L${shaclRow.line + 1}`),
+    excerpt: '| [W3C SHACL 1.2 test suite](https://github.com/w3c/data-shapes) |',
+  });
+  multi.counts.citations++;
+  multi.countsByPlugin[sx].citations++;
+  const summary = summarizeAtlas(multi, pin, digest);
+  assert.equal(summary.evidence.shacl, shaclRow.url);
+
+  // Missing, null, non-string, or non-matching excerpt must fail closed.
+  for (const badExcerpt of [undefined, null, 123, '| [W3C SHACL 1.2 test suite] |']) {
+    const broken = fixture();
+    const row = broken.sources[1].uses[0].evidence[0];
+    if (badExcerpt === undefined) delete row.excerpt;
+    else row.excerpt = badExcerpt;
+    assert.throws(() => summarizeAtlas(broken, pin, digest), /Review changed Atlas example: shacl/);
+  }
+
+  // Two rows matching the same needle must fail closed.
+  const dup = fixture();
+  const epcisRow = dup.sources[4].uses[0].evidence[0];
+  dup.sources[4].uses[0].evidence.push({
+    ...epcisRow,
+    line: epcisRow.line + 1,
+    url: epcisRow.url.replace(`#L${epcisRow.line}`, `#L${epcisRow.line + 1}`),
+  });
+  dup.counts.citations++;
+  dup.countsByPlugin[trace].citations++;
+  assert.throws(() => summarizeAtlas(dup, pin, digest), /Review changed Atlas example: epcis/);
 });

@@ -9,7 +9,7 @@ const metricsPath = fileURLToPath(new URL('../assets/metrics.json', import.meta.
 const owner = 'Technoetic';
 const router = 'decision-router';
 const trace = 'epcis';
-// The plugin ID is stable across repository renames, including in Atlas snapshots.
+// For epcis, the Atlas plugin ID stays stable while the public repository is EPCIS-CBV.
 const repositoryName = project => project === trace ? 'EPCIS-CBV' : project;
 const repositoryUrl = project => 'https://github.com/' + owner + '/' + repositoryName(project);
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
@@ -77,7 +77,8 @@ export function summarizeAtlas(data, commit, sha256) {
   const evidence = {};
   for (const [name, [id, project, file, needle]] of Object.entries(examplePins)) {
     const lines = byId.get(id)?.uses.filter(use => use.plugin === project)
-      .flatMap(use => use.evidence).filter(e => e.file === file && !e.historical && (!needle || e.excerpt == null || e.excerpt.includes(needle)));
+      .flatMap(use => use.evidence).filter(e => e.file === file && !e.historical
+        && (!needle || (typeof e.excerpt === 'string' && e.excerpt.includes(needle))));
     requireValue(lines?.length === 1, 'Review changed Atlas example: ' + name);
     const { line, url } = lines[0];
     const path = '/blob/' + snapshots[project].commit + '/' + file + '#L' + line;
