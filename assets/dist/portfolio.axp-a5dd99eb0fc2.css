@@ -455,6 +455,7 @@ html[data-entry-slide="sdr"]:not(.js) #sdr,
 html[data-entry-slide="sxc"]:not(.js) #sxc,
 html[data-entry-slide="spg"]:not(.js) #spg,
 html[data-entry-slide="spgt"]:not(.js) #spgt,
+html[data-entry-slide="sbqa"]:not(.js) #sbqa,
 html[data-entry-slide="svb6"]:not(.js) #svb6,
 html[data-entry-slide="sref"]:not(.js) #sref,
 html[data-entry-slide="smv"]:not(.js) #smv,
@@ -2690,6 +2691,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 #sxc .project-demo { --demo-accent: #6de9d4; --demo-secondary: #6b97f4; }
 #svb6 .project-demo { --demo-accent: #77f2cc; --demo-secondary: #afa9ff; }
 #spgt .project-demo { --demo-accent: #ffafce; --demo-secondary: #89e3ff; }
+#sbqa .project-demo { --demo-accent: #6ce9ff; --demo-secondary: #7df2b8; }
 #sref .project-demo { --demo-accent: #cab2ff; --demo-secondary: #79beff; }
 #smv .project-demo { --demo-accent: #ffac9a; --demo-secondary: #d38bff; }
 #sbt .project-demo { --demo-accent: #ffd395; --demo-secondary: #90b9e6; }
@@ -3652,7 +3654,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   .nb-track::before { background: Highlight; forced-color-adjust: none; }
 }
 
-/* Decision Router (#sdr): 3 hosts -> local intent router -> 5 BizRouter models. */
+/* Decision Router (#sdr): 3 hosts -> local intent router -> 6 BizRouter models. */
 .pr-demo {
   --demo-accent: #7ee8d2;
   --demo-secondary: #ffbb66;
@@ -4302,11 +4304,11 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-layout > figure { max-width: 552px; }
 }
 @media (min-width: 1051px) and (max-height: 710px) {
-  :is(#spgt, #svb6, #sref) { padding-block: calc(var(--header-height) + 12px) calc(var(--footer-height) + 12px); }
-  :is(#spgt, #svb6, #sref) .project-layout { min-height: 0; --project-inset: 6px; }
-  :is(#spgt, #svb6, #sref) .project-copy { gap: 9px; }
-  :is(#spgt, #svb6, #sref) .project-features { font-size: 14px; gap: 7px; }
-  :is(#spgt, #svb6, #sref) .project-stats { padding-block: 9px; }
+  :is(#spgt, #sbqa, #svb6, #sref) { padding-block: calc(var(--header-height) + 12px) calc(var(--footer-height) + 12px); }
+  :is(#spgt, #sbqa, #svb6, #sref) .project-layout { min-height: 0; --project-inset: 6px; }
+  :is(#spgt, #sbqa, #svb6, #sref) .project-copy { gap: 9px; }
+  :is(#spgt, #sbqa, #svb6, #sref) .project-features { font-size: 14px; gap: 7px; }
+  :is(#spgt, #sbqa, #svb6, #sref) .project-stats { padding-block: 9px; }
   #sref .demo-art { max-width: 69vh; margin-block: 5px; }
 }
 @media (max-width: 1050px) {

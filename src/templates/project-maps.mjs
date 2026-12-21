@@ -93,6 +93,29 @@ export const maps = {
       },
     ],
   },
+  sbqa: {
+    group: 'sbqa-view', legend: '바코드 품질 보증과 복구 예시',
+    choices: [
+      {
+        label: '인쇄 전 게이트', icon: 'shield', title: '1.5-dot이나 SST 4 조합이라면?',
+        note: '203 dpi(8 dpmm) 헤드에서 소수 도트와 GS1 SST 4를 검사합니다.',
+        steps: [['1.5-dot', '출력 차단'], ['8 dpmm SST 4', '300 dpi 권고'], ['3-dot SVG', '이중 통과']],
+        result: '물리 헤드 정수 도트와 10X Quiet Zone이 맞을 때만 SHA-256으로 봉인합니다.',
+      },
+      {
+        label: '열화 복구', icon: 'scan', title: '잉크 번짐과 4° 기울기가 있다면?',
+        note: '13종 열화 시나리오에서 Naive와 T-거리·15라인 각도 팬을 비교합니다.',
+        steps: [['잉크 번짐', 'T-거리 복구'], ['회전·글레어', '15라인 팬'], ['13종 시험', '오판독 0건']],
+        result: '선명한 프레임에는 블러 게이트로 디블러를 막고, 오판독 없이 판독합니다.',
+      },
+      {
+        label: '입력 보호', icon: 'term', title: '한글 IME나 0x1D가 끼어들면?',
+        note: 'Web Serial 청크 분할과 2벌식 한글 IME 입력을 동시에 검증합니다.',
+        steps: [['0x1D 청크', '조기 절단 방지'], ['한글 IME', '스캔코드 복원'], ['GS1 파서', 'AI·Mod-10']],
+        result: '0x1D 구분자와 선행 0을 보존해 원시 GS1·시리얼 데이터를 그대로 넘깁니다.',
+      },
+    ],
+  },
   svb6: {
     group: 'svb6-view', legend: '합성 VB6 예제로 살펴보는 복원과 검증',
     choices: [

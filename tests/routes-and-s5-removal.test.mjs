@@ -37,7 +37,7 @@ test('the deck reserves its initial layout before modules load and releases it e
   assert.match(head.slice(0, startup.index), /<style media="screen">\s*html\[data-entry-slide\]\s*\{\s*overflow:\s*hidden;/,
     'the root scrollbar must stay hidden even before the external stylesheet arrives');
 
-  for (const hash of ['', '#sav', '#sdr', '#spr', '#spg', '#spgt', '#svb6', '#sref', '#sbt', '#sw7', '#sw6', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
+  for (const hash of ['', '#sav', '#sdr', '#spr', '#spg', '#spgt', '#sbqa', '#svb6', '#sref', '#sbt', '#sw7', '#sw6', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
     const document = new EventTarget();
     document.documentElement = { dataset: {} };
     runInNewContext(startup[1], { document, location: { hash } });
@@ -57,14 +57,14 @@ test('the deck groups related projects, links the Naver writing skill, and retir
     m => m[1],
   );
   assert.deepEqual(sectionIds, [...SLIDE_IDS]);
-  assert.equal(sectionIds.length, 21);
+  assert.equal(sectionIds.length, 22);
   assert.equal(sectionIds[sectionIds.indexOf('sav') + 1], 'sdr', '#sdr must follow #sav');
   const blogIndex = sectionIds.indexOf('s7');
   assert.equal(sectionIds[blogIndex - 1], 'snaver');
   const naverSlide = indexHtml.match(/<section\b[^>]*\bid="snaver"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.match(naverSlide, /href="https:\/\/github\.com\/Technoetic\/naver-blog-seo-geo"/);
   const sqlIndex = sectionIds.indexOf('sxc');
-  assert.deepEqual(sectionIds.slice(sqlIndex, sqlIndex + 5), ['sxc', 'spg', 'spgt', 'svb6', 'sref']);
+  assert.deepEqual(sectionIds.slice(sqlIndex, sqlIndex + 6), ['sxc', 'spg', 'spgt', 'sbqa', 'svb6', 'sref']);
   const mdVizIndex = sectionIds.indexOf('smv');
   assert.deepEqual(sectionIds.slice(mdVizIndex, mdVizIndex + 3), ['smv', 'sbt', 'sw7']);
   assert.ok(sectionIds.includes('sctt'), '#sctt slide must exist');
@@ -124,6 +124,12 @@ test('parseSlideHash redirects #s5 and #s4 to #sav and handles deep links & unkn
   });
   assert.deepEqual(parseSlideHash('#spgt'), {
     id: 'spgt',
+    aliased: false,
+    unknown: false,
+    hadHash: true,
+  });
+  assert.deepEqual(parseSlideHash('#sbqa'), {
+    id: 'sbqa',
     aliased: false,
     unknown: false,
     hadHash: true,

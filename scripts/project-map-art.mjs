@@ -81,6 +81,23 @@ function draw(id, k, icon) {
    return panel(63,35,69,57,path('M5 34H14L19 24L25 43L32 16L40 34H63','none',cyan,1.6)+
      path('M6 49H42M6 53H29','none',white,1.1))+badge(130,71,17);
  }
+ if(id==='sbqa'){
+   // Pixel-exact thermal label with quiet zone, angular scan fan, and 0x1D/IME safe input frame.
+   const bars=path('M18 19V42M22 19V42M27 19V42M30 19V42M35 19V42M39 19V42M43 19V42M48 19V42M52 19V42M57 19V42M61 19V42','none',white,1.9);
+   if(k===0)return panel(59,31,80,57,
+     path('M9 17V45M71 17V45','none',cyan,1,'stroke-dasharray="2 2"')+
+     path('M13 15H67V47H13Z',night,cyan,.9)+bars+
+     path('M24 52H56','none',cyan,1.2))+badge(133,75,15);
+   if(k===1)return group('rotate(-6 100 59)',panel(60,31,78,56,
+     path('M12 16H66V45H12Z',night,purple,.9)+bars))+
+     path('M48 63L152 46M48 56L152 56M48 49L152 66','none',cyan,1.25,'stroke-dasharray="3 2"')+
+     point(48,56)+point(152,56)+badge(132,74,15);
+   return panel(59,31,80,57,
+     path('M10 21H28M34 21H46M52 21H70','none',white,1.7)+
+     path('M29 17H33V25H29Z',cyan,white,.7)+
+     path('M10 34H24L29 39L38 30M45 35H69','none',cyan,1.5)+
+     path('M10 47H54','none',purple,1.3))+badge(133,75,15);
+ }
  if(id==='svb6'){
    // The recovered assignment, the missing procedure body and a changed manifest row.
    if(k===0)return panel(60,32,80,57,
