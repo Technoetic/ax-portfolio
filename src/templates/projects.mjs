@@ -57,6 +57,17 @@ export const projects = {
     ],
     note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-cbv-{{verified.epcis}}.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>',
   },
+  sbqa: {
+    repo: 'mes-barcode-bqa', name: 'MES Barcode BQA', area: 'Manufacturing · 1D·2D 바코드 품질 보증',
+    intro: '인쇄 전 6단계 게이트로 정수 도트와 Quiet Zone을 검증하고, 3계층 카메라 인식과 IME·Serial 가드로 판독 오류를 차단합니다.',
+    stats: [['{{releases.mes-barcode-bqa.verification.symbologies}}', '지원 심볼로지'], ['{{releases.mes-barcode-bqa.verification.controls}}', '정적 점검 항목'], ['{{releases.mes-barcode-bqa.verification.tests}}', '자동화 테스트']],
+    features: [
+      ['정수 도트', '소수 도트(1.5-dot)·명목 피치 드리프트·Quiet Zone 침범을 인쇄 전에 차단합니다.'],
+      ['이중 역검증', '1D 5종과 QR·Data Matrix ECC200을 인코딩한 뒤 독립 역디코더로 대조합니다.'],
+      ['무손실 입력', 'Web Serial 0x1D 분리와 한글 IME 스캔코드 복원, <a href="{{releases.mes-barcode-bqa.verification.guide}}" target="_blank" rel="noopener">{{releases.mes-barcode-bqa.verification.controls}}개 정적 통제<span class="sr-only"> (새 탭)</span></a>를 제공합니다.'],
+    ],
+    note: 'Ubuntu CI · Node 22에서 {{releases.mes-barcode-bqa.verification.tests}}건 통과 · 열화 {{releases.mes-barcode-bqa.verification.degradations}}종 오판독 0건. 실물 ISO 등급은 교정된 15426 검증기가 필요합니다.',
+  },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: 'Legacy Modernization · VB6 소스 복원',
     intro: '소스가 사라진 VB6 프로그램을 실행하지 않고 분석해, 이관할 코드와 사람이 확인할 부분을 구분합니다.',

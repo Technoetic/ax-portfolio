@@ -53,6 +53,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
     assert.ok(featured.projects.includes('backtick-check-hook'));
     assert.ok(featured.projects.includes('node-pg-defense'));
     assert.ok(featured.projects.includes('epcis'));
+    assert.ok(featured.projects.includes('mes-barcode-bqa'));
     assert.ok(featured.projects.includes('vb6-recovery'));
     assert.equal(featured.value, featured.projects.length);
     assert.equal(new Set(featured.projects).size, featured.value);
@@ -186,6 +187,50 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   }
   assert.ok(slide.includes(`href="${pg.verification.source}"`));
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
+});
+
+test('MES Barcode BQA links verified BQA gate, degradation, and input tests plus CV without adding a research axis', async () => {
+  const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
+    .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
+  const { pluginReleases, referenceAtlas } = JSON.parse(raw);
+  const release = pluginReleases['mes-barcode-bqa'];
+  const proof = release.verification;
+  const repo = 'https://github.com/Technoetic/mes-barcode-bqa';
+  const slide = index.split('id="sbqa"')[1].split('</section>')[0];
+  const card = cv.split('id="mes-barcode-bqa"')[1].split('</article>')[0];
+  assert.ok(slide.includes('data-title="MES Barcode BQA"') && card.includes('MES Barcode BQA · 1D·2D 바코드 BQA'));
+  assert.deepEqual(release.hosts, ['Claude Code', 'Codex', 'Antigravity']);
+  assert.equal(release.source, repo + '/releases/tag/v' + release.version);
+  assert.equal(referenceAtlas.plugins.includes('mes-barcode-bqa'), false);
+  assert.equal(index.split('class="cv-tools-grid"')[1].split('</div>')[0].split('href="#sbqa"').length, 2);
+  assert.ok(card.includes('href="./#sbqa"'));
+  assert.equal(proof.symbologies, 8);
+  assert.equal(proof.controls, 21);
+  assert.equal(proof.tests, 38);
+  assert.equal(proof.degradations, 13);
+  for (const item of [slide, card]) {
+    for (const text of [repo, proof.source, 'v' + release.version, 'v' + proof.version, '0x1D', 'IME']) {
+      assert.ok(item.includes(text), text);
+    }
+  }
+  assert.ok(slide.includes(proof.guide));
+  assert.ok(slide.includes('교정된 15426 검증기'));
+  assert.doesNotMatch(slide, /type="file"|<form\b/);
+  const pin = repo + '/blob/' + release.commit + '/';
+  if (release.version === proof.version) {
+    assert.equal(proof.guide, pin + 'docs/controls.md');
+    assert.equal(proof.scenarios, pin + 'test/gs1-and-approve.test.mjs');
+    assert.equal(proof.degradeTest, pin + 'test/printers-and-degradations.test.mjs');
+    assert.equal(proof.inputTest, pin + 'test/scanner-input-ime-serial.test.mjs');
+  }
+  for (const [i, fileUrl, hash, example] of [
+    [1, proof.scenarios, '#L92-L115', 'INVALID_SYMBOL_GRID'],
+    [2, proof.degradeTest, '#L56-L78', 'misreads'],
+    [3, proof.inputTest, '#L35-L139', 'MSH'],
+  ]) {
+    const detail = slide.split('id="sbqa-detail-' + i + '"')[1].split('</div>')[0];
+    assert.ok(detail.includes(fileUrl + hash) && detail.includes(example), `detail ${i} missing ${example}`);
+  }
 });
 
 test('VB6 Recovery links reviewed examples, the portable ZIP and the CV without adding a research axis', async () => {
@@ -493,6 +538,9 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
     'https://technoetic.github.io/ax-portfolio/#spgt',
     'https://github.com/Technoetic/EPCIS-CBV',
     metrics.pluginReleases['epcis'].verification.source,
+    'https://technoetic.github.io/ax-portfolio/#sbqa',
+    'https://github.com/Technoetic/mes-barcode-bqa',
+    metrics.pluginReleases['mes-barcode-bqa'].verification.source,
     'https://technoetic.github.io/ax-portfolio/#svb6',
     'https://github.com/Technoetic/vb6-recovery',
     metrics.pluginReleases['vb6-recovery'].verification.source,
@@ -551,7 +599,7 @@ test('#sav explains the shared vault and session flow in native HTML', async () 
 test('each project demo offers native controls, a visual example and a matching description for every choice', async () => {
   const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
   const groups = new Set();
-  for (const id of ['sdr', 'sxc', 'spgt', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'spgt', 'sbqa', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
     const slide = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -596,7 +644,7 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = ['spgt', 'svb6', 'snaver'].includes(id)
+      const art = ['spgt', 'sbqa', 'svb6', 'snaver'].includes(id)
         ? figure.match(/<svg class="av-core-art"[^>]*>[\s\S]*?<\/svg>/)?.[0]
         : figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);

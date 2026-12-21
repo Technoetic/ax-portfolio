@@ -1,12 +1,12 @@
 {
   "publicRepos": {
-    "value": 173,
-    "asOf": "2026-12-16",
+    "value": 175,
+    "asOf": "2026-12-21",
     "source": "https://api.github.com/users/Technoetic"
   },
   "githubPagesRepos": {
-    "value": 148,
-    "asOf": "2026-12-16",
+    "value": 149,
+    "asOf": "2026-12-21",
     "source": "https://api.github.com/users/Technoetic/repos"
   },
   "blogPosts": {
@@ -15,8 +15,8 @@
     "source": "https://blog.naver.com/hdc-labs-nova"
   },
   "featuredPlugins": {
-    "value": 10,
-    "asOf": "2026-12-16",
+    "value": 11,
+    "asOf": "2026-12-21",
     "projects": [
       "agentic-vault",
       "decision-router",
@@ -26,14 +26,15 @@
       "backtick-check-hook",
       "node-pg-defense",
       "epcis",
+      "mes-barcode-bqa",
       "vb6-recovery",
       "naver-blog-seo-geo"
     ],
     "scope": "featured_in_portfolio"
   },
   "featuredTools": {
-    "value": 11,
-    "asOf": "2026-12-16",
+    "value": 12,
+    "asOf": "2026-12-21",
     "projects": [
       "agentic-vault",
       "decision-router",
@@ -44,6 +45,7 @@
       "backtick-check-hook",
       "node-pg-defense",
       "epcis",
+      "mes-barcode-bqa",
       "vb6-recovery",
       "naver-blog-seo-geo"
     ],
@@ -122,7 +124,7 @@
     "asOf": "2026-11-23"
   },
   "pluginReleases": {
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-21",
     "naver-blog-seo-geo": {
       "version": "0.3.0",
       "asOf": "2026-12-12",
@@ -310,6 +312,30 @@
         "terms": 180
       }
     },
+    "mes-barcode-bqa": {
+      "version": "0.1.0",
+      "asOf": "2026-12-21",
+      "hosts": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "source": "https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0",
+      "commit": "4df07fac1e1a161c239ed5595dc70c589a65570b",
+      "publishedAt": "2026-12-21T07:43:06Z",
+      "verification": {
+        "version": "0.1.0",
+        "symbologies": 8,
+        "controls": 21,
+        "tests": 38,
+        "degradations": 13,
+        "source": "https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789",
+        "guide": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/docs/controls.md",
+        "scenarios": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/gs1-and-approve.test.mjs",
+        "degradeTest": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/printers-and-degradations.test.mjs",
+        "inputTest": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/scanner-input-ime-serial.test.mjs"
+      }
+    },
     "vb6-recovery": {
       "version": "0.1.0",
       "asOf": "2026-12-16",
@@ -370,5 +396,5 @@
       "reason": "개별 슬래시 커맨드 목록(#s5) 대신 대표 플러그인(agentic-vault · semantic-crosscheck · md-viz · webapp7)과 close-to-tray-helper · Reference Atlas 중심으로 구성 집중"
     }
   },
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-21"
 }

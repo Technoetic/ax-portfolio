@@ -4,7 +4,7 @@ import test from 'node:test';
 import { renderProjectIntros } from '../scripts/project-intro.mjs';
 import { projects } from '../src/templates/projects.mjs';
 
-const ids = ['sav', 'sdr', 'sxc', 'spg', 'spgt', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
+const ids = ['sav', 'sdr', 'sxc', 'spg', 'spgt', 'sbqa', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const metrics = JSON.parse(await readFile(new URL('../assets/metrics.json', import.meta.url), 'utf8'));
 const releases = { ...metrics.pluginReleases, ...metrics.utilityReleases };

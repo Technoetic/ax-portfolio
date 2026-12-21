@@ -151,14 +151,21 @@ __CV_CSS__
             <p class="meta">{{verified.epcis}} · PostgreSQL {{releases.epcis.verification.postgres}} 합성 데이터 검증 {{releases.epcis.verification.tests}}건 통과</p>
             <div class="card-links"><a href="./#spgt">추적 예시 →</a><a href="{{repositories.epcis}}">저장소 →</a><a href="{{releases.epcis.verification.source}}">검증 기록 →</a></div>
           </article>
-          <article class="card" id="vb6-recovery" data-reveal data-reveal-stagger="1">
+          <article class="card" id="mes-barcode-bqa" data-reveal data-reveal-stagger="1">
+            <h3>MES Barcode BQA · 1D·2D 바코드 BQA</h3>
+            <div class="chips"><span class="chip">Claude Code · Codex · Antigravity</span><span class="chip">{{tags.mes-barcode-bqa}} · MIT</span></div>
+            <p class="ds">1D 5종과 QR·Data Matrix ECC200을 인쇄 전 6단계 게이트로 검증하고 TPCL·ZPL을 생성합니다. 3계층 카메라 인식과 IME·0x1D 가드를 제공합니다.</p>
+            <p class="meta">{{verified.mes-barcode-bqa}} · 정적 통제 {{releases.mes-barcode-bqa.verification.controls}}종 · 테스트 {{releases.mes-barcode-bqa.verification.tests}}건 · 열화 {{releases.mes-barcode-bqa.verification.degradations}}종 오판독 0</p>
+            <div class="card-links"><a href="./#sbqa">검증 예시 →</a><a href="https://github.com/Technoetic/mes-barcode-bqa">저장소 →</a><a href="{{releases.mes-barcode-bqa.verification.source}}">검증 기록 →</a></div>
+          </article>
+          <article class="card" id="vb6-recovery" data-reveal>
             <h3>VB6 Recovery · VB6 소스 복원</h3>
             <div class="chips"><span class="chip">Claude Code · Codex · Antigravity</span><span class="chip">{{tags.vb6-recovery}} · MIT</span></div>
             <p class="ds">VB6 파일을 실행하지 않고 P-Code와 Native 코드를 분석합니다. 검토용 프로젝트를 만들고, 복원하지 못한 본문을 표시합니다.</p>
             <p class="meta">{{verified.vb6-recovery}} · 검토 관점 {{releases.vb6-recovery.verification.passes}}가지 · Windows 테스트 {{releases.vb6-recovery.verification.windowsTests}}건 통과</p>
             <div class="card-links"><a href="./#svb6">복원 예시 →</a><a href="https://github.com/Technoetic/vb6-recovery">저장소 →</a><a href="{{releases.vb6-recovery.verification.source}}">검증 기록 →</a></div>
           </article>
-          <article class="card" id="reference-atlas" data-reveal>
+          <article class="card" id="reference-atlas" data-reveal data-reveal-stagger="1">
             <h3>Reference Atlas · 연구 출처 지도</h3>
             <div class="chips"><span class="chip">공개 연구 카탈로그</span><span class="chip">{{atlas.sources}} 출처 · {{atlas.citations}} 인용 · MIT</span></div>
             <p class="ds">Agentic Vault, Semantic Crosscheck, Node PG Defense, Decision Router, EPCIS &amp; CBV에서 인용한 문장을 원문과 연결합니다.</p>

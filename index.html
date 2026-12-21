@@ -7,7 +7,7 @@
 <script>
   {
     // A fragment may only become :target after the deferred modules finish.
-    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","spgt":"spgt","svb6":"svb6","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
+    const routes = {"s0":"s0","sdhis":"sdhis","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","spgt":"spgt","sbqa":"sbqa","svb6":"svb6","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","stut":"stut","sbcp":"sbcp","s3":"s3","scv":"scv","s6":"s6","snaver":"snaver","s7":"s7","s8":"s8","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
     let fragment = '';
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Malformed bookmark: use the cover. */ }
     const root = document.documentElement;
@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-4ff58bee99fa">
+<meta name="app-build-id" content="axp-a5dd99eb0fc2">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-4ff58bee99fa.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-a5dd99eb0fc2.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -804,6 +804,101 @@
                 <dl class="example-pair">
                   <dt>24°C 재전송</dt><dd>원본과 내용이 같아 다시 저장하지 않습니다.</dd>
                   <dt>28°C 재전송</dt><dd>원본과 값이 달라 격리합니다. 담당자가 설비 기록과 대조합니다.</dd>
+                </dl>
+              </div>
+            </div>
+          </details>
+        </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="sbqa" data-title="MES Barcode BQA" data-group="AI 도구와 연구">
+    <div class="project-layout">
+      <div class="project-copy">
+        <div class="project-category">Manufacturing · 1D·2D 바코드 품질 보증</div>
+        <div class="project-title"><h2>MES Barcode BQA</h2><a class="project-version" href="https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0<span class="sr-only"> (새 탭)</span></a></div>
+        <p class="project-intro">인쇄 전 6단계 게이트로 정수 도트와 Quiet Zone을 검증하고, 3계층 카메라 인식과 IME·Serial 가드로 판독 오류를 차단합니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>8</strong><span>지원 심볼로지</span></li><li><strong>21</strong><span>정적 점검 항목</span></li><li><strong>38</strong><span>자동화 테스트</span></li></ul>
+        <dl class="project-features"><div><dt>정수 도트</dt><dd>소수 도트(1.5-dot)·명목 피치 드리프트·Quiet Zone 침범을 인쇄 전에 차단합니다.</dd></div><div><dt>이중 역검증</dt><dd>1D 5종과 QR·Data Matrix ECC200을 인코딩한 뒤 독립 역디코더로 대조합니다.</dd></div><div><dt>무손실 입력</dt><dd>Web Serial 0x1D 분리와 한글 IME 스캔코드 복원, <a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/docs/controls.md" target="_blank" rel="noopener">21개 정적 통제<span class="sr-only"> (새 탭)</span></a>를 제공합니다.</dd></div></dl>
+        <p class="project-proof"><b>v0.1.0 검증</b> Ubuntu CI · Node 22에서 38건 통과 · 열화 13종 오판독 0건. 실물 ISO 등급은 교정된 15426 검증기가 필요합니다.</p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/mes-barcode-bqa" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+      </div>
+      <figure class="project-demo inline-demo rise" aria-label="1D·2D 바코드 인쇄 전 검증, 열화 복구, 입력 보호 예시">
+        <fieldset class="demo-picker av-hosts">
+          <legend class="sr-only">바코드 품질 보증과 복구 예시</legend>
+          <label><input type="radio" name="sbqa-view" value="1" aria-describedby="sbqa-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9"/></svg>인쇄 전 게이트</span></label>
+          <label><input type="radio" name="sbqa-view" value="2" aria-describedby="sbqa-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>열화 복구</span></label>
+          <label><input type="radio" name="sbqa-view" value="3" aria-describedby="sbqa-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17"/></svg>입력 보호</span></label>
+        </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="sbqa-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sbqa-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="sbqa-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="sbqa-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="sbqa-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#sbqa-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#sbqa-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#sbqa-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.15 0 1 59 31)" opacity="1"><path d="M-3 4H78V61H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="80" height="57" rx="4" fill="url(#sbqa-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H78" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M9 17V45M71 17V45" fill="none" stroke="var(--active)" stroke-width="1" stroke-dasharray="2 2"/><path d="M13 15H67V47H13Z" fill="#101e40" stroke="var(--active)" stroke-width="0.9" /><path d="M18 19V42M22 19V42M27 19V42M30 19V42M35 19V42M39 19V42M43 19V42M48 19V42M52 19V42M57 19V42M61 19V42" fill="none" stroke="#e4faff" stroke-width="1.9" /><path d="M24 52H56" fill="none" stroke="var(--active)" stroke-width="1.2" /></g><g transform="translate(133 75)" opacity="1"><ellipse cx="0" cy="0" rx="15" ry="15" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="13" ry="13" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-9.6 -9.6) scale(0.7999999999999999)" opacity="1"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="2" class="map-shape"><g transform="rotate(-6 100 59)" opacity="1"><g transform="matrix(1 -0.15 0 1 60 31)" opacity="1"><path d="M-3 4H76V60H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="78" height="56" rx="4" fill="url(#sbqa-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H76" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M12 16H66V45H12Z" fill="#101e40" stroke="var(--violet)" stroke-width="0.9" /><path d="M18 19V42M22 19V42M27 19V42M30 19V42M35 19V42M39 19V42M43 19V42M48 19V42M52 19V42M57 19V42M61 19V42" fill="none" stroke="#e4faff" stroke-width="1.9" /></g></g><path d="M48 63L152 46M48 56L152 56M48 49L152 66" fill="none" stroke="var(--active)" stroke-width="1.25" stroke-dasharray="3 2"/><circle cx="48" cy="56" r="5" fill="var(--fog)"/><circle cx="48" cy="56" r="2" fill="#e4faff"/><circle cx="152" cy="56" r="5" fill="var(--fog)"/><circle cx="152" cy="56" r="2" fill="#e4faff"/><g transform="translate(132 74)" opacity="1"><ellipse cx="0" cy="0" rx="15" ry="15" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="13" ry="13" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-9.6 -9.6) scale(0.7999999999999999)" opacity="1"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.15 0 1 59 31)" opacity="1"><path d="M-3 4H78V61H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="80" height="57" rx="4" fill="url(#sbqa-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H78" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M10 21H28M34 21H46M52 21H70" fill="none" stroke="#e4faff" stroke-width="1.7" /><path d="M29 17H33V25H29Z" fill="var(--active)" stroke="#e4faff" stroke-width="0.7" /><path d="M10 34H24L29 39L38 30M45 35H69" fill="none" stroke="var(--active)" stroke-width="1.5" /><path d="M10 47H54" fill="none" stroke="var(--violet)" stroke-width="1.3" /></g><g transform="translate(133 75)" opacity="1"><ellipse cx="0" cy="0" rx="15" ry="15" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="13" ry="13" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-9.6 -9.6) scale(0.7999999999999999)" opacity="1"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>1.5-dot이나 SST 4 조합이라면?</strong></div>
+<div data-view="2"><strong>잉크 번짐과 4° 기울기가 있다면?</strong></div>
+<div data-view="3"><strong>한글 IME나 0x1D가 끼어들면?</strong></div></div>
+          </div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>203 dpi(8 dpmm) 헤드에서 소수 도트와 GS1 SST 4를 검사합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>1.5-dot</b><span>출력 차단</span></li><li><b>8 dpmm SST 4</b><span>300 dpi 권고</span></li><li><b>3-dot SVG</b><span>이중 통과</span></li></ol><p data-av-status>물리 헤드 정수 도트와 10X Quiet Zone이 맞을 때만 SHA-256으로 봉인합니다.</p></div>
+<div data-view="2"><p data-av-note>13종 열화 시나리오에서 Naive와 T-거리·15라인 각도 팬을 비교합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>잉크 번짐</b><span>T-거리 복구</span></li><li><b>회전·글레어</b><span>15라인 팬</span></li><li><b>13종 시험</b><span>오판독 0건</span></li></ol><p data-av-status>선명한 프레임에는 블러 게이트로 디블러를 막고, 오판독 없이 판독합니다.</p></div>
+<div data-view="3"><p data-av-note>Web Serial 청크 분할과 2벌식 한글 IME 입력을 동시에 검증합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>0x1D 청크</b><span>조기 절단 방지</span></li><li><b>한글 IME</b><span>스캔코드 복원</span></li><li><b>GS1 파서</b><span>AI·Mod-10</span></li></ol><p data-av-status>0x1D 구분자와 선행 0을 보존해 원시 GS1·시리얼 데이터를 그대로 넘깁니다.</p></div></div>
+          <details class="map-detail">
+            <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
+            <div class="demo-readout">
+              <div data-view="1" id="sbqa-detail-1">
+                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/gs1-and-approve.test.mjs#L92-L115" target="_blank" rel="noopener">6단계 승인 테스트<span class="sr-only"> (새 탭)</span></a>로 인쇄 전 차단 기준을 확인합니다.</p>
+                <dl class="example-pair">
+                  <dt>1.5-dot · BWR</dt><dd><code>INVALID_SYMBOL_GRID</code>와 <code>UNSAFE_BWR_RATIO</code>로 인쇄 전 차단합니다.</dd>
+                  <dt>8 dpmm SST 4</dt><dd>정수 도트 후보가 0건이라 300 dpi(11.8 dpmm · 5-dot) 전환을 안내합니다.</dd>
+                </dl>
+              </div>
+              <div data-view="2" id="sbqa-detail-2">
+                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/printers-and-degradations.test.mjs#L56-L78" target="_blank" rel="noopener">13종 열화 테스트<span class="sr-only"> (새 탭)</span></a>로 오판독 0건과 복구력을 비교합니다.</p>
+                <dl class="example-pair">
+                  <dt>잉크 번짐(+1px)</dt><dd>Naive 디코더는 NO_READ이지만 T-거리 디코더는 원문을 복구합니다.</dd>
+                  <dt>오판독 검사</dt><dd>13종 열화 전체에서 <code>misreads</code> 0건을 확인하고 TPCL·ZPL로 출력합니다.</dd>
+                </dl>
+              </div>
+              <div data-view="3" id="sbqa-detail-3">
+                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/scanner-input-ime-serial.test.mjs#L35-L139" target="_blank" rel="noopener">IME·Serial 테스트<span class="sr-only"> (새 탭)</span></a>로 무손실 입력 프레이밍을 확인합니다.</p>
+                <dl class="example-pair">
+                  <dt>0x1D 분할 수신</dt><dd>CR/LF 전까지 버퍼를 유지해 다중 AI GS1 문자열을 자르지 않습니다.</dd>
+                  <dt>한글 IME 입력</dt><dd>하드웨어 스캔코드로 영문 <code>MSH</code>를 복원하고 붙여넣기 한글을 제거합니다.</dd>
                 </dl>
               </div>
             </div>
@@ -1850,12 +1945,12 @@
       </div>
       <div class="cv-stats">
         <div class="cv-stat" data-reveal><div class="n"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span><span class="u">년</span></div><div class="l">빌딩 HMI 경력</div></div>
-        <div class="cv-stat" data-reveal data-reveal-stagger="1"><div class="n"><span class="countup-value cu-d3" data-countup-target="173" aria-hidden="true">173</span><span class="sr-only countup-sr">173</span></div><div class="l">GitHub 공개 저장소</div></div>
-        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span></div><div class="l">공개 도구</div></div>
+        <div class="cv-stat" data-reveal data-reveal-stagger="1"><div class="n"><span class="countup-value cu-d3" data-countup-target="175" aria-hidden="true">175</span><span class="sr-only countup-sr">175</span></div><div class="l">GitHub 공개 저장소</div></div>
+        <div class="cv-stat" data-reveal data-reveal-stagger="2"><div class="n"><span class="countup-value cu-d2" data-countup-target="12" aria-hidden="true">12</span><span class="sr-only countup-sr">12</span></div><div class="l">공개 도구</div></div>
         <div class="cv-stat" data-reveal data-reveal-stagger="3"><div class="n"><span class="countup-value cu-d3" data-countup-target="348" aria-hidden="true">348</span><span class="sr-only countup-sr">348</span></div><div class="l">기술 블로그 글</div></div>
       </div>
       <div class="cv-meta-bar">
-        <p class="snapshot-note">GitHub 2026.12.16 · 블로그 2026.11.23 기준</p>
+        <p class="snapshot-note">GitHub 2026.12.21 · 블로그 2026.11.23 기준</p>
         <a class="cv-inline-btn" href="cv.html">전체 이력서 보기 →</a>
       </div>
       <div class="cv-lower">
@@ -1913,6 +2008,7 @@
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.25.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS &amp; CBV</span><span class="ver">v0.7.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#sbqa" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">MES Barcode BQA</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#svb6" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">VB6 Recovery</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#snaver" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">네이버 블로그 SEO·GEO</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#sbt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">백틱 검사 훅</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
@@ -1921,7 +2017,7 @@
         </div>
         <div class="cv-activity-grid">
           <a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span class="pn">Reference Atlas · 연구 출처 지도</span><span class="pr"><span class="pm">Atlas 열기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
-          <a href="https://github.com/Technoetic" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">GitHub 173 repos</span><span class="pr"><span class="pm">GitHub에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
+          <a href="https://github.com/Technoetic" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">GitHub 175 repos</span><span class="pr"><span class="pm">GitHub에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
           <a href="https://blog.naver.com/hdc-labs-nova" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 16V8l6 8V8"/></svg><span class="pn">기술 블로그 348편</span><span class="pr"><span class="pm">블로그에서 보기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></span><span class="sr-only"> (새 탭)</span></a>
         </div>
       </div>
@@ -1931,11 +2027,11 @@
   <section class="slide" id="s6" data-title="공개 활동" data-group="경력과 공개 활동">
     <div class="kicker rise">Open Source · GitHub</div>
     <h2 class="rise">개발 활동과 기술 구성</h2>
-    <p class="snapshot-note rise">GitHub 공개 API로 저장소와 Pages 설정은 2026.12.16 기준, 개발 활동과 언어 분포는 2026.11.23 기준으로 집계했습니다.</p>
+    <p class="snapshot-note rise">GitHub 공개 API로 저장소와 Pages 설정은 2026.12.21 기준, 개발 활동과 언어 분포는 2026.11.23 기준으로 집계했습니다.</p>
     <div class="metrics rise">
-      <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="173" aria-hidden="true">173</span><span class="sr-only countup-sr">173</span></div><div class="cap">공개 저장소</div></div>
-      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span></div><div class="cap">공개 도구</div></div>
-      <div class="metric" data-reveal data-reveal-stagger="2"><div class="num"><span class="countup-value cu-d3" data-countup-target="148" aria-hidden="true">148</span><span class="sr-only countup-sr">148</span></div><div class="cap">GitHub Pages 설정</div></div>
+      <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="175" aria-hidden="true">175</span><span class="sr-only countup-sr">175</span></div><div class="cap">공개 저장소</div></div>
+      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="12" aria-hidden="true">12</span><span class="sr-only countup-sr">12</span></div><div class="cap">공개 도구</div></div>
+      <div class="metric" data-reveal data-reveal-stagger="2"><div class="num"><span class="countup-value cu-d3" data-countup-target="149" aria-hidden="true">149</span><span class="sr-only countup-sr">149</span></div><div class="cap">GitHub Pages 설정</div></div>
     </div>
     <div class="split rise" style="grid-template-columns:1.4fr 1fr;gap:var(--s6)">
       <div class="grass-wrap" role="region" aria-label="GitHub 활동 차트">
@@ -2129,11 +2225,11 @@
 <div class="nav">
   <button type="button" id="share-link" aria-label="현재 섹션 링크 복사">링크 복사</button>
   <span class="sr-only" id="share-status" role="status"></span>
-  <span class="counter" id="counter">01 / 21</span>
+  <span class="counter" id="counter">01 / 22</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-4ff58bee99fa.js"></script>
+<script type="module" src="./assets/dist/main.axp-a5dd99eb0fc2.js"></script>
 </body>
 </html>
