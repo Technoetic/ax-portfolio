@@ -67,7 +67,8 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
-- **2026-12-22** — 웹 포트폴리오와 웹 이력서의 BarcodeQA 소개를 갱신했습니다. v0.2.1의 GS1 교차 시험을 연결하고 v0.2.0 합성 영상·라벨 수치는 판정한 버전에 고정했습니다. 기존 3쪽 PDF는 웹 갱신 전 발행본입니다.
+- **2026-12-22** — 프로젝트 소개의 기본 버튼을 ‘GitHub에서 보기’로, Reference Atlas의 버튼을 ‘출처 둘러보기’로 정리했습니다. 웹 이력서와 3쪽 PDF에도 같은 링크 변경을 반영했습니다.
+- **2026-12-22** — 웹 포트폴리오와 웹 이력서의 BarcodeQA 소개를 갱신했습니다. v0.2.1의 GS1 교차 시험을 연결하고 v0.2.0 합성 영상·라벨 수치는 판정한 버전에 고정했습니다.
 
 - **2026-12-21** — [MES Barcode BQA v0.1.0](https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0)(1D 5종 + QR v1–v10 + Data Matrix ECC200 인쇄 전 6단계 BQA 게이트, 3계층 카메라 캐스케이드·13종 열화 오판독 0건, Web Serial `0x1D`·한글 IME 가드, 21종 정적 통제, Node 22 CI 38건 통과)을 `#sbqa`와 도구 목록(`#scv` 3×4 12종), 웹·PDF 이력서(`cv.html#mes-barcode-bqa`, 2×6 12카드), `assets/metrics.json`(공개 도구 12종·저장소 175개·Pages 149개)에 추가했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#sbqa) · [저장소](https://github.com/Technoetic/mes-barcode-bqa) · [검증 기록](https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789)
 - **2026-12-18** — `agentic-vault-decision-router`의 정식 개명([Decision Router `#sdr`, v0.15.0](https://technoetic.github.io/ax-portfolio/#sdr), 583시험)과 최신 [Reference Atlas](https://technoetic.github.io/reference-atlas/)(출처 720개·인용 1,410건, 스냅샷 `f126d12a`) 및 공개 릴리스 지표(`agentic-vault` v0.81.0 · `semantic-crosscheck` v0.56.0 · `node-pg-defense` v0.24.0 · `EPCIS & CBV` v0.6.0)를 슬라이드·이력서(`cv.html#decision-router`)·`assets/metrics.json`·태그드 A4 PDF에 반영했습니다. [저장소](https://github.com/Technoetic/decision-router) · [v0.15.0 릴리스](https://github.com/Technoetic/decision-router/releases/tag/v0.15.0)

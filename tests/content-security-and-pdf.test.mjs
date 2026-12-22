@@ -107,7 +107,7 @@ test('index.html, cv.html, activity-charts.js, and metrics.json stay dynamically
   assert.ok(hookSlide, 'missing backtick-check-hook slide');
   assert.ok(hookSlide.includes(`v${hook.version}`), '#sbt needs the current hook version');
   assert.ok(hookSlide.includes(`href="${hookRepo}"`), '#sbt must link to the project repository');
-  assert.ok(hookSlide.includes(`href="${ci.source}"`), '#sbt must link to the recorded CI run');
+  assert.ok(!hookSlide.includes(`href="${ci.source}"`));
   assert.ok(hookSlide.includes(ci.windowsTestExecutions.toLocaleString('ko-KR')), '#sbt needs the CI test total');
 
   const hookCard = [...cvHtml.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)]
@@ -151,7 +151,7 @@ test('Decision Router has reachable deck, CV, and four-route demo entries', asyn
     assert.ok(entry, 'missing Decision Router entry');
     assert.ok(entry.includes(`href="${repo}"`));
     assert.ok(entry.includes(`href="${dr.source}"`));
-    assert.ok(entry.includes(`href="${dr.verification.source}"`));
+    assert.equal(entry.includes(`href="${dr.verification.source}"`), entry === card);
     assert.ok(entry.includes(`v${dr.version}`));
     assert.ok(entry.includes(`v${dr.verification.version}`) && entry.includes(`${dr.verification.tests}건`));
   }
@@ -185,7 +185,7 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
     assert.match(copy, new RegExp(`${pg.controls.categories}\\s*개\\s*분류`));
     assert.match(copy, new RegExp(`${pg.controls.total}\\s*개`));
   }
-  assert.ok(slide.includes(`href="${pg.verification.source}"`));
+  assert.ok(!slide.includes(`href="${pg.verification.source}"`));
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
@@ -205,15 +205,17 @@ test('BarcodeQA web section keeps its existing slide and CV URLs with separate r
   assert.ok(card.includes('href="./#sbqa"'));
   assert.deepEqual([proof.symbologies, proof.controls, proof.degradations], [8, 21, 13]);
   for (const item of [slide, card]) {
-    for (const text of [repo, proof.source, 'v' + release.version, 'v' + proof.version, '0x1D', 'IME']) {
+    assert.ok(!item.includes(`href="${proof.source}"`));
+    for (const text of [repo, 'v' + release.version, 'v' + proof.version, '0x1D', 'IME']) {
       assert.ok(item.includes(text), text);
     }
   }
   assert.ok(slide.includes('교정된 검증기'));
   assert.ok(slide.includes('현장 첫 판독률이 아니며'));
   assert.ok(slide.includes('981/1,170') && slide.includes('미판독 189건, 오독 0건'));
-  assert.ok(slide.includes(proof.demo));
-  assert.ok(slide.includes(proof.atlas.replace('&', '&amp;')));
+  assert.ok(!slide.includes(proof.demo));
+  assert.ok(!slide.includes(proof.atlas.replace('&', '&amp;')));
+  assert.ok(slide.includes(proof.source + '#interpretation-of-the-benchmark'));
   assert.doesNotMatch(slide, /type="file"|<form\b/);
   const pin = repo + '/blob/' + proof.commit + '/';
   assert.equal(proof.source, pin + 'docs/verification.md');
@@ -241,7 +243,8 @@ test('VB6 Recovery links reviewed examples, the portable ZIP and the CV without 
   assert.equal(proof.passes, 28);
   assert.equal(proof.windowsTests, 36);
   for (const item of [slide, card]) {
-    for (const text of [repo, proof.source, 'v' + release.version, 'v' + proof.version,
+    assert.ok(!item.includes(`href="${proof.source}"`));
+    for (const text of [repo, 'v' + release.version, 'v' + proof.version,
       'Windows 테스트 ' + proof.windowsTests + '건 통과', 'P-Code', 'Native']) assert.ok(item.includes(text), text);
   }
   assert.ok(slide.includes(repo + '/releases/download/v' + proof.version + '/vb6-recovery-v' + proof.version + '-win-x64.zip'));
@@ -302,7 +305,8 @@ test('EPCIS & CBV links the exercises and three synthetic examples to the checke
   assert.equal(proof.tests, proof.full + proof.lite);
   assert.ok(proof.source.startsWith(repo + '/actions/runs/'));
   for (const body of [slide, entry]) {
-    assert.ok(body.includes('href="' + repo + '"') && body.includes('href="' + proof.source + '"'));
+    assert.ok(body.includes('href="' + repo + '"'));
+    assert.ok(!body.includes('href="' + proof.source + '"'));
     assert.ok(body.includes('v' + release.version) && body.includes('v' + proof.version));
     assert.ok(body.includes('합성 데이터') && body.includes(String(proof.tests)));
   }
@@ -378,7 +382,7 @@ test('Reference Atlas slide and CV use the same five-axis snapshot and link to p
     const prefix = `https://github.com/Technoetic/${repo}/blob/${snapshot.commit}/`;
     assert.ok(evidenceLinks.some(url => url.startsWith(prefix) && /#L\d+$/.test(url)), `Missing pinned source line for ${plugin}`);
   }
-  assert.ok(slide.includes('plugin=decision-router'), 'Router hub needs a filtered Atlas destination');
+  assert.ok(!slide.includes('plugin=decision-router'), 'Keep only the main Atlas action');
 });
 
 test('the cover highlights experience and leadership while keeping both case links', async () => {
@@ -527,14 +531,10 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
     metrics.pluginReleases['node-pg-defense'].controls.source,
     'https://technoetic.github.io/ax-portfolio/#spgt',
     'https://github.com/Technoetic/EPCIS-CBV',
-    metrics.pluginReleases['epcis'].verification.source,
     'https://technoetic.github.io/ax-portfolio/#sbqa',
-    'https://github.com/Technoetic/mes-barcode-bqa',
-    // The existing PDF predates the web-only BQA v0.2.0 refresh.
-    'https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789',
+    'https://github.com/Technoetic/bqa',
     'https://technoetic.github.io/ax-portfolio/#svb6',
     'https://github.com/Technoetic/vb6-recovery',
-    metrics.pluginReleases['vb6-recovery'].verification.source,
     'https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis',
     drCi,
     'https://github.com/Technoetic/backtick-check-hook',
@@ -542,6 +542,11 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
   ]) {
     assert.ok(latin.includes(`/URI (${url})`), `missing printed card link: ${url}`);
   }
+  for (const name of ['epcis', 'mes-barcode-bqa', 'vb6-recovery']) {
+    const { source } = metrics.pluginReleases[name].verification;
+    assert.ok(!latin.includes(`/URI (${source})`), `unexpected verification link for ${name}`);
+  }
+  assert.ok(!latin.includes('github.com/Technoetic/mes-barcode-bqa'));
   assert.match(latin, /https:\/\/technoetic\.github\.io\/reference-atlas\//);
 
   assert.ok(!latin.includes('nova.igrowth.kr'), 'PDF must not contain dead nova.igrowth.kr URI');
@@ -712,7 +717,7 @@ test('#sw7 presents the seven webapp7 principles in order with matching controls
   assert.equal(revealRules.size, controls.length, 'every choice needs its own reveal rule');
   const metrics = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
   const webapp = metrics.pluginReleases.webapp7;
-  assert.ok(slide.includes(`href="${webapp.verification.source}"`));
+  assert.equal(slide.split(`href="${webapp.source}"`).length - 1, 1, 'Keep the release link only');
   assert.ok(slide.includes(`v${webapp.version}`));
   assert.match(slide, /data-countup-target="7"/);
 });

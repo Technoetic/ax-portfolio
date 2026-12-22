@@ -1,6 +1,6 @@
 // Keep links in the document. The canvas draws only light, orbits and the rotating atlas.
 const TAU = Math.PI * 2;
-const TONES = { vault: '#68aaff', router: '#bf9dff', check: '#54e2c2', pg: '#ffad67', trace: '#ff9dc2' };
+const TONES = { vault: '#68aaff', router: '#bf9dff', check: '#54e2c2', pg: '#ffad67', trace: '#ff9dc2', barcode: '#f4d77a' };
 
 function disc(ctx, x, y, radius, color, alpha) {
   ctx.fillStyle = color;
@@ -194,8 +194,8 @@ export class ProjectOrbit {
         const key = node.dataset.orbit;
         const x = node.offsetLeft - width / 2, y = node.offsetTop - height / 2;
         const side = key === 'vault' || key === 'pg';
-        const cx = width * (key === 'trace' ? -.12 : Math.sign(x) * (side ? .28 : -.032));
-        const cy = height * (key === 'trace' ? -.20 : Math.sign(y) * (side ? -.114 : .324));
+        const cx = width * (key === 'trace' ? -.12 : key === 'barcode' ? .09 : Math.sign(x) * (side ? .28 : -.032));
+        const cy = height * (key === 'trace' ? -.20 : key === 'barcode' ? .26 : Math.sign(y) * (side ? -.114 : .324));
         const trace = t => {
           const v = 1 - t;
           return [v * (v * x + 2 * t * cx), v * (v * y + 2 * t * cy)];

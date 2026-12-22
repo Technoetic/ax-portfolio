@@ -67,12 +67,6 @@ export const projects = {
       ['첫 판독과 저장', 'Web Serial 구분자와 한글 IME 입력을 처리합니다. 첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.'],
     ],
     note: '기본 합성 시험: 원본 90/90, 손상 이미지 981/1,170 일치(미판독 189건, 오독 0건). 현장 첫 판독률이 아니며 실물 인쇄 등급은 교정된 검증기로 측정합니다.',
-    links: [
-      ['GitHub에서 보기', '{{repositories.mes-barcode-bqa}}'],
-      ['오프라인 데모 HTML', '{{releases.mes-barcode-bqa.verification.demo}}'],
-      ['검증 기록', '{{releases.mes-barcode-bqa.verification.source}}'],
-      ['Atlas 참고자료', '{{releases.mes-barcode-bqa.verification.atlas}}'],
-    ],
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: 'Legacy Modernization · VB6 소스 복원',
@@ -95,8 +89,7 @@ export const projects = {
       ['인용 사례', 'Decision Router {{atlas.decisionRouter.sources}}개({{atlas.decisionRouter.citations}}건 인용) · <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">EPCIS &amp; CBV<span class="sr-only"> (새 탭)</span></a> {{atlas.traceability.sources}}개({{atlas.traceability.citations}}건 인용)'],
     ],
     note: '공개 대장 기준 {{atlas.sources}}개 출처 · {{atlas.citations}}건 인용. 각 인용은 고정된 커밋에 연결됩니다.',
-    links: [['출처 둘러보기', 'https://technoetic.github.io/reference-atlas/'],
-      ['Router 출처', 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=decision-router']],
+    links: [['출처 둘러보기', 'https://technoetic.github.io/reference-atlas/']],
   },
   smv: {
     repo: 'md-viz', name: 'md-viz', area: 'Technical Documentation · 문서 시각화',

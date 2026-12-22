@@ -18,6 +18,16 @@ test('each featured tool and the atlas appear once in the project layout', () =>
   assert.throws(() => renderProjectIntros('__PROJECT_missing__'), /incomplete project/);
 });
 
+test('removed action links stay out of the portfolio and CV', async () => {
+  const cv = await readFile(new URL('../cv.html', import.meta.url), 'utf8');
+  for (const page of [html, cv]) {
+    for (const link of page.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const label = link[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+      assert.doesNotMatch(label, /검증 기록|오프라인 데모 HTML|Atlas 참고자료|Router 출처/);
+    }
+  }
+});
+
 for (const id of ids) {
   test('#' + id + ' has a comparable intro, evidence and working demo markup', () => {
     const slide = html.split('id="' + id + '"')[1].split('</section>')[0];
@@ -35,7 +45,7 @@ for (const id of ids) {
     else assert.match(figure, /aria-label="[^"]+"/);
     assert.match(slide, /data-av-host=|data-pg-mode=|type="radio"/);
     const targets = [...intro.split('class="project-actions"')[1].matchAll(/<a href="(https:[^"]+)" target="_blank" rel="noopener">/g)];
-    assert.equal(targets.length, id === 'sbqa' ? 4 : 2);
+    assert.equal(targets.length, 1);
     const { repo } = projects[id];
     if (repo) {
       const row = releases[repo];
@@ -43,11 +53,11 @@ for (const id of ids) {
       assert.ok(intro.includes('v' + row.verification.version + ' 검증'));
       const githubRepo = repo === 'epcis' ? 'EPCIS-CBV' : repo === 'mes-barcode-bqa' ? 'bqa' : repo;
       assert.equal(targets[0][1], 'https://github.com/Technoetic/' + githubRepo);
-      assert.equal(targets[id === 'sbqa' ? 2 : 1][1], row.verification.source);
+      assert.ok(intro.includes('>GitHub에서 보기<'));
     } else {
       assert.ok(intro.includes('datetime="' + metrics.referenceAtlas.asOf + '"'));
       assert.equal(targets[0][1], 'https://technoetic.github.io/reference-atlas/');
-      assert.match(targets[1][1], /plugin=decision-router/);
+      assert.ok(intro.includes('>출처 둘러보기<'));
     }
   });
 }

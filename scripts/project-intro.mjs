@@ -13,10 +13,7 @@ function projectIntro(id) {
   const version = repo
     ? `<a class="project-version" href="{{releases.${repo}.source}}" ${external}>{{tags.${repo}}}${hint}</a>`
     : '<time class="project-version" datetime="{{atlas.asOf}}">{{atlasDate}}</time>';
-  const links = item.links ?? [
-    ['GitHub에서 보기', `{{repositories.${repo}}}`],
-    ['검증 기록', `{{releases.${repo}.verification.source}}`],
-  ];
+  const links = item.links ?? [['GitHub에서 보기', `{{repositories.${repo}}}`]];
   const facts = stats.map(([value, label], index) => {
     const text = item.count && index === 0
       ? `<span class="countup-value cu-d1" data-countup-target="${value}" aria-hidden="true">${value}</span><span class="sr-only countup-sr">${value}</span>`
