@@ -26,7 +26,7 @@ function fixture({ reduced = false, noCanvas = false } = {}) {
   };
   const canvas = { getContext: () => noCanvas ? null : ctx };
   const attrs = new Set();
-  const nodes = ['atlas', 'vault', 'router', 'check', 'pg', 'trace'].map((orbit, i) => Object.assign(
+  const nodes = ['atlas', 'vault', 'router', 'check', 'pg', 'trace', 'barcode'].map((orbit, i) => Object.assign(
     new EventTarget(), { dataset: { orbit }, offsetLeft: 60 + 40 * i, offsetTop: 50 + i * 20 },
   ));
   const doc = Object.assign(new EventTarget(), { defaultView: win, hidden: false });
@@ -84,7 +84,7 @@ test('reduced motion still responds to focus and leaves no idle animation', () =
   const f = fixture({ reduced: true });
   f.visible(true);
   assert.equal(f.paints(), 1);
-  f.nodes.find(node => node.dataset.orbit === 'trace').dispatchEvent(new Event('focus'));
+  f.nodes.find(node => node.dataset.orbit === 'barcode').dispatchEvent(new Event('focus'));
   assert.equal(f.paints(), 2);
   assert.equal(f.pending(), 0);
   f.media.matches = false;

@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-40829df6b16f">
+<meta name="app-build-id" content="axp-137aab5c1b2b">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-40829df6b16f.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-137aab5c1b2b.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -103,16 +103,17 @@
         <a class="action-link" href="jeon-munjun-portfolio.pdf" download>PDF 다운로드</a>
       </div>
     </div>
-    <nav class="project-orbit" aria-label="프로젝트 연결 지도">
+    <nav class="project-orbit" aria-label="Reference Atlas와 6개 프로젝트 연결 지도">
       <svg class="orbit-map" viewBox="0 0 1000 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <ellipse cx="500" cy="400" rx="393" ry="280" transform="rotate(-12 500 400)" />
         <ellipse cx="500" cy="400" rx="428" ry="140" transform="rotate(15 500 400)" />
         <ellipse cx="500" cy="400" rx="408" ry="119" transform="rotate(-37 500 400)" />
         <path stroke="#68aaff" d="M175 296Q220 491 500 400"/>
         <path stroke="#b898ff" d="M825 296Q468 141 500 400"/>
-        <path stroke="#54e2c2" d="M240 620Q532 659 500 400"/>
-        <path stroke="#ffad67" d="M760 620Q780 309 500 400"/>
+        <path stroke="#54e2c2" d="M240 568Q532 659 500 400"/>
+        <path stroke="#ffad67" d="M760 568Q780 309 500 400"/>
         <path stroke="#ff9dc2" d="M500 144Q380 240 500 400"/>
+        <path stroke="#f4d77a" d="M500 696Q590 608 500 400"/>
       </svg>
       <canvas class="orbit-field" aria-hidden="true"></canvas>
       <a class="orbit-node" data-orbit="atlas" href="#sref" data-slide-target><span>Reference<br>Atlas</span></a>
@@ -135,6 +136,10 @@
       <a class="orbit-node" data-orbit="trace" href="#spgt" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 5-2.5L17 5v5l-5 2.5L7 10zM7 5l5 2.5L17 5m-5 2.5v8M5 18v-2.5h14V18"/><rect x="2.5" y="18" width="5" height="3.5" rx=".7"/><rect x="16.5" y="18" width="5" height="3.5" rx=".7"/></svg>
         <span>EPCIS &amp; CBV</span>
+      </a>
+      <a class="orbit-node" data-orbit="barcode" href="#sbqa" data-slide-target>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14m4-14v14m3-14v14m4-14v14m3-14v14m4-14v14"/></svg>
+        <span>BarcodeQA</span>
       </a>
     </nav>
   </section>
@@ -2231,6 +2236,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-40829df6b16f.js"></script>
+<script type="module" src="./assets/dist/main.axp-137aab5c1b2b.js"></script>
 </body>
 </html>

@@ -15,7 +15,9 @@ test('six chapters, hero graph and share button are connected to the public deck
   const orbit = index.match(/<nav class="project-orbit"[\s\S]+?<\/nav>/)?.[0];
   assert.ok(orbit);
   const links = [...orbit.matchAll(/href="#([^"]+)" data-slide-target/g)].map(m => m[1]);
-  assert.deepEqual(links.sort(), ['sav', 'sdr', 'spg', 'spgt', 'sref', 'sxc']);
+  assert.deepEqual(links.sort(), ['sav', 'sbqa', 'sdr', 'spg', 'spgt', 'sref', 'sxc']);
+  assert.match(orbit, /data-orbit="barcode" href="#sbqa" data-slide-target>[\s\S]*?<span>BarcodeQA<\/span>/);
+  assert.match(orbit, /stroke="#f4d77a" d="M500 696Q590 608 500 400"/);
   assert.match(index, /id="share-link" aria-label="현재 섹션 링크 복사"/);
   assert.doesNotMatch(index, /three\.min\.js|gsap\.min\.js/);
 });

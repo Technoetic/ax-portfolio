@@ -28,7 +28,7 @@
 
 각 HTML 문서는 빌드 식별자(`<meta name="app-build-id">`)를 내장하고 `version.json`(`cache: 'no-store'`)과 동일성(`serverBuild !== loadedBuild`)으로 배포 변경을 확인합니다. 이미 열린 탭에서 새 배포가 감지되면 강제 새로고침 대신 다음 안전한 화면 이동에서 대상 URL을 전체 문서로 자동 로드합니다.
 
-첫 화면에서 Reference Atlas와 다섯 프로젝트의 관계를 보여 줍니다. 캔버스가 지원되지 않아도 SVG 지도와 여섯 개의 링크가 동작합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
+첫 화면에서 Reference Atlas와 BarcodeQA를 비롯한 여섯 프로젝트의 관계를 보여 줍니다. 캔버스가 지원되지 않아도 SVG 지도와 일곱 개의 링크가 동작합니다. JavaScript가 비활성화되면 전체 문서를 세로로 읽을 수 있고, `prefers-reduced-motion` 설정을 존중합니다.
 
 [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt)의 [CBV 어휘 실습](https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-cbv-v0.5.0.html)에서 업무 단계와 상태를 구분합니다. 출하 이력 실습에서는 합성 데이터로 원료 한 로트가 쓰인 완제품과 출하처를 찾습니다. ‘출하 시점’의 상세 예시에서는 부품을 뗀 시각에 따라 출하품의 구성이 어떻게 달라지는지 확인합니다. ‘재전송’에서는 같은 측정 ID로 다른 값이 들어온 상황을 다룹니다. [저장소](https://github.com/Technoetic/EPCIS-CBV) · [검증 기록](https://github.com/Technoetic/EPCIS-CBV/actions/runs/49781784465) · [제조 이력 추적 출처](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis)
 
