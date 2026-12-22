@@ -313,16 +313,16 @@
       }
     },
     "mes-barcode-bqa": {
-      "version": "0.2.0",
+      "version": "0.2.1",
       "asOf": "2026-12-22",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/bqa/releases/tag/v0.2.0",
-      "commit": "e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee",
-      "publishedAt": "2026-12-21T23:09:14Z",
+      "source": "https://github.com/Technoetic/bqa/releases/tag/v0.2.1",
+      "commit": "b9670dd407083a0172e9779cfb25929278252a23",
+      "publishedAt": "2026-12-22T02:14:08Z",
       "verification": {
         "version": "0.2.0",
         "symbologies": 8,
@@ -331,8 +331,14 @@
         "source": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/verification.md",
         "guide": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/controls.md",
         "integration": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/mes-integration.md",
-        "demo": "https://github.com/Technoetic/bqa/releases/download/v0.2.0/Barcode-Workbench.html",
-        "atlas": "https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa"
+        "demo": "https://github.com/Technoetic/bqa/releases/download/v0.2.1/Barcode-Workbench.html",
+        "atlas": "https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa",
+        "commit": "e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee"
+      },
+      "gs1Crosscheck": {
+        "source": "https://github.com/Technoetic/bqa/blob/b9670dd407083a0172e9779cfb25929278252a23/docs/verification.md#gs1-syntax-cross-check-offline",
+        "cases": 30,
+        "agreement": 23
       }
     },
     "vb6-recovery": {
