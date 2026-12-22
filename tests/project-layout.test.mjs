@@ -35,15 +35,15 @@ for (const id of ids) {
     else assert.match(figure, /aria-label="[^"]+"/);
     assert.match(slide, /data-av-host=|data-pg-mode=|type="radio"/);
     const targets = [...intro.split('class="project-actions"')[1].matchAll(/<a href="(https:[^"]+)" target="_blank" rel="noopener">/g)];
-    assert.equal(targets.length, 2);
+    assert.equal(targets.length, id === 'sbqa' ? 4 : 2);
     const { repo } = projects[id];
     if (repo) {
       const row = releases[repo];
       assert.ok(intro.includes('href="' + row.source + '"'));
       assert.ok(intro.includes('v' + row.verification.version + ' 검증'));
-      const githubRepo = repo === 'epcis' ? 'EPCIS-CBV' : repo;
+      const githubRepo = repo === 'epcis' ? 'EPCIS-CBV' : repo === 'mes-barcode-bqa' ? 'bqa' : repo;
       assert.equal(targets[0][1], 'https://github.com/Technoetic/' + githubRepo);
-      assert.equal(targets[1][1], row.verification.source);
+      assert.equal(targets[id === 'sbqa' ? 2 : 1][1], row.verification.source);
     } else {
       assert.ok(intro.includes('datetime="' + metrics.referenceAtlas.asOf + '"'));
       assert.equal(targets[0][1], 'https://technoetic.github.io/reference-atlas/');

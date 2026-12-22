@@ -141,7 +141,7 @@ function fakeApi({ moveTag = false, partial = false, rollback = false } = {}) {
     }
     const repository = path.split('/')[2];
     assert.notEqual(repository, 'epcis', 'fetch the renamed GitHub repository directly');
-    const project = repository === 'EPCIS-CBV' ? 'epcis' : repository;
+    const project = repository === 'EPCIS-CBV' ? 'epcis' : repository === 'bqa' ? 'mes-barcode-bqa' : repository;
     const r = metrics.pluginReleases[project] ?? metrics.utilityReleases[project];
     const change = project === router && !moveTag;
     if (path.endsWith('releases/latest')) {

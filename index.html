@@ -16,7 +16,7 @@
     document.addEventListener('DOMContentLoaded', () => { delete root.dataset.entrySlide; }, { once: true });
   }
 </script>
-<meta name="app-build-id" content="axp-a5dd99eb0fc2">
+<meta name="app-build-id" content="axp-9d50d387190c">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX 엔지니어. 빌딩 HMI 11년의 경험을 바탕으로 제조 현장의 의사결정을 설계합니다. 변압기 견적 자동화 PoC와 데이터 모델 교차 검증 사례를 소개합니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -55,7 +55,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-a5dd99eb0fc2.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-9d50d387190c.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -814,23 +814,23 @@
     </div>
   </section>
 
-  <section class="slide" id="sbqa" data-title="MES Barcode BQA" data-group="AI 도구와 연구">
+  <section class="slide" id="sbqa" data-title="BQA" data-group="AI 도구와 연구">
     <div class="project-layout">
       <div class="project-copy">
         <div class="project-category">Manufacturing · 1D·2D 바코드 품질 보증</div>
-        <div class="project-title"><h2>MES Barcode BQA</h2><a class="project-version" href="https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0<span class="sr-only"> (새 탭)</span></a></div>
-        <p class="project-intro">인쇄 전 6단계 게이트로 정수 도트와 Quiet Zone을 검증하고, 3계층 카메라 인식과 IME·Serial 가드로 판독 오류를 차단합니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>8</strong><span>지원 심볼로지</span></li><li><strong>21</strong><span>정적 점검 항목</span></li><li><strong>38</strong><span>자동화 테스트</span></li></ul>
-        <dl class="project-features"><div><dt>정수 도트</dt><dd>소수 도트(1.5-dot)·명목 피치 드리프트·Quiet Zone 침범을 인쇄 전에 차단합니다.</dd></div><div><dt>이중 역검증</dt><dd>1D 5종과 QR·Data Matrix ECC200을 인코딩한 뒤 독립 역디코더로 대조합니다.</dd></div><div><dt>무손실 입력</dt><dd>Web Serial 0x1D 분리와 한글 IME 스캔코드 복원, <a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/docs/controls.md" target="_blank" rel="noopener">21개 정적 통제<span class="sr-only"> (새 탭)</span></a>를 제공합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.1.0 검증</b> Ubuntu CI · Node 22에서 38건 통과 · 열화 13종 오판독 0건. 실물 ISO 등급은 교정된 15426 검증기가 필요합니다.</p>
-        <div class="project-actions"><a href="https://github.com/Technoetic/mes-barcode-bqa" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+        <div class="project-title"><h2>BQA</h2><a class="project-version" href="https://github.com/Technoetic/bqa/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0<span class="sr-only"> (새 탭)</span></a></div>
+        <p class="project-intro">인쇄 전에 라벨의 형식과 원문 바이트를 대조하고, 첫 판독부터 MES 저장까지 어디서 문제가 생겼는지 구분합니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>8</strong><span>지원 바코드 형식</span></li><li><strong>21</strong><span>정적 점검 항목</span></li><li><strong>13</strong><span>합성 손상 조건</span></li></ul>
+        <dl class="project-features"><div><dt>인쇄 전 승인</dt><dd>정수 도트·여백·GS1 필드를 검사합니다. 자체 검증기와 내장 ZXing-C++가 원본의 형식과 바이트를 대조합니다.</dd></div><div><dt>오프라인 카메라</dt><dd>라벨 사진은 기기 안에서 판독합니다. 조준 영역에 복수 라벨이 들어오면 판정을 보류합니다.</dd></div><div><dt>첫 판독과 저장</dt><dd>Web Serial 구분자와 한글 IME 입력을 처리합니다. 첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.</dd></div></dl>
+        <p class="project-proof"><b>v0.2.0 검증</b> 기본 합성 시험: 원본 90/90, 손상 이미지 981/1,170 일치(미판독 189건, 오독 0건). 현장 첫 판독률이 아니며 실물 인쇄 등급은 교정된 검증기로 측정합니다.</p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/bqa" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/bqa/releases/download/v0.2.0/Barcode-Workbench.html" target="_blank" rel="noopener">오프라인 데모 HTML<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/verification.md" target="_blank" rel="noopener">검증 기록<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a><a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=bqa" target="_blank" rel="noopener">Atlas 참고자료<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
-      <figure class="project-demo inline-demo rise" aria-label="1D·2D 바코드 인쇄 전 검증, 열화 복구, 입력 보호 예시">
+      <figure class="project-demo inline-demo rise" aria-label="BQA 인쇄 전 검증, 사진 판독, 첫 판독과 MES 저장 예시">
         <fieldset class="demo-picker av-hosts">
-          <legend class="sr-only">바코드 품질 보증과 복구 예시</legend>
-          <label><input type="radio" name="sbqa-view" value="1" aria-describedby="sbqa-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9"/></svg>인쇄 전 게이트</span></label>
-          <label><input type="radio" name="sbqa-view" value="2" aria-describedby="sbqa-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>열화 복구</span></label>
-          <label><input type="radio" name="sbqa-view" value="3" aria-describedby="sbqa-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17"/></svg>입력 보호</span></label>
+          <legend class="sr-only">BQA에서 바코드 품질을 확인하는 세 단계</legend>
+          <label><input type="radio" name="sbqa-view" value="1" aria-describedby="sbqa-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L20 6V12Q19 18 12 22Q5 18 4 12V6ZM8 12L11 15L16 9"/></svg>인쇄 전 승인</span></label>
+          <label><input type="radio" name="sbqa-view" value="2" aria-describedby="sbqa-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>사진 판독</span></label>
+          <label><input type="radio" name="sbqa-view" value="3" aria-describedby="sbqa-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17"/></svg>첫 판독과 저장</span></label>
         </fieldset>
         <div class="av-map project-map" data-av-ready="true" data-phase="done">
           <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
@@ -870,35 +870,35 @@
 <g data-view="3" class="map-shape"><g transform="matrix(1 -0.15 0 1 59 31)" opacity="1"><path d="M-3 4H78V61H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="80" height="57" rx="4" fill="url(#sbqa-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H78" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M10 21H28M34 21H46M52 21H70" fill="none" stroke="#e4faff" stroke-width="1.7" /><path d="M29 17H33V25H29Z" fill="var(--active)" stroke="#e4faff" stroke-width="0.7" /><path d="M10 34H24L29 39L38 30M45 35H69" fill="none" stroke="var(--active)" stroke-width="1.5" /><path d="M10 47H54" fill="none" stroke="var(--violet)" stroke-width="1.3" /></g><g transform="translate(133 75)" opacity="1"><ellipse cx="0" cy="0" rx="15" ry="15" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="13" ry="13" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-9.6 -9.6) scale(0.7999999999999999)" opacity="1"><path d="M3 5H21V19H3ZM7 9L10 12L7 15M13 15H17" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
         <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
        </svg>
-            <div class="av-vault-copy map-stack"><div data-view="1"><strong>1.5-dot이나 SST 4 조합이라면?</strong></div>
-<div data-view="2"><strong>잉크 번짐과 4° 기울기가 있다면?</strong></div>
-<div data-view="3"><strong>한글 IME나 0x1D가 끼어들면?</strong></div></div>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>원문과 라벨이 정말 같은가?</strong></div>
+<div data-view="2"><strong>카메라에 라벨이 두 장 잡힌다면?</strong></div>
+<div data-view="3"><strong>두 번째에 읽었으면 첫 판독 성공인가?</strong></div></div>
           </div>
-          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>203 dpi(8 dpmm) 헤드에서 소수 도트와 GS1 SST 4를 검사합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>1.5-dot</b><span>출력 차단</span></li><li><b>8 dpmm SST 4</b><span>300 dpi 권고</span></li><li><b>3-dot SVG</b><span>이중 통과</span></li></ol><p data-av-status>물리 헤드 정수 도트와 10X Quiet Zone이 맞을 때만 SHA-256으로 봉인합니다.</p></div>
-<div data-view="2"><p data-av-note>13종 열화 시나리오에서 Naive와 T-거리·15라인 각도 팬을 비교합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>잉크 번짐</b><span>T-거리 복구</span></li><li><b>회전·글레어</b><span>15라인 팬</span></li><li><b>13종 시험</b><span>오판독 0건</span></li></ol><p data-av-status>선명한 프레임에는 블러 게이트로 디블러를 막고, 오판독 없이 판독합니다.</p></div>
-<div data-view="3"><p data-av-note>Web Serial 청크 분할과 2벌식 한글 IME 입력을 동시에 검증합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>0x1D 청크</b><span>조기 절단 방지</span></li><li><b>한글 IME</b><span>스캔코드 복원</span></li><li><b>GS1 파서</b><span>AI·Mod-10</span></li></ol><p data-av-status>0x1D 구분자와 선행 0을 보존해 원시 GS1·시리얼 데이터를 그대로 넘깁니다.</p></div></div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>정수 도트·여백·GS1 필드를 먼저 검사합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>라벨 규격</b><span>정수 도트</span></li><li><b>원문 대조</b><span>형식·바이트</span></li><li><b>출력 준비</b><span>TPCL·ZPL</span></li></ol><p data-av-status>검증을 통과한 라벨로만 프린터 명령을 준비합니다.</p></div>
+<div data-view="2"><p data-av-note>합성 이미지로 형식·원문 일치와 다중 라벨 보류를 검사합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>라벨 한 장</b><span>32건 일치</span></li><li><b>중첩 장면</b><span>8건 보류</span></li><li><b>합성 손상</b><span>13가지 조건</span></li></ol><p data-av-status>복수 라벨이 걸리면 판정을 보류합니다. 현장 카메라 성능은 별도 측정이 필요합니다.</p></div>
+<div data-view="3"><p data-av-note>한 작업 안에서도 물리적 트리거와 저장 확인을 구분합니다.</p><ol class="av-cycle" role="list" aria-label="작동 예시"><li><b>첫 시도</b><span>미판독</span></li><li><b>재시도</b><span>원문 일치</span></li><li><b>MES 저장</b><span>명시 확인</span></li></ol><p data-av-status>재시도가 성공해도 첫 시도의 실패는 남습니다. 저장은 MES의 확인으로 집계합니다.</p></div></div>
           <details class="map-detail">
             <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
             <div class="demo-readout">
               <div data-view="1" id="sbqa-detail-1">
-                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/gs1-and-approve.test.mjs#L92-L115" target="_blank" rel="noopener">6단계 승인 테스트<span class="sr-only"> (새 탭)</span></a>로 인쇄 전 차단 기준을 확인합니다.</p>
+                <p><a href="https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/verification.md" target="_blank" rel="noopener">인쇄 전 검증 기록<span class="sr-only"> (새 탭)</span></a>에서 합성 요청의 승인과 거부 조건을 확인합니다.</p>
                 <dl class="example-pair">
-                  <dt>1.5-dot · BWR</dt><dd><code>INVALID_SYMBOL_GRID</code>와 <code>UNSAFE_BWR_RATIO</code>로 인쇄 전 차단합니다.</dd>
-                  <dt>8 dpmm SST 4</dt><dd>정수 도트 후보가 0건이라 300 dpi(11.8 dpmm · 5-dot) 전환을 안내합니다.</dd>
+                  <dt>고정 요청 311건</dt><dd>예상 승인 296건과 거부 15건을 확인했습니다. 거부한 요청은 출력 파일을 남기지 않습니다.</dd>
+                  <dt>원문 대조</dt><dd>자체 검증기와 내장 ZXing-C++가 형식과 원문 바이트를 확인합니다. 실물 등급 판정은 별도입니다.</dd>
                 </dl>
               </div>
               <div data-view="2" id="sbqa-detail-2">
-                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/printers-and-degradations.test.mjs#L56-L78" target="_blank" rel="noopener">13종 열화 테스트<span class="sr-only"> (새 탭)</span></a>로 오판독 0건과 복구력을 비교합니다.</p>
+                <p><a href="https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/verification.md#interpretation-of-the-benchmark" target="_blank" rel="noopener">합성 이미지 판독 시험<span class="sr-only"> (새 탭)</span></a>에서 미판독과 오독을 비교합니다.</p>
                 <dl class="example-pair">
-                  <dt>잉크 번짐(+1px)</dt><dd>Naive 디코더는 NO_READ이지만 T-거리 디코더는 원문을 복구합니다.</dd>
-                  <dt>오판독 검사</dt><dd>13종 열화 전체에서 <code>misreads</code> 0건을 확인하고 TPCL·ZPL로 출력합니다.</dd>
+                  <dt>손상 이미지 1,170장</dt><dd>981장 일치, 미판독 189장, 오독 0건입니다. 시험 범위 내 수치입니다.</dd>
+                  <dt>합성 카메라 프레임</dt><dd>단일 라벨 32장은 형식·원문이 일치했고, 두 라벨 장면 8장은 보류했습니다.</dd>
                 </dl>
               </div>
               <div data-view="3" id="sbqa-detail-3">
-                <p><a href="https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/scanner-input-ime-serial.test.mjs#L35-L139" target="_blank" rel="noopener">IME·Serial 테스트<span class="sr-only"> (새 탭)</span></a>로 무손실 입력 프레이밍을 확인합니다.</p>
+                <p><a href="https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/mes-integration.md" target="_blank" rel="noopener">MES 연동 가이드<span class="sr-only"> (새 탭)</span></a>에서 스캔과 저장의 책임을 확인합니다.</p>
                 <dl class="example-pair">
-                  <dt>0x1D 분할 수신</dt><dd>CR/LF 전까지 버퍼를 유지해 다중 AI GS1 문자열을 자르지 않습니다.</dd>
-                  <dt>한글 IME 입력</dt><dd>하드웨어 스캔코드로 영문 <code>MSH</code>를 복원하고 붙여넣기 한글을 제거합니다.</dd>
+                  <dt>스캐너 입력</dt><dd>Serial 수신에서 GS1 구분자 <code>0x1D</code>를 보존하고, HID 입력의 한글 IME 처리를 지원합니다.</dd>
+                  <dt>첫 시도 실패 후 재시도 성공</dt><dd>첫 판독률 집계에서는 실패로 남고, 저장 성공은 MES가 확인해야 기록합니다.</dd>
                 </dl>
               </div>
             </div>
@@ -2008,7 +2008,7 @@
           <a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5a3 3 0 00-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.4 0C6.5.6 5.4.9 5.4.9a4.3 4.3 0 00-.1 3.2A4.6 4.6 0 004 7.3c0 4.6 2.8 5.7 5.5 6a3 3 0 00-.8 2.3V19"/></svg><span class="pn">md-viz</span><span class="ver">v0.5.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg><span class="sr-only"> (새 탭)</span></a>
           <a href="#spg" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">Node PG Defense</span><span class="ver">v0.25.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#spgt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">EPCIS &amp; CBV</span><span class="ver">v0.7.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
-          <a href="#sbqa" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">MES Barcode BQA</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
+          <a href="#sbqa" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">BQA</span><span class="ver">v0.2.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#svb6" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">VB6 Recovery</span><span class="ver">v0.1.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#snaver" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">네이버 블로그 SEO·GEO</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
           <a href="#sbt" data-slide-target><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-3-12-4 16"/></svg><span class="pn">백틱 검사 훅</span><span class="ver">v0.3.0</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span class="sr-only"> 프로젝트 소개</span></a>
@@ -2230,6 +2230,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-a5dd99eb0fc2.js"></script>
+<script type="module" src="./assets/dist/main.axp-9d50d387190c.js"></script>
 </body>
 </html>
