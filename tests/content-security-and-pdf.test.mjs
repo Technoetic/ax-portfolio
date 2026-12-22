@@ -189,7 +189,7 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
-test('BQA web section keeps its existing slide and CV URLs while showing pinned v0.2.0 evidence', async () => {
+test('BQA web section keeps its existing slide and CV URLs with separate release and evidence pins', async () => {
   const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
     .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
   const { pluginReleases } = JSON.parse(raw);
@@ -215,8 +215,11 @@ test('BQA web section keeps its existing slide and CV URLs while showing pinned 
   assert.ok(slide.includes(proof.demo));
   assert.ok(slide.includes(proof.atlas.replace('&', '&amp;')));
   assert.doesNotMatch(slide, /type="file"|<form\b/);
-  const pin = repo + '/blob/' + release.commit + '/';
+  const pin = repo + '/blob/' + proof.commit + '/';
   assert.equal(proof.source, pin + 'docs/verification.md');
+  assert.ok(slide.includes(release.gs1Crosscheck.source));
+  assert.deepEqual([release.gs1Crosscheck.cases, release.gs1Crosscheck.agreement], [30, 23]);
+  assert.ok(slide.includes('합성 입력 30건 중 23건 일치'));
   assert.equal(proof.integration, pin + 'docs/mes-integration.md');
 });
 
