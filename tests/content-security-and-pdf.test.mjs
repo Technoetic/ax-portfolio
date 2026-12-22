@@ -189,48 +189,35 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
-test('MES Barcode BQA links verified BQA gate, degradation, and input tests plus CV without adding a research axis', async () => {
+test('BQA web section keeps its existing slide and CV URLs while showing pinned v0.2.0 evidence', async () => {
   const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
     .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
-  const { pluginReleases, referenceAtlas } = JSON.parse(raw);
+  const { pluginReleases } = JSON.parse(raw);
   const release = pluginReleases['mes-barcode-bqa'];
   const proof = release.verification;
-  const repo = 'https://github.com/Technoetic/mes-barcode-bqa';
+  const repo = 'https://github.com/Technoetic/bqa';
   const slide = index.split('id="sbqa"')[1].split('</section>')[0];
   const card = cv.split('id="mes-barcode-bqa"')[1].split('</article>')[0];
-  assert.ok(slide.includes('data-title="MES Barcode BQA"') && card.includes('MES Barcode BQA · 1D·2D 바코드 BQA'));
+  assert.ok(slide.includes('data-title="BQA"') && card.includes('BQA · 1D·2D 바코드 품질 보증'));
   assert.deepEqual(release.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(release.source, repo + '/releases/tag/v' + release.version);
-  assert.equal(referenceAtlas.plugins.includes('mes-barcode-bqa'), false);
   assert.equal(index.split('class="cv-tools-grid"')[1].split('</div>')[0].split('href="#sbqa"').length, 2);
   assert.ok(card.includes('href="./#sbqa"'));
-  assert.equal(proof.symbologies, 8);
-  assert.equal(proof.controls, 21);
-  assert.equal(proof.tests, 38);
-  assert.equal(proof.degradations, 13);
+  assert.deepEqual([proof.symbologies, proof.controls, proof.degradations], [8, 21, 13]);
   for (const item of [slide, card]) {
     for (const text of [repo, proof.source, 'v' + release.version, 'v' + proof.version, '0x1D', 'IME']) {
       assert.ok(item.includes(text), text);
     }
   }
-  assert.ok(slide.includes(proof.guide));
-  assert.ok(slide.includes('교정된 15426 검증기'));
+  assert.ok(slide.includes('교정된 검증기'));
+  assert.ok(slide.includes('현장 첫 판독률이 아니며'));
+  assert.ok(slide.includes('981/1,170') && slide.includes('미판독 189건, 오독 0건'));
+  assert.ok(slide.includes(proof.demo));
+  assert.ok(slide.includes(proof.atlas.replace('&', '&amp;')));
   assert.doesNotMatch(slide, /type="file"|<form\b/);
   const pin = repo + '/blob/' + release.commit + '/';
-  if (release.version === proof.version) {
-    assert.equal(proof.guide, pin + 'docs/controls.md');
-    assert.equal(proof.scenarios, pin + 'test/gs1-and-approve.test.mjs');
-    assert.equal(proof.degradeTest, pin + 'test/printers-and-degradations.test.mjs');
-    assert.equal(proof.inputTest, pin + 'test/scanner-input-ime-serial.test.mjs');
-  }
-  for (const [i, fileUrl, hash, example] of [
-    [1, proof.scenarios, '#L92-L115', 'INVALID_SYMBOL_GRID'],
-    [2, proof.degradeTest, '#L56-L78', 'misreads'],
-    [3, proof.inputTest, '#L35-L139', 'MSH'],
-  ]) {
-    const detail = slide.split('id="sbqa-detail-' + i + '"')[1].split('</div>')[0];
-    assert.ok(detail.includes(fileUrl + hash) && detail.includes(example), `detail ${i} missing ${example}`);
-  }
+  assert.equal(proof.source, pin + 'docs/verification.md');
+  assert.equal(proof.integration, pin + 'docs/mes-integration.md');
 });
 
 test('VB6 Recovery links reviewed examples, the portable ZIP and the CV without adding a research axis', async () => {
@@ -540,7 +527,8 @@ test('jeon-munjun-portfolio.pdf is a valid tagged 3-page PDF with updated links 
     metrics.pluginReleases['epcis'].verification.source,
     'https://technoetic.github.io/ax-portfolio/#sbqa',
     'https://github.com/Technoetic/mes-barcode-bqa',
-    metrics.pluginReleases['mes-barcode-bqa'].verification.source,
+    // The existing PDF predates the web-only BQA v0.2.0 refresh.
+    'https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789',
     'https://technoetic.github.io/ax-portfolio/#svb6',
     'https://github.com/Technoetic/vb6-recovery',
     metrics.pluginReleases['vb6-recovery'].verification.source,

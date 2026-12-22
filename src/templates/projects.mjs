@@ -58,15 +58,21 @@ export const projects = {
     note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-cbv-{{verified.epcis}}.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>',
   },
   sbqa: {
-    repo: 'mes-barcode-bqa', name: 'MES Barcode BQA', area: 'Manufacturing · 1D·2D 바코드 품질 보증',
-    intro: '인쇄 전 6단계 게이트로 정수 도트와 Quiet Zone을 검증하고, 3계층 카메라 인식과 IME·Serial 가드로 판독 오류를 차단합니다.',
-    stats: [['{{releases.mes-barcode-bqa.verification.symbologies}}', '지원 심볼로지'], ['{{releases.mes-barcode-bqa.verification.controls}}', '정적 점검 항목'], ['{{releases.mes-barcode-bqa.verification.tests}}', '자동화 테스트']],
+    repo: 'mes-barcode-bqa', name: 'BQA', area: 'Manufacturing · 1D·2D 바코드 품질 보증',
+    intro: '인쇄 전에 라벨의 형식과 원문 바이트를 대조하고, 첫 판독부터 MES 저장까지 어디서 문제가 생겼는지 구분합니다.',
+    stats: [['{{releases.mes-barcode-bqa.verification.symbologies}}', '지원 바코드 형식'], ['{{releases.mes-barcode-bqa.verification.controls}}', '정적 점검 항목'], ['{{releases.mes-barcode-bqa.verification.degradations}}', '합성 손상 조건']],
     features: [
-      ['정수 도트', '소수 도트(1.5-dot)·명목 피치 드리프트·Quiet Zone 침범을 인쇄 전에 차단합니다.'],
-      ['이중 역검증', '1D 5종과 QR·Data Matrix ECC200을 인코딩한 뒤 독립 역디코더로 대조합니다.'],
-      ['무손실 입력', 'Web Serial 0x1D 분리와 한글 IME 스캔코드 복원, <a href="{{releases.mes-barcode-bqa.verification.guide}}" target="_blank" rel="noopener">{{releases.mes-barcode-bqa.verification.controls}}개 정적 통제<span class="sr-only"> (새 탭)</span></a>를 제공합니다.'],
+      ['인쇄 전 승인', '정수 도트·여백·GS1 필드를 검사합니다. 자체 검증기와 내장 ZXing-C++가 원본의 형식과 바이트를 대조합니다.'],
+      ['오프라인 카메라', '라벨 사진은 기기 안에서 판독합니다. 조준 영역에 복수 라벨이 들어오면 판정을 보류합니다.'],
+      ['첫 판독과 저장', 'Web Serial 구분자와 한글 IME 입력을 처리합니다. 첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.'],
     ],
-    note: 'Ubuntu CI · Node 22에서 {{releases.mes-barcode-bqa.verification.tests}}건 통과 · 열화 {{releases.mes-barcode-bqa.verification.degradations}}종 오판독 0건. 실물 ISO 등급은 교정된 15426 검증기가 필요합니다.',
+    note: '기본 합성 시험: 원본 90/90, 손상 이미지 981/1,170 일치(미판독 189건, 오독 0건). 현장 첫 판독률이 아니며 실물 인쇄 등급은 교정된 검증기로 측정합니다.',
+    links: [
+      ['GitHub에서 보기', '{{repositories.mes-barcode-bqa}}'],
+      ['오프라인 데모 HTML', '{{releases.mes-barcode-bqa.verification.demo}}'],
+      ['검증 기록', '{{releases.mes-barcode-bqa.verification.source}}'],
+      ['Atlas 참고자료', '{{releases.mes-barcode-bqa.verification.atlas}}'],
+    ],
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: 'Legacy Modernization · VB6 소스 복원',

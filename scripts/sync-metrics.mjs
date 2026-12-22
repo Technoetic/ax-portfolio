@@ -10,7 +10,7 @@ const owner = 'Technoetic';
 const router = 'decision-router';
 const trace = 'epcis';
 // For epcis, the Atlas plugin ID stays stable while the public repository is EPCIS-CBV.
-const repositoryName = project => project === trace ? 'EPCIS-CBV' : project;
+const repositoryName = project => project === 'mes-barcode-bqa' ? 'bqa' : project === trace ? 'EPCIS-CBV' : project;
 const repositoryUrl = project => 'https://github.com/' + owner + '/' + repositoryName(project);
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', router, trace];
 const examplePins = {

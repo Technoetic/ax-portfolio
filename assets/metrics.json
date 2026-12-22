@@ -124,7 +124,7 @@
     "asOf": "2026-11-23"
   },
   "pluginReleases": {
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "naver-blog-seo-geo": {
       "version": "0.3.0",
       "asOf": "2026-12-12",
@@ -313,27 +313,26 @@
       }
     },
     "mes-barcode-bqa": {
-      "version": "0.1.0",
-      "asOf": "2026-12-21",
+      "version": "0.2.0",
+      "asOf": "2026-12-22",
       "hosts": [
         "Claude Code",
         "Codex",
         "Antigravity"
       ],
-      "source": "https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0",
-      "commit": "4df07fac1e1a161c239ed5595dc70c589a65570b",
-      "publishedAt": "2026-12-21T07:43:06Z",
+      "source": "https://github.com/Technoetic/bqa/releases/tag/v0.2.0",
+      "commit": "e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee",
+      "publishedAt": "2026-12-21T23:09:14Z",
       "verification": {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "symbologies": 8,
         "controls": 21,
-        "tests": 38,
         "degradations": 13,
-        "source": "https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789",
-        "guide": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/docs/controls.md",
-        "scenarios": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/gs1-and-approve.test.mjs",
-        "degradeTest": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/printers-and-degradations.test.mjs",
-        "inputTest": "https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/test/scanner-input-ime-serial.test.mjs"
+        "source": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/verification.md",
+        "guide": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/controls.md",
+        "integration": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/mes-integration.md",
+        "demo": "https://github.com/Technoetic/bqa/releases/download/v0.2.0/Barcode-Workbench.html",
+        "atlas": "https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa"
       }
     },
     "vb6-recovery": {
