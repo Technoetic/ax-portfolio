@@ -3913,7 +3913,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
   }
 }
 
-/* The cover graph keeps six real links above an optional drawing layer. */
+/* The cover graph keeps seven real links above an optional drawing layer. */
 .project-orbit {
   position: relative;
   isolation: isolate;
@@ -3969,9 +3969,10 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 
 .project-orbit [data-orbit="vault"] { left: 17.5%; top: 37%; --tone: #68aaff; }
 .project-orbit [data-orbit="router"] { left: 82.5%; top: 37%; --tone: #bf9dff; }
-.project-orbit [data-orbit="check"] { left: 24%; top: 77.5%; --tone: #54e2c2; }
-.project-orbit [data-orbit="pg"] { left: 76%; top: 77.5%; --tone: #ffad67; }
+.project-orbit [data-orbit="check"] { left: 24%; top: 71%; --tone: #54e2c2; }
+.project-orbit [data-orbit="pg"] { left: 76%; top: 71%; --tone: #ffad67; }
 .project-orbit [data-orbit="trace"] { left: 50%; top: 18%; --tone: #ff9dc2; }
+.project-orbit [data-orbit="barcode"] { left: 50%; top: 87%; --tone: #f4d77a; }
 
 .project-orbit .orbit-node::before {
   content: "";
@@ -4005,7 +4006,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 }
 
 .project-orbit :is([data-orbit="vault"], [data-orbit="router"], [data-orbit="trace"]) span { bottom: 100%; }
-.project-orbit :is([data-orbit="check"], [data-orbit="pg"]) span { top: 100%; }
+.project-orbit :is([data-orbit="check"], [data-orbit="pg"], [data-orbit="barcode"]) span { top: 100%; }
 .project-orbit :is([data-orbit="router"], [data-orbit="check"]) span { max-width: 47cqi; }
 
 .project-orbit [data-orbit="atlas"] {
@@ -4045,7 +4046,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 
 /* Keep the lower 44px targets clear of the central link on narrow screens. */
 @container (max-width: 320px) {
-  .project-orbit :is([data-orbit="check"], [data-orbit="pg"]) { top: 80%; }
+  .project-orbit :is([data-orbit="check"], [data-orbit="pg"]) { top: 73%; }
 }
 
 @media (forced-colors: active) {
