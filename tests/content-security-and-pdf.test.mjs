@@ -189,7 +189,7 @@ test('Node PG Defense has reachable deck and CV entries backed by its release an
   assert.ok(slide.includes(`href="${pg.controls.source}"`));
 });
 
-test('BQA web section keeps its existing slide and CV URLs with separate release and evidence pins', async () => {
+test('BarcodeQA web section keeps its existing slide and CV URLs with separate release and evidence pins', async () => {
   const [index, cv, raw] = await Promise.all(['index.html', 'cv.html', 'assets/metrics.json']
     .map(file => readFile(path.join(APP_ROOT, file), 'utf8')));
   const { pluginReleases } = JSON.parse(raw);
@@ -198,7 +198,7 @@ test('BQA web section keeps its existing slide and CV URLs with separate release
   const repo = 'https://github.com/Technoetic/bqa';
   const slide = index.split('id="sbqa"')[1].split('</section>')[0];
   const card = cv.split('id="mes-barcode-bqa"')[1].split('</article>')[0];
-  assert.ok(slide.includes('data-title="BQA"') && card.includes('BQA · 1D·2D 바코드 품질 보증'));
+  assert.ok(slide.includes('data-title="BarcodeQA"') && card.includes('BarcodeQA · 1D·2D 바코드 품질 보증'));
   assert.deepEqual(release.hosts, ['Claude Code', 'Codex', 'Antigravity']);
   assert.equal(release.source, repo + '/releases/tag/v' + release.version);
   assert.equal(index.split('class="cv-tools-grid"')[1].split('</div>')[0].split('href="#sbqa"').length, 2);

@@ -18,7 +18,7 @@
 
 프로젝트 13개의 소개 문구, 대표 지표 3개와 핵심 기능 3개는 `src/templates/projects.mjs`에서 관리합니다. `scripts/project-intro.mjs`가 빌드할 때 같은 정보 순서와 링크 형식을 적용하고 `src/css/project-layout.css`가 화면 크기에 따라 배치합니다. 에이전틱 볼트의 무테 캔버스를 기준으로 다른 12개 프로젝트의 선택 아이콘, 연결선, 입체 그림과 세 단계 결과를 맞췄습니다.
 
-`src/templates/project-maps.mjs`에서 42개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. EPCIS & CBV, MES Barcode BQA, VB6 Recovery, 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
+`src/templates/project-maps.mjs`에서 42개 항목의 문구와 단계를 관리합니다. `scripts/project-maps.mjs`와 `scripts/project-map-art.mjs`는 빌드 시 각 항목을 HTML과 SVG로 만듭니다. 상단에서 항목을 선택하고 ‘상세 예시’를 열면 `index.template.html`에 있는 같은 항목의 예제, 근거 링크와 입력 폼을 사용할 수 있습니다. `Tab`으로 상세 예시로 이동하고 `Enter`로 열거나 닫습니다. EPCIS & CBV, BarcodeQA, VB6 Recovery, 네이버 블로그에서는 그림과 제목을 유지한 채 세 단계 설명과 상세 예시를 전환합니다. `상세 예시 닫기`를 선택하면 같은 작업의 설명이 다시 나타납니다.
 
 릴리스 배지는 공개 버전을 표시하고 검증 문구와 링크는 시험한 버전을 따로 가리킵니다. Reference Atlas는 대장 기준일을 표시합니다. 세로 공간이 부족한 모바일에서는 고정 탐색 막대와 겹치지 않도록 소개 직후에 외부 링크를 배치합니다.
 
@@ -32,7 +32,7 @@
 
 [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt)의 [CBV 어휘 실습](https://github.com/Technoetic/EPCIS-CBV/releases/download/v0.5.0/epcis-cbv-v0.5.0.html)에서 업무 단계와 상태를 구분합니다. 출하 이력 실습에서는 합성 데이터로 원료 한 로트가 쓰인 완제품과 출하처를 찾습니다. ‘출하 시점’의 상세 예시에서는 부품을 뗀 시각에 따라 출하품의 구성이 어떻게 달라지는지 확인합니다. ‘재전송’에서는 같은 측정 ID로 다른 값이 들어온 상황을 다룹니다. [저장소](https://github.com/Technoetic/EPCIS-CBV) · [검증 기록](https://github.com/Technoetic/EPCIS-CBV/actions/runs/49781784465) · [제조 이력 추적 출처](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis)
 
-[BQA](https://technoetic.github.io/ax-portfolio/#sbqa)는 인쇄 전 라벨의 형식·원문을 검증하고, 오프라인 사진 판독과 첫 시도·재시도·MES 저장을 구분합니다. 기본 합성 손상 시험 1,170장 중 981장이 일치했습니다. 이 수치는 현장 성능이나 실물 등급이 아닙니다. [저장소](https://github.com/Technoetic/bqa) · [v0.2.1](https://github.com/Technoetic/bqa/releases/tag/v0.2.1) · [참고자료](https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa) · [웹 이력서](https://technoetic.github.io/ax-portfolio/cv.html#mes-barcode-bqa)
+[BarcodeQA](https://technoetic.github.io/ax-portfolio/#sbqa)는 인쇄 전 라벨의 형식·원문을 검증하고, 오프라인 사진 판독과 첫 시도·재시도·MES 저장을 구분합니다. 기본 합성 손상 시험 1,170장 중 981장이 일치했습니다. 이 수치는 현장 성능이나 실물 등급이 아닙니다. [저장소](https://github.com/Technoetic/bqa) · [v0.2.1](https://github.com/Technoetic/bqa/releases/tag/v0.2.1) · [참고자료](https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa) · [웹 이력서](https://technoetic.github.io/ax-portfolio/cv.html#mes-barcode-bqa)
 
 [VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6)에서 공개 합성 예제로 VB6 이관 검토 과정을 살펴봅니다. P-Code에서 읽은 `var_14 = 42`, Native에서 복원되지 않은 빈 본문, 검토 파일 변경 시의 해시 불일치를 비교합니다. ‘상세 예시 보기’에서 각 검증 코드를 확인할 수 있습니다. 직접 분석하려면 [Windows x64용 ZIP](https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0)을 풀고 분석 권한이 있는 파일을 `Recover.cmd`에 끌어다 놓습니다. [검토 가이드](https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/docs/recovery-28.md) · [이력서](https://technoetic.github.io/ax-portfolio/cv.html#vb6-recovery)
 
@@ -67,7 +67,7 @@ exporter는 로컬 `127.0.0.1` 루프백 서버에서 `cv.html`을 열어 상대
 
 ## 주요 갱신 기록
 
-- **2026-12-22** — 웹 포트폴리오와 웹 이력서의 BQA 소개를 갱신했습니다. v0.2.1의 GS1 교차 시험을 연결하고 v0.2.0 합성 영상·라벨 수치는 판정한 버전에 고정했습니다. 기존 3쪽 PDF는 웹 갱신 전 발행본입니다.
+- **2026-12-22** — 웹 포트폴리오와 웹 이력서의 BarcodeQA 소개를 갱신했습니다. v0.2.1의 GS1 교차 시험을 연결하고 v0.2.0 합성 영상·라벨 수치는 판정한 버전에 고정했습니다. 기존 3쪽 PDF는 웹 갱신 전 발행본입니다.
 
 - **2026-12-21** — [MES Barcode BQA v0.1.0](https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0)(1D 5종 + QR v1–v10 + Data Matrix ECC200 인쇄 전 6단계 BQA 게이트, 3계층 카메라 캐스케이드·13종 열화 오판독 0건, Web Serial `0x1D`·한글 IME 가드, 21종 정적 통제, Node 22 CI 38건 통과)을 `#sbqa`와 도구 목록(`#scv` 3×4 12종), 웹·PDF 이력서(`cv.html#mes-barcode-bqa`, 2×6 12카드), `assets/metrics.json`(공개 도구 12종·저장소 175개·Pages 149개)에 추가했습니다. [프로젝트 슬라이드](https://technoetic.github.io/ax-portfolio/#sbqa) · [저장소](https://github.com/Technoetic/mes-barcode-bqa) · [검증 기록](https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789)
 - **2026-12-18** — `agentic-vault-decision-router`의 정식 개명([Decision Router `#sdr`, v0.15.0](https://technoetic.github.io/ax-portfolio/#sdr), 583시험)과 최신 [Reference Atlas](https://technoetic.github.io/reference-atlas/)(출처 720개·인용 1,410건, 스냅샷 `f126d12a`) 및 공개 릴리스 지표(`agentic-vault` v0.81.0 · `semantic-crosscheck` v0.56.0 · `node-pg-defense` v0.24.0 · `EPCIS & CBV` v0.6.0)를 슬라이드·이력서(`cv.html#decision-router`)·`assets/metrics.json`·태그드 A4 PDF에 반영했습니다. [저장소](https://github.com/Technoetic/decision-router) · [v0.15.0 릴리스](https://github.com/Technoetic/decision-router/releases/tag/v0.15.0)
