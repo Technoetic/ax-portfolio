@@ -58,7 +58,7 @@ export const projects = {
     note: '합성 데이터 시험 Full {{releases.epcis.verification.full}}건 · Lite {{releases.epcis.verification.lite}}건 통과. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처 {{atlas.traceability.sources}}개<span class="sr-only"> (새 탭)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-cbv-{{verified.epcis}}.html">CBV 어휘 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repositories.epcis}}/releases/download/{{verified.epcis}}/epcis-r7-{{verified.epcis}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>',
   },
   sbqa: {
-    repo: 'mes-barcode-bqa', name: 'BQA', area: 'Manufacturing · 1D·2D 바코드 품질 보증',
+    repo: 'mes-barcode-bqa', name: 'BarcodeQA', area: 'Manufacturing · 1D·2D 바코드 품질 보증',
     intro: '인쇄 전에 라벨의 형식과 원문 바이트를 대조하고, 첫 판독부터 MES 저장까지 어디서 문제가 생겼는지 구분합니다.',
     stats: [['{{releases.mes-barcode-bqa.verification.symbologies}}', '지원 바코드 형식'], ['{{releases.mes-barcode-bqa.verification.controls}}', '정적 점검 항목'], ['{{releases.mes-barcode-bqa.verification.degradations}}', '합성 손상 조건']],
     features: [
