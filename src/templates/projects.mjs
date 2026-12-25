@@ -67,21 +67,21 @@ export const projects = {
   },
   sbqa: {
     repo: 'mes-barcode-bqa', name: 'BarcodeQA', area: '바코드 라벨 검증',
-    intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 단계별로 기록합니다. Node.js 명령으로 만든 HTML 파일을 브라우저에서 열어 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.',
-    stats: [['{{measured.mes-barcode-bqa.symbologies}}종', '지원 바코드 형식'], ['{{measured.mes-barcode-bqa.degradations}}가지', '일부러 손상시켜 시험한 방법'], ['{{measured.mes-barcode-bqa.misread}}장', '손상 시험 {{measured.mes-barcode-bqa.degradedTotal}}장 중 잘못 읽은 라벨']],
+    intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 기록합니다. Node.js 명령으로 HTML 파일을 만들어 브라우저에서 쓰고, AI 개발 도구의 플러그인으로도 씁니다. 2026년 12월에 처음 공개했습니다.',
+    stats: [['{{measured.mes-barcode-bqa.symbologies}}종', '지원 바코드 형식'], ['{{measured.mes-barcode-bqa.degradations}}가지', '시험한 손상 방법'], ['{{measured.mes-barcode-bqa.misread}}장', '{{measured.mes-barcode-bqa.degradedTotal}}장 중 잘못 읽음']],
     features: [
       ['인쇄 전 승인', '선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.'],
       ['사진 판독', '라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.'],
       ['첫 판독과 저장', '첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.'],
     ],
-    note: '합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 {{measured.mes-barcode-bqa.cleanCorrect}}/{{measured.mes-barcode-bqa.cleanTotal}}장, 손상 {{measured.mes-barcode-bqa.degradedCorrect}}/{{measured.mes-barcode-bqa.degradedTotal}}장을 맞게 읽었습니다. 못 읽은 것은 {{measured.mes-barcode-bqa.degradedMiss}}장, 잘못 읽은 것은 {{measured.mes-barcode-bqa.misread}}장입니다. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.',
+    note: '세 형식의 합성 이미지 시험에서 원본 {{measured.mes-barcode-bqa.cleanCorrect}}/{{measured.mes-barcode-bqa.cleanTotal}}장, 손상 {{measured.mes-barcode-bqa.degradedCorrect}}/{{measured.mes-barcode-bqa.degradedTotal}}장을 맞게 읽었습니다. 못 읽은 것은 {{measured.mes-barcode-bqa.degradedMiss}}장, 잘못 읽은 것은 {{measured.mes-barcode-bqa.misread}}장입니다. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.',
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: '옛 VB6 프로그램 소스 복원',
     intro: '소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다. 옛 프로그램을 새 시스템으로 옮기는 담당자가 쓰는 도구입니다. 파일을 실행하지 않고, 확정하지 못한 곳에는 표식을 남깁니다. Windows에서는 ZIP을 풀어 바로 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.',
-    stats: [['{{measured.vb6-recovery.pcodeExact}}', '원본과 같은 문장(중간 코드 예제 {{measured.vb6-recovery.pcodePrograms}}개)'], ['{{measured.vb6-recovery.perspectives}}가지', '검토할 함수를 고르는 필터'], ['3종', '읽는 파일(EXE·DLL·OCX)']],
+    stats: [['{{measured.vb6-recovery.pcodeExact}}', '원본과 같은 문장(중간 코드)'], ['{{measured.vb6-recovery.perspectives}}가지', '검토할 함수를 고르는 필터'], ['3종', '읽는 파일(EXE·DLL·OCX)']],
     features: [
-      ['분석 시작', '분석 권한이 있는 EXE·DLL·OCX 파일 하나를 Recover.cmd에 끌어다 놓습니다.'],
+      ['분석 시작', '분석 권한이 있는 EXE·DLL·OCX 파일을 Recover.cmd에 끌어다 놓습니다.'],
       ['코드 검토', `<a href="{{measured.vb6-recovery.guide}}" target="_blank" rel="noopener">{{measured.vb6-recovery.perspectives}}가지 필터${newTab}</a>로 함께 볼 함수를 고르고, 확정하지 못한 줄을 표식으로 찾습니다.`],
       ['이관 준비', '검토용 VB6 프로젝트를 만듭니다. 컴파일과 동작 일치는 별도 확인이 필요합니다.'],
     ],

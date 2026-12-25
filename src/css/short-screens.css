@@ -62,3 +62,15 @@
   #sref .demo-art { max-width: 69vh; margin-block: 5px; }
   #sav .av-core-art { width: min(43cqi, 25vh); }
 }
+
+/* The lowest laptop windows: the client case, its sample and the tools still end above the bar. */
+@media screen and (min-width: __PAGED_WIDTH__) and (max-height: 680px) {
+  .case-head, .work-grid { margin-bottom: 8px; }
+  .work-grid { row-gap: 8px; }
+  .case-card { padding-block: 8px; }
+  .quote-example { padding-block: 9px; }
+  .quote-samples { margin-block: 6px 0; }
+  .project-layout { --project-inset: 1px; }
+  .project-copy { gap: 6px; }
+  .project-map .av-core-art { width: min(43cqi, 25vh); }
+}

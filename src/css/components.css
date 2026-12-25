@@ -594,6 +594,7 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   .quote-example > :not(.quote-source) { grid-column: 2; }
   .quote-example > .quote-shot { display: block; grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
   .quote-source { grid-column: 3; }
+  .quote-samples p { flex-basis: 100%; margin: 6px 0 0; }
 }
 .quote-source p a { color: var(--accent-2); text-underline-offset: 3px; }
 

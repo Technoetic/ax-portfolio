@@ -173,7 +173,8 @@ test('BarcodeQA says which formats and which images its numbers cover', () => {
   const slide = section('sbqa');
   const text = words(slide);
   assert.deepEqual([measured.symbologies, measured.controls, measured.degradations], [8, 21, 13]);
-  assert.ok(text.includes(`합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 ${measured.cleanCorrect}/${measured.cleanTotal}장`));
+  assert.ok(text.includes(`세 형식의 합성 이미지 시험에서 원본 ${measured.cleanCorrect}/${measured.cleanTotal}장`));
+  assert.ok(text.includes(`세 형식(Code 128·QR·Data Matrix)에서 ${count(measured.degradedCorrect)}장`));
   assert.ok(text.includes(`손상 ${count(measured.degradedCorrect)}/${count(measured.degradedTotal)}장을 맞게 읽었습니다`));
   // Labels that were not read are told as well, and the three counts add up.
   assert.ok(text.includes(`못 읽은 것은 ${measured.degradedMiss}장, 잘못 읽은 것은 ${measured.misread}장`));
