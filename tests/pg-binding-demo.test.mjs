@@ -323,45 +323,26 @@ test('dual-layer v0.9.0 mode switches cleanly between SQLi ($1) and all four PQC
   assert.deepEqual(JSON.parse(f.values.textContent), ['custom@example.org']);
 });
 
-test('dual-layer automatic tour completes full 1,400ms pulses across SQLi and all four PQC scenarios without marking dirty', () => {
+test('dual-layer automatic tour shows both layers with full 1,400ms pulses, ends within five seconds and never marks dirty', () => {
   const f = setup({ withPqc: true });
-  assert.equal(DUAL_TOUR_STEPS.length, 6);
+  assert.ok(DUAL_TOUR_STEPS.reduce((sum, { ms }) => sum + ms, 0) <= 5000);
+  assert.ok(DUAL_TOUR_STEPS.every(({ ms }) => ms >= 1400));
   f.seen(1);
   assert.equal(f.figure.dataset.pgTouring, '');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  assert.equal(f.figure.dataset.pgView, 'sqli');
-  assert.equal(f.result.textContent, '1행 · id 12');
-
-  // Step 0 finishes full 1,600ms pulse (covering 1,400ms CSS step-3 finish) then dwells 600ms
-  f.advance(1599);
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  f.advance(1);
-  assert.equal(f.figure.dataset.pgPlaying, undefined);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  f.advance(600);
-
-  // Step 1: SQLi probe blocked
-  assert.equal(f.figure.dataset.pgView, 'sqli');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  assert.equal(f.result.textContent, '공격 차단 · 0행');
-  f.advance(2200);
-
-  // Step 2–5: all four v0.9.0 PQC scenarios play to completion
-  for (const [idx, key] of ['tls', 'storage', 'sign', 'kms'].entries()) {
-    assert.equal(f.figure.dataset.pgView, 'pqc');
+  const shown = [['sqli', '1행 · id 12'], ['sqli', '공격 차단 · 0행'], ['pqc', PQC_SCENARIOS.tls.verdict]];
+  for (const [view, result] of shown) {
+    assert.equal(f.figure.dataset.pgView, view);
     assert.equal(f.figure.dataset.pgPlaying, '');
-    assert.equal(f.pqcSamples[idx]['aria-pressed'], 'true');
-    assert.equal(f.result.textContent, PQC_SCENARIOS[key].verdict);
-    if (idx < 3) f.advance(2200);
+    assert.equal(f.result.textContent, result);
+    f.advance(1599);
+    assert.equal(f.figure.dataset.pgPlaying, '');
+    assert.equal(f.figure.dataset.pgTouring, '');
+    f.advance(1);
   }
-  f.advance(1599);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  f.advance(1);
   assert.equal(f.figure.dataset.pgTouring, undefined);
   assert.equal(f.figure.dataset.pgPlaying, undefined);
   assert.equal(f.result['aria-live'], 'polite');
-  assert.equal(f.pqcSamples[3]['aria-pressed'], 'true');
+  assert.equal(f.pqcSamples[0]['aria-pressed'], 'true');
   assert.equal(f.timers.size, 0);
   assert.equal(f.interactions(), 0);
 });

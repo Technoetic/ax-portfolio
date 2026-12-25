@@ -603,3 +603,24 @@ test('#sw7 presents the seven webapp7 principles in order with matching controls
   assert.equal(revealRules.size, controls.length, 'every choice needs its own reveal rule');
   assert.match(slide, /data-countup-target="7"/);
 });
+
+test('the structured data lists every public tool with its repository and its author, as plain text', async () => {
+  const html = await readFile(path.join(APP_ROOT, 'index.html'), 'utf8');
+  const [, json] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const { mainEntity, hasPart } = JSON.parse(json);
+  assert.equal(mainEntity['@type'], 'Person');
+  assert.match(mainEntity['@id'], /^https:\/\/technoetic\.github\.io\/ax-portfolio\/#/);
+  const slides = Object.values(projects);
+  assert.equal(slides.length, Object.keys(metrics.tools).length + 1);
+  assert.deepEqual(hasPart.map(tool => tool.codeRepository),
+    slides.map(({ repo }) => repo ? repositoryOf(repo) : 'https://github.com/Technoetic/reference-atlas'));
+  for (const [i, tool] of hasPart.entries()) {
+    const { name, does, intro } = slides[i];
+    assert.equal(tool['@type'], 'SoftwareSourceCode');
+    assert.deepEqual(tool.author, { '@id': mainEntity['@id'] });
+    assert.equal(tool.name, name.replace('<wbr>', '').replace('&amp;', '&'));
+    if (does) assert.equal(tool.description, printedLine(does));
+    else assert.ok(intro.startsWith(tool.description) && tool.description.endsWith('도구입니다.'), tool.name);
+    assert.doesNotMatch(tool.name + tool.description, /<[a-z/]|&\w+;|\{\{|__|undefined/i);
+  }
+});

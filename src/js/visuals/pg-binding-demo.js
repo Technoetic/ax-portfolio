@@ -92,17 +92,13 @@ export const PQC_SCENARIOS = Object.freeze({
   }),
 });
 
-// Dual-layer automatic tour covers SQLi (normal + attack) and all four v0.9.0 PQC scenarios.
-// Each step completes the 1,400 ms 3-stage CSS pulse (PLAYBACK_MS = 1,600 ms) plus readable dwell
-// (2,200 ms × 5 + 1,600 ms = 12,600 ms), matching ProjectMotion's full-sequence tour rhythm.
-const DUAL_STEP_MS = 2200;
+// The automatic tour shows both layers: SQLi (normal + attack), then the first PQC scenario.
+// Each step completes the 1,400 ms 3-stage CSS pulse. Three of them (4,800 ms) stay below the five seconds
+// that WCAG 2.2.2 allows for movement without a stop button. The other scenarios play when a visitor selects them.
 export const DUAL_TOUR_STEPS = Object.freeze([
-  Object.freeze({ mode: 'sqli', sample: 'min@example.org', ms: DUAL_STEP_MS }),
-  Object.freeze({ mode: 'sqli', sample: "' OR '1'='1", ms: DUAL_STEP_MS }),
-  Object.freeze({ mode: 'pqc', pqc: 'tls', ms: DUAL_STEP_MS }),
-  Object.freeze({ mode: 'pqc', pqc: 'storage', ms: DUAL_STEP_MS }),
-  Object.freeze({ mode: 'pqc', pqc: 'sign', ms: DUAL_STEP_MS }),
-  Object.freeze({ mode: 'pqc', pqc: 'kms', ms: PLAYBACK_MS }),
+  Object.freeze({ mode: 'sqli', sample: 'min@example.org', ms: PLAYBACK_MS }),
+  Object.freeze({ mode: 'sqli', sample: "' OR '1'='1", ms: PLAYBACK_MS }),
+  Object.freeze({ mode: 'pqc', pqc: 'tls', ms: PLAYBACK_MS }),
 ]);
 
 export function isInjectionProbe(value) {
