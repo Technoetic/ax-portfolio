@@ -81,7 +81,7 @@ node scripts/audit-metrics.mjs --json report.json   # 결과를 파일로도 저
 문제
 
 - **요청 한도, 서버 오류, 연결 실패, 접근 거부:** 다음 점검에서 사라지면 할 일이 없습니다. 계속되면 직접 열어 확인합니다.
-- **없어진 링크(응답 404·410):** 열리는 근거로 바꿉니다. GitHub는 공개 저장소의 Actions 실행 기록을 [길어도 90일 뒤에 지웁니다](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). `source`가 없어졌으면 같은 측정의 `record`를 근거로 남깁니다.
+- **없어진 링크(응답 404·410):** 열리는 근거로 바꿉니다. GitHub는 공개 저장소의 Actions 실행 기록을 [길어도 90일 뒤에 지웁니다](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). `source`가 없어졌으면 같은 측정의 `record` 주소를 `source`에도 적습니다.
 - **없어졌거나 비공개인 저장소:** 저장소를 되돌리거나 목록과 화면에서 뺍니다.
 - **릴리스가 없거나 기록보다 오래됨:** 릴리스가 지워졌는지 확인하고 `measured`를 고칩니다.
 - **저장소에 없는 커밋:** 남아 있는 커밋에서 잰 기록으로 `measured`를 고칩니다.

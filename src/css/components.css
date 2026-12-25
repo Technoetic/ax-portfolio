@@ -1514,6 +1514,11 @@ html:not(.js) .bar i {
   pointer-events: none;
 }
 
+/* One dot can have the focus while the pointer is on another. Both names stand in one place: the pointer wins. */
+.dots:has(button:hover) button:focus-visible:not(:hover)::after {
+  content: none;
+}
+
 .dots:has(button:is(:hover, :focus-visible)) ~ .hint {
   visibility: hidden;
 }

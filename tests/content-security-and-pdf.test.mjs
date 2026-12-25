@@ -51,8 +51,9 @@ test('every tool in metrics.json names its repository, the counted version and t
     assert.match(measured.date, /^\d{4}-\d{2}-\d{2}$/, key);
     assert.ok(measured.date <= metrics.updatedAt, `${key} was counted after the file was updated`);
     assert.match(measured.commit, /^[a-f0-9]{40}$/, key);
-    assert.match(measured.source, new RegExp(`^${OWNER_URL}${tool.repository}/actions/runs/\\d+$`), key);
     // GitHub deletes a run after 90 days at most, so the pages link a file of the counted commit or the release.
+    // Once the run is gone, the source is the record as well.
+    assert.ok(measured.source === measured.record || new RegExp(`^${OWNER_URL}${tool.repository}/actions/runs/\\d+$`).test(measured.source), key);
     const home = OWNER_URL + tool.repository;
     assert.ok([`${home}/blob/${measured.commit}/`, `${home}/releases/tag/v${measured.version}`].some((start, exact) =>
       exact ? measured.record === start : measured.record?.startsWith(start)), `${key} needs a permanent record`);

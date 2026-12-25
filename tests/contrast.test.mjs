@@ -73,6 +73,7 @@ test('the dots at the left edge can be seen and name their slide beside the poin
   const label = rule('.dots button:is(:hover, :focus-visible)::after');
   for (const line of ['content: attr(aria-label);', 'position: fixed;', 'bottom: 0;', 'height: var(--footer-height);', 'color: var(--fg);']) assert.ok(label.includes(line), line);
   assert.doesNotMatch(rule('.dots') + rule('.dots button,\n.dots button.on'), /transform|filter|contain|perspective/);
+  assert.match(rule('.dots:has(button:hover) button:focus-visible:not(:hover)::after'), /content: none/, 'two names would lie on each other');
   // The footer has its own ground. Whatever lies later on the page needs a lower layer than the name.
   const layer = selector => Number(/z-index: (\d+)/.exec(rule(selector))[1]);
   assert.ok(layer('.dots') > layer('.nav') && layer('.dots') > layer('.hint'));

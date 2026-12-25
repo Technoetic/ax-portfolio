@@ -27,6 +27,7 @@ test('a pull request is checked once, and only there the retained files are comp
   assert.match(head, /\n  push:\n    branches: \[main\]\n  pull_request:\n/);
   assert.match(jobs.get('unit-checks'), /if: github\.event_name == 'pull_request'\n +run: node scripts\/retain-assets\.mjs --check\n/);
   assert.match(jobs.get('unit-checks'), /run: npm test\n/);
+  assert.match(jobs.get('browser-checks'), /run: npm run test:browser -- --out test-results\/browser\n/);
 });
 
 test('the workflow may only read, and names every action by its commit', () => {
