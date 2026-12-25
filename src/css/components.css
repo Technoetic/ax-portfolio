@@ -1556,15 +1556,12 @@ html:not(.js) .bar i {
   .cv-line .d { grid-column: 3; }
   .bcp-card .thumb { max-height: 320px; }
   .slide { padding-inline: 32px; justify-content: flex-start; }
-  .dots { display: none; }
 }
 
 @media (max-width: 760px) {
   .linkbtn .url { display: none; }
   .metrics { grid-template-columns: 1fr; }
   .cv-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hint .desktop-only { display: none; }
-  .hint .mobile-only { display: inline; }
   #s6 .split { grid-template-columns: 1fr !important; gap: var(--s4) !important; }
 }
 

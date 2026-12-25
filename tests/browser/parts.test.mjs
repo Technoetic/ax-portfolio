@@ -10,10 +10,11 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import vm from 'node:vm';
+import { FLOW_WIDTH } from '../../src/js/shared/reading-flow.js';
 import { APPENDIX_SLIDE_IDS, MAIN_SLIDE_IDS } from '../../src/js/shared/routes.js';
 import { buildScript, lengthOnWindows, readResult, readScenarios } from './aside.mjs';
 import { chooseBrowser, startChrome } from './chrome.mjs';
-import { element, miniApp, miniPage, slide, text } from './mini-deck.mjs';
+import { element, miniApp, miniFlow, miniPage, slide, text } from './mini-deck.mjs';
 import { pick, plan, print } from './plan.mjs';
 import { faults } from './run.mjs';
 import * as scenarios from './scenarios.mjs';
@@ -346,13 +347,61 @@ test('an overflow is reported with the slide and the innermost element that caus
         if (question.name === 'tooWide') found = vm.runInNewContext(`(${question})`, { document })(argument);
         return question.name === 'tooWide' ? found : { ready: true, fonts: true, id: ids[0] };
       },
-    }, { url: '', parts: [ids], sizes: [{ width: 320, height: 568 }] });
+    }, { url: '', flow: FLOW_WIDTH, parts: [ids], sizes: [{ width: 320, height: 568 }] });
     return found;
   };
   assert.equal((await measure(['fits'])).length, 0);
   assert.deepEqual([...await measure(['fits', 'wide', 'gone'])], ['#wide 360px > 320px: div.inner "inner text"', '#gone 보이지 않음']);
   assert.deepEqual([...await measure(['fits'], { page: 400, nav: 330 })], ['#fits 문서 400px', '#fits .nav']);
 });
+
+test('a window up to the border is measured as one page, a wider one slide by slide', async () => {
+  const measured = async width => {
+    const groups = [];
+    let id;
+    await scenarios.widths({
+      media: async () => {},
+      setViewport: async () => {},
+      goto: async () => {},
+      wait: async () => {},
+      evaluate: async (question, argument) => {
+        if (question.name === 'tooWide') groups.push([...argument.ids]);
+        else if (argument) id = argument;
+        return question.name === 'tooWide' ? [] : { ready: true, fonts: true, id };
+      },
+    }, { url: '', flow: FLOW_WIDTH, parts: [['one', 'two']], sizes: [{ width, height: 768 }] });
+    return groups;
+  };
+  for (const width of [390, 768, 1024, FLOW_WIDTH]) assert.deepEqual(await measured(width), [['one', 'two']], `${width}px`);
+  assert.deepEqual(await measured(FLOW_WIDTH + 1), [['one'], ['two']]);
+});
+
+const parts = [['one', 'two', 'stools', 'last'], ['tool', 'other']];
+const readFlow = (t, options) => {
+  t.mock.timers.enable({ apis: ['Date'] });
+  const page = miniFlow(parts, { tick: milliseconds => t.mock.timers.tick(milliseconds), ...options });
+  return scenarios.flow(page, { url: 'http://127.0.0.1/ax-portfolio/', size: { width: 1024, height: 768 }, main: parts[0], appendix: parts[1] });
+};
+
+test('the flow passes on one long page that follows the reader and the chapter list', async t => {
+  const { problems, note } = await readFlow(t);
+  assert.deepEqual(problems, []);
+  assert.equal(note, '본편 4개, 부록 2개, 목차에서 3번 이동, 목록과 #tool 사이 왕복');
+});
+
+for (const [name, options, expected] of [
+  ['sections that do not follow each other', { overlaps: 'two' }, /^#two: 앞 화면 바로 아래에 이어지지 않습니다\(-40px\)/],
+  ['a section that scrolls by itself', { scrolls: 'other' }, /^#other: 화면 안에서 따로 스크롤합니다/],
+  ['a section that is too wide', { wide: 'stools' }, /^#stools 1054px > 1024px/],
+  ['an address that stays while the reader scrolls', { deaf: true }, /^#two 화면까지 스크롤해도 주소가 바뀌지 않습니다/],
+  ['a chapter list that does nothing', { dead: true }, /^목차에서 고른 #other 화면이 열리지 않습니다/],
+  ['a chapter list that lands beside the section', { beside: 60 }, /^목차에서 고른 #other의 처음이 머리글 바로 아래에 오지 않습니다/],
+]) {
+  test(`the flow reports ${name}`, async t => {
+    const { problems } = await readFlow(t, options);
+    assert.match(problems[0] ?? '', expected);
+  });
+}
 
 test('after a click on the button the keys have to belong to the slide', async t => {
   t.mock.timers.enable({ apis: ['Date'] });
@@ -429,10 +478,16 @@ test('the plan covers both parts, all addresses and all widths, and Aside gets w
   const sizes = all.filter(({ scenario }) => scenario === 'widths').flatMap(({ args }) => args.sizes.map(({ width, height }) => `${width}x${height}`));
   assert.deepEqual(sizes, ['1920x945', '1440x789', '1366x641', '1024x768', '768x1024', '390x844', '320x568']);
 
+  const flows = all.filter(({ scenario }) => scenario === 'flow');
+  assert.deepEqual(flows.map(({ name, args: { size: { width, height } } }) => [name, width, height]),
+    [['phone', 390, 844], ['tablet-wide', 1024, 768], ['tablet-tall', 768, 1024]]);
+  for (const { args } of flows) assert.deepEqual([args.main, args.appendix, args.size.width <= FLOW_WIDTH], [MAIN_SLIDE_IDS, APPENDIX_SLIDE_IDS, true]);
+  for (const { args } of all.filter(({ scenario }) => scenario === 'widths')) assert.equal(args.flow, FLOW_WIDTH);
+
   const aside = plan({ ...server, aside: true });
   assert.deepEqual(all.filter(({ name }) => !aside.some(entry => entry.name === name)).map(({ name }) => name),
     ['read-main-moving', 'read-appendix-moving', 'without-script']);
-  assert.equal(aside.find(({ name }) => name === 'phone').args.covered, true);
+  for (const { args } of aside.filter(({ scenario }) => scenario === 'flow')) assert.equal(args.covered, true);
   assert.equal(pick(all, 'phone').length, 1);
   assert.throws(() => pick(all, 'nothing'), /read-main, /);
 });

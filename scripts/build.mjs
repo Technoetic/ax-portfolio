@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import { LEGACY_SLIDE_ALIASES, SLIDE_IDS } from '../src/js/shared/routes.js';
 import { renderQuoteMeasurement } from './quote-measurement.mjs';
 import { renderCvToolList, renderProjectIntros, renderToolList } from './project-intro.mjs';
@@ -60,7 +61,10 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const entrySelectors = SLIDE_IDS.map(id => `html[data-entry-slide="${id}"]:not(.js) #${id}`).join(',\n');
   const deckCss = (
     await Promise.all(DECK_STYLES.map(async name => toLf(await readFile(path.join(srcCssDir, name), 'utf8'))))
-  ).join('\n').replace('__ENTRY_SLIDE_SELECTORS__', entrySelectors);
+  ).join('\n').replace('__ENTRY_SLIDE_SELECTORS__', entrySelectors)
+    // A media query cannot read a variable. So the deck and its style sheets get their common border here.
+    .replaceAll('__FLOW_WIDTH__', `${FLOW_WIDTH}px`)
+    .replaceAll('__PAGED_WIDTH__', `${FLOW_WIDTH + 1}px`);
 
   const cvCss = (
     await Promise.all(CV_STYLES.map(async name => toLf(await readFile(path.join(srcCssDir, name), 'utf8'))))
@@ -124,8 +128,8 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     .replaceAll('__CV_CSS__', cvCss.trimEnd())
     .replaceAll('__CV_JS__', `./assets/dist/${moduleMap.get('cv-main.js')}`));
 
-  if (/__[A-Z_]+__/.test(indexHtml) || /__[A-Z_]+__/.test(cvHtml)) {
-    throw new Error('Unresolved template placeholder in HTML output');
+  if ([indexHtml, cvHtml, deckCss].some(text => /__[A-Z_]+__/.test(text))) {
+    throw new Error('Unresolved placeholder in the pages or in the style sheet of the deck');
   }
 
   const versionJson = `${JSON.stringify({ schema: 1, buildId }, null, 2)}\n`;

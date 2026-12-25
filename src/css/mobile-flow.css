@@ -1,5 +1,6 @@
-/* On small screens, the document owns the vertical scroll position. */
-@media screen and (max-width: 760px) {
+/* On phones, tablets and narrow windows, the document owns the vertical scroll position.
+   Only the reading flow belongs here. The phone layout keeps its own borders in the other files. */
+@media screen and (max-width: __FLOW_WIDTH__) {
   html.js {
     height: auto;
     overflow-x: clip;
@@ -62,4 +63,30 @@
     transform: scaleX(var(--bar-scale, 1));
     transition: none;
   }
+
+  /* The dots stand for slides that replace each other. The chapter list and the counter remain. */
+  .dots { display: none; }
+  .hint .desktop-only { display: none; }
+  .hint .mobile-only { display: inline; }
+}
+
+/* Tablets: the first paint puts the opened slide where the flow puts it, so nothing jumps when the deck starts. */
+@media screen and (min-width: 761px) and (max-width: __FLOW_WIDTH__) {
+  html[data-entry-slide]:not(.js) #deck > .slide {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-height) + 48px);
+  }
+}
+
+/* The cover keeps its two columns also while another chapter is the current one. The next chapter shows below it. */
+@media screen and (min-width: 901px) and (max-width: __FLOW_WIDTH__) {
+  html.js:not([data-part="appendix"]) #deck > #s0 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    gap: 2vw;
+  }
+
+  html[data-entry-slide]:not(.js) #deck > #s0 { align-content: start; }
 }

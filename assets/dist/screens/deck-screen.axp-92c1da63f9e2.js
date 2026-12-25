@@ -1,7 +1,8 @@
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-c5e842c2e30d.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-c5e842c2e30d.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-c5e842c2e30d.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-c5e842c2e30d.js';
+import { FLOW_QUERY } from '../shared/reading-flow.axp-92c1da63f9e2.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-92c1da63f9e2.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-92c1da63f9e2.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-92c1da63f9e2.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-92c1da63f9e2.js';
 
 const APPENDIX = 'appendix';
 const LINE_SCROLL = 56;
@@ -144,34 +145,43 @@ export class DeckScreen {
 
   _bindReadingFlow() {
     const signal = this.abort.signal;
-    const query = window.matchMedia?.('(max-width: 760px)');
+    const query = window.matchMedia?.(FLOW_QUERY);
     this.header = this.root.querySelector('.site-header');
-    this.mobile = Boolean(query?.matches);
+    this.flow = Boolean(query?.matches);
     this.savedRestoration = history.scrollRestoration;
     this._setReadingMode();
     query?.addEventListener('change', event => {
-      this.mobile = event.matches;
+      const reading = this.readingPosition;
+      this.flow = event.matches;
       this._setReadingMode();
       // Do not recreate the form, project tabs or chapter controls across a resize.
-      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true });
+      // Many tablets cross the border when they are turned, so the place in the chapter stays as well.
+      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true, reading });
     }, { signal });
 
     const schedule = () => {
-      if (!this.mobile || this.flowFrame != null) return;
+      if (!this.flow || this.flowFrame != null) return;
       this.flowFrame = window.requestAnimationFrame(() => {
         this.flowFrame = null;
-        if (this.mobile && !this.disposed) this._syncReadingPosition();
+        if (this.flow && !this.disposed) this._syncReadingPosition();
       });
     };
     window.addEventListener('scroll', schedule, { passive: true, signal });
     window.addEventListener('resize', schedule, { passive: true, signal });
+    // On a wide window each slide scrolls by itself, and such an event does not bubble up to the window.
+    // A new layout may cut the position back before the change event comes, so this asks the query as well.
+    window.addEventListener('scroll', ({ target }) => {
+      const slide = this.slides[this.currentIndex];
+      if (this.flow || query?.matches || target !== slide) return;
+      this.readingPosition = { id: slide.id, width: window.innerWidth, offset: slide.scrollTop };
+    }, { passive: true, capture: true, signal });
   }
 
   _setReadingMode() {
     if (this.savedRestoration != null) {
-      history.scrollRestoration = this.mobile ? 'manual' : this.savedRestoration;
+      history.scrollRestoration = this.flow ? 'manual' : this.savedRestoration;
     }
-    if (this.mobile) {
+    if (this.flow) {
       // Desktop animations observe each slide as its own scroll container.
       // Settle pending content before exposing all sections in document order.
       this.reveal?.revealAll();
@@ -275,7 +285,7 @@ export class DeckScreen {
   async navigateToIndex(targetIndex, { historyMode = 'push', focus = false, isHistoryNavigation = false } = {}) {
     if (this.disposed) return;
     const index = Math.max(0, Math.min(this.total - 1, targetIndex));
-    if (!this.mobile && !isHistoryNavigation && historyMode === 'push' && index === this.currentIndex) return;
+    if (!this.flow && !isHistoryNavigation && historyMode === 'push' && index === this.currentIndex) return;
     const seq = ++this.navSeq;
     this.showSlide(index, { historyMode, focus, restore: isHistoryNavigation });
     await this._applyUpdate(seq);
@@ -294,31 +304,32 @@ export class DeckScreen {
     } else this.syncUpdateBanner();
   }
 
-  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false } = {}) {
+  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false, reading = null } = {}) {
     const previous = this.slides[this.currentIndex];
     const nextIndex = Math.max(0, Math.min(this.total - 1, index));
     const nextSlide = this.slides[nextIndex];
     const changed = previous !== nextSlide;
     const focused = this.root.activeElement;
-    if (this.mobile && changed && historyMode === 'push') {
+    if (this.flow && changed && historyMode === 'push') {
       const offset = this._headerBottom() - previous.getBoundingClientRect().top;
       history.replaceState({ ...history.state, readingPosition: { id: previous.id, offset } }, '');
     }
 
+    if (changed && !fromScroll) this.readingPosition = null;
     this.currentIndex = nextIndex;
     this.root.documentElement.dataset.part = this._part(nextSlide);
 
-    if (this.mobile && fromScroll) {
+    if (this.flow && fromScroll) {
       previous.classList.remove('active');
       nextSlide.classList.add('active');
-    } else if (this.mobile || immediate || this.reducedMotion || !changed) {
+    } else if (this.flow || immediate || this.reducedMotion || !changed) {
       for (const timer of this.leaveTimers.values()) clearTimeout(timer);
       this.leaveTimers.clear();
       this.slides.forEach((slide, idx) => {
         const active = idx === nextIndex;
         slide.classList.remove('is-entering', 'is-leaving');
         slide.classList.toggle('active', active);
-        slide.inert = !this.mobile && !active;
+        slide.inert = !this.flow && !active;
         slide.setAttribute('aria-hidden', String(slide.inert));
       });
       if (changed) nextSlide.scrollTop = 0;
@@ -352,16 +363,17 @@ export class DeckScreen {
 
     const hash = `#${encodeURIComponent(nextSlide.id)}`;
     if (historyMode !== 'none' && location.hash !== hash) {
-      const state = this.mobile ? { ...history.state, readingPosition: null } : history.state;
+      const state = this.flow ? { ...history.state, readingPosition: null } : history.state;
       history[historyMode === 'replace' ? 'replaceState' : 'pushState'](state, '', hash);
     }
 
-    if (this.mobile && !fromScroll) this._scrollToSection(nextSlide, restore && history.state?.readingPosition);
+    if (this.flow && !fromScroll) this._scrollToSection(nextSlide, reading ?? (restore && history.state?.readingPosition));
+    else if (reading?.id === nextSlide.id) nextSlide.scrollTop = Math.max(0, reading.offset);
     if (focus || (!fromScroll && this._losesFocus(focused, nextSlide))) nextSlide.focus({ preventScroll: true });
     this.vault?.activateSlide(nextSlide);
     this.projectMotion?.activateSlide(nextSlide);
     this.pgBinding?.activateSlide(nextSlide);
-    if (!this.mobile) {
+    if (!this.flow) {
       this.reveal?.activateSlide(nextSlide);
       this.countUp?.activateScope(nextSlide);
     }
@@ -375,7 +387,7 @@ export class DeckScreen {
   _losesFocus(focused, slide) {
     const holder = this.slides.find(other => other.contains(focused));
     if (!holder) return Boolean(focused?.hidden || focused?.disabled);
-    return this.mobile ? this._part(holder) !== this._part(slide) : holder !== slide;
+    return this.flow ? this._part(holder) !== this._part(slide) : holder !== slide;
   }
 
   _syncControls(slide) {
@@ -484,8 +496,8 @@ export class DeckScreen {
     const edge = { Home: 0, End: -1 }[key];
     const goal = edge === undefined ? slide : this._peers().at(edge);
     if (goal !== slide) return () => this.navigateToIndex(this.slides.indexOf(goal));
-    // On phones the document scrolls by itself.
-    if (this.mobile) return null;
+    // In the flow the document scrolls by itself.
+    if (this.flow) return null;
     const direction = {
       ' ': shiftKey ? -1 : 1, PageDown: 1, PageUp: -1, ArrowDown: 1, ArrowUp: -1, End: 1, Home: -1,
     }[key];
@@ -586,7 +598,7 @@ export class DeckScreen {
     let touch = null;
     window.addEventListener('touchstart', event => {
       touch = null;
-      if (this.mobile || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
+      if (this.flow || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
       touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, vertical: false };
     }, { passive: true, signal });
 
@@ -628,7 +640,7 @@ export class DeckScreen {
   }
 
   _onWheel(event) {
-    if (this.mobile || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (this.flow || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     if (event.timeStamp - this.wheelAt > WHEEL_PAUSE) {
       this.wheelSlide = this.slides[this.currentIndex];
       this.wheelReading = false;
