@@ -36,6 +36,9 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
 
 function setup(t, { hash = '#s0', width = 390 } = {}) {
   const window = Object.assign(new EventTarget(), { emit: NodeStub.prototype.emit });
+  // The scrolling of a slide does not bubble. Only a listener for the capture phase gets it on the window.
+  window.addEventListener = (type, listener, options) => EventTarget.prototype.addEventListener.call(window, type,
+    event => { if (!event.inside || options?.capture) listener(event); }, options);
   const root = new NodeStub();
   const query = new NodeStub();
   const asked = [];
@@ -434,10 +437,9 @@ for (const width of [390, 761, 768, 1024, FLOW_WIDTH, FLOW_WIDTH + 1, 1440]) {
 test('a tablet that is turned across the border keeps the place in the chapter', async t => {
   const { deck, slides, window, frame, resize, choose } = setup(t, { hash: '#sbqa', width: 1180 });
   const slide = slides[SLIDE_IDS.indexOf('sbqa')];
-  // The scrolling of a slide reaches the window in the capture phase, and the event names the slide.
   const read = (el, top) => {
     el.scrollTop = top;
-    window.dispatchEvent(Object.defineProperty(new Event('scroll'), 'target', { get: () => el }));
+    window.dispatchEvent(Object.defineProperties(new Event('scroll'), { target: { get: () => el }, inside: { value: true } }));
   };
   read(slide, 400);
   // The slide has lost its own scrolling before the query reports the change.

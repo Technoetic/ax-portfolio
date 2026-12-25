@@ -223,6 +223,7 @@ test('tablets read in the flow without the phone layout', () => {
     // The first paint and the flow put the opened slide in the same place.
     const entry = rule('html[data-entry-slide]:not(.js) #deck > .slide');
     assert.deepEqual([entry['justify-content'], entry['padding-top']], ['flex-start', 'calc(var(--header-height) + 48px)'], `${where}: first paint`);
+    if (width > 900) assert.equal(rule('html[data-entry-slide]:not(.js) #deck > #s0')['align-content'], cover['align-content'], `${where}: first paint of the cover`);
     assert.equal(phone('html[data-entry-slide]:not(.js) #deck > .slide')['padding-top'], undefined, 'phones stay as they are');
   }
 });
