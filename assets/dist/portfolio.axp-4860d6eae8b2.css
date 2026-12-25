@@ -833,6 +833,16 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   .quote-samples input:checked + label { display: block; }
 }
 
+/* What the sample screen looks like. A window with little room keeps the words only. */
+.quote-shot {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-block: 10px;
+  border: 1px solid #2b3a4c;
+  border-radius: 8px;
+}
 .quote-notice {
   margin-top: 6px;
   color: var(--fg-dim);
@@ -880,6 +890,13 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
     margin: 0;
     text-align: center;
   }
+  .quote-shot { display: none; }
+}
+@media screen and (min-width: 1281px) and (min-height: 800px) {
+  .quote-example { grid-template-columns: 210px minmax(0, 1fr) auto; }
+  .quote-example > :not(.quote-source) { grid-column: 2; }
+  .quote-example > .quote-shot { display: block; grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
+  .quote-source { grid-column: 3; }
 }
 .quote-source p a { color: var(--accent-2); text-underline-offset: 3px; }
 
@@ -1051,27 +1068,8 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   flex: 1;
 }
 
-/* A pointer finds out by itself that a card opens. A finger gets the words. */
-.tut-go { display: none; color: var(--accent-2); font-size: 14px; font-weight: 600; }
-@media (hover: none), (max-width: 1050px) {
-  .tut-go { display: block; }
-  .tut-card .go { display: none; }
-}
-
-.tut-card .go {
-  align-self: flex-start;
-  width: 13px;
-  height: 13px;
-  stroke: var(--accent-2);
-  fill: none;
-  stroke-width: 1.8;
-  margin-top: 2px;
-  transition: transform 0.2s;
-}
-
-.tut-card:hover .go {
-  transform: translate(2px, -2px);
-}
+/* What a click does, in words: nobody has to find out by hovering. */
+.tut-go { color: var(--accent-2); font-size: 14px; font-weight: 600; }
 
 .tut-series {
   display: flex;
@@ -4076,6 +4074,7 @@ a.project-version:hover { border-color: var(--accent-2); }
 }
 .project-proof a { white-space: nowrap; }
 .project-proof b { color: #c7d9ee; margin-right: 6px; }
+.project-proof b a { color: inherit; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .project-actions a {
   padding: 0 17px;

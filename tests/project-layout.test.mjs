@@ -53,15 +53,23 @@ for (const id of ids) {
     assert.equal(intro.match(/<li>/g)?.length, 3);
     assert.equal(intro.match(/<dt>/g)?.length, 3);
     assert.equal(intro.match(/<dd>/g)?.length, 3);
-    // A bare number does not say what it counts. A version and a system name are not counts.
+    // A bare number does not say what it counts. The name of a system is not a count.
     const facts = [...intro.split('class="project-stats"')[1].split('</ul>')[0].matchAll(/<li><strong>([\s\S]*?)<\/strong><span>([^<]+)<\/span>/g)];
     assert.equal(facts.length, 3);
     for (const [, value, label] of facts) {
       const shown = value.replace(/<span class="sr-only[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, '');
-      if (!/버전$|Windows$/.test(label)) assert.doesNotMatch(shown, /^[\d,.·]+$/, label + ' needs a unit');
+      if (!/Windows$/.test(label)) assert.doesNotMatch(shown, /^[\d,.·]+$/, label + ' needs a unit');
     }
     const lead = intro.split('class="project-intro">')[1].split('</p>')[0].replace(/<[^>]*>/g, '');
-    assert.match(lead.split('. ')[0], /(?:를|을) 위한 [^.]*(?:도구|플러그인|훅|도우미|지도|스킬)/, 'the first sentence names the reader');
+    if (APPENDIX_SLIDE_IDS.includes(id)) {
+      assert.match(lead.split('. ')[0], /(?:를|을) 위한 [^.]*(?:도구|플러그인|훅|도우미|지도|스킬)/, 'the first sentence names the reader');
+    } else {
+      // A visitor meets these three without looking for a tool. They read first what it does, then who uses it.
+      const [first, second] = lead.split('. ');
+      assert.doesNotMatch(first, /위한|알기 어려운|찾아야 하는|옮겨야 하는/, 'the first sentence says what the tool does');
+      assert.match(first + '. ' + second, /담당자가 [^.]*도구입니다/, 'the first two sentences name the reader');
+      assert.match(lead, /20\d\d년 \d{1,2}월에 처음 공개했습니다/, 'the age of the tool is told');
+    }
     const figure = slide.match(/<figure\b[^>]+>/)?.[0];
     const labelId = figure?.match(/aria-labelledby="([^"]+)"/)?.[1];
     if (labelId) assert.ok(slide.includes('id="' + labelId + '"'));
@@ -75,7 +83,9 @@ for (const id of ids) {
       const { repository, measured } = metrics.tools[repo];
       const url = 'https://github.com/Technoetic/' + repository;
       assert.ok(intro.includes('<a class="project-version" href="' + url + '/releases/latest" target="_blank" rel="noopener">최신 릴리스'));
-      assert.ok(proof.startsWith('<b>v' + measured.version + ' · ' + dotted(measured.date) + ' 측정</b>'));
+      const record = 'https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#' + repository;
+      assert.ok(proof.startsWith('<b><a href="' + record + '" target="_blank" rel="noopener">v' + measured.version
+        + ' · ' + dotted(measured.date) + ' 측정<span class="sr-only"> (새 탭)</span></a></b>'));
       assert.equal(targets[0][1], url);
       assert.ok(intro.includes('>GitHub에서 보기<'));
     } else {

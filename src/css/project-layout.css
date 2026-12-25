@@ -93,6 +93,7 @@ a.project-version:hover { border-color: var(--accent-2); }
 }
 .project-proof a { white-space: nowrap; }
 .project-proof b { color: #c7d9ee; margin-right: 6px; }
+.project-proof b a { color: inherit; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .project-actions a {
   padding: 0 17px;

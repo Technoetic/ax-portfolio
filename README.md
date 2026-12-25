@@ -70,7 +70,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `scripts/` | 빌드, 수치 점검, PDF 만들기입니다. |
 | `assets/metrics.json` | 화면에 나오는 숫자와 근거 링크입니다. |
 | `tests/` | 자동 시험입니다. 브라우저 시험은 `tests/browser/`에 있습니다. |
-| `docs/` | 수치 갱신 방법과 [바뀐 기록](docs/changelog.md)입니다. |
+| `docs/` | 수치 갱신 방법, [시험 건수 기록](docs/test-counts.md), [바뀐 기록](docs/changelog.md)입니다. |
 
 `index.html`, `cv.html`, `version.json`, `pages-manifest.json`, `sitemap.xml`, `assets/dist/`는 빌드가 만드는 파일이므로 직접 고치지 않습니다. 화면은 이 저장소의 스크립트만 실행합니다. HTML 안에 든 스크립트는 빌드가 해시를 계산해 보안 정책(CSP)에 적으므로, 만들어진 HTML에서 고치면 실행되지 않습니다.
 

@@ -174,7 +174,10 @@ test('BarcodeQA says which formats and which images its numbers cover', () => {
   const text = words(slide);
   assert.deepEqual([measured.symbologies, measured.controls, measured.degradations], [8, 21, 13]);
   assert.ok(text.includes(`합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 ${measured.cleanCorrect}/${measured.cleanTotal}장`));
-  assert.ok(text.includes(`손상 ${count(measured.degradedCorrect)}/${count(measured.degradedTotal)}장 일치, 오독 ${measured.misread}장`));
+  assert.ok(text.includes(`손상 ${count(measured.degradedCorrect)}/${count(measured.degradedTotal)}장을 맞게 읽었습니다`));
+  // Labels that were not read are told as well, and the three counts add up.
+  assert.ok(text.includes(`못 읽은 것은 ${measured.degradedMiss}장, 잘못 읽은 것은 ${measured.misread}장`));
+  assert.equal(measured.degradedCorrect + measured.degradedMiss + measured.misread, measured.degradedTotal);
   assert.ok(text.includes('현장 첫 판독률과 인쇄 등급은 재지 않았습니다'));
   assert.ok(text.includes(`${count(measured.extendedTotal)}장 중 ${count(measured.extendedCorrect)}장`));
   assert.ok(text.includes(`합성 입력 ${measured.gs1Cases}건 중 ${measured.gs1Agreement}건 일치`));
@@ -194,8 +197,11 @@ test('VB6 Recovery links the three tests behind its examples and says what the n
   const text = words(slide);
   assert.equal(measured.perspectives, 28);
   assert.ok(text.includes(`Windows 시험 ${count(measured.tests)}건 통과`));
-  assert.ok(text.includes(`예제 ${measured.pcodePrograms}개에서 ${measured.pcodeExact}`) && text.includes(`예제 ${measured.nativePrograms}개에서 ${measured.nativeExact}`),
-    'each rate names the number of programs behind it');
+  assert.ok(text.includes(`P-Code(중간 코드) ${measured.pcodePrograms}개에서 ${measured.pcodeExact}`)
+    && text.includes(`네이티브(기계어) ${measured.nativePrograms}개에서 ${measured.nativeExact}`), 'each rate names the number of programs behind it');
+  assert.ok(text.includes(`예제 ${measured.samplePrograms}개를 원본 소스와`));
+  assert.equal(measured.pcodePrograms + measured.nativePrograms, measured.samplePrograms);
+  assert.ok(text.includes(`표식 없이 원본과 다른 ${measured.unmarkedLines}줄`), 'differences without a mark are told next to the rates');
   assert.ok(text.includes('실제 업무 프로그램의 복원율은 아닙니다') && text.includes('컴파일과 동작 일치는 별도 확인'));
   assert.ok(slide.includes('Recover.cmd') && slide.includes(`href="${measured.guide}"`));
   const pin = `${repositoryOf('vb6-recovery')}/blob/${measured.commit}/`;
@@ -224,8 +230,8 @@ test('EPCIS & CBV keeps its name, its exercises and three synthetic examples', (
     assert.doesNotMatch(page, /EPCIS &amp;amp; CBV|PG Traceability|Technoetic\/pg-traceability|github\.com\/Technoetic\/epcis(?:\/|")/);
   }
   const text = words(slide);
-  assert.ok(text.includes(`합성 데이터로 만든 PostgreSQL 시험 ${measured.tests}건`));
-  assert.ok(text.includes(`${measured.terms}개`) && text.includes(`${measured.eventTypes}종`));
+  assert.ok(text.includes(`합성 데이터로 만든 PostgreSQL ${measured.postgres} 시험 ${measured.tests}건`));
+  assert.ok(text.includes(`${measured.terms}개`) && text.includes(`${measured.eventTypes}종`) && text.includes(`${measured.controls}개`));
   for (const file of [`epcis-cbv-v${measured.version}.html`, `epcis-r7-v${measured.version}.html`]) {
     assert.ok(slide.includes(`href="${repo}/releases/download/v${measured.version}/${file}"`), file);
   }
@@ -305,7 +311,8 @@ test('the finished client work comes before the public sample screen, and neithe
   const example = rest.split('</figure>')[0];
   const text = words(example);
   assert.ok(text.includes(DEMO_NOTICE), 'the notice belongs next to the numbers');
-  assert.ok(text.includes('프로젝트 결과물이 아니라, 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면'), 'the public screen predates the project');
+  assert.ok(text.includes('4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다'), 'the public screen predates the project');
+  assert.match(example, /<img class="quote-shot" src="assets\/shots\/quote-sample\.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면\.[^"]*모든 값은 샘플입니다\.">/, 'the picture is told to be a sample');
   assert.ok(example.includes('href="https://technoetic.github.io/dh-instantquote/"') && !work.includes('dh-instantquote'), 'the way to the sample screen starts inside its box');
   const samples = [...example.matchAll(/<p id="estimate-[\w-]+">([\s\S]*?)<\/p>/g)].map(([, body]) => body);
   assert.equal(samples.length, 3);
@@ -573,7 +580,7 @@ test('#sw7 presents the seven webapp7 principles in order with matching controls
   const controls = [...slide.matchAll(/<label>\s*<input\b[^>]*\bvalue="(\d+)"[^>]*>\s*<span class="map-option"><svg\b[^>]*>[\s\S]*?<\/svg>([^<]+)<\/span>/g)];
   const principles = [
     ['JS', /JavaScript/], ['CSS', /CSS/], ['라우팅', /클라이언트 사이드 라우팅/],
-    ['비동기', /비동기/], ['클래스', /클래스/], ['배포', /하드 리프레시/], ['설치형', /설치형 웹앱/],
+    ['비동기', /비동기/], ['클래스', /클래스/], ['배포', /새로고침/], ['설치형', /설치형 웹앱/],
   ];
   assert.equal(controls.length, principles.length);
   for (const [index, [label, heading]] of principles.entries()) {
@@ -620,7 +627,7 @@ test('the structured data lists every public tool with its repository and its au
     assert.deepEqual(tool.author, { '@id': mainEntity['@id'] });
     assert.equal(tool.name, name.replace('<wbr>', '').replace('&amp;', '&'));
     if (does) assert.equal(tool.description, printedLine(does));
-    else assert.ok(intro.startsWith(tool.description) && tool.description.endsWith('도구입니다.'), tool.name);
+    else assert.ok(intro.startsWith(tool.description) && /^[^.]+니다\.$/.test(tool.description), tool.name);
     assert.doesNotMatch(tool.name + tool.description, /<[a-z/]|&\w+;|\{\{|__|undefined/i);
   }
 });

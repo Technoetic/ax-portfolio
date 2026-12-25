@@ -327,11 +327,11 @@
   },
   "referenceAtlas": {
     "asOf": "2026-12-25",
-    "commit": "3bbf2d14522f209e745030d4a0f47e505e8c8288",
-    "sha256": "ca138deb05e133ae6ac3e03081695f95552ec2dbbe1de8422de17544f6fd53b5",
+    "commit": "ed26661c3b28b82177c5042df2810694dadbed9d",
+    "sha256": "c5ca24fdfb41bba1d5434f41afa7aed5da3b517874d1cd7b23ec0c3ba83c6871",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
     "sources": 1012,
-    "citations": 1904,
+    "citations": 1907,
     "projects": [
       "agentic-vault",
       "semantic-crosscheck",
@@ -346,7 +346,7 @@
       "article": 271,
       "format": 115
     },
-    "shared": 94,
+    "shared": 95,
     "sharedByThree": 33,
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/link-proposals.md#L68",

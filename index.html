@@ -19,7 +19,7 @@
     document.addEventListener('load', ({ target }) => { if (target.id === 'web-font') target.media = 'all'; }, true);
   }
 </script>
-<meta name="app-build-id" content="axp-97b3141a764e">
+<meta name="app-build-id" content="axp-4860d6eae8b2">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX(AI 전환) 엔지니어. 빌딩 자동제어 11년의 경험을 바탕으로 변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -45,6 +45,7 @@
   "url": "https://technoetic.github.io/ax-portfolio/",
   "mainEntity": {
     "@type": "Person",
+    "@id": "https://technoetic.github.io/ax-portfolio/#person",
     "name": "전문준",
     "alternateName": "Mun Jun Jeon",
     "jobTitle": "AX 엔지니어",
@@ -53,12 +54,131 @@
       "https://github.com/Technoetic",
       "https://blog.naver.com/hdc-labs-nova"
     ]
-  }
+  },
+  "hasPart": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Agentic Vault",
+      "description": "지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다",
+      "codeRepository": "https://github.com/Technoetic/agentic-vault",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Decision Router",
+      "description": "요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다",
+      "codeRepository": "https://github.com/Technoetic/decision-router",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Semantic Crosscheck",
+      "description": "보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다",
+      "codeRepository": "https://github.com/Technoetic/semantic-crosscheck",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Node PG Defense",
+      "description": "Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다",
+      "codeRepository": "https://github.com/Technoetic/node-pg-defense",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "EPCIS & CBV",
+      "description": "불량 원료가 들어간 제품을 찾아, 이미 출하된 것과 공장에 남은 것을 나눕니다.",
+      "codeRepository": "https://github.com/Technoetic/epcis-cbv",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "BarcodeQA",
+      "description": "바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다.",
+      "codeRepository": "https://github.com/Technoetic/bqa",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "VB6 Recovery",
+      "description": "소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다.",
+      "codeRepository": "https://github.com/Technoetic/vb6-recovery",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Reference Atlas",
+      "description": "공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다",
+      "codeRepository": "https://github.com/Technoetic/reference-atlas",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "md-viz",
+      "description": "저장소의 실제 내용으로 그림을 그려 README에 넣습니다",
+      "codeRepository": "https://github.com/Technoetic/md-viz",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "백틱 검사 훅",
+      "description": "글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다",
+      "codeRepository": "https://github.com/Technoetic/backtick-check-hook",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "webapp7",
+      "description": "새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다",
+      "codeRepository": "https://github.com/Technoetic/webapp7",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "close-to-tray-helper",
+      "description": "Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다",
+      "codeRepository": "https://github.com/Technoetic/close-to-tray-helper",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "네이버 블로그 SEO·GEO",
+      "description": "메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다",
+      "codeRepository": "https://github.com/Technoetic/naver-blog-seo-geo",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    }
+  ]
 }
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link id="web-font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-97b3141a764e.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-4860d6eae8b2.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -92,7 +212,7 @@
       <div class="kicker rise">전문준 · AX 엔지니어</div>
       <h1 class="rise">산업 현장의<br><span class="accent">의사결정을 설계합니다.</span></h1>
       <p class="cover-lead rise">변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다.</p>
-      <p class="cover-term rise">AX(AI 전환)는 AI로 업무 방식을 바꾸는 일입니다. 숙련자의 판단 기준을 규칙으로 정리하고, AI가 제안할 범위와 사람이 확정할 조건을 나눕니다.</p>
+      <p class="cover-term rise">AX(AI 전환)는 AI로 업무 방식을 바꾸는 일입니다. 저는 숙련자의 판단 기준을 규칙으로 정리하고, AI가 제안할 범위와 사람이 확정할 조건을 나눕니다.</p>
       <dl class="cover-facts rise">
         <div><dt>빌딩 자동제어</dt><dd>11<span>년</span></dd></div>
         <div><dt>제조기업 전산·AX팀</dt><dd>리드</dd></div>
@@ -166,7 +286,7 @@
     <div class="work-grid rise">
       <article class="case-card work-main" data-reveal>
         <h3>견적</h3>
-        <p>영업 데이터를 구조화하고, 변압기 사양에 맞는 자재 구성과 예상 금액을 산출해 견적 초안을 만드는 과정을 자동화했습니다.</p>
+        <p>영업 데이터를 구조화했습니다. 요청 사양을 넣으면 도구가 자재 구성과 예상 금액을 산출하고 견적 초안을 만듭니다.</p>
         <ol class="work-flow" aria-label="견적이 확정되기까지">
           <li><b>요청 사양</b> <small>입력</small></li>
           <li><b>자재 구성</b> <small>도구</small></li>
@@ -182,7 +302,8 @@
 
     <figure class="quote-example rise">
       <figcaption>견적 예시 화면 <span>가상 문의 3건</span></figcaption>
-      <p class="quote-notice"><b>준비된 예시이며 AI를 부르지 않습니다.</b> 프로젝트 결과물이 아니라, 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면입니다. 금액과 납기는 모두 샘플입니다.</p>
+      <img class="quote-shot" src="assets/shots/quote-sample.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면. 문의 세 건 가운데 하나를 고르면 설계사양, 자재 구성, 견적, 납기 카드가 나옵니다. 모든 값은 샘플입니다.">
+      <p class="quote-notice">문의 하나를 고르면 사양, 자재 구성, 금액 범위, 납기를 한 화면에서 보여 줍니다. <b>준비된 예시이며 AI를 부르지 않습니다.</b> 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다. 금액과 납기는 모두 샘플입니다.</p>
       <div class="quote-samples" role="radiogroup" aria-label="가상 문의 선택">
         <input type="radio" class="sr-only" name="rfq" id="rfq-dc" aria-describedby="estimate-dc" checked>
         <label for="rfq-dc">데이터센터</label>
@@ -196,7 +317,7 @@
       </div>
       <div class="quote-source">
         <a class="action-link" href="https://technoetic.github.io/dh-instantquote/" target="_blank" rel="noopener">공개 예시 화면 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>
-        <p>구리 가격 지수 100 기준<br><a href="https://github.com/Technoetic/dh-instantquote/blob/dc9c34b3548009b5b1b58b15d0a58002395450ee/src/lib/data/rfqPresets.ts#L24-L150" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
+        <p>구리 가격 지수가 100일 때의 샘플 금액<br><a href="https://github.com/Technoetic/dh-instantquote/blob/dc9c34b3548009b5b1b58b15d0a58002395450ee/src/lib/data/rfqPresets.ts#L24-L150" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
       </div>
     </figure>
   </section>
@@ -208,7 +329,7 @@
     <div class="story rise">
       <p>코엑스와 서울스퀘어를 비롯한 대형 건물에서 <b>11년간 빌딩 HMI 엔지니어</b>로 근무하며 <b>빌딩 자동제어(BAS)와 에너지 관리(BEMS) 시스템</b>의 시공과 유지보수를 담당했습니다. HMI는 설비의 상태를 보고 조작하는 화면입니다.</p>
       <p>2023년 (주)에스티엔비에서 <b>대규모 언어 모델(LLM)</b>을 업무에 적용했습니다. 2025년부터는 AI를 활용한 업무 자동화로 전문 영역을 넓혔습니다.</p>
-      <p>2026년 <b>(주)디에이치아이에스</b>의 변압기 견적 초안 작성을 자동화했습니다. 최종 가격과 납기는 영업 담당자가 확정합니다. 현재 제조기업에서 <b class="nw">전산·AX팀</b>을 이끌고 있습니다.</p>
+      <p>2026년 7~8월에는 <b>(주)디에이치아이에스</b>의 변압기 견적 초안 작성을 자동화하는 4주 위탁 프로젝트를 했습니다. 지금은 제조기업에서 <b class="nw">전산·AX팀</b>을 이끌고 있습니다.</p>
     </div>
     <div class="field-sites">
     <h3 class="sites-label rise">주요 수행 현장</h3>
@@ -257,10 +378,10 @@
       <div class="project-copy">
         <div class="project-category"><span>제조 이력 추적</span></div>
         <div class="project-title"><h2>EPCIS &amp; CBV</h2><a class="project-version" href="https://github.com/Technoetic/epcis-cbv/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
-        <p class="project-intro">불량 원료가 어느 제품에 쓰여 어디로 나갔는지 찾아야 하는 품질 담당자를 위한 도구입니다. 제조·물류 사건의 표준 기록 형식(EPCIS)과 표준 용어(CBV)로 기록을 검사하고, 출하된 제품과 공장에 남은 제품을 구분합니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>5종</strong><span>기록하는 사건 유형</span></li><li><strong>180개</strong><span>검사하는 표준 용어</span></li><li><strong>17</strong><span>시험한 PostgreSQL 버전</span></li></ul>
+        <p class="project-intro">불량 원료가 들어간 제품을 찾아, 이미 출하된 것과 공장에 남은 것을 나눕니다. 품질 담당자가 회수 범위를 정할 때 쓰는 도구입니다. 기록이 제조·물류 사건의 표준 형식(EPCIS)과 표준 용어(CBV)를 지키는지도 검사합니다. 이력은 PostgreSQL 17에 쌓고, Node.js 명령이나 AI 개발 도구의 플러그인으로 씁니다. 2026년 12월에 처음 공개했습니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>5종</strong><span>기록하는 사건 유형</span></li><li><strong>180개</strong><span>검사하는 표준 용어</span></li><li><strong>24개</strong><span>데이터베이스 점검 항목</span></li></ul>
         <dl class="project-features"><div><dt>회수 범위</dt><dd>원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.</dd></div><div><dt>시점 비교</dt><dd>부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.</dd></div><div><dt>재전송</dt><dd>같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.14.1 · 2026.12.25 측정</b> 합성 데이터로 만든 PostgreSQL 시험 45건 통과. 실제 공장의 성능과 백업 복구는 시험하지 않았습니다. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/epcis-cbv/releases/download/v0.14.1/epcis-cbv-v0.14.1.html">표준 용어 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="https://github.com/Technoetic/epcis-cbv/releases/download/v0.14.1/epcis-r7-v0.14.1.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a></p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#epcis-cbv" target="_blank" rel="noopener">v0.14.1 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> 합성 데이터로 만든 PostgreSQL 17 시험 45건 통과. 실제 공장의 성능과 백업 복구는 시험하지 않았습니다. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처<span class="sr-only"> (새 탭)</span></a> · <a href="https://github.com/Technoetic/epcis-cbv/releases/download/v0.14.1/epcis-cbv-v0.14.1.html">표준 용어 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="https://github.com/Technoetic/epcis-cbv/releases/download/v0.14.1/epcis-r7-v0.14.1.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a></p>
         <div class="project-actions"><a href="https://github.com/Technoetic/epcis-cbv" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo inline-demo rise" aria-label="합성 데이터로 살펴보는 부품 추적과 측정값 처리">
@@ -353,10 +474,10 @@
       <div class="project-copy">
         <div class="project-category"><span>바코드 라벨 검증</span></div>
         <div class="project-title"><h2>BarcodeQA</h2><a class="project-version" href="https://github.com/Technoetic/bqa/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
-        <p class="project-intro">바코드가 한 번에 읽히지 않는데 라벨, 스캐너, 저장 중 어디가 문제인지 알기 어려운 현장 담당자를 위한 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 실패한 단계를 나눠 기록합니다.</p>
+        <p class="project-intro">바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 단계별로 기록합니다. Node.js 명령으로 만든 HTML 파일을 브라우저에서 열어 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>8종</strong><span>지원 바코드 형식</span></li><li><strong>13가지</strong><span>일부러 손상시켜 시험한 방법</span></li><li><strong>0장</strong><span>손상 시험 1,170장 중 잘못 읽은 라벨</span></li></ul>
-        <dl class="project-features"><div><dt>인쇄 전 승인</dt><dd>선의 굵기와 여백, GS1 표준 필드를 검사하고 내장 판독기로 읽어 원문과 대조합니다.</dd></div><div><dt>사진 판독</dt><dd>라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.</dd></div><div><dt>첫 판독과 저장</dt><dd>첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.5.0 · 2026.12.25 측정</b> 합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 90/90장, 손상 981/1,170장 일치, 오독 0장. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.</p>
+        <dl class="project-features"><div><dt>인쇄 전 승인</dt><dd>선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.</dd></div><div><dt>사진 판독</dt><dd>라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.</dd></div><div><dt>첫 판독과 저장</dt><dd>첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.</dd></div></dl>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#bqa" target="_blank" rel="noopener">v0.5.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> 합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 90/90장, 손상 981/1,170장을 맞게 읽었습니다. 못 읽은 것은 189장, 잘못 읽은 것은 0장입니다. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/bqa" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo inline-demo rise" aria-label="BarcodeQA 인쇄 전 검증, 사진 판독, 첫 판독과 MES 저장 예시">
@@ -408,7 +529,7 @@
 <div data-view="2"><strong>카메라에 라벨이 두 장 잡힌다면?</strong></div>
 <div data-view="3"><strong>두 번째에 읽었으면 첫 판독 성공인가?</strong></div></div>
           </div>
-          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>인쇄하기 전에 선의 굵기와 여백, GS1 표준 필드를 검사합니다.</p><ol class="av-cycle" role="list" aria-label="인쇄 전 승인 순서"><li><b>시험 요청</b><span>311건</span></li><li><b>인쇄 승인</b><span>296건</span></li><li><b>인쇄 거부</b><span>15건</span></li></ol><p data-av-status>검증을 통과한 라벨로만 프린터 명령을 만듭니다. 거부한 요청은 파일을 남기지 않습니다.</p></div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>인쇄하기 전에 선의 굵기와 여백, GS1 규격의 항목을 검사합니다.</p><ol class="av-cycle" role="list" aria-label="인쇄 전 승인 순서"><li><b>시험 요청</b><span>311건</span></li><li><b>인쇄 승인</b><span>296건</span></li><li><b>인쇄 거부</b><span>15건</span></li></ol><p data-av-status>검증을 통과한 라벨로만 프린터 명령을 만듭니다. 거부한 요청은 파일을 남기지 않습니다.</p></div>
 <div data-view="2"><p data-av-note>합성 이미지로 라벨이 한 장일 때와 두 장일 때를 시험했습니다.</p><ol class="av-cycle" role="list" aria-label="사진 판독 순서"><li><b>라벨 한 장</b><span>32장 일치</span></li><li><b>라벨 두 장</b><span>8장 보류</span></li><li><b>손상 시험</b><span>13가지 방법</span></li></ol><p data-av-status>라벨이 둘 이상이면 판정을 보류합니다. 현장 카메라의 성능은 따로 재야 합니다.</p></div>
 <div data-view="3"><p data-av-note>한 작업 안에서도 스캐너를 누른 횟수와 저장 확인을 따로 기록합니다.</p><ol class="av-cycle" role="list" aria-label="첫 판독과 저장 순서"><li><b>첫 시도</b><span>못 읽음</span></li><li><b>재시도</b><span>원문 일치</span></li><li><b>MES 저장</b><span>MES가 확인</span></li></ol><p data-av-status>재시도가 성공해도 첫 시도의 실패는 남습니다. 저장은 MES가 확인해야 성공으로 셉니다.</p></div></div>
           <details class="map-detail">
@@ -423,9 +544,9 @@
                 </dl>
               </div>
               <div data-view="2" id="sbqa-detail-2">
-                <p><a href="https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#interpretation-of-the-benchmark" target="_blank" rel="noopener">합성 이미지 판독 시험<span class="sr-only"> (새 탭)</span></a>에서 미판독과 오독을 비교합니다.</p>
+                <p><a href="https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#interpretation-of-the-benchmark" target="_blank" rel="noopener">합성 이미지 판독 시험<span class="sr-only"> (새 탭)</span></a>에서 못 읽은 장수와 잘못 읽은 장수를 나눠 셌습니다.</p>
                 <dl class="example-pair">
-                  <dt>손상 이미지 1,170장</dt><dd>세 형식(Code 128·QR·Data Matrix)에서 981장 일치, 미판독 189장, 오독 0건입니다. 여덟 형식 확장 시험은 1,248장 중 1,091장이 일치했고 오독은 0건입니다.</dd>
+                  <dt>손상 이미지 1,170장</dt><dd>세 형식(Code 128·QR·Data Matrix)에서 981장을 맞게 읽었습니다. 못 읽은 것은 189장, 잘못 읽은 것은 0장입니다. 여덟 형식으로 넓힌 시험에서는 1,248장 중 1,091장을 맞게 읽었고, 잘못 읽은 것은 0장입니다.</dd>
                   <dt>합성 카메라 프레임</dt><dd>단일 라벨 32장은 형식·원문이 일치했고, 두 라벨 장면 8장은 보류했습니다.</dd>
                 </dl>
               </div>
@@ -449,10 +570,10 @@
       <div class="project-copy">
         <div class="project-category"><span>옛 VB6 프로그램 소스 복원</span></div>
         <div class="project-title"><h2>VB6 Recovery</h2><a class="project-version" href="https://github.com/Technoetic/vb6-recovery/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
-        <p class="project-intro">소스가 사라진 VB6(Visual Basic 6) 프로그램을 새 시스템으로 옮겨야 하는 담당자를 위한 도구입니다. 파일을 실행하지 않고 읽어 검토용 코드를 만들고, 확정하지 못한 곳을 표시합니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>28가지</strong><span>함께 볼 함수를 고르는 필터</span></li><li><strong>2종</strong><span>읽는 코드(중간 코드·기계어)</span></li><li><strong>3종</strong><span>읽는 파일(EXE·DLL·OCX)</span></li></ul>
+        <p class="project-intro">소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다. 옛 프로그램을 새 시스템으로 옮기는 담당자가 쓰는 도구입니다. 파일을 실행하지 않고, 확정하지 못한 곳에는 표식을 남깁니다. Windows에서는 ZIP을 풀어 바로 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>97.9%</strong><span>원본과 같은 문장(중간 코드 예제 27개)</span></li><li><strong>28가지</strong><span>검토할 함수를 고르는 필터</span></li><li><strong>3종</strong><span>읽는 파일(EXE·DLL·OCX)</span></li></ul>
         <dl class="project-features"><div><dt>분석 시작</dt><dd>분석 권한이 있는 EXE·DLL·OCX 파일 하나를 Recover.cmd에 끌어다 놓습니다.</dd></div><div><dt>코드 검토</dt><dd><a href="https://github.com/Technoetic/vb6-recovery/blob/aabac15530478afbef587aad8ac009ea4aa5bcca/docs/recovery-28.md" target="_blank" rel="noopener">28가지 필터<span class="sr-only"> (새 탭)</span></a>로 함께 볼 함수를 고르고, 확정하지 못한 줄을 표식으로 찾습니다.</dd></div><div><dt>이관 준비</dt><dd>검토용 VB6 프로젝트를 만듭니다. 컴파일과 동작 일치는 별도 확인이 필요합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.2.0 · 2026.12.23 측정</b> Windows 시험 1,018건 통과. 원본과 같은 문장은 P-Code(중간 코드) 예제 27개에서 97.9%, 네이티브(기계어) 예제 3개에서 92.5%입니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="https://github.com/Technoetic/vb6-recovery/releases/latest" target="_blank" rel="noopener">Windows x64용 ZIP 받기<span class="sr-only"> (새 탭)</span></a></p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#vb6-recovery" target="_blank" rel="noopener">v0.2.0 · 2026.12.23 측정<span class="sr-only"> (새 탭)</span></a></b> Windows 시험 1,018건 통과. 공개된 작은 VB6 예제 30개를 원본 소스와 문장 단위로 대조했습니다. 같은 문장은 P-Code(중간 코드) 27개에서 97.9%, 네이티브(기계어) 3개에서 92.5%입니다. 표식 없이 원본과 다른 40줄은 하나씩 대조했고, 같은 계산을 다른 모양으로 적은 줄이었습니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="https://github.com/Technoetic/vb6-recovery/releases/latest" target="_blank" rel="noopener">Windows x64용 ZIP 받기<span class="sr-only"> (새 탭)</span></a></p>
         <div class="project-actions"><a href="https://github.com/Technoetic/vb6-recovery" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo inline-demo rise" aria-label="합성 VB6 예제에서 확인한 복원 결과와 한계">
@@ -544,7 +665,7 @@
     <h2 class="rise">개발 도구 목록</h2>
     <p class="lead rise">앞에서 본 제조 현장용 3개를 뺀 나머지 10개입니다. 하는 일을 한 줄로 적었고, 이름을 누르면 설명이 열립니다.</p>
     <div class="tool-list rise">
-      <div class="tool-group"><h3>AI 도구와 함께 일하기</h3><ul><li><a href="#sav" data-slide-target><b>Agentic Vault</b><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span></a></li><li><a href="#sdr" data-slide-target><b>Decision Router</b><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span></a></li><li><a href="#sbt" data-slide-target><b>백틱 검사 훅</b><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span></a></li><li><a href="#sw7" data-slide-target><b>webapp7</b><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span></a></li><li><a href="#sctt" data-slide-target><b>close-to-tray-<wbr>helper</b><span>Aside 창을 닫으면 트레이로 숨겨 자동화를 이어 갑니다</span></a></li></ul></div>
+      <div class="tool-group"><h3>AI 도구와 함께 일하기</h3><ul><li><a href="#sav" data-slide-target><b>Agentic Vault</b><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span></a></li><li><a href="#sdr" data-slide-target><b>Decision Router</b><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span></a></li><li><a href="#sbt" data-slide-target><b>백틱 검사 훅</b><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span></a></li><li><a href="#sw7" data-slide-target><b>webapp7</b><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span></a></li><li><a href="#sctt" data-slide-target><b>close-to-tray-<wbr>helper</b><span>Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다</span></a></li></ul></div>
       <div class="tool-group"><h3>데이터와 보안 점검</h3><ul><li><a href="#sxc" data-slide-target><b>Semantic Crosscheck</b><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span></a></li><li><a href="#spg" data-slide-target><b>Node PG Defense</b><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span></a></li></ul></div>
       <div class="tool-group"><h3>글과 출처</h3><ul><li><a href="#sref" data-slide-target><b>Reference Atlas</b><span>공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다</span></a></li><li><a href="#smv" data-slide-target><b>md-viz</b><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span></a></li><li><a href="#snaver" data-slide-target><b>네이버 블로그 SEO·GEO</b><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span></a></li></ul></div>
     </div>
@@ -553,27 +674,27 @@
   <section class="slide" id="stut" data-title="직접 조작하는 실습" data-group="실습과 활동">
     <div class="kicker rise">직접 조작하는 실습</div>
     <h2 class="rise" style="margin-bottom:var(--s2)">알고리즘의 동작 원리</h2>
-    <p class="lead rise" style="max-width:820px"><b>입력 조건을 바꾸면 결과는 어떻게 달라질까?</b><br>비용 행렬과 그래프를 직접 조정하며 알고리즘이 해를 구하는 과정을 단계별로 살펴봅니다.</p>
+    <p class="lead rise" style="max-width:820px"><b>입력 조건을 바꾸면 결과는 어떻게 달라질까?</b><br>값을 직접 바꾸며 알고리즘이 답을 찾아가는 과정을 한 단계씩 봅니다.</p>
     <div class="tut-grid rise">
       <a class="tut-card" data-reveal href="https://technoetic.github.io/matching-algorithm-tutorial/" target="_blank" rel="noopener">
         <div class="thumb"><img src="assets/tutorials/matching.jpg" width="640" height="400" alt="" loading="lazy"></div>
-        <div class="tb"><div class="rank">매칭 알고리즘</div><div class="tt">짝을 찾는 알고리즘</div><div class="td">비용 행렬과 이분 그래프를 조정해 배정 결과를 비교합니다.</div><span class="tut-go">직접 해 보기<span class="sr-only"> (새 탭)</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></div>
+        <div class="tb"><div class="rank">매칭 알고리즘</div><div class="tt">짝을 찾는 알고리즘</div><div class="td">비용 행렬과 이분 그래프를 조정해 배정 결과를 비교합니다.</div><span class="tut-go">직접 해 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></span></div>
       </a>
       <a class="tut-card" data-reveal data-reveal-stagger="1" href="https://technoetic.github.io/kmeans-sanchaek/" target="_blank" rel="noopener">
         <div class="thumb"><img src="assets/tutorials/kmeans.jpg" width="640" height="400" alt="" loading="lazy"></div>
-        <div class="tb"><div class="rank">클러스터링</div><div class="tt">k-means의 수렴</div><div class="td">군집의 중심이 이동할 때 오차제곱합과 경계가 어떻게 변하는지 관찰합니다.</div><span class="tut-go">직접 해 보기<span class="sr-only"> (새 탭)</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></div>
+        <div class="tb"><div class="rank">클러스터링</div><div class="tt">k-means의 수렴</div><div class="td">군집의 중심이 이동할 때 오차제곱합과 경계가 어떻게 변하는지 관찰합니다.</div><span class="tut-go">직접 해 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></span></div>
       </a>
       <a class="tut-card" data-reveal data-reveal-stagger="2" href="https://technoetic.github.io/hanoi-tower-tutorial/" target="_blank" rel="noopener">
         <div class="thumb"><img src="assets/tutorials/hanoi.jpg" width="640" height="400" alt="" loading="lazy"></div>
-        <div class="tb"><div class="rank">재귀</div><div class="tt">하노이의 탑</div><div class="td">재귀 호출의 각 단계와 원반의 이동을 나란히 추적합니다.</div><span class="tut-go">직접 해 보기<span class="sr-only"> (새 탭)</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></div>
+        <div class="tb"><div class="rank">재귀</div><div class="tt">하노이의 탑</div><div class="td">재귀 호출의 각 단계와 원반의 이동을 나란히 추적합니다.</div><span class="tut-go">직접 해 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></span></div>
       </a>
       <a class="tut-card" data-reveal data-reveal-stagger="3" href="https://technoetic.github.io/pagerank-tutorial/" target="_blank" rel="noopener">
         <div class="thumb"><img src="assets/tutorials/pagerank.jpg" width="640" height="400" alt="" loading="lazy"></div>
-        <div class="tb"><div class="rank">그래프</div><div class="tt">PageRank</div><div class="td">감쇠 계수를 조절해 노드별 점수가 수렴하는 과정을 살펴봅니다.</div><span class="tut-go">직접 해 보기<span class="sr-only"> (새 탭)</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></div>
+        <div class="tb"><div class="rank">그래프</div><div class="tt">PageRank</div><div class="td">감쇠 계수를 조절해 노드별 점수가 수렴하는 과정을 살펴봅니다.</div><span class="tut-go">직접 해 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></span></div>
       </a>
       <a class="tut-card" data-reveal data-reveal-stagger="4" href="https://technoetic.github.io/astar-quest/" target="_blank" rel="noopener">
         <div class="thumb"><img src="assets/tutorials/astar.jpg" width="640" height="400" alt="" loading="lazy"></div>
-        <div class="tb"><div class="rank">길찾기</div><div class="tt">A* Quest</div><div class="td">같은 지도에서 네 가지 경로 탐색 알고리즘의 결과를 비교합니다.</div><span class="tut-go">직접 해 보기<span class="sr-only"> (새 탭)</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg></div>
+        <div class="tb"><div class="rank">길찾기</div><div class="tt">A* Quest</div><div class="td">같은 지도에서 네 가지 경로 탐색 알고리즘의 결과를 비교합니다.</div><span class="tut-go">직접 해 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></span></div>
       </a>
     </div>
     <div class="tut-series rise" aria-label="최근 공개 실습 시리즈">
@@ -666,7 +787,7 @@
         <div class="bignum rise"><span class="countup-value cu-d3" data-countup-target="373" aria-hidden="true">373</span><span class="sr-only countup-sr">373</span><span class="unit">편</span></div>
         <h2 class="rise" style="margin-bottom:var(--s2)">기술 블로그에 쓴 글</h2>
         <p class="snapshot-note rise">2026.12.25 기준</p>
-        <p class="lead rise">알고리즘·자료구조·암호학, 데이터 아키텍처, LLM과 Claude Code 활용을 다룹니다. <b>그 설계가 맞는 조건과 한계</b>, 선택에 따르는 비용을 함께 살펴봅니다.</p>
+        <p class="lead rise">알고리즘·자료구조·암호학, 데이터 아키텍처, LLM과 Claude Code 활용을 다룹니다. 방법마다 <b>어떤 조건에 맞고 한계가 무엇인지</b>, 고르면 어떤 비용이 드는지를 함께 씁니다.</p>
         <a class="linkbtn rise" href="https://blog.naver.com/hdc-labs-nova" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg>
           블로그에서 보기<span class="url">blog.naver.com/hdc-labs-nova</span><span class="sr-only"> (새 탭)</span>
@@ -743,7 +864,7 @@
         <p class="project-intro">AI 개발 도구를 바꿀 때마다 지난 결정을 다시 설명해야 하는 개발자를 위한 플러그인입니다. 결정의 근거와 남은 작업을 Markdown 노트에 남겨 다음 세션이나 다른 도구에서 이어 봅니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="3" aria-hidden="true">3</span><span class="sr-only countup-sr">3</span>개</strong><span>지원 도구</span></li><li><strong>Markdown</strong><span>기록 형식</span></li><li><strong>Git</strong><span>변경 이력(선택)</span></li></ul>
         <dl class="project-features"><div><dt>결정 기록</dt><dd>선택한 설계안과 그 이유를 함께 저장합니다.</dd></div><div><dt>작업 인계</dt><dd>다음 세션에서 미완료 작업과 확인할 사항을 불러옵니다.</dd></div><div><dt>근거 추적</dt><dd>검색 결과에서 원문 노트와 해당 줄까지 따라갑니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.86.0 · 2026.12.25 측정</b> Windows 자동 시험 5,414건 실행, 실패 없음(21건 제외). 실제 로그인과 모델 대화는 시험에 없습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#agentic-vault" target="_blank" rel="noopener">v0.86.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> Windows 자동 시험 5,414건 실행, 실패 없음(21건 제외). 실제 로그인과 AI 모델과의 대화는 시험하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="av-figure rise" aria-label="Agentic Vault 작업 인계 체험">
@@ -846,7 +967,7 @@
         <p class="project-intro">연결한 도구가 많아 요청마다 무엇을 쓸지 고르기 번거로운 개발자를 위한 플러그인입니다. 요청의 종류를 판단하거나 알맞은 도구를 찾아 AI 개발 도구에 참고 의견으로 건넵니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="6" aria-hidden="true">6</span><span class="sr-only countup-sr">6</span>개</strong><span>연결 모델</span></li><li><strong>1개</strong><span>필요한 API 키</span></li><li><strong>6초</strong><span>모델 호출 제한 시간</span></li></ul>
         <dl class="project-features"><div><dt>입력 최소화</dt><dd>기본 설정에서는 요청 원문 대신 요청의 종류만 보냅니다. 도구를 찾을 때는 도구 이름과 설명도 보냅니다.</dd></div><div><dt>도구 검색</dt><dd>키워드와 벡터 검색 결과를 합쳐 후보를 고르고 관련도 순으로 정렬합니다.</dd></div><div><dt>장애 대응</dt><dd>모델 호출이 실패하거나 시간을 넘기면 알리고 원래 작업을 이어 갑니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.26.0 · 2026.12.25 측정</b> Linux와 Windows의 오프라인 시험 836건 통과. 실제 모델 호출과 대화로는 시험하지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#decision-router" target="_blank" rel="noopener">v0.26.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> Linux와 Windows의 오프라인 시험 836건 통과. 실제 모델 호출과 대화로는 시험하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/decision-router" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo pr-demo rise" aria-label="Decision Router 프롬프트 의도 분기와 여섯 모델 경로 시연">
@@ -855,7 +976,7 @@
           <label><input type="radio" name="sdr-route" value="1" aria-describedby="sdr-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V14Q5 9 10 9H18M14 5L18 9L14 13M5 4V6M5 11V10M12 9Q17 10 17 16V20M14 17L17 20L20 17"/></svg>작업 판단</span></label>
           <label><input type="radio" name="sdr-route" value="2" aria-describedby="sdr-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>정밀 재평가</span></label>
           <label><input type="radio" name="sdr-route" value="3" aria-describedby="sdr-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21"/></svg>도구 검색</span></label>
-          <label><input type="radio" name="sdr-route" value="4" aria-describedby="sdr-detail-4"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H12L21 13L13 21L3 11ZM8 8H8.5"/></svg>저비용 태깅</span></label>
+          <label><input type="radio" name="sdr-route" value="4" aria-describedby="sdr-detail-4"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H12L21 13L13 21L3 11ZM8 8H8.5"/></svg>태그 붙이기</span></label>
         </fieldset>
         <div class="av-map project-map" data-av-ready="true" data-phase="done">
           <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M75.00 0C75.00 31 300 10 300 56"/><g data-view="1"><path d="M75.00 0C75.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M75.00 0C75.00 31 300 10 300 56"/></g>
@@ -897,15 +1018,15 @@
 <g data-view="4" class="map-shape"><g transform="rotate(-12 100 59)" opacity="0.55"><ellipse cx="100" cy="59" rx="50" ry="22" fill="none" stroke="var(--violet)" stroke-width="0.6"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L60 45" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="60" cy="45" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="60" cy="45" r="5" fill="var(--fog)"/><circle cx="60" cy="45" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L139 40" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="139" cy="40" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="139" cy="40" r="5" fill="var(--fog)"/><circle cx="139" cy="40" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="0.64"><path d="M100 57L136 77" fill="none" stroke="var(--active)" stroke-width="1.2" /><ellipse cx="136" cy="77" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="var(--violet)" stroke-width="1"/><circle cx="136" cy="77" r="5" fill="var(--fog)"/><circle cx="136" cy="77" r="2" fill="#e4faff"/></g><g transform="translate(0 0)" opacity="1"><path d="M100 57L63 81" fill="none" stroke="#e4faff" stroke-width="2" /><ellipse cx="63" cy="81" rx="6" ry="6" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g><path d="M100 22L127 38V72L100 89L73 72V38Z" fill="url(#sdr-flow-glass)" stroke="#e4faff" stroke-width="1.2" /><path d="M73 38L100 53L127 38L100 22Z" fill="url(#sdr-flow-edge)" stroke="#e4faff" stroke-width="1" fill-opacity=".65"/><path d="M100 53V89L127 72V38Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.9" fill-opacity=".42"/><g transform="translate(100 53)" opacity="1"><ellipse cx="0" cy="0" rx="17" ry="17" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><g transform="translate(-11 -11) scale(0.9166666666666666)" opacity="1"><path d="M3 4H12L21 13L13 21L3 11ZM8 8H8.5" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g><circle cx="100" cy="22" r="5" fill="var(--fog)"/><circle cx="100" cy="22" r="2" fill="#e4faff"/><circle cx="63" cy="81" r="5" fill="var(--fog)"/><circle cx="63" cy="81" r="2" fill="#e4faff"/></g>
         <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
        </svg>
-            <div class="av-vault-copy map-stack"><div data-view="1"><strong>Jev로 작업 분류</strong><p data-av-note>예·아니요, 선택, 점수로 답하는 판단 모델입니다.</p></div>
-<div data-view="2"><strong>Gemini로 재평가</strong><p data-av-note>첫 판단이 기준에 미달한 경우입니다.</p></div>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>판단 모델(Jev)로 작업 분류</strong><p data-av-note>예·아니요, 선택, 점수로 답하는 판단 모델입니다.</p></div>
+<div data-view="2"><strong>다른 모델(Gemini)로 재평가</strong><p data-av-note>첫 판단이 기준에 미달한 경우입니다.</p></div>
 <div data-view="3"><strong>도구 후보 정렬</strong><p data-av-note>요청에 어울리는 도구를 찾습니다.</p></div>
-<div data-view="4"><strong>Wiz로 태그 분류</strong><p data-av-note>사용자가 정한 분류표를 따릅니다.</p></div></div>
+<div data-view="4"><strong>분류 모델(Wiz)로 태그 붙이기</strong><p data-av-note>사용자가 정한 분류표를 따릅니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작업 판단 순서"><li><b>요청 분석</b><span>의도 파악</span></li><li><b>모델 선택</b><span>Jev 분류</span></li><li><b>작업 연결</b><span>초안 작성</span></li></ol><p data-av-status>작업의 종류를 정해 개발 도구로 돌려보냅니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="정밀 재평가 순서"><li><b>재검토 대상</b><span>같은 문항</span></li><li><b>판단 모델</b><span>Gemini 검토</span></li><li><b>평가 결과</b><span>판정 반환</span></li></ol><p data-av-status>같은 문항을 한 번 더 평가합니다.</p></div>
-<div data-view="3"><ol class="av-cycle" role="list" aria-label="도구 검색 순서"><li><b>요청 분석</b><span>의도 파악</span></li><li><b>도구 검색</b><span>후보 검색</span></li><li><b>후보 정렬</b><span>순위 결정</span></li></ol><p data-av-status>후보가 여러 개면 관련성이 높은 순서로 정렬합니다.</p></div>
-<div data-view="4"><ol class="av-cycle" role="list" aria-label="저비용 태깅 순서"><li><b>태그 기준</b><span>분류표 확인</span></li><li><b>모델 선택</b><span>Wiz 판단</span></li><li><b>분류 결과</b><span>태그 부여</span></li></ol><p data-av-status>분류표에서 요청에 맞는 태그를 고릅니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="작업 판단 순서"><li><b>요청</b><span>안내문 초안 작성</span></li><li><b>보내는 내용</b><span>draft or rewrite</span></li><li><b>분류하는 모델</b><span>Jev</span></li></ol><p data-av-status>작업의 종류를 정해 개발 도구로 돌려보냅니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="정밀 재평가 순서"><li><b>Jev의 확신</b><span>0.8 미만</span></li><li><b>다시 묻는 모델</b><span>Gemini</span></li><li><b>묻는 횟수</b><span>1회</span></li></ol><p data-av-status>같은 문항을 한 번 더 평가합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="도구 검색 순서"><li><b>요청</b><span>오전 회의 조회</span></li><li><b>찾은 후보</b><span>일정 도구</span></li><li><b>정렬 기준</b><span>요청과의 관련도</span></li></ol><p data-av-status>후보가 여러 개면 관련성이 높은 순서로 정렬합니다.</p></div>
+<div data-view="4"><ol class="av-cycle" role="list" aria-label="태그 붙이기 순서"><li><b>보내는 글</b><span>배송 문의</span></li><li><b>태그 후보</b><span>사용자의 분류표</span></li><li><b>고르는 모델</b><span>Wiz</span></li></ol><p data-av-status>분류표에서 요청에 맞는 태그를 고릅니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -1031,16 +1152,16 @@
       <div class="project-copy">
         <div class="project-category"><a class="project-back" href="#stools" data-slide-target>개발 도구 목록</a><span aria-hidden="true">/</span><span>업무 규칙 교차 검증</span></div>
         <div class="project-title"><h2>Semantic Crosscheck</h2><a class="project-version" href="https://github.com/Technoetic/semantic-crosscheck/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
-        <p class="project-intro">같은 지표가 SQL 보고서와 대시보드에서 다르게 나와 원인을 찾는 데이터 팀을 위한 도구입니다. 규칙 하나로 네 가지 모델을 만들고, 서로의 결과와 사람이 쓴 기준 SQL을 대조합니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>4가지</strong><span>비교하는 모델</span></li><li><strong>SQL</strong><span>사람이 쓴 비교 기준</span></li><li><strong>3개</strong><span>지원 도구</span></li></ul>
+        <p class="project-intro">같은 지표가 SQL 보고서와 대시보드에서 다르게 나와 원인을 찾는 데이터 팀을 위한 도구입니다. 업무 규칙 하나를 네 가지 방식(PostgreSQL, SHACL, OWL, Cube Core)으로 옮겨 계산한 뒤, 서로의 결과와 사람이 쓴 기준 SQL을 대조합니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>4가지</strong><span>비교하는 계산 방식</span></li><li><strong>SQL</strong><span>사람이 쓴 비교 기준</span></li><li><strong>3개</strong><span>지원 도구</span></li></ul>
         <dl class="project-features"><div><dt>관계와 제약</dt><dd>상하 관계와 데이터 규칙(SHACL)을 PostgreSQL 계산과 대조합니다.</dd></div><div><dt>추론과 집계</dt><dd>온톨로지(OWL) 추론과 Cube Core 집계를 SQL 결과와 비교합니다.</dd></div><div><dt>검증 범위</dt><dd>빠진 검사가 있으면 통과시키지 않고, 증명하지 못한 범위를 적습니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.65.0 · 2026.12.25 측정</b> PostgreSQL 17을 쓰는 Linux 통합 작업에서 2,907건 통과. macOS에서는 Cube Core까지 잇는 시험을 하지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#semantic-crosscheck" target="_blank" rel="noopener">v0.65.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> Linux에서 PostgreSQL 17과 연결한 통합 시험 2,907건 통과. macOS에서는 Cube Core까지 잇는 시험을 하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="Semantic Crosscheck의 교차 검증 과정">
         <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">살펴볼 검증 단계</legend>
-          <label><input type="radio" name="sxc-view" value="1" aria-describedby="sxc-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16"/></svg>모델 생성</span></label>
+          <label><input type="radio" name="sxc-view" value="1" aria-describedby="sxc-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8L12 3L22 8L12 13ZM3 12L12 17L21 12M3 16L12 21L21 16"/></svg>규칙 옮기기</span></label>
           <label><input type="radio" name="sxc-view" value="2" aria-describedby="sxc-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M5 6H19M5 6L1.5 14Q5 18 8.5 14ZM19 6L15.5 14Q19 18 22.5 14ZM8 21H16"/></svg>결과 대조</span></label>
           <label><input type="radio" name="sxc-view" value="3" aria-describedby="sxc-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11"/></svg>리포트</span></label>
         </fieldset>
@@ -1082,13 +1203,13 @@
 <g data-view="3" class="map-shape"><g transform="translate(100 37) scale(0.7)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><path d="M100 48L67 61M100 48L133 61M65 74H135" fill="none" stroke="var(--active)" stroke-width="1.4" /><g transform="translate(68 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(132 66) scale(1)" opacity="1"><path d="M0 -24L20 -14V11L0 22L-20 11V-14Z" fill="url(#sxc-flow-glass)" stroke="var(--violet)" stroke-width="1.15" /><path d="M0 -24L20 -14L0 -4L-20 -14Z" fill="url(#sxc-flow-edge)" stroke="#e4faff" stroke-width="0.8" fill-opacity=".6"/><path d="M0 -4V22L20 11V-14Z" fill="var(--violet)" stroke="var(--active)" stroke-width="0.7" fill-opacity=".32"/><path d="M-20 11L0 1L20 11M0 1V-24" fill="none" stroke="#e2ffff" stroke-width="0.6" stroke-dasharray="2 2" opacity=".6"/><circle cx="0" cy="-4" r="5" fill="var(--fog)"/><circle cx="0" cy="-4" r="2" fill="#e4faff"/></g><g transform="translate(100 70)" opacity="1"><ellipse cx="0" cy="0" rx="14" ry="14" fill="#101e40" stroke="var(--active)" stroke-width="1.1"/><ellipse cx="0" cy="0" rx="12" ry="12" fill="var(--fog)" stroke="none" stroke-width="1"/><g transform="translate(-8.96 -8.96) scale(0.7466666666666667)" opacity="1"><path d="M14 3H5V21H19V8ZM14 3V8H19M8 14L11 17L16 11" fill="none" stroke="#e4faff" stroke-width="1.75" /></g></g></g>
         <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
        </svg>
-            <div class="av-vault-copy map-stack"><div data-view="1"><strong>하나의 명세, 네 모델</strong><p data-av-note>같은 업무 규칙을 네 가지 방식으로 표현합니다.</p></div>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>업무 규칙 하나, 계산 방식 넷</strong><p data-av-note>같은 업무 규칙을 네 가지 방식으로 표현합니다.</p></div>
 <div data-view="2"><strong>기준 SQL과 비교</strong><p data-av-note>같은 데이터에 다른 해석이 있는지 살핍니다.</p></div>
 <div data-view="3"><strong>검증 범위 표시</strong><p data-av-note>실행한 검사와 미확인 항목을 구분합니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="모델 생성 순서"><li><b>명세 준비</b><span>규칙 정의</span></li><li><b>모델 변환</b><span>모델 생성</span></li><li><b>공통 조건</b><span>입력 고정</span></li></ol><p data-av-status>PostgreSQL, SHACL, OWL, Cube Core의 예시입니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="결과 대조 순서"><li><b>비교 준비</b><span>데이터 준비</span></li><li><b>기준 SQL</b><span>결과 비교</span></li><li><b>차이 추적</b><span>차이 확인</span></li></ol><p data-av-status>서로 다른 결과가 나온 지점을 추적합니다.</p></div>
-<div data-view="3"><ol class="av-cycle" role="list" aria-label="리포트 순서"><li><b>검사 조건</b><span>가정 확인</span></li><li><b>확인 범위</b><span>판정 구분</span></li><li><b>리포트</b><span>근거 기록</span></li></ol><p data-av-status>통과해도 증명하지 못한 범위는 not_proven으로 적습니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="규칙 옮기기 순서"><li><b>규칙 파일</b><span>crosscheck.toml</span></li><li><b>계산 방식</b><span>네 가지</span></li><li><b>입력 데이터</b><span>모두 같음</span></li></ol><p data-av-status>같은 규칙을 PostgreSQL, SHACL, OWL, Cube Core로 옮겨 계산합니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="결과 대조 순서"><li><b>비교 기준</b><span>사람이 쓴 SQL</span></li><li><b>비교 대상</b><span>Cube Core 조회</span></li><li><b>판정</b><span>일치·불일치</span></li></ol><p data-av-status>서로 다른 결과가 나온 지점을 추적합니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="리포트 순서"><li><b>교차 검사</b><span>V1–V5</span></li><li><b>검사 결과</b><span>일치·불일치</span></li><li><b>증명 못 한 범위</b><span>not_proven</span></li></ol><p data-av-status>통과해도 증명하지 못한 범위는 not_proven으로 적습니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -1176,7 +1297,7 @@
         <p class="project-intro">Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾으려는 개발자를 위한 도구입니다. 단순한 조회는 안전한 형태로 고치고, 사람이 확인할 항목은 따로 알려 줍니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>73개</strong><span>점검 항목</span></li><li><strong>0회</strong><span>점검 중 DB 접속</span></li><li><strong>3개</strong><span>지원 도구</span></li></ul>
         <dl class="project-features"><div><dt>값 바인딩</dt><dd>단순한 조회를 SQL 본문과 값 배열로 나누고, 고치기 전 원본을 보관합니다.</dd></div><div><dt>접근 권한</dt><dd>12개 분류의 <a href="https://github.com/Technoetic/node-pg-defense/blob/v0.31.0/docs/controls.md" target="_blank" rel="noopener">73개 항목<span class="sr-only"> (새 탭)</span></a>에서 행 수준 보안과 인증 등을 확인합니다.</dd></div><div><dt>암호 전환</dt><dd>양자컴퓨터에 대비한 암호(PQC)로 옮길 때 볼 33개 항목을 점검합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.31.0 · 2026.12.25 측정</b> Windows CI의 Node 24.24.0에서 536건 통과(제외 0건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#node-pg-defense" target="_blank" rel="noopener">v0.31.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> Windows 자동 시험(Node.js 24.24.0) 536건 통과(제외 0건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/node-pg-defense" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="pg-example rise" data-pg-demo data-pg-view="sqli" aria-label="Node PG Defense 값 바인딩과 PQC 점검">
@@ -1221,8 +1342,8 @@
             <div class="av-vault-copy map-stack"><div data-view="1"><strong>쿼리와 입력값 분리</strong><p data-av-note>입력값이 달라져도 SQL 문장은 일정합니다.</p></div>
 <div data-view="2"><strong>암호 전환 점검</strong><p data-av-note>양자컴퓨터에 대비한 암호(PQC)의 구성 예시 네 가지입니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="값 바인딩 순서"><li><b>쿼리</b><span>조회 형식</span></li><li><b>매개변수</b><span>입력값</span></li><li><b>조회 결과</b><span>결과 확인</span></li></ol><p data-av-status>상세 예시에서 입력값을 바꿔 조회 결과를 비교할 수 있습니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="PQC 검토 순서"><li><b>구성 확인</b><span>설정 기록</span></li><li><b>검증 자료</b><span>근거 확인</span></li><li><b>운영 조건</b><span>검토 메모</span></li></ol><p data-av-status>상세 예시에서 구성별 점검 항목을 선택할 수 있습니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="값 바인딩 순서"><li><b>SQL 문장</b><span>WHERE email = $1</span></li><li><b>따로 보내는 값</b><span>min@example.org</span></li><li><b>예시 조회 결과</b><span>1행</span></li></ol><p data-av-status>상세 예시에서 입력값을 바꿔 조회 결과를 비교할 수 있습니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="PQC 검토 순서"><li><b>첫 예시</b><span>하이브리드 TLS</span></li><li><b>예시 구성</b><span>모두 네 가지</span></li><li><b>점검 항목</b><span>39·42–46번</span></li></ol><p data-av-status>상세 예시에서 구성별 점검 항목을 선택할 수 있습니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 · 직접 체험</span><span>상세 예시 닫기</span></summary>
@@ -1280,12 +1401,12 @@
         <div class="project-category"><a class="project-back" href="#stools" data-slide-target>개발 도구 목록</a><span aria-hidden="true">/</span><span>설계 근거와 인용 관계</span></div>
         <div class="project-title"><h2>Reference Atlas</h2><time class="project-version" datetime="2026-12-25">2026.12.25 집계</time></div>
         <p class="project-intro">공개 도구가 어떤 논문과 자료를 근거로 설계됐는지 확인하려는 개발자를 위한 출처 지도입니다. 자료를 고르면 6개 프로젝트가 인용한 문장과 원문이 열립니다.</p>
-        <ul class="project-stats" aria-label="주요 지표"><li><strong>1,012개</strong><span>고유 출처</span></li><li><strong>1,904건</strong><span>인용</span></li><li><strong>6개</strong><span>프로젝트</span></li></ul>
-        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 358개 · 오픈소스 268개 · 공식 자료 271개 · 규격 115개</dd></div><div><dt>함께 쓴 출처</dt><dd>프로젝트 두 개 이상이 인용한 출처 94개, 그중 세 개 이상이 인용한 출처 33개</dd></div><div><dt>원문 확인</dt><dd>인용마다 해당 줄로 가는 고정 주소가 있어 문서가 바뀐 뒤에도 당시 문장을 볼 수 있습니다.</dd></div></dl>
-        <p class="project-proof"><b>2026.12.25 집계</b> 공개 대장에서 출처 1,012개와 인용 1,904건을 셌습니다. 인용은 참고했다는 기록이며 코드 복사나 결과 재현을 뜻하지 않습니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>1,012개</strong><span>고유 출처</span></li><li><strong>1,907건</strong><span>인용</span></li><li><strong>6개</strong><span>프로젝트</span></li></ul>
+        <dl class="project-features"><div><dt>자료 유형</dt><dd>논문 358개 · 오픈소스 268개 · 공식 자료 271개 · 규격 115개</dd></div><div><dt>함께 쓴 출처</dt><dd>프로젝트 두 개 이상이 인용한 출처 95개, 그중 세 개 이상이 인용한 출처 33개</dd></div><div><dt>원문 확인</dt><dd>인용마다 해당 줄로 가는 고정 주소가 있어 문서가 바뀐 뒤에도 당시 문장을 볼 수 있습니다.</dd></div></dl>
+        <p class="project-proof"><b>2026.12.25 집계</b> 공개 대장에서 출처 1,012개와 인용 1,907건을 셌습니다. 인용은 참고했다는 기록이며 코드 복사나 결과 재현을 뜻하지 않습니다.</p>
         <div class="project-actions"><a href="https://technoetic.github.io/reference-atlas/" target="_blank" rel="noopener">출처 둘러보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
-      <figure class="project-demo rise" aria-label="자료 다섯 건과 이를 인용한 다섯 프로젝트의 연결 지도">
+      <figure class="project-demo rise" aria-label="자료 다섯 건과 이를 인용한 프로젝트의 연결 지도">
         <fieldset class="demo-picker av-hosts">
           <legend class="sr-only">인용 경로를 살펴볼 자료</legend>
           <label><input type="radio" name="sref-view" value="1" aria-describedby="sref-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q16 3 12 6V20"/></svg>논문</span></label>
@@ -1360,111 +1481,99 @@
               <path id="atlas-code-mark" d="m-4.5-4.5-4.5 4.5 4.5 4.5m9-9 4.5 4.5-4.5 4.5M1.8-7.2l-3.6 14.4"/>
               <path id="atlas-doc-mark" d="M0-6.5c-2.8-1.5-6-1.3-8.5 0v13c2.5-1.3 5.7-1.5 8.5 0 2.8-1.5 6-1.3 8.5 0v-13c-2.5-1.3-5.7-1.5-8.5 0Zm0 0v13"/>
               <path id="atlas-spec-mark" d="m-8-6.2 8-2.8 8 2.8v13.4l-8-2.8-8 2.8Zm8-2.8V4.4"/>
-              <path id="atlas-vault-mark" d="m-8.4-3.3 8.4-4.2 8.4 4.2-8.4 4.2zm0 0v7.6l8.4 4.2 8.4-4.2v-7.6M0 .9v7.6"/>
-              <path id="atlas-check-mark" d="M-7.8-5.1h15.6m-15.6 5.1h11.2m-11.2 5.1h6.1m3.4.9 2.6 2.6 6-6.8"/>
-              <path id="atlas-pg-mark" d="M0-8.6 7.3-5.1v4.3c0 4.5-3 7.3-7.3 9.2-4.3-1.9-7.3-4.7-7.3-9.2v-4.3zM-2.9.4l2.1 2.1 4.4-4.5"/>
-              <path id="atlas-trace-mark" d="m-4-6 4-2 4 2v4L0 0l-4-2Zm0 0 4 2 4-2M0-4v7m-6 2V3H6v2M-8 5h4v3h-4zm12 0h4v3H4z"/>
-              <path id="atlas-router-mark" d="M-8 0h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2"/>
               <g id="atlas-in-stars"><circle r="13" stroke-width="1.1"/><circle r="17.5" stroke-dasharray="1 5.5" opacity=".55"/></g>
               <path id="atlas-paper-route" pathLength="1" d="M58 38 92 50 126 86 166 112"/>
               <path id="atlas-code-route" pathLength="1" d="M58 88 96 95 130 100 166 112"/>
               <path id="atlas-doc-route" pathLength="1" d="M58 136 96 130 130 124 166 112"/>
               <path id="atlas-spec-route" pathLength="1" d="M58 186 92 174 128 137 166 112"/>
-              <path id="atlas-to-vault" pathLength="1" d="M166 112 202 72 234 49 268 26"/>
-              <path id="atlas-to-check" pathLength="1" d="M166 112 206 95 239 83 268 69"/>
-              <path id="atlas-to-pg" pathLength="1" d="M166 112 206 112 239 112 268 112"/>
-              <path id="atlas-to-trace" pathLength="1" d="M166 112 202 152 234 175 268 198"/>
-              <path id="atlas-to-router" pathLength="1" d="M166 112 202 129 234 141 268 155"/>
+              <path id="atlas-to-vault" pathLength="1" d="M166 112 202 73.3 234 50.1 268 26"/>
+              <path id="atlas-to-check" pathLength="1" d="M166 112 202 88.8 234 74.8 268 60.4"/>
+              <path id="atlas-to-pg" pathLength="1" d="M166 112 202 104.3 234 99.6 268 94.8"/>
+              <path id="atlas-to-router" pathLength="1" d="M166 112 202 119.7 234 124.4 268 129.2"/>
+              <path id="atlas-to-trace" pathLength="1" d="M166 112 202 135.2 234 149.2 268 163.6"/>
+              <path id="atlas-to-barcode" pathLength="1" d="M166 112 202 150.7 234 173.9 268 198"/>
             </defs>
             <ellipse cx="166" cy="112" rx="146" ry="102" fill="url(#atlas-sky)"/>
             <g fill="#d4d9ff" opacity=".62"><circle cx="16" cy="64" r="1.2"/><circle cx="78" cy="16" r="1.3"/><circle cx="102" cy="40" r="1.3"/><circle cx="130" cy="24" r="1"/><circle cx="222" cy="26" r="1.4"/><circle cx="246" cy="68" r="1.1"/><circle cx="228" cy="198" r="1.3"/><circle cx="108" cy="196" r="1.3"/><circle cx="14" cy="162" r="1.3"/><circle cx="146" cy="208" r="1"/></g>
             <g stroke="#b5b2ef" stroke-opacity=".22"><path d="m78 16 24 24 28-16m92 2 24 42m-138 128 38 12"/><ellipse cx="166" cy="112" rx="88" ry="62" transform="rotate(-18 166 112)" stroke-dasharray="2 6"/></g>
             <g stroke="#8378b2" stroke-width="1.2" opacity=".48">
               <use href="#atlas-paper-route"/><use href="#atlas-code-route"/><use href="#atlas-doc-route"/><use href="#atlas-spec-route"/>
-              <use href="#atlas-to-vault"/><use href="#atlas-to-check"/><use href="#atlas-to-pg"/><use href="#atlas-to-router"/><use href="#atlas-to-trace"/>
+              <use href="#atlas-to-vault"/><use href="#atlas-to-check"/><use href="#atlas-to-pg"/><use href="#atlas-to-router"/><use href="#atlas-to-trace"/><use href="#atlas-to-barcode"/>
               <use href="#atlas-in-stars" x="44" y="34"/><use href="#atlas-in-stars" x="44" y="86"/><use href="#atlas-in-stars" x="44" y="138"/><use href="#atlas-in-stars" x="44" y="190"/>
             </g>
             <g stroke="#bcaddd" stroke-width="1.5"><use href="#atlas-paper-mark" x="44" y="34"/><use href="#atlas-code-mark" x="44" y="86"/><use href="#atlas-doc-mark" x="44" y="138"/><use href="#atlas-spec-mark" x="44" y="190"/></g>
             <g class="atlas-labels" font-family="system-ui,sans-serif" font-size="13" font-weight="600">
               <g class="atlas-pill" data-axis="vault" data-plugin="agentic-vault" transform="translate(0 26)" color="#8ce7ff">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
-                <use href="#atlas-vault-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m-8.4-3.3 8.4-4.2 8.4 4.2-8.4 4.2zm0 0v7.6l8.4 4.2 8.4-4.2v-7.6M0 .9v7.6" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Agentic Vault</text>
               </g>
-              <g class="atlas-pill" data-axis="check" data-plugin="semantic-crosscheck" transform="translate(0 69)" color="#72efcd">
+              <g class="atlas-pill" data-axis="check" data-plugin="semantic-crosscheck" transform="translate(0 60.4)" color="#72efcd">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
-                <use href="#atlas-check-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M-7.8-5.1h15.6m-15.6 5.1h11.2m-11.2 5.1h6.1m3.4.9 2.6 2.6 6-6.8" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Semantic Crosscheck</text>
               </g>
-              <g class="atlas-pill" data-axis="pg" data-plugin="node-pg-defense" transform="translate(0 112)" color="#ffbf83">
+              <g class="atlas-pill" data-axis="pg" data-plugin="node-pg-defense" transform="translate(0 94.8)" color="#ffbf83">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
-                <use href="#atlas-pg-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M0-8.6 7.3-5.1v4.3c0 4.5-3 7.3-7.3 9.2-4.3-1.9-7.3-4.7-7.3-9.2v-4.3zM-2.9.4l2.1 2.1 4.4-4.5" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Node PG Defense</text>
               </g>
-              <g class="atlas-pill" data-axis="router" data-plugin="decision-router" transform="translate(0 155)" color="#f5a7d1">
+              <g class="atlas-pill" data-axis="router" data-plugin="decision-router" transform="translate(0 129.2)" color="#f5a7d1">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
-                <use href="#atlas-router-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M-8 0h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">Decision Router</text>
               </g>
-              <g class="atlas-pill" data-axis="trace" data-plugin="epcis" transform="translate(0 198)" color="#97dfff">
+              <g class="atlas-pill" data-axis="trace" data-plugin="epcis" transform="translate(0 163.6)" color="#97dfff">
                 <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
-                <use href="#atlas-trace-mark" x="282" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m-4-6 4-2 4 2v4L0 0l-4-2Zm0 0 4 2 4-2M0-4v7m-6 2V3H6v2M-8 5h4v3h-4zm12 0h4v3H4z" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
                 <rect x="305" y="-15" width="157" height="30" rx="15"/>
                 <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">EPCIS &amp; CBV</text>
               </g>
+              <g class="atlas-pill" data-axis="barcode" data-plugin="bqa" transform="translate(0 198)" color="#cdb2ff">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                <path d="M-8-6V6M-5-6V6M-1.5-6V6M1-6V6M5-6V6M8-6V6" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">BarcodeQA</text>
+              </g>
             </g>
             <g data-view="1" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-paper-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="50" r="3"/><circle cx="126" cy="86" r="2"/><circle cx="202" cy="72" r="3"/><circle cx="234" cy="49" r="2"/></g>
+              <use href="#atlas-paper-route"/><use stroke="#8ce7ff" href="#atlas-to-vault"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="50" r="3"/><circle cx="126" cy="86" r="2"/><circle cx="202" cy="73.3" r="3"/><circle cx="234" cy="50.1" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="34" stroke="#e8c8ff"/>
-              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-paper-route"/><use class="optical-packet" href="#atlas-to-vault"/>
-              </g>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5"><use class="optical-packet" href="#atlas-paper-route"/><use class="optical-packet" href="#atlas-to-vault"/></g>
               <circle class="optical-halo atlas-arrival" cx="282" cy="26" r="20" stroke="#8ce7ff"/>
             </g>
             <g data-view="2" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-code-route"/><use href="#atlas-to-check" stroke="#72efcd"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="95" r="3"/><circle cx="130" cy="100" r="2"/><circle cx="206" cy="95" r="3"/><circle cx="239" cy="83" r="2"/></g>
+              <use href="#atlas-code-route"/><use stroke="#72efcd" href="#atlas-to-check"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="95" r="3"/><circle cx="130" cy="100" r="2"/><circle cx="202" cy="88.8" r="3"/><circle cx="234" cy="74.8" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="86" stroke="#e8c8ff"/>
-              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-code-route"/><use class="optical-packet" href="#atlas-to-check"/>
-              </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="69" r="20" stroke="#72efcd"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5"><use class="optical-packet" href="#atlas-code-route"/><use class="optical-packet" href="#atlas-to-check"/></g>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="60.4" r="20" stroke="#72efcd"/>
             </g>
             <g data-view="3" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-doc-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-router" stroke="#f5a7d1"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="130" r="3"/><circle cx="130" cy="124" r="2"/><circle cx="234" cy="49" r="3"/><circle cx="234" cy="141" r="2"/></g>
+              <use href="#atlas-doc-route"/><use stroke="#8ce7ff" href="#atlas-to-vault"/><use stroke="#f5a7d1" href="#atlas-to-router"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="96" cy="130" r="3"/><circle cx="130" cy="124" r="2"/><circle cx="234" cy="50.1" r="3"/><circle cx="234" cy="124.4" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="138" stroke="#e8c8ff"/>
-              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-doc-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-router"/>
-              </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="26" r="20" stroke="#8ce7ff"/>
-              <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="155" r="20" stroke="#f5a7d1"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5"><use class="optical-packet" href="#atlas-doc-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-router"/></g>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="26" r="20" stroke="#8ce7ff"/><circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="129.2" r="20" stroke="#f5a7d1"/>
             </g>
             <g data-view="4" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-spec-route"/><use href="#atlas-to-vault" stroke="#8ce7ff"/><use href="#atlas-to-check" stroke="#72efcd"/><use href="#atlas-to-pg" stroke="#ffbf83"/><use href="#atlas-to-router" stroke="#f5a7d1"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="234" cy="49" r="3"/><circle cx="239" cy="83" r="2"/><circle cx="239" cy="112" r="3"/><circle cx="234" cy="141" r="2"/></g>
+              <use href="#atlas-spec-route"/><use stroke="#8ce7ff" href="#atlas-to-vault"/><use stroke="#72efcd" href="#atlas-to-check"/><use stroke="#ffbf83" href="#atlas-to-pg"/><use stroke="#f5a7d1" href="#atlas-to-router"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="234" cy="50.1" r="3"/><circle cx="234" cy="74.8" r="2"/><circle cx="234" cy="99.6" r="3"/><circle cx="234" cy="124.4" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="190" stroke="#e8c8ff"/>
-              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg"/><use class="optical-packet" href="#atlas-to-router"/>
-              </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="26" r="20" stroke="#8ce7ff"/>
-              <circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="69" r="20" stroke="#72efcd"/>
-              <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="112" r="20" stroke="#ffbf83"/>
-              <circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="155" r="20" stroke="#f5a7d1"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5"><use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-vault"/><use class="optical-packet" href="#atlas-to-check"/><use class="optical-packet" href="#atlas-to-pg"/><use class="optical-packet" href="#atlas-to-router"/></g>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="26" r="20" stroke="#8ce7ff"/><circle class="optical-halo atlas-arrival atlas-second" cx="282" cy="60.4" r="20" stroke="#72efcd"/><circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="94.8" r="20" stroke="#ffbf83"/><circle class="optical-halo atlas-arrival atlas-third" cx="282" cy="129.2" r="20" stroke="#f5a7d1"/>
             </g>
             <g data-view="5" stroke="url(#atlas-ribbon)" stroke-width="2">
-              <use href="#atlas-spec-route"/><use href="#atlas-to-trace" stroke="#97dfff"/>
-              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="202" cy="152" r="3"/><circle cx="234" cy="175" r="2"/></g>
+              <use href="#atlas-spec-route"/><use stroke="#97dfff" href="#atlas-to-trace"/>
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none"><circle cx="92" cy="174" r="3"/><circle cx="128" cy="137" r="2"/><circle cx="202" cy="135.2" r="3"/><circle cx="234" cy="149.2" r="2"/></g>
               <use href="#atlas-in-stars" x="44" y="190" stroke="#e8c8ff"/>
-              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">
-                <use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-trace"/>
-              </g>
-              <circle class="optical-halo atlas-arrival" cx="282" cy="198" r="20" stroke="#97dfff"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5"><use class="optical-packet" href="#atlas-spec-route"/><use class="optical-packet" href="#atlas-to-trace"/></g>
+              <circle class="optical-halo atlas-arrival" cx="282" cy="163.6" r="20" stroke="#97dfff"/>
             </g>
             <g transform="rotate(-18 166 112)">
               <circle cx="166" cy="112" r="31" fill="url(#atlas-sphere)" stroke="#d0bfff"/>
@@ -1494,8 +1603,8 @@
         <div class="project-title"><h2>md-viz</h2><a class="project-version" href="https://github.com/Technoetic/md-viz/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">README가 글로만 되어 있어 처음 온 방문자에게 핵심을 보여 주기 어려운 개발자를 위한 도구입니다. 저장소의 실제 내용으로 그림을 그리고 문서의 순서를 다시 잡습니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="12" aria-hidden="true">12</span><span class="sr-only countup-sr">12</span>가지</strong><span>차트·도식</span></li><li><strong>2가지</strong><span>밝은·어두운 화면용</span></li><li><strong>0개</strong><span>추가 설치 패키지</span></li></ul>
-        <dl class="project-features"><div><dt>구조와 관계</dt><dd>Mermaid 도식과 수식, GeoJSON 지도를 문서에 넣습니다.</dd></div><div><dt>수치와 변화</dt><dd>Python 표준 라이브러리로 막대·도넛 차트와 단계별 GIF를 만듭니다.</dd></div><div><dt>문서 검사</dt><dd>끊어진 링크와 고치면서 없어진 제목·숫자·문장을 찾아 줍니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.7.0 · 2026.12.23 측정</b> Ubuntu와 Windows에서 각각 시험 590건 실행, 실패 없음(2~5건 제외). 결과 문서를 사람이 평가한 적은 없습니다.</p>
+        <dl class="project-features"><div><dt>구조와 관계</dt><dd>Mermaid 도식과 수식, GeoJSON 지도를 문서에 넣습니다.</dd></div><div><dt>수치와 변화</dt><dd>Python 표준 라이브러리로 막대·도넛 차트와 반복 재생 GIF를 만듭니다.</dd></div><div><dt>문서 검사</dt><dd>끊어진 링크와 고치면서 없어진 제목·숫자·문장을 찾아 줍니다.</dd></div></dl>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#md-viz" target="_blank" rel="noopener">v0.7.0 · 2026.12.23 측정<span class="sr-only"> (새 탭)</span></a></b> Ubuntu와 Windows에서 각각 시험 590건 실행, 실패 없음(2~5건 제외). 결과 문서를 사람이 평가한 적은 없습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/md-viz" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="md-viz README 시각화 미리보기">
@@ -1503,7 +1612,7 @@
           <legend class="sr-only">미리 볼 시각화 형식</legend>
           <label><input type="radio" name="smv-format" value="1" aria-describedby="smv-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H16V8H8ZM12 8V12M5 16V12H19V16M2 16H8V21H2ZM16 16H22V21H16Z"/></svg>흐름도</span></label>
           <label><input type="radio" name="smv-format" value="2" aria-describedby="smv-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8"/></svg>SVG 차트</span></label>
-          <label><input type="radio" name="smv-format" value="3" aria-describedby="smv-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V21H3ZM3 8L2 4L20 1L21 5ZM8 4L10 7M14 3L16 6M10 12V17L15 14.5Z"/></svg>루프 GIF</span></label>
+          <label><input type="radio" name="smv-format" value="3" aria-describedby="smv-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V21H3ZM3 8L2 4L20 1L21 5ZM8 4L10 7M14 3L16 6M10 12V17L15 14.5Z"/></svg>반복 재생 GIF</span></label>
         </fieldset>
         <div class="av-map project-map" data-av-ready="true" data-phase="done">
           <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
@@ -1545,11 +1654,11 @@
        </svg>
             <div class="av-vault-copy map-stack"><div data-view="1"><strong>Mermaid 흐름도</strong><p data-av-note>처리 순서와 분기점을 한눈에 봅니다.</p></div>
 <div data-view="2"><strong>벡터 차트</strong><p data-av-note>숫자의 크기와 차이를 도형으로 표현합니다.</p></div>
-<div data-view="3"><strong>반복 재생 애니메이션</strong><p data-av-note>시간에 따른 변화를 순서대로 보여 줍니다.</p></div></div>
+<div data-view="3"><strong>단계별 변화를 보여 주는 GIF</strong><p data-av-note>시간에 따른 변화를 순서대로 보여 줍니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="흐름도 순서"><li><b>구성 요소</b><span>단계 나열</span></li><li><b>연결 방식</b><span>관계 연결</span></li><li><b>결과 형식</b><span>흐름도</span></li></ol><p data-av-status>GitHub 문서에서 읽을 수 있는 흐름도 예시입니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="SVG 차트 순서"><li><b>데이터</b><span>수치 입력</span></li><li><b>표현 방식</b><span>비율 계산</span></li><li><b>결과 형식</b><span>SVG 출력</span></li></ol><p data-av-status>화면을 확대해도 차트의 선이 선명하게 유지됩니다.</p></div>
-<div data-view="3"><ol class="av-cycle" role="list" aria-label="루프 GIF 순서"><li><b>작업 정의</b><span>상태 정의</span></li><li><b>화면 구성</b><span>장면 생성</span></li><li><b>결과 형식</b><span>GIF와 PNG</span></li></ol><p data-av-status>움직이는 예시와 함께 정지 화면을 제공합니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="흐름도 순서"><li><b>쓰는 글</b><span>Markdown</span></li><li><b>적는 것</b><span>단계와 분기</span></li><li><b>GitHub 화면</b><span>흐름도</span></li></ol><p data-av-status>GitHub 문서에서 읽을 수 있는 흐름도 예시입니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="SVG 차트 순서"><li><b>그리는 도구</b><span>Python</span></li><li><b>차트와 도식</b><span>12가지</span></li><li><b>결과 파일</b><span>SVG</span></li></ol><p data-av-status>화면을 확대해도 차트의 선이 선명하게 유지됩니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="반복 재생 GIF 순서"><li><b>화면</b><span>여러 장</span></li><li><b>움직이는 그림</b><span>GIF89a</span></li><li><b>정지 화면</b><span>PNG</span></li></ol><p data-av-status>움직이는 예시와 함께 정지 화면을 제공합니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -1631,7 +1740,7 @@
         <p class="project-intro">AI 도구로 릴리스 노트나 커밋 메시지를 쓰다가 백틱(`) 때문에 코드 이름이 사라지는 개발자를 위한 훅(명령 실행 직전에 도는 검사)입니다. 글을 바꿀 수 있는 명령을 막고 이유와 위치를 알려 줍니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>2가지</strong><span>셸 문법</span></li><li><strong>3개</strong><span>지원 도구</span></li><li><strong>실행 전</strong><span>검사 시점</span></li></ul>
         <dl class="project-features"><div><dt>막는 기준</dt><dd>Bash는 백틱이 명령으로 실행되는 자리를, PowerShell은 깨진 글이 gh·git·파일로 나가는 자리를 막습니다.</dd></div><div><dt>오류 위치</dt><dd>원문을 바꿀 수 있는 백틱의 행과 열을 표시합니다.</dd></div><div><dt>실행 기록</dt><dd>도구별 통과·차단·오류·시간 초과 횟수만 집계하고 명령 원문은 저장하지 않습니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.4.0 · 2026.12.23 측정</b> Windows에서 시험 336건을 10개 조합(Python 5종 × 문자 코드 2종)으로 돌려 3,360회 중 3,340회 통과, 20회 제외. Antigravity의 실제 대화와 Codex 앱은 미확인입니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#backtick-check-hook" target="_blank" rel="noopener">v0.4.0 · 2026.12.23 측정<span class="sr-only"> (새 탭)</span></a></b> Windows에서 시험 336건을 10개 조합(Python 5종 × 문자 코드 2종)으로 돌려 3,360회 중 3,340회 통과, 20회 제외. Antigravity의 실제 대화와 Codex 앱은 미확인입니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/backtick-check-hook" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="셸 명령별 백틱 검사 예시">
@@ -1683,9 +1792,9 @@
 <div data-view="2"><strong>릴리스 노트 검사</strong><p data-av-note>PowerShell이 바꿀 수 있는 코드 표기를 찾습니다.</p></div>
 <div data-view="3"><strong>PowerShell 표기</strong><p data-av-note>같은 기호가 다른 방식으로 해석되는 예시입니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="Bash 명령 순서"><li><b>실행 환경</b><span>셸 확인</span></li><li><b>명령 확인</b><span>문맥 판독</span></li><li><b>검사 결과</b><span>실행 전 차단</span></li></ol><p data-av-status>백틱 안의 글자가 명령으로 실행될 수 있어 차단합니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="릴리스 노트 순서"><li><b>초안 작성</b><span>게시 문구</span></li><li><b>문구 확인</b><span>백틱 위치</span></li><li><b>검사 결과</b><span>게시 전 차단</span></li></ol><p data-av-status>표기가 변할 수 있는 두 위치를 알려 줍니다.</p></div>
-<div data-view="3"><ol class="av-cycle" role="list" aria-label="탭 출력 순서"><li><b>표기 방식</b><span>백틱과 t</span></li><li><b>셸 문법</b><span>탭 문자</span></li><li><b>검사 결과</b><span>통과</span></li></ol><p data-av-status>뜻이 분명한 탭 표기라서 막지 않습니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="Bash 명령 순서"><li><b>큰따옴표 안의 글</b><span>`x`</span></li><li><b>Bash의 해석</b><span>명령 x 실행</span></li><li><b>훅의 판정</b><span>실행 전 차단</span></li></ol><p data-av-status>백틱 안의 글자가 명령으로 실행될 수 있어 차단합니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="릴리스 노트 순서"><li><b>쓴 글</b><span>probe `x` text</span></li><li><b>게시될 글</b><span>probe x text</span></li><li><b>훅의 판정</b><span>게시 전 차단</span></li></ol><p data-av-status>표기가 변할 수 있는 두 위치를 알려 줍니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="탭 출력 순서"><li><b>쓴 글</b><span>a`tb</span></li><li><b>PowerShell의 해석</b><span>탭 문자</span></li><li><b>훅의 판정</b><span>통과</span></li></ol><p data-av-status>뜻이 분명한 탭 표기라서 막지 않습니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -1740,7 +1849,7 @@
         <p class="project-intro">새 버전을 배포할 때 열린 탭이 옛 화면에 머물거나 쓰던 글이 사라질까 걱정하는 웹앱 개발자를 위한 도구입니다. AI 개발 도구에 일곱 가지 설계 원칙과 확인 항목을 줍니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong><span class="countup-value cu-d1" data-countup-target="7" aria-hidden="true">7</span><span class="sr-only countup-sr">7</span>가지</strong><span>설계 원칙</span></li><li><strong>21개</strong><span>웹앱 확인 항목</span></li><li><strong>3개</strong><span>지원 도구</span></li></ul>
         <dl class="project-features"><div><dt>코드 구성</dt><dd>JavaScript와 CSS를 나누고 클래스별 책임을 정합니다.</dd></div><div><dt>화면 전환</dt><dd>주소와 화면을 맞추고 늦게 도착한 응답을 구분합니다.</dd></div><div><dt>배포와 설치</dt><dd>쓰던 글을 지키며 버전을 바꾸고, 설치형 웹앱(PWA)에는 전용 원칙을 더합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.7.2 · 2026.12.24 측정</b> Ubuntu와 Windows에서 각각 Python 시험 143건(8건 제외)과 JavaScript 시험 31건 실행, 실패 없음. 휴대전화 실기기는 시험하지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#webapp7" target="_blank" rel="noopener">v0.7.2 · 2026.12.24 측정<span class="sr-only"> (새 탭)</span></a></b> Ubuntu와 Windows에서 각각 Python 시험 143건(8건 제외)과 JavaScript 시험 31건 실행, 실패 없음. 휴대전화 실기기는 시험하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/webapp7" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="webapp7 웹앱 개발 원칙 탐색">
@@ -1955,7 +2064,7 @@
           <div data-view="3" id="sw7-detail-3"><strong>클라이언트 사이드 라우팅</strong><p>페이지 전체를 다시 로드하지 않고 URL에 맞춰 화면을 전환합니다. 딥 링크, 새로고침, 뒤로·앞으로 가기를 지원하며 없는 파일·API 요청에는 HTTP 404를 반환합니다.</p></div>
           <div data-view="4" id="sw7-detail-4"><strong>비동기 처리</strong><p>요청을 처리하는 동안에도 사용자는 입력을 계속할 수 있습니다. 응답 순서가 바뀌면 가장 최근 요청의 결과만 반영합니다.</p></div>
           <div data-view="5" id="sw7-detail-5"><strong>클래스 기반 설계</strong><p>QuoteView는 견적 초안을 표시하고 QuoteService는 저장 요청을 처리합니다. 화면 상태와 데이터 저장의 책임을 두 클래스로 나눕니다.</p></div>
-          <div data-view="6" id="sw7-detail-6"><strong>하드 리프레시 없는 버전 전환</strong><p>열린 탭의 빌드 ID가 서버의 빌드 ID와 다르면 다음 화면 이동 때 새 버전을 로드합니다. 쓰던 글은 탭에 저장했다가 새 버전에서 되돌려 놓고, 저장 요청이 진행 중이면 전환을 다음 이동으로 미룹니다.</p></div>
+          <div data-view="6" id="sw7-detail-6"><strong>새로고침을 누르지 않아도 새 버전으로 전환</strong><p>열린 탭의 빌드 ID가 서버의 빌드 ID와 다르면 다음 화면 이동 때 새 버전을 로드합니다. 쓰던 글은 탭에 저장했다가 새 버전에서 되돌려 놓고, 저장 요청이 진행 중이면 전환을 다음 이동으로 미룹니다.</p></div>
           <div data-view="7" id="sw7-detail-7"><strong>설치형 웹앱 (iOS·안드로이드 PWA)</strong><p>매니페스트에 고정 <code>id</code>와 설치 아이콘을 지정합니다. 서비스 워커는 서버의 404 응답을 보존합니다. iOS와 안드로이드 기기에서 설치와 버전 전환을 확인합니다.</p></div>
         </div>
         </details>
@@ -1971,7 +2080,7 @@
         <p class="project-intro">Aside 브라우저의 마지막 창을 닫았다가 돌고 있던 자동화까지 끊기는 사용자를 위한 Windows 도우미입니다. ×를 누르면 창을 시스템 트레이로 숨겨 자동화가 계속 돌게 합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>10·11</strong><span>지원 Windows</span></li><li><strong>2개</strong><span>메뉴 언어</span></li><li><strong>3개</strong><span>연동 도구</span></li></ul>
         <dl class="project-features"><div><dt>닫기 감지</dt><dd>마지막 창의 ×를 누르면 닫는 대신 숨깁니다. 브라우저에 코드를 넣지 않습니다.</dd></div><div><dt>작업 복원</dt><dd>트레이 아이콘에서 기존 브라우저 창을 다시 엽니다.</dd></div><div><dt>도구 연동</dt><dd>Claude Code·Codex·Antigravity에 aside-repl을 연결합니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.5.0 · 2026.12.24 측정</b> Windows 환경 3곳에서 각각 261건 실행, 실패 없음(33건 제외). 실제 Aside에서 ×를 누르는 시험과 Windows 10 PC 시험은 하지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#close-to-tray-helper" target="_blank" rel="noopener">v0.5.0 · 2026.12.24 측정<span class="sr-only"> (새 탭)</span></a></b> Windows 환경 3곳에서 각각 261건 실행, 실패 없음(33건 제외). 실제 Aside에서 ×를 누르는 시험과 Windows 10 PC 시험은 하지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/close-to-tray-helper" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo rise" aria-label="브라우저 창과 시스템 트레이의 동작">
@@ -2023,9 +2132,9 @@
 <div data-view="2"><strong>트레이에서 대기</strong><p data-av-note>작업을 계속할 수 있게 세션을 유지합니다.</p></div>
 <div data-view="3"><strong>기존 창으로 복귀</strong><p data-av-note>숨겨 둔 창을 그대로 다시 보여 줍니다.</p></div></div>
           </div>
-          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="창 닫기 순서"><li><b>닫기 동작</b><span>요청 감지</span></li><li><b>창 상태</b><span>창 숨김</span></li><li><b>작업 상태</b><span>세션 유지</span></li></ol><p data-av-status>창을 숨긴 뒤에도 기존 세션이 이어집니다.</p></div>
-<div data-view="2"><ol class="av-cycle" role="list" aria-label="트레이 보관 순서"><li><b>브라우저</b><span>창 숨김</span></li><li><b>트레이</b><span>아이콘 표시</span></li><li><b>작업 상태</b><span>복원 대기</span></li></ol><p data-av-status>트레이 아이콘에서 기존 창을 다시 열 수 있습니다.</p></div>
-<div data-view="3"><ol class="av-cycle" role="list" aria-label="창 복원 순서"><li><b>사용자 동작</b><span>아이콘 선택</span></li><li><b>브라우저</b><span>창 복원</span></li><li><b>작업 상태</b><span>작업 재개</span></li></ol><p data-av-status>처음부터 다시 시작할 필요 없이 작업을 이어 갑니다.</p></div></div>
+          <div class="map-stack"><div data-view="1"><ol class="av-cycle" role="list" aria-label="창 닫기 순서"><li><b>누른 단추</b><span>마지막 창의 ×</span></li><li><b>브라우저 창</b><span>숨김</span></li><li><b>자동화</b><span>계속 실행</span></li></ol><p data-av-status>창을 숨긴 뒤에도 기존 세션이 이어집니다.</p></div>
+<div data-view="2"><ol class="av-cycle" role="list" aria-label="트레이 보관 순서"><li><b>브라우저 창</b><span>보이지 않음</span></li><li><b>트레이</b><span>아이콘</span></li><li><b>aside-repl</b><span>연결 유지</span></li></ol><p data-av-status>트레이 아이콘에서 기존 창을 다시 열 수 있습니다.</p></div>
+<div data-view="3"><ol class="av-cycle" role="list" aria-label="창 복원 순서"><li><b>누른 곳</b><span>트레이 아이콘</span></li><li><b>다시 보이는 창</b><span>숨겼던 창</span></li><li><b>자동화</b><span>계속 실행</span></li></ol><p data-av-status>처음부터 다시 시작할 필요 없이 작업을 이어 갑니다.</p></div></div>
         </div>
         <details class="map-detail">
           <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -2113,7 +2222,7 @@
         <p class="project-intro">메모를 글로 옮기거나 올리기 전에 고칠 곳을 찾기 어려운 네이버 블로그 운영자를 위한 AI 스킬(AI에게 미리 건네는 설명서)입니다. 초안을 쓰고 문단을 고치며, AI 답변의 출처에 내 글이 걸린 비율을 계산합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>3가지</strong><span>글쓰기 작업</span></li><li><strong>2가지</strong><span>인용률 기준</span></li><li><strong>3개</strong><span>설치해 쓰는 도구</span></li></ul>
         <dl class="project-features"><div><dt>초안 작성</dt><dd>메모에 없는 일은 지어내지 않게 하고, 정보 글의 소제목은 독자가 물을 질문으로 짓습니다.</dd></div><div><dt>원고 검토</dt><dd>어긋난 숫자와 근거 없는 표현을 짚고 바꿔 넣을 문장을 제안합니다.</dd></div><div><dt>사용 환경</dt><dd>Aside·Claude Code·Codex에 설치하거나, 다른 AI 채팅창에 스킬 글을 붙여 넣습니다.</dd></div></dl>
-        <p class="project-proof"><b>v0.5.0 · 2026.12.25 측정</b> 지어낸 부탁 300건의 답을 심사 AI 둘에게 골라 달라고 했습니다. 한 AI는 스킬을 쓴 답을 더 많이 골랐고(53% 대 36%), 다른 회사의 AI는 쓰지 않은 답을 더 많이 골랐습니다(175건 대 122건). 검색 순위와 실제 블로거의 평가는 재지 않았습니다.</p>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#naver-blog-seo-geo" target="_blank" rel="noopener">v0.5.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> 지어낸 부탁 300건의 답을 심사 AI 둘에게 골라 달라고 했습니다. 한 AI는 스킬을 쓴 답을 더 많이 골랐고(53% 대 36%), 다른 회사의 AI는 쓰지 않은 답을 더 많이 골랐습니다(175건 대 122건). 검색 순위와 실제 블로거의 평가는 재지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/naver-blog-seo-geo" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
       <figure class="project-demo inline-demo rise" aria-label="설명용으로 지은 네이버 블로그 글쓰기 예시">
@@ -2165,8 +2274,8 @@
 <div data-view="2"><strong>주장과 근거 대조</strong></div>
 <div data-view="3"><strong>같은 인용, 다른 비율</strong></div></div>
           </div>
-          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>폭 90cm 현관, 신발장 문이 열릴까?</p><ol class="av-cycle" role="list" aria-label="초안 작성 순서"><li><b>독자 분석</b><span>검색 의도</span></li><li><b>글의 순서</b><span>질문 구성</span></li><li><b>작성 결과</b><span>초안 작성</span></li></ol><p data-av-status>독자가 궁금해하는 질문을 제목과 본문에 연결합니다.</p></div>
-<div data-view="2"><p data-av-note>문을 닫았을 때 통로 폭은 64cm입니다.</p><ol class="av-cycle" role="list" aria-label="문단 검토 순서"><li><b>주장 검토</b><span>수치 확인</span></li><li><b>근거 대조</b><span>조건 확인</span></li><li><b>원고 수정</b><span>표현 수정</span></li></ol><p data-av-status>치수를 측정한 조건을 문장에 함께 표시합니다.</p></div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>폭 90cm 현관, 신발장 문이 열릴까?</p><ol class="av-cycle" role="list" aria-label="초안 작성 순서"><li><b>글감</b><span>폭 90cm 현관</span></li><li><b>독자의 질문</b><span>문이 열릴까?</span></li><li><b>질문이 들어갈 곳</b><span>제목과 첫 문장</span></li></ol><p data-av-status>독자가 궁금해하는 질문을 제목과 본문에 연결합니다.</p></div>
+<div data-view="2"><p data-av-note>문을 닫았을 때 통로 폭은 64cm입니다.</p><ol class="av-cycle" role="list" aria-label="문단 검토 순서"><li><b>고치기 전</b><span>공간이 넉넉합니다</span></li><li><b>글쓴이가 잰 값</b><span>64cm</span></li><li><b>함께 적을 조건</b><span>문을 닫았을 때</span></li></ol><p data-av-status>치수를 측정한 조건을 문장에 함께 표시합니다.</p></div>
 <div data-view="3"><p data-av-note>유효 관측 2/8 = 25% · 답변 표시 2/5 = 40%</p><ol class="av-cycle" role="list" aria-label="인용 분석 순서"><li><b>유효 표본</b><span>관측 8건</span></li><li><b>AI 답변</b><span>답변 5건</span></li><li><b>인용 횟수</b><span>인용 2건</span></li></ol><p data-av-status>어떤 관측을 분모로 썼는지 함께 보여 주는 예시입니다.</p></div></div>
           <details class="map-detail">
             <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
@@ -2205,13 +2314,13 @@
 
 <div class="hint"><span class="desktop-only">Space로 읽고 ← →로 이동합니다</span><span class="mobile-only">스크롤로 탐색</span></div>
 <div class="nav">
-  <button type="button" id="share-link" aria-label="현재 섹션 링크 복사">링크 복사</button>
+  <button type="button" id="share-link" aria-label="이 슬라이드의 링크 복사">링크 복사</button>
   <span class="sr-only" id="share-status" role="status"></span>
   <span class="counter" id="counter">01 / 13</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-97b3141a764e.js"></script>
+<script type="module" src="./assets/dist/main.axp-4860d6eae8b2.js"></script>
 </body>
 </html>

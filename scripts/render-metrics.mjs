@@ -1,6 +1,8 @@
 // Turns the reviewed numbers in assets/metrics.json into page text. No network access here:
 // the build reads the local file only, and scripts/audit-metrics.mjs compares it with GitHub.
 const OWNER_URL = 'https://github.com/Technoetic/';
+// GitHub deletes the logs of a run after 90 days at the latest. This file keeps the lines with the counts.
+const TEST_COUNTS_URL = OWNER_URL + 'ax-portfolio/blob/main/docs/test-counts.md#';
 
 const requireValue = (condition, reason) => { if (!condition) throw new Error(reason); };
 const dotted = date => date.replaceAll('-', '.');
@@ -23,6 +25,7 @@ export function metricContext(metrics) {
     tools: { count: tools.length + 1, plugins: tools.filter(([, tool]) => tool.kind === 'plugin').length },
     repo: each(repositoryUrl),
     latest: each(tool => repositoryUrl(tool) + '/releases/latest'),
+    counts: each(tool => TEST_COUNTS_URL + tool.repository),
     // Every number on a page carries the version and the day it was counted.
     measured: each(tool => ({ ...tool.measured, version: 'v' + tool.measured.version, date: dotted(tool.measured.date) })),
     atlas: { ...atlas, projectCount: atlas.projects.length, date: dotted(atlas.asOf) },

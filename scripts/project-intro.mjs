@@ -34,8 +34,10 @@ function projectIntro(id) {
   const rows = features.map(([label, body]) => `<div><dt>${label}</dt><dd>${body}</dd></div>`);
   const buttons = links.map(([label, href]) =>
     `<a href="${href}" ${external}>${label}${arrow}${hint}</a>`);
-  // Test counts belong to one version and one day. Both are printed with the number.
-  const counted = repo ? `{{measured.${repo}.version}} · {{measured.${repo}.date}} 측정` : '{{atlas.date}} 집계';
+  // Test counts belong to one version and one day. Both are printed with the number and lead to the lines of the log.
+  const counted = repo
+    ? `<a href="{{counts.${repo}}}" ${external}>{{measured.${repo}.version}} · {{measured.${repo}.date}} 측정${hint}</a>`
+    : '{{atlas.date}} 집계';
   return `<div class="project-copy">
         <div class="project-category">${back}<span>${area}</span></div>
         <div class="project-title"><h2>${name}</h2>${version}</div>

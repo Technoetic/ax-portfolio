@@ -36,7 +36,7 @@ test('five chapters and the appendix, hero graph and share button are connected 
   }
   assert.ok(jobs[4][0].endsWith(APPENDIX_SLIDE_IDS.length + '종'), 'the cover counts the tools of the list');
   assert.match(orbit, /<p class="orbit-core">/, 'the centre is a label, not a link');
-  assert.match(index, /id="share-link" aria-label="현재 섹션 링크 복사"/);
+  assert.match(index, /id="share-link" aria-label="이 슬라이드의 링크 복사"/);
   assert.doesNotMatch(index, /three\.min\.js|gsap\.min\.js/);
 });
 
