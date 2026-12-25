@@ -70,7 +70,8 @@ function setup({ reduced = false, withPqc = false } = {}) {
     disconnect() {}
   };
   let interactions = 0;
-  const controller = new PgBindingDemo({ root, onInteract: () => interactions++ });
+  const typed = [];
+  const controller = new PgBindingDemo({ root, onInteract: () => interactions++, onEdit: dirty => typed.push(dirty) });
   controller.activateSlide(slide);
   const edit = value => { input.value = value; input.dispatchEvent(new Event('input')); };
   const advance = ms => {
@@ -87,7 +88,7 @@ function setup({ reduced = false, withPqc = false } = {}) {
   const revisit = () => { controller.activateSlide(null); controller.activateSlide(slide); };
   return { root, win, media, controller, figure, slide, form, input, values, result, explain, samples, modeButtons, pqcSamples,
     caption, codeEl, step1Label, step2Label, step3Label, sqliPanel, pqcPanel, timers, edit, advance,
-    revisit, interactions: () => interactions,
+    revisit, interactions: () => interactions, typed,
     seen: ratio => observe([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]) };
 }
 
@@ -122,6 +123,23 @@ test('edits and example buttons bind literal values, block SQL injection probes,
   assert.equal(f.values.textContent, '[""]');
   assert.match(f.result.textContent, /입력/);
   assert.equal(f.timers.size, 0);
+});
+
+test('only text of the visitor counts as an input that a new version must not remove', () => {
+  const f = setup();
+  f.seen(1);
+  f.advance(6000);
+  f.samples[1].dispatchEvent(new Event('click'));
+  assert.ok(f.typed.every(dirty => !dirty), 'neither the examples that play by themselves nor a chosen one');
+  f.edit('someone@example.org');
+  assert.equal(f.typed.at(-1), true);
+  f.revisit();
+  assert.equal(f.typed.at(-1), true, 'the text is still there on the next visit');
+  f.edit('');
+  assert.equal(f.typed.at(-1), false);
+  f.edit('someone@example.org');
+  f.samples[0].dispatchEvent(new Event('click'));
+  assert.equal(f.typed.at(-1), false);
 });
 
 test('the first visible visit previews each real sample including the SQLi probe once and never marks the visitor as dirty', () => {

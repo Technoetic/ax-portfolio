@@ -26,6 +26,15 @@
   letter-spacing: -.02em;
   color: var(--fg);
 }
+.cover-map { justify-self: center; width: 100%; max-width: 820px; min-width: 0; }
+.cover-map-note {
+  max-width: 34em;
+  margin: 6px auto 0;
+  color: var(--fg-dim);
+  font-size: 14px;
+  text-align: center;
+  text-wrap: balance;
+}
 .cover-facts {
   display: flex;
   gap: clamp(20px, 3vw, 58px);
@@ -60,8 +69,8 @@
   font-size: clamp(28px, 3.45vw, 54px);
   text-wrap: balance;
 }
-#sdhis .kicker { margin-bottom: 8px; }
-#sdhis .hero-actions { margin: 0 0 clamp(14px, 2.4vh, 26px); }
+#sdhis .kicker { margin-bottom: 6px; }
+#sdhis .hero-actions { margin: 0 0 clamp(10px, 1.8vh, 26px); }
 #sdhis .quote-example {
   background: linear-gradient(115deg, #101d31, #0e151f);
   border-color: #2c466c;
@@ -69,7 +78,7 @@
 #sdhis .quote-source { text-wrap: pretty; }
 #sdhis .quote-source b { color: #86e4cc; }
 #sdhis .case-grid { margin-bottom: 0; }
-#sdhis .case-card { background: transparent; padding: 12px 16px; }
+#sdhis .case-card { background: transparent; padding: 10px 16px; }
 #sdhis .case-card h3 { font-size: 16px; margin-bottom: 4px; }
 #sdhis .case-card p { font-size: 14px; }
 .quote-measurement { font-weight: 650; margin-top: 10px; }
@@ -94,11 +103,11 @@
   #sdhis .hero-actions .primary { flex-basis: 100%; }
   #sdhis .hero-actions a { text-align: center; font-size: 13px; }
   .hint { max-width: calc(100% - 280px); }
+  .cover-map-note { font-size: 13px; }
 }
 @media (max-width: 355px) {
   .hint { display: none; }
-  .site-header { gap: 10px; padding-inline: 12px; }
-  .site-header > .section-nav { gap: 8px; }
+  .site-header { padding-inline: 12px; }
   .nav { inset-inline: 16px; justify-content: space-between; }
 }
 @media print {

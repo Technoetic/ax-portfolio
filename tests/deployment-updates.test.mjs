@@ -101,6 +101,28 @@ test('VersionService survives network failure, timeout, and malformed JSON witho
   assert.equal(failing.status, 'unavailable');
 });
 
+test('a lost connection keeps a known deployment but says that the server cannot be reached', async () => {
+  let online = true;
+  const service = new VersionService({
+    baseUrl: 'https://technoetic.github.io/ax-portfolio/',
+    loadedBuild: 'axp-build-a00001',
+    fetcher: async () => {
+      if (!online) throw new TypeError('Failed to fetch');
+      return jsonResponse({ schema: 1, buildId: 'axp-build-b00001' });
+    },
+  });
+  await service.refresh();
+  online = false;
+  await service.navigation('https://technoetic.github.io/ax-portfolio/#sref');
+  // The screens show the update from pendingBuild and hold the reload back because of the status.
+  assert.equal(service.pendingBuild, 'axp-build-b00001');
+  assert.equal(service.status, 'unavailable');
+  online = true;
+  const decision = await service.navigation('https://technoetic.github.io/ax-portfolio/#sref');
+  assert.equal(decision.kind, 'reload');
+  assert.equal(service.status, 'available');
+});
+
 test('EntryService upgrades stale cached HTML once and prevents infinite reload loops', async () => {
   const replacedUrls = [];
   const cleanedUrls = [];

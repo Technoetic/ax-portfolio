@@ -16,7 +16,7 @@
 }
 .pr-mono {
   fill: #bfe8ff;
-  font: 600 10.5px/1 ui-monospace, Consolas, monospace;
+  font: 600 10.5px/1 var(--mono);
 }
 .pr-badge-txt {
   fill: #0d2229;
@@ -65,7 +65,7 @@
   word-break: keep-all;
 }
 .pr-demo .demo-readout strong code {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--mono);
   font-size: .86em;
   color: var(--demo-accent);
 }
@@ -102,6 +102,10 @@
   .pr-demo[data-playing] .demo-readout strong {
     animation: pr-reveal 520ms ease-out 1720ms backwards;
   }
+}
+/* On phones the letters in this picture would be 5 to 7 pixels high. The text below says the same. */
+@media screen and (max-width: 600px) {
+  .pr-demo .demo-art { display: none; }
 }
 @keyframes pr-flow {
   0% { stroke-dashoffset: 14; opacity: 0; }

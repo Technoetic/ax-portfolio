@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DeckScreen } from '../src/js/screens/deck-screen.js';
-import { SLIDE_IDS } from '../src/js/shared/routes.js';
+import { APPENDIX_SLIDE_IDS, MAIN_SLIDE_IDS, SLIDE_IDS } from '../src/js/shared/routes.js';
+
+const DEPLOYED = 'axp-build-b00001';
 
 class NodeStub extends EventTarget {
   constructor(id = '') {
@@ -24,7 +26,6 @@ class NodeStub extends EventTarget {
   appendChild(child) { this.children.push(child); }
   setAttribute(name, value) { this[name] = String(value); }
   removeAttribute(name) { delete this[name]; }
-  focus() { this.focused = true; }
   emit(name, data = {}) {
     return this.dispatchEvent(Object.assign(new Event(name, { cancelable: true }), data));
   }
@@ -39,31 +40,47 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
   const frames = new Set();
   const entries = [];
   const checks = [];
-  const controls = Object.fromEntries(['section-select', 'section-status', 'counter', 'progress', 'dots', 'prev', 'next']
+  const replaced = [];
+  const layout = { size: 1000 };
+  const controls = Object.fromEntries(['section-select', 'section-status', 'counter', 'progress', 'dots', 'prev', 'next', 'update-status']
     .map(id => [id, new NodeStub(id)]));
-  const slides = SLIDE_IDS.map((id, index) => {
+  const html = new NodeStub();
+  // The style sheet displays only the part that the deck has named on the root element.
+  const displayed = () => slides.filter(slide => (slide.dataset.part ?? 'main') === html.dataset.part);
+  const slides = SLIDE_IDS.map(id => {
     const slide = new NodeStub(id);
-    slide.dataset = { title: id, group: index < 5 ? 'one' : 'two' };
-    slide.getBoundingClientRect = () => ({ top: 116 + index * 1000 - window.scrollY, height: 1000 });
+    slide.dataset = { title: id, ...(APPENDIX_SLIDE_IDS.includes(id) ? { group: 'two', part: 'appendix' } : { group: 'one' }) };
+    slide.getBoundingClientRect = () => {
+      const index = displayed().indexOf(slide);
+      return index < 0 ? { top: 0, height: 0 } : { top: 116 + index * layout.size - window.scrollY, height: layout.size };
+    };
     return slide;
   });
+  Object.defineProperty(html, 'scrollHeight', { get: () => 116 + displayed().length * layout.size + 76 });
+  let scrollY = 0;
+  Object.defineProperty(window, 'scrollY', {
+    // A document that has become shorter pulls the position up to its new end.
+    get: () => scrollY = Math.max(0, Math.min(scrollY, html.scrollHeight - window.innerHeight)),
+  });
   Object.assign(window, {
-    innerWidth: 390, innerHeight: 800, scrollY: 0,
-    scrollTo({ top }) { this.scrollY = top; this.emit('scroll'); },
+    innerWidth: 390, innerHeight: 800,
+    scrollTo({ top }) { scrollY = top; this.emit('scroll'); },
     matchMedia: media => media === '(max-width: 760px)' ? query : Object.assign(new NodeStub(), { matches: true }),
     requestAnimationFrame(fn) { frames.add(fn); return fn; },
     cancelAnimationFrame(fn) { frames.delete(fn); },
     clearTimeout,
   });
   Object.assign(root, {
-    documentElement: Object.assign(new NodeStub(), { scrollHeight: 116 + slides.length * 1000 + 76 }),
+    documentElement: html,
     defaultView: window,
     body: new NodeStub(),
     querySelectorAll: selector => selector === '#deck > .slide' ? slides : [],
+    activeElement: null,
     querySelector: selector => selector === '.site-header' ? { getBoundingClientRect: () => ({ bottom: 116 }) } : null,
     getElementById: id => controls[id] ?? slides.find(slide => slide.id === id),
     createElement: tag => new NodeStub(tag),
   });
+  for (const node of [...slides, ...Object.values(controls)]) node.focus = () => { root.activeElement = node; };
   const location = new URL('https://example.org/work/?retained=1' + hash);
   const history = {
     state: { retained: true }, scrollRestoration: 'auto',
@@ -83,9 +100,13 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
     },
   };
   const version = {
+    pendingBuild: null,
+    answered: null,
     async navigation(target, read) {
       checks.push(target);
-      return { kind: read().dirty || read().saving ? 'protect' : 'spa' };
+      await version.answered;
+      const kind = read().dirty || read().saving ? 'protect' : version.pendingBuild ? 'reload' : 'spa';
+      return { kind, buildId: version.pendingBuild };
     },
     async refresh() {},
   };
@@ -108,21 +129,33 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
   const frame = () => {
     for (const fn of [...frames]) { frames.delete(fn); fn(); }
   };
-  deck = new DeckScreen({ root, version, reducedMotion: true });
+  const choose = id => {
+    controls['section-select'].value = id;
+    controls['section-select'].emit('change');
+  };
+  // Where each reload leads, without the random rest of the parameter.
+  const reloads = () => replaced.map(href => href.replace(/(_axp=axp-build-\w+)-[^#]+/, '$1'));
+  deck = new DeckScreen({ root, version, reducedMotion: true, replace: url => replaced.push(url) });
   deck.mount();
   frame();
-  return { deck, window, root, history, location, controls, slides, entries, checks, query, frame, frames };
+  return {
+    deck, window, root, history, location, controls, slides, entries, checks, query, frame, frames,
+    layout, version, choose, reloads,
+  };
 }
 
 test('mobile deep links and legacy hashes open below the header and leave neighbors enabled', t => {
-  const { deck, controls, slides, window, location, checks, entries } = setup(t, { hash: '#spr' });
+  const { deck, root, controls, slides, window, location, checks, entries } = setup(t, { hash: '#spr' });
   const nav = controls['section-select'];
   assert.deepEqual(nav.children.map(group => group.label), ['one', 'two']);
   assert.deepEqual(nav.children.flatMap(group => group.children.map(option => option.value)), SLIDE_IDS);
   assert.equal(location.hash, '#sdr');
   assert.equal(location.search, '?retained=1');
   assert.equal(nav.value, 'sdr');
-  assert.equal(window.scrollY, SLIDE_IDS.indexOf('sdr') * 1000);
+  assert.equal(root.documentElement.dataset.part, 'appendix');
+  assert.equal(controls.counter.textContent, '부록 02 / 10');
+  assert.equal(window.scrollY, 1000, 'the hidden part takes no room above the slide');
+  assert.equal(slides[deck.currentIndex].id, 'sdr');
   assert.equal(slides[deck.currentIndex].classList.contains('active'), true);
   assert.ok(slides.every(slide => !slide.inert && slide['aria-hidden'] === 'false'));
   assert.equal(checks.length, 0);
@@ -135,23 +168,96 @@ test('scroll updates chapter controls once per frame without changing focus, che
   slides[0].appendChild(input);
   deck.setEditState({ dirty: true });
   window.scrollTo({ top: 600 });
-  window.scrollTo({ top: 6400 });
+  window.scrollTo({ top: 4400 });
   assert.equal(frames.size, 1);
   frame();
   assert.equal(controls['section-select'].value, 'spgt');
-  assert.equal(controls.counter.textContent, '07 / 22');
-  assert.equal(controls.dots.children[6]['aria-current'], 'step');
+  assert.equal(controls.counter.textContent, '05 / 13');
+  assert.equal(controls.dots.children[4]['aria-current'], 'step');
   assert.equal(location.hash, '#spgt');
   assert.equal(entries.length, 0);
   assert.equal(checks.length, 0);
   assert.equal(slides.filter(slide => slide.classList.contains('active')).length, 1);
-  assert.equal(slides[6].focused, undefined);
+  assert.equal(root.activeElement, input);
   assert.equal(input.value, 'unsaved draft');
   assert.equal(deck.readEditState().dirty, true);
   window.scrollTo({ top: root.documentElement.scrollHeight - window.innerHeight });
   frame();
   assert.equal(location.hash, '#s8');
   assert.equal(controls.next.disabled, true);
+});
+
+for (const { part, ids, last } of [
+  { part: 'main', ids: MAIN_SLIDE_IDS, last: '13 / 13' },
+  { part: 'appendix', ids: APPENDIX_SLIDE_IDS, last: '부록 10 / 10' },
+]) {
+  test(`scrolling reads the ${part} part from its first slide to its last one and stays inside it`, t => {
+    const { window, root, controls, location, checks, entries, frame } = setup(t, { hash: '#' + ids[0] });
+    const read = [];
+    for (let top = 0; top <= root.documentElement.scrollHeight - window.innerHeight; top += 250) {
+      window.scrollTo({ top });
+      frame();
+      assert.equal(root.documentElement.dataset.part, part);
+      assert.equal(controls['section-select'].value, location.hash.slice(1));
+      if (read.at(-1) !== location.hash.slice(1)) read.push(location.hash.slice(1));
+    }
+    assert.deepEqual(read, ids);
+    assert.equal(controls.counter.textContent, last);
+    assert.equal(controls.next.disabled, true);
+    window.scrollTo({ top: 0 });
+    frame();
+    assert.equal(location.hash, '#' + ids[0]);
+    assert.equal(controls.prev.disabled, true);
+    assert.equal(checks.length, 0);
+    assert.equal(entries.length, 0);
+  });
+}
+
+// The style sheet hides the other part with display: none. The focus would fall back to the page.
+test('the focus leaves the part that a phone hides, and stays in a chapter that is still there', async t => {
+  const { deck, root, slides, controls, history, window, location, frame } = setup(t, { hash: '#stools' });
+  const slide = id => slides[SLIDE_IDS.indexOf(id)];
+  const link = new NodeStub('link');
+  slide('stools').appendChild(link);
+  root.activeElement = link;
+  window.emit('keydown', { key: 'ArrowRight' });
+  assert.equal(location.hash, '#stut');
+  assert.equal(root.activeElement, link);
+  await deck.navigateToIndex(SLIDE_IDS.indexOf('sxc'));
+  assert.equal(root.activeElement, slide('sxc'));
+  history.back();
+  await settle();
+  assert.equal(location.hash, '#stut');
+  assert.equal(root.activeElement, slide('stut'), 'back from a tool');
+  controls['section-select'].focus();
+  await deck.navigateToIndex(SLIDE_IDS.indexOf('sxc'));
+  assert.equal(root.activeElement, controls['section-select'], 'the header is there in both parts');
+
+  await deck.navigateToIndex(SLIDE_IDS.indexOf('s7'));
+  controls.next.focus();
+  window.scrollTo({ top: root.documentElement.scrollHeight });
+  frame();
+  assert.equal(location.hash, '#s8');
+  assert.equal(controls.next.disabled, true);
+  assert.equal(root.activeElement, controls.next, 'reading never moves the focus');
+  await deck.navigateToIndex(SLIDE_IDS.indexOf('s7'));
+  controls.next.emit('click', { detail: 0 });
+  assert.equal(location.hash, '#s8');
+  assert.equal(root.activeElement, slide('s8'), 'a press that switches the button off does');
+});
+
+test('a window that becomes wide hands the focus of a chapter that it closes to the current one', t => {
+  const { root, slides, query, window, frame, location } = setup(t, { hash: '#s3' });
+  const link = new NodeStub('link');
+  slides[2].appendChild(link);
+  root.activeElement = link;
+  window.scrollTo({ top: 3000 });
+  frame();
+  assert.equal(location.hash, '#scv');
+  assert.equal(root.activeElement, link);
+  query.emit('change', { matches: false });
+  assert.equal(slides[2].inert, true);
+  assert.equal(root.activeElement, slides[3]);
 });
 
 test('a reflow within mobile keeps the chapter and its last reading position', t => {
@@ -168,49 +274,47 @@ test('a reflow within mobile keeps the chapter and its last reading position', t
   assert.equal(entries.length, 0);
 });
 
-test('explicit chapter navigation preserves the reading offset on back and ignores duplicate hashchange', async t => {
-  const { controls, history, entries, window, location, checks, frame } = setup(t);
-  window.scrollTo({ top: 5250 });
-  frame();
-  controls['section-select'].value = 'sref';
-  controls['section-select'].emit('change');
-  await settle();
-  frame();
-  assert.equal(window.scrollY, 9000);
-  assert.equal(location.hash, '#sref');
-  assert.equal(controls.counter.textContent, '10 / 22');
-  assert.equal(entries.length, 1);
-  history.back();
-  await settle();
-  frame();
-  assert.equal(location.hash, '#spg');
-  assert.equal(controls['section-select'].value, 'spg');
-  assert.equal(window.scrollY, 5250);
-  assert.equal(history.state.retained, true);
-  assert.equal(checks.length, 2);
-});
+for (const { from, top } of [{ from: 'sbqa', top: 5250 }, { from: 's7', top: 11250 }]) {
+  test(`explicit chapter navigation from ${from} preserves the reading offset on back and ignores duplicate hashchange`, async t => {
+    const { root, controls, history, entries, window, location, checks, frame, choose } = setup(t);
+    window.scrollTo({ top });
+    frame();
+    assert.equal(location.hash, '#' + from);
+    choose('sref');
+    assert.equal(location.hash, '#sref', 'the move does not wait for the version');
+    await settle();
+    frame();
+    assert.equal(window.scrollY, 4000);
+    assert.equal(root.documentElement.dataset.part, 'appendix');
+    assert.equal(controls.counter.textContent, '부록 05 / 10');
+    assert.equal(entries.length, 1);
+    history.back();
+    await settle();
+    frame();
+    assert.equal(location.hash, '#' + from);
+    assert.equal(controls['section-select'].value, from);
+    assert.equal(root.documentElement.dataset.part, 'main');
+    assert.equal(window.scrollY, top);
+    assert.equal(history.state.retained, true);
+    assert.equal(checks.length, 2);
+  });
+}
 
 for (const { resize, offset, height, viewport } of [
   { resize: 'shorter chapter', offset: 900, height: 600, viewport: 800 },
   { resize: 'shorter viewport', offset: -100, height: 1200, viewport: 356 },
 ]) {
   test('back stays in the bookmarked chapter after reflow to a ' + resize, async t => {
-    const { deck, controls, slides, root, history, window, location, frame } = setup(t);
-    function layout(size) {
-      slides.forEach((slide, index) => {
-        slide.getBoundingClientRect = () => ({ top: 116 + index * size - window.scrollY, height: size });
-      });
-      root.documentElement.scrollHeight = 116 + slides.length * size + 76;
-    }
-    layout(1200);
-    window.scrollTo({ top: SLIDE_IDS.indexOf('sdr') * 1200 + offset });
+    const { deck, controls, slides, history, window, location, frame, layout } = setup(t, { hash: '#sav' });
+    layout.size = 1200;
+    window.scrollTo({ top: APPENDIX_SLIDE_IDS.indexOf('sdr') * layout.size + offset });
     frame();
     assert.equal(location.hash, '#sdr');
     await deck.navigateToIndex(SLIDE_IDS.indexOf('sref'));
     frame();
-    layout(height);
+    layout.size = height;
     window.innerHeight = viewport;
-    window.scrollTo({ top: SLIDE_IDS.indexOf('sref') * height });
+    window.scrollTo({ top: APPENDIX_SLIDE_IDS.indexOf('sref') * layout.size });
     window.emit('resize');
     frame();
     assert.equal(location.hash, '#sref');
@@ -225,30 +329,68 @@ for (const { resize, offset, height, viewport } of [
   });
 }
 
-test('mobile native scrolling and reduced-motion keyboard navigation preserve the save guard', async t => {
-  const { deck, window, controls, checks, location } = setup(t);
-  for (const key of ['PageUp', 'PageDown', ' ']) assert.equal(window.emit('keydown', { key }), true);
-  window.emit('wheel', { deltaX: 0, deltaY: 600 });
+test('mobile native scrolling stays native, and an unsaved input stops only the reload', async t => {
+  const { deck, window, controls, checks, location, version, choose, reloads } = setup(t);
+  for (const key of ['PageUp', 'PageDown', 'ArrowDown', 'ArrowUp', ' ']) assert.equal(window.emit('keydown', { key }), true);
+  assert.equal(window.emit('keydown', { key: 'Home' }), true, 'the first chapter is open, so the browser scrolls to its start');
+  assert.equal(window.emit('wheel', { deltaX: 0, deltaY: 600 }), true);
+  window.emit('touchstart', { touches: [{ clientX: 300, clientY: 100 }] });
+  window.emit('touchend', { touches: [], changedTouches: [{ clientX: 100, clientY: 100 }] });
+  assert.equal(location.hash, '#s0');
   assert.equal(checks.length, 0);
+  version.pendingBuild = DEPLOYED;
   deck.setEditState({ saving: true });
-  controls['section-select'].value = 'sxc';
-  controls['section-select'].emit('change');
+  choose('sxc');
+  assert.equal(location.hash, '#sxc');
+  assert.equal(window.scrollY, 2000);
   await settle();
-  assert.equal(controls['section-select'].value, 's0');
   location.hash = '#sav';
   window.emit('hashchange');
-  await settle();
+  assert.equal(controls['section-select'].value, 'sav');
   assert.equal(window.scrollY, 0);
-  assert.equal(location.hash, '#s0');
+  await settle();
+  assert.equal(checks.length, 2);
+  assert.deepEqual(reloads(), []);
+  assert.match(controls['update-status'].textContent, /입력한 값이 사라지지 않게/);
   deck.setEditState({ saving: false });
   assert.equal(window.emit('keydown', { key: 'ArrowRight' }), false);
-  await settle();
-  assert.equal(location.hash, '#sdhis');
+  assert.equal(location.hash, '#sdr');
   assert.equal(window.scrollY, 1000);
+  await settle();
+  assert.deepEqual(reloads(), [`https://example.org/work/?retained=1&_axp=${DEPLOYED}#sdr`]);
 });
 
+for (const { name, act, loads } of [
+  { name: 'the scrolling of the move itself', act: () => {}, loads: true },
+  { name: 'reading on without a touch event, as with a screen reader', act: ({ window }) => window.scrollTo({ top: 5100 }) },
+  { name: 'a touch', act: ({ window }) => window.emit('touchstart', { touches: [{ clientX: 100, clientY: 100 }] }) },
+]) {
+  test(`${name} ${loads ? 'does not keep' : 'keeps'} an open phone page from loading a new deployment`, async t => {
+    const phone = setup(t);
+    const { controls, location, version, frame, choose, reloads } = phone;
+    let answer;
+    version.answered = new Promise(resolve => { answer = resolve; });
+    version.pendingBuild = DEPLOYED;
+    choose('spgt');
+    frame();
+    act(phone);
+    frame();
+    const { hash } = location;
+    answer();
+    await settle();
+    assert.deepEqual(reloads(), loads ? [`https://example.org/work/?retained=1&_axp=${DEPLOYED}#spgt`] : []);
+    if (loads) return;
+    assert.equal(location.hash, hash, 'the reader stays where the reading has led');
+    assert.match(controls['update-status'].textContent, /다음 슬라이드로 이동하면 적용합니다/);
+    choose('s6');
+    await settle();
+    assert.deepEqual(reloads(), [`https://example.org/work/?retained=1&_axp=${DEPLOYED}#s6`]);
+  });
+}
+
 test('crossing 760px restores the current desktop slide and cancels pending scroll work on disposal', async t => {
-  const { deck, slides, query, window, history, frames, frame, location } = setup(t, { hash: '#sav', mobile: false });
+  const { deck, slides, query, window, history, frames, frame, location } = setup(t, { hash: '#sxc', mobile: false });
+  const at = SLIDE_IDS.indexOf('sxc');
   assert.equal(slides.filter(slide => !slide.inert).length, 1);
   assert.equal(window.scrollY, 0);
   query.emit('change', { matches: true });
@@ -258,11 +400,11 @@ test('crossing 760px restores the current desktop slide and cancels pending scro
   assert.equal(history.scrollRestoration, 'manual');
   query.emit('change', { matches: false });
   assert.equal(slides.filter(slide => !slide.inert).length, 1);
-  assert.equal(slides[2]['aria-hidden'], 'false');
+  assert.equal(slides[at]['aria-hidden'], 'false');
   assert.equal(history.scrollRestoration, 'auto');
-  await deck.navigateToIndex(3);
-  assert.equal(location.hash, '#sdr');
-  assert.equal(slides[3].inert, false);
+  await deck.navigateToIndex(at + 1);
+  assert.equal(location.hash, '#spg');
+  assert.equal(slides[at + 1].inert, false);
   query.emit('change', { matches: true });
   assert.equal(frames.size, 1);
   deck.dispose();

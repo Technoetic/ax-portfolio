@@ -25,11 +25,16 @@ function bootCv() {
     version,
     currentURL: location.href,
     replace: url => location.replace(url),
-    cleanUrl: url => history.replaceState(history.state, '', url),
+    cleanUrl: url => {
+      // The reader may have opened another section while the version check was in flight.
+      const clean = new URL(url);
+      clean.hash = location.hash;
+      history.replaceState(history.state, '', clean.href);
+    },
   });
 
   entry.start({
-    canReplace: () => !screen.hasUserInteracted && !screen.readEditState().dirty && !screen.readEditState().saving,
+    canReplace: () => !screen.hasUserInteracted,
   }).then(outcome => {
     if (outcome !== 'replaced') screen.syncBanner();
   });

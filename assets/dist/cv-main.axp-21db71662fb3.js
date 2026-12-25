@@ -1,8 +1,8 @@
-import { EntryService } from './services/entry-service.axp-d9e570a53102.js';
-import { VersionService } from './services/version-service.axp-d9e570a53102.js';
-import { CountUp } from './visuals/count-up.axp-d9e570a53102.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-d9e570a53102.js';
-import { CvScreen } from './screens/cv-screen.axp-d9e570a53102.js';
+import { EntryService } from './services/entry-service.axp-21db71662fb3.js';
+import { VersionService } from './services/version-service.axp-21db71662fb3.js';
+import { CountUp } from './visuals/count-up.axp-21db71662fb3.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-21db71662fb3.js';
+import { CvScreen } from './screens/cv-screen.axp-21db71662fb3.js';
 
 function bootCv() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
@@ -25,11 +25,16 @@ function bootCv() {
     version,
     currentURL: location.href,
     replace: url => location.replace(url),
-    cleanUrl: url => history.replaceState(history.state, '', url),
+    cleanUrl: url => {
+      // The reader may have opened another section while the version check was in flight.
+      const clean = new URL(url);
+      clean.hash = location.hash;
+      history.replaceState(history.state, '', clean.href);
+    },
   });
 
   entry.start({
-    canReplace: () => !screen.hasUserInteracted && !screen.readEditState().dirty && !screen.readEditState().saving,
+    canReplace: () => !screen.hasUserInteracted,
   }).then(outcome => {
     if (outcome !== 'replaced') screen.syncBanner();
   });

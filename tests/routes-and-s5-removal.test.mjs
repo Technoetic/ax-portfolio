@@ -5,10 +5,12 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { APP_ROOT } from '../scripts/build.mjs';
 import {
+  APPENDIX_SLIDE_IDS,
   BOOTSTRAP_PARAM,
   buildReloadUrl,
   cleanBootstrapUrl,
   LEGACY_SLIDE_ALIASES,
+  MAIN_SLIDE_IDS,
   parseSlideHash,
   SLIDE_IDS,
 } from '../src/js/shared/routes.js';
@@ -37,7 +39,8 @@ test('the deck reserves its initial layout before modules load and releases it e
   assert.match(head.slice(0, startup.index), /<style media="screen">\s*html\[data-entry-slide\]\s*\{\s*overflow:\s*hidden;/,
     'the root scrollbar must stay hidden even before the external stylesheet arrives');
 
-  for (const hash of ['', '#sav', '#sdr', '#spr', '#spg', '#spgt', '#sbqa', '#svb6', '#sref', '#sbt', '#sw7', '#sw6', '#snaver', '#s4', '#s5', '#%73av', '#no-such-slide', '#%', '#constructor']) {
+  const addresses = [...SLIDE_IDS, ...Object.keys(LEGACY_SLIDE_ALIASES), '%73av', 'no-such-slide', '%', 'constructor'];
+  for (const hash of ['', ...addresses.map(id => '#' + id)]) {
     const document = new EventTarget();
     document.documentElement = { dataset: {} };
     runInNewContext(startup[1], { document, location: { hash } });
@@ -47,31 +50,28 @@ test('the deck reserves its initial layout before modules load and releases it e
   }
 });
 
-test('the deck groups related projects, links the Naver writing skill, and retires #s5/#s4', async () => {
+test('the main flow holds 13 slides, the appendix holds 10 tools, and #s5/#s4 stay retired', async () => {
   const [indexHtml, cvHtml] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
   ]);
 
-  const sectionIds = [...indexHtml.matchAll(/<section\b[^>]*\bclass="[^"]*\bslide\b[^"]*"[^>]*\bid="([^"]+)"/g)].map(
-    m => m[1],
-  );
-  assert.deepEqual(sectionIds, [...SLIDE_IDS]);
-  assert.equal(sectionIds.length, 22);
-  assert.equal(sectionIds[sectionIds.indexOf('sav') + 1], 'sdr', '#sdr must follow #sav');
-  const blogIndex = sectionIds.indexOf('s7');
-  assert.equal(sectionIds[blogIndex - 1], 'snaver');
+  const main = ['s0', 'sdhis', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'stut', 'sbcp', 's6', 's7', 's8'];
+  const appendix = ['sav', 'sdr', 'sxc', 'spg', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
+  assert.deepEqual(MAIN_SLIDE_IDS, main);
+  assert.deepEqual(APPENDIX_SLIDE_IDS, appendix);
+  assert.deepEqual(SLIDE_IDS, [...main, ...appendix]);
+
+  const sections = [...indexHtml.matchAll(/<section\b[^>]*\bclass="[^"]*\bslide\b[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(sections.map(([, id]) => id), [...main, ...appendix]);
+  assert.equal(sections.length, 23);
+  const part = tag => tag.match(/\bdata-part="([^"]*)"/)?.[1];
+  assert.deepEqual(sections.filter(([tag]) => part(tag) === undefined).map(([, id]) => id), main);
+  assert.deepEqual(sections.filter(([tag]) => part(tag) === 'appendix').map(([, id]) => id), appendix);
   const naverSlide = indexHtml.match(/<section\b[^>]*\bid="snaver"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.match(naverSlide, /href="https:\/\/github\.com\/Technoetic\/naver-blog-seo-geo"/);
-  const sqlIndex = sectionIds.indexOf('sxc');
-  assert.deepEqual(sectionIds.slice(sqlIndex, sqlIndex + 6), ['sxc', 'spg', 'spgt', 'sbqa', 'svb6', 'sref']);
-  const mdVizIndex = sectionIds.indexOf('smv');
-  assert.deepEqual(sectionIds.slice(mdVizIndex, mdVizIndex + 3), ['smv', 'sbt', 'sw7']);
-  assert.ok(sectionIds.includes('sctt'), '#sctt slide must exist');
-  assert.ok(!sectionIds.includes('s5'), '#s5 slide must not exist');
-  assert.ok(!sectionIds.includes('s4'), '#s4 slide must not exist');
   const initialCounter = indexHtml.match(/<span class="counter" id="counter">([^<]+)<\/span>/)?.[1];
-  assert.equal(initialCounter, `01 / ${sectionIds.length}`);
+  assert.equal(initialCounter, '01 / 13', 'the counter names the main flow before the script runs');
 
   const forbiddenTokens = [
     'id="s5"',
@@ -93,102 +93,26 @@ test('the deck groups related projects, links the Naver writing skill, and retir
   }
 });
 
-test('parseSlideHash redirects #s5 and #s4 to #sav and handles deep links & unknown hashes', () => {
-  assert.equal(LEGACY_SLIDE_ALIASES.s5, 'sav');
-  assert.equal(LEGACY_SLIDE_ALIASES.s4, 'sav');
-
-  assert.deepEqual(parseSlideHash('#s5'), {
-    id: 'sav',
-    aliased: true,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#s4'), {
-    id: 'sav',
-    aliased: true,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.equal(LEGACY_SLIDE_ALIASES.spr, 'sdr');
-  assert.deepEqual(parseSlideHash('#sdr'), {
-    id: 'sdr',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#spr'), {
-    id: 'sdr',
-    aliased: true,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#spgt'), {
-    id: 'spgt',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#sbqa'), {
-    id: 'sbqa',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#svb6'), {
-    id: 'svb6',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#sref'), {
-    id: 'sref',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#smv'), {
-    id: 'smv',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#sbt'), {
-    id: 'sbt',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.equal(LEGACY_SLIDE_ALIASES.sw6, 'sw7');
-  assert.deepEqual(parseSlideHash('#sw7'), {
-    id: 'sw7',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#sw6'), {
-    id: 'sw7',
-    aliased: true,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash('#sctt'), {
-    id: 'sctt',
-    aliased: false,
-    unknown: false,
-    hadHash: true,
-  });
-  assert.deepEqual(parseSlideHash(''), {
-    id: 's0',
-    aliased: false,
-    unknown: false,
-    hadHash: false,
-  });
-  assert.deepEqual(parseSlideHash('#unknown-slide'), {
-    id: 's0',
-    aliased: false,
-    unknown: true,
-    hadHash: true,
-  });
+test('every published address opens its own slide, and only unknown ones fall back to the cover', () => {
+  // All addresses of the deck before it was split into two parts. People have shared them.
+  const published = [
+    's0', 'sdhis', 'sav', 'sdr', 'sxc', 'spg', 'spgt', 'sbqa', 'svb6', 'sref', 'smv',
+    'sbt', 'sw7', 'sctt', 'stut', 'sbcp', 's3', 'scv', 's6', 'snaver', 's7', 's8',
+  ];
+  assert.equal(new Set(published).size, 22);
+  assert.deepEqual(SLIDE_IDS.filter(id => !published.includes(id)), ['stools']);
+  for (const id of [...published, 'stools']) {
+    assert.deepEqual(parseSlideHash('#' + id), { id, aliased: false, unknown: false, hadHash: true });
+  }
+  assert.deepEqual(LEGACY_SLIDE_ALIASES, { s4: 'sav', s5: 'sav', spr: 'sdr', sw6: 'sw7' });
+  for (const [retired, id] of Object.entries(LEGACY_SLIDE_ALIASES)) {
+    assert.ok(!SLIDE_IDS.includes(retired));
+    assert.deepEqual(parseSlideHash('#' + retired), { id, aliased: true, unknown: false, hadHash: true });
+  }
+  assert.deepEqual(parseSlideHash(''), { id: 's0', aliased: false, unknown: false, hadHash: false });
+  for (const hash of ['#unknown-slide', '#%', '#constructor', '#SAV', '#sav/']) {
+    assert.deepEqual(parseSlideHash(hash), { id: 's0', aliased: false, unknown: true, hadHash: true });
+  }
 });
 
 test('bootstrap URL helpers preserve hashes and strip only the bootstrap query parameter', () => {
@@ -226,6 +150,32 @@ test('mobile reading keeps the deck and its neighbors in normal document flow on
   assert.match(css, /\.slide \.rise,[^{}]*\.slide \.reveal-pending,[^{}]*\{[^{}]*opacity:\s*1;/);
   assert.match(css, /#deck > #s0\s*\{[^}]*display:\s*flex;/);
   assert.doesNotMatch(css, /overflow-y:\s*scroll|scroll-snap-type:/);
+  // Otherwise the slide before the last one cannot reach the header, and its address turns into the last one.
+  const last = css.match(/html\.js #deck > :is\(([^)]*)\)\s*\{\s*min-height:\s*calc\(100svh[^}]*\}/)?.[1];
+  assert.deepEqual(last?.split(',').map(item => item.trim()), ['#' + MAIN_SLIDE_IDS.at(-1), '.slide:last-child']);
+  const hidden = css.match(/([^{}]+)\{\s*display:\s*none;\s*\}/)?.[1];
+  assert.deepEqual(hidden?.split(',').map(item => item.trim()), [
+    'html.js[data-part="main"] #deck > [data-part="appendix"]',
+    'html.js[data-part="appendix"] #deck > .slide:not([data-part="appendix"])',
+  ], 'a phone shows the part that holds the current slide');
+});
+
+// "#deck > #s0" has two ids and would win against the hiding rule, so it must name the part.
+test('no phone rule keeps a main slide on screen while the appendix is open', async () => {
+  const css = (await readFile(path.join(APP_ROOT, 'src/css/mobile-flow.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selectors, body]) => {
+    const [, value, important] = body.match(/\bdisplay:\s*([\w-]+)(\s*!important)?/) ?? [];
+    if (!value) return [];
+    return selectors.split(/,(?![^(]*\))/).map(item => {
+      const selector = item.trim();
+      const count = pattern => selector.match(pattern)?.length ?? 0;
+      return { selector, value, weight: (important ? 1e4 : 0) + count(/#[\w-]+/g) * 100 + count(/\.[\w-]+|\[[^\]]+\]/g) };
+    });
+  });
+  const hide = rules.find(rule => rule.value === 'none' && rule.selector.startsWith('html.js[data-part="appendix"]'));
+  const shows = rules.filter(rule => rule.value !== 'none' && !rule.selector.includes('data-part'));
+  assert.ok(hide && shows.length);
+  for (const rule of shows) assert.ok(hide.weight > rule.weight, `"${rule.selector}" wins against "${hide.selector}"`);
 });
 
 test('#s6 activity chart fits without horizontal scroll container or fixed min-width', async () => {

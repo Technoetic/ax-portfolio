@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { APP_ROOT } from '../scripts/build.mjs';
+import { metricContext } from '../scripts/render-metrics.mjs';
+import { SLIDE_IDS } from '../src/js/shared/routes.js';
 import { CountUp, easeOutCubic, formatCount, parseDurationToken } from '../src/js/visuals/count-up.js';
 import { ScrollReveal } from '../src/js/visuals/scroll-reveal.js';
 
@@ -282,14 +284,24 @@ test('deck and CV motion respect reduced motion, printing and accessible count-u
     assert.match(css, /font-variant-numeric:\s*tabular-nums/);
     assert.doesNotMatch(css, /visibility\s*:\s*hidden/i);
   }
-  // Index has 12 KPI count-ups across #sav, #sdr, #smv, #sw7, #scv, #s6, #s7
-  const { featuredTools, publicRepos, githubPagesRepos, blogPosts, pluginReleases } = JSON.parse(metricsJson);
-  const indexCounters = [...indexHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
-  assert.deepEqual(indexCounters, [3, pluginReleases['decision-router'].models, 10, 7, 11, publicRepos.value,
-    featuredTools.value, blogPosts.value, publicRepos.value, featuredTools.value, githubPagesRepos.value, blogPosts.value]);
+  const metrics = JSON.parse(metricsJson);
+  const { publicRepos, githubPagesRepos, blogPosts, tools } = metrics;
+  const toolCount = metricContext(metrics).tools.count;
+  const countersIn = html => [...html.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
+  const deckCounters = Object.fromEntries(SLIDE_IDS
+    .map(id => [id, countersIn(indexHtml.split(`id="${id}"`)[1].split('</section>')[0])])
+    .filter(([, counters]) => counters.length));
+  assert.deepEqual(deckCounters, {
+    scv: [11, publicRepos.value, toolCount, blogPosts.value],
+    s6: [publicRepos.value, toolCount, githubPagesRepos.value],
+    s7: [blogPosts.value],
+    sav: [tools['agentic-vault'].hosts.length],
+    sdr: [tools['decision-router'].measured.models],
+    smv: [tools['md-viz'].measured.pictureTypes],
+    sw7: [7],
+  });
   // CV has 4 KPI count-ups in #about .stats
-  const cvCounters = [...cvHtml.matchAll(/data-countup-target="(\d+)"/g)].map(m => Number(m[1]));
-  assert.deepEqual(cvCounters, [11, featuredTools.value, publicRepos.value, blogPosts.value]);
+  assert.deepEqual(countersIn(cvHtml), [11, toolCount, publicRepos.value, blogPosts.value]);
 
   // Every countup-value carries explicit aria-hidden="true" and zero aria-live
   for (const html of [indexHtml, cvHtml]) {

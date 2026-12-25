@@ -34,13 +34,18 @@
     transition: none;
   }
 
-  html.js #deck > #s0 { display: flex; }
+  html.js:not([data-part="appendix"]) #deck > #s0 { display: flex; }
+
+  /* Scrolling reads one part: the main flow, or the tool details opened from the list. */
+  html.js[data-part="main"] #deck > [data-part="appendix"],
+  html.js[data-part="appendix"] #deck > .slide:not([data-part="appendix"]) { display: none; }
+
   html.js #deck > .slide + .slide {
     border-top: 1px solid var(--line);
     background: linear-gradient(90deg, #0a0c10bd, #0a0c1066);
   }
 
-  html.js #deck > .slide:last-child {
+  html.js #deck > :is(#s8, .slide:last-child) {
     min-height: calc(100svh - var(--header-height) - var(--footer-height));
   }
 

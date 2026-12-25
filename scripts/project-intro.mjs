@@ -1,4 +1,5 @@
-import { projects } from '../src/templates/projects.mjs';
+import { projects, toolGroups } from '../src/templates/projects.mjs';
+import { APPENDIX_SLIDE_IDS } from '../src/js/shared/routes.js';
 
 const external = 'target="_blank" rel="noopener"';
 const hint = '<span class="sr-only"> (새 탭)</span>';
@@ -10,10 +11,14 @@ function projectIntro(id) {
     throw new Error('Unknown or incomplete project: ' + id);
   }
   const { repo, area, name, intro, stats, features, note } = item;
+  // The badge always opens the newest release, so it carries no number that could go stale.
   const version = repo
-    ? `<a class="project-version" href="{{releases.${repo}.source}}" ${external}>{{tags.${repo}}}${hint}</a>`
-    : '<time class="project-version" datetime="{{atlas.asOf}}">{{atlasDate}}</time>';
-  const links = item.links ?? [['GitHub에서 보기', `{{repositories.${repo}}}`]];
+    ? `<a class="project-version" href="{{latest.${repo}}}" ${external}>최신 릴리스${hint}</a>`
+    : '<time class="project-version" datetime="{{atlas.asOf}}">{{atlas.date}} 집계</time>';
+  // Tool details in the appendix lead back to the list that opened them.
+  const back = APPENDIX_SLIDE_IDS.includes(id)
+    ? '<a class="project-back" href="#stools" data-slide-target>개발 도구 목록</a><span aria-hidden="true">/</span>' : '';
+  const links = item.links ?? [['GitHub에서 보기', `{{repo.${repo}}}`]];
   const facts = stats.map(([value, label], index) => {
     const text = item.count && index === 0
       ? `<span class="countup-value cu-d1" data-countup-target="${value}" aria-hidden="true">${value}</span><span class="sr-only countup-sr">${value}</span>`
@@ -23,13 +28,15 @@ function projectIntro(id) {
   const rows = features.map(([label, body]) => `<div><dt>${label}</dt><dd>${body}</dd></div>`);
   const buttons = links.map(([label, href]) =>
     `<a href="${href}" ${external}>${label}${arrow}${hint}</a>`);
+  // Test counts belong to one version and one day. Both are printed with the number.
+  const counted = repo ? `{{measured.${repo}.version}} · {{measured.${repo}.date}} 측정` : '{{atlas.date}} 집계';
   return `<div class="project-copy">
-        <div class="project-category">${area}</div>
+        <div class="project-category">${back}<span>${area}</span></div>
         <div class="project-title"><h2>${name}</h2>${version}</div>
         <p class="project-intro">${intro}</p>
         <ul class="project-stats" aria-label="주요 지표">${facts.join('')}</ul>
         <dl class="project-features">${rows.join('')}</dl>
-        <p class="project-proof"><b>${repo ? '{{verified.' + repo + '}} 검증' : '집계'}</b> ${note}</p>
+        <p class="project-proof"><b>${counted}</b> ${note}</p>
         <div class="project-actions">${buttons.join('')}</div>
       </div>`;
 }
@@ -37,4 +44,31 @@ function projectIntro(id) {
 // Render static markup before interpolating the reviewed metrics. The demos stay native to the deck.
 export function renderProjectIntros(source) {
   return source.replace(/__PROJECT_([a-z0-9]+)__/g, (_, id) => projectIntro(id));
+}
+
+function toolGroup({ title, ids }) {
+  const rows = ids.map(id => {
+    const { name, problem } = projects[id];
+    if (!problem) throw new Error('Missing list text: ' + id);
+    return `<li><a href="#${id}" data-slide-target><b>${name}</b><span>${problem}</span></a></li>`;
+  });
+  return `<div class="tool-group"><h3>${title}</h3><ul>${rows.join('')}</ul></div>`;
+}
+
+export function renderToolList(source) {
+  return source.replace('__TOOL_LIST__', () => toolGroups.map(toolGroup).join('\n      '));
+}
+
+// The CV lists the same tools with the same words. Each row keeps the address of its former card.
+function cvToolGroup({ title, ids }) {
+  const rows = ids.map(id => {
+    const { repo, name, problem } = projects[id];
+    const [key, repository] = repo ? [repo, `{{repo.${repo}}}`] : ['reference-atlas', 'https://github.com/Technoetic/reference-atlas'];
+    return `<li id="${key}"><a class="tool-name" href="./#${id}">${name}</a><span>${problem}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
+  });
+  return `<h3>${title}</h3>\n          <ul class="tool-rows">\n            ${rows.join('\n            ')}\n          </ul>`;
+}
+
+export function renderCvToolList(source) {
+  return source.replace('__CV_TOOL_LIST__', () => toolGroups.map(cvToolGroup).join('\n          '));
 }

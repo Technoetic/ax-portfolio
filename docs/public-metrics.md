@@ -1,32 +1,105 @@
 # 공개 수치 갱신
 
-`assets/metrics.json`은 포트폴리오와 웹 이력서의 공통 자료입니다. 빌드는 검토한 로컬 값만 읽으며 숫자·버전·링크가 바뀌면 HTML과 빌드 ID가 함께 바뀝니다.
+`assets/metrics.json`은 포트폴리오와 웹 이력서가 함께 쓰는 수치 파일입니다. 빌드는 이 파일만 읽고 외부에 접속하지 않습니다. 매일 한 번 도는 점검이 이 파일을 공개 자료와 비교해 달라진 값을 알려 줍니다.
 
-## 공개 자료 확인
+현재 값은 이 문서에 옮겨 적지 않습니다. `assets/metrics.json`에서 확인합니다.
+
+## 기록하는 값과 출처
+
+| 위치 | 내용 | 출처 |
+|---|---|---|
+| `tools.<도구>.repository`, `repositoryId` | 저장소 이름과 번호입니다. 번호는 이름이 바뀌어도 그대로여서, 점검은 번호로 저장소를 찾습니다. | GitHub 저장소 |
+| `tools.<도구>.measured` | 한 버전에서 잰 수치입니다. `version`은 시험한 버전, `commit`은 그 버전 태그의 커밋, `date`는 잰 날입니다. | `measured.source`와 같은 묶음의 https 링크 |
+| `referenceAtlas` | 공개 인용 대장의 집계, 대장 파일의 커밋과 SHA-256, 화면에 연결한 인용 예시(`evidence`)입니다. | `referenceAtlas.source` |
+| `publicRepos`, `githubPagesRepos`, `languages` | 공개 저장소 수, Pages를 설정한 저장소 수, 주 언어별 저장소 수입니다. 주 언어는 GitHub가 저장소마다 하나씩 정한 값이고, 코드가 없는 저장소에는 없습니다. | 각 항목의 `source` |
+| `blogPosts`, `activityChart` | 블로그 글 수와 활동 차트의 집계 기간입니다. | 손으로 집계합니다. |
+| `updatedAt` | 이력서를 고친 날입니다. | 손으로 적습니다. |
+
+화면은 시험 건수 옆에 `measured`의 버전과 날짜를 함께 표시합니다. 새 릴리스가 나와도 이미 적힌 문장은 그 버전의 기록으로 남습니다.
+
+## 매일 하는 점검
+
+[점검 워크플로](../.github/workflows/audit-metrics.yml)는 매일 한국 시간 오전 7시 17분에 예약되어 있습니다. GitHub의 부하에 따라 몇 시간 늦게 시작할 수 있습니다. 같은 점검을 직접 실행할 수도 있습니다.
 
 ```sh
-node scripts/sync-metrics.mjs --check
+npm run audit:metrics
+node scripts/audit-metrics.mjs --gh                 # GitHub CLI의 로그인으로 조회합니다
+node scripts/audit-metrics.mjs --json report.json   # 결과를 파일로도 저장합니다
 ```
 
-GitHub 공개 API로 소개한 도구 12종의 최신 정식 릴리스와 태그 커밋, Reference Atlas의 공개 대장, 공개 저장소 수와 Pages 설정 여부를 확인합니다. GitHub Actions는 매일 한국 시간 오전 7시 17분에 이 검사를 예약합니다. 저장소 읽기 권한으로만 동작하며 자동 커밋·배포를 하지 않습니다.
+로그인 없이는 GitHub API를 한 시간에 60번까지 부를 수 있고, 점검 한 번이 그중 40번 넘게 씁니다. 연달아 실행할 때는 `--gh`를 붙입니다. `GITHUB_TOKEN` 환경 변수가 있으면 그 토큰을 씁니다. 토큰은 api.github.com에만 보내고 출력하지 않습니다.
 
-- 종료 코드 0은 공개 자료와 기록이 일치함을 뜻합니다.
-- 1이면 변경된 항목과 릴리스 버전을 확인합니다.
-- 2이면 조회 실패나 검토가 필요한 이상이 있습니다. 같은 버전의 태그 이동, 대장 스키마 변경, 예시 출처 누락, 집계 불일치 등은 갱신을 중단합니다.
-- 로컬에서 공개 API 호출 한도를 만난 경우 기존 GitHub CLI로 `node scripts/sync-metrics.mjs --check --gh`를 실행할 수 있습니다.
+점검하는 것
 
-## 변경 검토와 반영
+- 도구마다 저장소의 이름과 공개·보관 상태, 최신 릴리스, 측정 커밋, `measured`에 적은 모든 https 링크를 확인합니다.
+- 인용 대장의 항목을 다시 세어 출처, 인용, 자료 유형, 프로젝트를 비교합니다. 프로젝트의 수와 이름은 정해 두지 않습니다. 대장에 적힌 합계가 다시 센 값과 같은지도 봅니다.
+- 인용 예시 주소와 대장 주소가 열리는지 확인합니다.
+- 공개 저장소 수, Pages 설정 저장소 수, 주 언어별 저장소 수를 비교합니다.
 
-1. `node scripts/sync-metrics.mjs --apply`로 수치 파일을 갱신하고 `git diff -- assets/metrics.json`에서 변경을 확인합니다. 확인이 모두 끝난 뒤에만 수치 파일을 교체합니다. `--gh`는 이 명령에도 쓸 수 있습니다.
-2. 릴리스 변경 시 공식 공개 기록에서 테스트한 버전, 시험 범위와 수, 실제 사람의 환경에서 확인하지 않은 항목을 대조합니다. `verification`, `controls`, `rule7`과 프로젝트 설명은 검토를 거쳐 수정합니다. 자료가 없으면 이전 검증 버전과 근거를 유지합니다. 예를 들어 PQC 동작 시연은 v0.9.0의 39–46번 예시입니다.
-3. `npm run build`로 HTML을 생성합니다. CV가 바뀌면 PDF도 다시 내보내고 세 쪽의 배치, 링크, 수치와 검증 기준일을 확인합니다. `npm test`는 주요 PDF 링크와 웹의 릴리스·검증 근거를 대조합니다. PDF의 시각적 품질 검토는 별도로 진행합니다.
+점검하지 않는 것
 
-## 수치의 범위
+- 도구의 시험을 다시 돌리지 않습니다. 기록한 시험 건수가 맞는지는 사람이 판단합니다.
+- 파일을 고치거나 커밋하거나 배포하지 않습니다.
+- 블로그 글 수와 활동 차트는 보지 않습니다.
+- 화면 문구에 직접 쓴 주소는 보지 않습니다. `measured.version`으로 만드는 내려받기 주소가 여기에 해당합니다.
 
-- Atlas는 `data/catalog.json`을 마지막으로 바꾼 커밋에 고정하고 원문 SHA-256을 기록합니다. 고유 출처 수와 분류는 `sources`, 인용은 각 출처의 모든 공개 `uses[].evidence` 건수로 다시 계산합니다. 두 축 이상 공통은 서로 다른 플러그인이 2개 이상인 출처입니다. 3축·4축·5축은 각각 해당 개수의 프로젝트에서 인용한 출처만 셉니다. 한 출처가 다섯 프로젝트 모두에 쓰인 적이 없으면 5축 공통은 0개입니다. 각 프로젝트의 고유 출처·공통 출처·인용 건수를 `countsByPlugin`과 대조하고, 지도의 인용 예시 아홉 건은 스냅샷의 커밋·문서·원본 행까지 확인합니다.
-- [EPCIS & CBV](https://github.com/Technoetic/EPCIS-CBV/releases/tag/v0.5.0)의 [PostgreSQL 17 시험](https://github.com/Technoetic/EPCIS-CBV/actions/runs/49781784465)은 Full 37건과 Lite 8건입니다. [CBV 사전](https://github.com/Technoetic/EPCIS-CBV/blob/9b0557d4f6ea4c9db19120f0cb0a1a2fbf6cef6b/kits/full/epcis/cbv/terms.json)의 8개 분류에 어휘 180개가 있습니다. 정적 점검 24항목은 별도로 표시합니다. 회수 범위와 시점 비교는 공개 합성 시나리오를 따르고, 온도는 재전송 규칙을 설명하는 가상 값입니다.
-- [MES Barcode BQA v0.1.0](https://github.com/Technoetic/mes-barcode-bqa/releases/tag/v0.1.0)은 [21종 정적 통제](https://github.com/Technoetic/mes-barcode-bqa/blob/4df07fac1e1a161c239ed5595dc70c589a65570b/docs/controls.md)와 1D 5종·2D 3종(QR v1–v10 · Data Matrix ECC200 · GS1 DataMatrix) 실 인코더 및 독립 역디코더를 제공합니다. [Ubuntu CI](https://github.com/Technoetic/mes-barcode-bqa/actions/runs/50753455789)는 Node 22에서 자동화 테스트 38건과 13종 열화 시나리오(오판독 0건)를 통과했습니다. 실물 라벨의 ISO/IEC 15416·15415·29158 등급 판정은 교정된 15426 검증기가 필요합니다.
-- [VB6 Recovery v0.1.0](https://github.com/Technoetic/vb6-recovery/releases/tag/v0.1.0)은 [한 번 추출한 결과를 검토하는 28가지 관점](https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/docs/recovery-28.md)을 제공합니다. [Windows CI](https://github.com/Technoetic/vb6-recovery/actions/runs/49751289976)는 Node 22.16.0과 24에서 각각 같은 시험 36건을 통과했습니다. 중복을 제외해 36건으로 표시합니다. [합성 예제 테스트](https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs#L41-L54)와 같이 `demo`에서 대입문을 확인하고, [Native와 파일 검증](https://github.com/Technoetic/vb6-recovery/blob/642f4b58931fa7a4ab41e39e960a213153efe611/test/cli.test.mjs#L135-L157)에서는 `demo --native --strict`의 종료 코드 4와 파일 변경 후 `verify`의 종료 코드 3을 확인했습니다. 복원률과 원본 동작 일치는 측정하지 않습니다.
-- [Node PG Defense v0.23.0](https://github.com/Technoetic/node-pg-defense/blob/v0.23.0/docs/controls.md)의 12개 분류 73개 항목 중 PQC 범위는 분류 10과 12를 합한 33개입니다. [Windows CI](https://github.com/Technoetic/node-pg-defense/actions/runs/49742592063)의 Node 22.16.0 결과는 396건 통과, 23건 제외입니다.
-- 공개 저장소는 소유자 계정의 공개 저장소 전체이며 포크를 포함합니다. Pages 수는 `has_pages`가 참인 저장소 수입니다. 개별 사이트의 가동 여부를 측정하지 않습니다.
-- 블로그 편수와 활동·언어 분포 차트는 별도의 수집일을 유지합니다. 정기 감사가 이 항목을 새로 수집하지 않습니다. 프로젝트 시험 결과는 공개 릴리스 및 CI 기록에 근거하며 이 감사가 직접 재실행하지 않습니다.
+항목은 하나씩 따로 점검합니다. 한 항목이 실패해도 나머지는 끝까지 비교합니다. 요청 한도, 서버 오류, 끊긴 연결은 시간을 두고 다시 물어봅니다. 다시 묻기 위해 기다리는 것은 실행을 시작한 뒤 3분까지입니다. 6분이 지나면 새 요청을 보내지 않고, 남은 항목을 문제로 적어 결과를 냅니다. github.com이 링크 확인을 거절하면 같은 내용을 GitHub API로 확인합니다.
+
+달라진 값이나 문제가 있으면 워크플로가 `공개 수치 점검`이라는 이슈 하나를 만들고, 내용이 바뀔 때만 고칩니다. 남은 항목이 없으면 닫습니다. 이슈 본문은 자동으로 다시 쓰이므로 메모는 댓글로 남깁니다. `main`이 아닌 브랜치에서 직접 실행한 점검은 이슈를 건드리지 않습니다.
+
+## 결과별로 할 일
+
+| 결과 | 뜻 | 종료 코드 |
+|---|---|---|
+| 같음 | 기록과 공개 자료가 같습니다. | 0 |
+| 바뀜 | 바깥의 값이 달라졌습니다. 워크플로는 성공으로 끝납니다. | 0 |
+| 문제 | 확인하지 못했거나, 공개한 링크가 열리지 않습니다. 워크플로가 실패로 표시됩니다. | 1 |
+
+명령을 잘못 썼거나 `metrics.json`을 읽지 못하면 종료 코드는 2입니다. 결과 파일을 쓰지 못했거나 점검하는 동안 `metrics.json`이 바뀐 경우에도 2이며, 이때는 아무 값도 반영하지 않습니다.
+
+바뀜
+
+- **저장소 이름, 인용 대장, 저장소 수:** `--apply`로 반영합니다. 대장에 새 프로젝트가 들어왔으면 화면의 프로젝트 설명도 확인합니다.
+- **최신 릴리스:** 릴리스 글과 시험 기록을 읽고 `measured`를 손으로 고칩니다. 새 버전에 쓸 시험 기록이 없으면 이전 측정값을 그대로 둡니다. 이 항목은 `measured`를 고칠 때까지 이슈에 남습니다.
+- **측정 커밋:** `measured.version`의 태그가 `measured.commit`과 다른 커밋을 가리킵니다. 버전이나 커밋을 잘못 적었거나 태그가 옮겨진 경우입니다. 시험 기록과 대조해 한 버전의 값으로 맞춥니다.
+- **보관 상태:** 보관된 저장소도 그대로 열리고 수치도 달라지지 않으므로 문제로 보지 않습니다. 목록에 계속 두기로 했으면 그 도구에 `"archived": true`를 적습니다. 그 뒤로는 알리지 않습니다.
+
+문제
+
+- **요청 한도, 서버 오류, 연결 실패, 접근 거부:** 다음 점검에서 사라지면 할 일이 없습니다. 계속되면 직접 열어 확인합니다.
+- **없어진 링크(응답 404·410):** 열리는 근거로 바꿉니다. GitHub는 공개 저장소의 Actions 실행 기록을 [길어도 90일 뒤에 지웁니다](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). 오래 둘 근거는 릴리스 글이나, 커밋을 고정한 저장소 문서로 적습니다.
+- **없어졌거나 비공개인 저장소:** 저장소를 되돌리거나 목록과 화면에서 뺍니다.
+- **릴리스가 없거나 기록보다 오래됨:** 릴리스가 지워졌는지 확인하고 `measured`를 고칩니다.
+- **저장소에 없는 커밋:** 남아 있는 커밋에서 잰 기록으로 `measured`를 고칩니다.
+- **대장의 자체 합계:** 대장에 적힌 합계가 항목을 다시 센 값과 다릅니다. 대장 저장소를 먼저 바로잡습니다. 그 전에는 `--apply`가 대장 수치를 쓰지 않습니다.
+
+## 갱신 순서
+
+1. `node scripts/audit-metrics.mjs --gh`로 달라진 항목을 봅니다. `--gh`는 GitHub CLI의 로그인을 쓰므로, 처음이면 `gh auth status`로 로그인을 확인합니다.
+2. `node scripts/audit-metrics.mjs --gh --apply`를 실행하고 `git diff -- assets/metrics.json`으로 바뀐 값을 확인합니다. 로그인 없이 한 시간 안에 두 번 실행하면 두 번째 점검은 요청 한도에 걸려 실패하고, 확인하지 못한 묶음은 반영되지 않습니다. 이 명령은 사람의 판단이 필요 없는 값만 씁니다. 저장소 이름, 인용 대장의 집계·프로젝트·날짜·커밋·SHA-256, 공개 저장소 수와 Pages 설정 저장소 수입니다. `measured`는 쓰지 않습니다. 인용 대장의 값과 두 저장소 수는 화면에서 각각 한 날짜로 표시하므로, 묶음에 문제가 하나라도 있으면 그 묶음 전체를 그대로 둡니다.
+3. 새 릴리스가 나온 도구는 릴리스 글과 시험 기록을 읽습니다. 어느 환경에서 무엇을 몇 건 시험했고 무엇을 제외했는지 확인합니다.
+4. `measured`를 손으로 고칩니다. 버전, 날짜, 커밋, 수치, 링크는 한 시험의 값이므로 함께 바꿉니다.
+5. `npm run build`로 HTML을 만들고 `npm run export:pdf`로 PDF를 다시 만듭니다. 바뀐 숫자가 문장과 맞는지 읽고, 버전으로 만드는 내려받기 주소를 열어 봅니다.
+6. `npm test`를 실행합니다.
+7. 1번의 명령을 다시 실행해 남은 항목을 확인합니다.
+
+이력서 내용을 고쳤으면 `updatedAt`도 그날로 바꿉니다.
+
+## 집계 기준
+
+- **공개 저장소:** 계정이 소유한 공개 저장소 전체이며 포크를 포함합니다.
+- **Pages 설정 저장소:** GitHub API의 `has_pages`가 참인 저장소입니다. 사이트가 실제로 열리는지는 확인하지 않습니다.
+- **출처(`sources`):** 대장에 있는 고유한 자료 수입니다. 여러 프로젝트가 쓴 자료도 하나로 셉니다.
+- **인용(`citations`):** 모든 출처의 `uses[].evidence`에 적힌 인용 위치를 합한 수입니다.
+- **자료 유형(`sourceTypes`):** 대장의 `kind`입니다. `paper`는 논문, `project`는 오픈소스, `article`은 공식 자료, `format`은 규격입니다.
+- **함께 쓴 출처(`shared`, `sharedByThree`):** 서로 다른 프로젝트가 두 개 이상, 세 개 이상 인용한 출처입니다. 네 개나 다섯 개가 인용한 출처는 양쪽에 모두 들어갑니다.
+- **프로젝트(`projects`):** 대장에서 출처를 하나라도 인용한 프로젝트입니다.
+- **대장 날짜(`asOf`):** 대장의 `updatedAt`을 한국 시간으로 바꾼 날짜입니다.
+- **시험(`tests`, `skipped`):** 기록에 통과와 제외로 나온 시험 수입니다. 같은 시험을 여러 환경에서 돌렸으면 한 환경의 수를 적습니다. 환경을 모두 합한 실행 수는 `executions`에 따로 적습니다.
+- **점검 항목(`controls`):** 도구가 살펴보는 항목 수입니다. 시험 건수와 합치지 않습니다.
+- **`full`, `lite`:** 같은 도구의 두 구성에서 각각 통과한 시험 수입니다. `tests`는 둘의 합입니다.
+- **`pqc`:** 점검 항목 가운데 양자내성암호(PQC)를 다루는 분류에 속한 항목 수입니다.
+
+## 예약 실행이 멈추는 경우
+
+GitHub는 공개 저장소에 60일 동안 활동이 없으면 [예약 실행을 자동으로 끕니다](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). 이슈가 조용하다고 해서 값이 그대로라는 뜻은 아닙니다. Actions 탭에서 `Audit public portfolio metrics`의 마지막 실행 날짜를 보고, 꺼져 있으면 `Enable workflow`를 눌러 다시 켭니다.

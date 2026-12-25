@@ -7,7 +7,7 @@
   justify-self: center;
   width: 100%;
   max-width: 820px;
-  height: clamp(410px, 62vh, 540px);
+  height: clamp(380px, 58vh, 540px);
   background: radial-gradient(ellipse closest-side, #10275288, #101d3a55 60%, transparent 100%);
 }
 

@@ -22,7 +22,7 @@ export const PQC_SCENARIOS = Object.freeze({
   tls: Object.freeze({
     step1Label: '탐지된 취약 설정 · postgresql.conf',
     detected: "ssl_groups = 'X25519Kyber768Draft00'\nssl_min_protocol_version = 'TLSv1.2'",
-    step2Label: 'v0.9.0 권고 전환 · 통제 39 (RFC 10024)',
+    step2Label: '권고 전환 · 점검 39번 (RFC 10024)',
     codeTokens: Object.freeze([
       { kind: 'kw', text: 'ssl_min_protocol_version' },
       { kind: 'plain', text: " = 'TLSv1.3'\n" },
@@ -32,13 +32,13 @@ export const PQC_SCENARIOS = Object.freeze({
       { kind: 'plain', text: "'" },
     ]),
     step3Label: '검증 판정 · verify-pqc --loopback-tls',
-    verdict: '다운그레이드 차단 · TLS 1.3 PASS',
-    explain: '실험적 Kyber 초안과 TLS 1.2 혼용을 차단하고, RFC 10024 하이브리드 그룹과 256비트 암호군을 루프백 TLS 1.3으로 실증합니다.',
+    verdict: '하이브리드 협상 · 고전 단독 거절',
+    explain: '실험적 Kyber 초안과 TLS 1.2 허용을 지적하고, RFC 10024 하이브리드 그룹이 협상되는지 PC 안의 임시 TLS 1.3 서버로 시험합니다. 운영 서버는 따로 확인해야 합니다.',
   }),
   storage: Object.freeze({
     step1Label: '탐지된 취약 스키마 · schema.sql',
     detected: 'CREATE EXTENSION pgcrypto;\nCREATE INDEX ON docs (ml_dsa_sig);',
-    step2Label: 'v0.9.0 권고 전환 · 통제 42 (TOAST·B-tree)',
+    step2Label: '권고 전환 · 점검 42번 (TOAST·B-tree)',
     codeTokens: Object.freeze([
       { kind: 'plain', text: 'ml_dsa_sig ' },
       { kind: 'kw', text: 'BYTEA' },
@@ -57,7 +57,7 @@ export const PQC_SCENARIOS = Object.freeze({
   sign: Object.freeze({
     step1Label: '탐지된 취약 호출 · auth.js',
     detected: "crypto.sign('sha256', msg, priv)\nres.cookie('jwt', mlDsaJwt)",
-    step2Label: 'v0.9.0 권고 전환 · 통제 43·45 (FIPS 204)',
+    step2Label: '권고 전환 · 점검 43·45번 (FIPS 204)',
     codeTokens: Object.freeze([
       { kind: 'kw', text: 'await' },
       { kind: 'plain', text: ' signAsync(' },
@@ -77,7 +77,7 @@ export const PQC_SCENARIOS = Object.freeze({
   kms: Object.freeze({
     step1Label: '탐지된 취약 경계 · kms.js / openssl.cnf',
     detected: 'DecapsulateCommand({ CiphertextBlob })\ndefault_properties = fips=yes',
-    step2Label: 'v0.9.0 권고 전환 · 통제 44·46 (FIPS 140-3)',
+    step2Label: '권고 전환 · 점검 44·46번 (FIPS 140-3)',
     codeTokens: Object.freeze([
       { kind: 'hl', text: 'SharedSecretCiphertextBlob' },
       { kind: 'plain', text: ' -> ' },
@@ -86,9 +86,9 @@ export const PQC_SCENARIOS = Object.freeze({
       { kind: 'hl', text: 'fipsmodule.cnf (#5586)' },
       { kind: 'plain', text: ' · ACVP · CBOM · KpqC' },
     ]),
-    step3Label: '검증 판정 · verify-pqc --acvp --cbom',
-    verdict: '암묵적 거부 방어 · 46통제 CBOM PASS',
-    explain: 'AWS KMS 공식 파라미터와 FIPS 203 암묵적 거부 AEAD 확인, OpenSSL 3.5.9(#5586)·ACVP 벡터·KpqC 암호 민첩성을 함께 검증합니다.',
+    step3Label: '점검 결과 · pg-defense check',
+    verdict: '필드 이름 오류 · FIPS 모듈 누락',
+    explain: 'AWS KMS의 공식 필드 이름과 복호화 뒤 키 확인(AEAD) 여부, OpenSSL FIPS Provider 3.5.9(CMVP #5586) 설정 누락을 지적합니다. 실제 배포 환경의 FIPS 증거는 따로 필요합니다.',
   }),
 });
 
@@ -110,7 +110,8 @@ export function isInjectionProbe(value) {
 }
 
 export class PgBindingDemo {
-  constructor({ root = document, onInteract } = {}) {
+  // onEdit(true): the input holds text that the visitor has typed. onEdit(false): it holds an example or nothing.
+  constructor({ root = document, onInteract, onEdit } = {}) {
     this.slide = root.getElementById('spg');
     this.figure = this.slide?.querySelector('[data-pg-demo]');
     if (!this.figure) return;
@@ -161,6 +162,7 @@ export class PgBindingDemo {
     this.input.addEventListener('input', () => {
       this.mode = 'sqli';
       this.typed = true;
+      onEdit?.(this.input.value !== '');
       update(true);
     }, options);
     // Listen on the whole figure so keyboard focus on .pg-mode-tabs (outside <form>) also halts autoplay.
@@ -174,6 +176,7 @@ export class PgBindingDemo {
         this.mode = 'sqli';
         this.input.value = sample.dataset.pgSample;
         this.typed = false;
+        onEdit?.(false);
         update();
       }, options);
     }
@@ -295,7 +298,7 @@ export class PgBindingDemo {
     if (this.result.textContent !== result) this.result.textContent = result;
     if (this.explain) {
       const note = email === ''
-        ? '브라우저의 예시 데이터로 $1 바인딩과 v0.9.0의 PQC 점검 항목(39–46번)을 살펴봅니다.'
+        ? '브라우저의 예시 데이터로 $1 바인딩과 양자내성암호(PQC) 점검 예시 네 가지를 살펴봅니다.'
         : attack
           ? '입력 문자열 전체를 $1에 하나의 값으로 전달합니다. SQL 조건은 그대로이며 예시 데이터에 일치하는 행이 없습니다.'
           : id === undefined
