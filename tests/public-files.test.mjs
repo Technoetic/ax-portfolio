@@ -36,9 +36,11 @@ test('the sitemap keeps a day until the content changes, and ignores the build i
   assert.deepEqual(await days({ buildId: next, indexHtml: renamed(pages.indexHtml), cvHtml: renamed(pages.cvHtml) }), [false, false, false]);
 });
 
-test('the release command builds once more after the PDF, because the sitemap names the day of the PDF', async () => {
+// The sitemap names the day of the PDF, so the build runs again after it. A build clears assets/dist, so the
+// files of the published build come after the last build. The tests see the result of all of it.
+test('the release command builds again after the PDF and then brings back the published files', async () => {
   const { scripts } = JSON.parse(await read('package.json'));
-  assert.deepEqual(scripts.refresh.split(' && '), ['npm run build', 'npm run export:pdf', 'npm run build', 'npm test']);
+  assert.deepEqual(scripts.refresh.split(' && '), ['npm run build', 'npm run export:pdf', 'npm run build', 'npm run retain:assets', 'npm test']);
 });
 
 test('404.html works at any depth, stays out of search results and has the colours of the site', async () => {

@@ -32,6 +32,9 @@ const TODO = {
   unarchived: '이 도구에 적은 archived를 지웁니다.',
 };
 
+// Shown on the pages but not checked here. Counting tests, posts and tools stays with a person.
+export const NOT_COMPARED = '시험 건수, 블로그 글 수, 활동 차트, 도구 수';
+
 const inSeoul = time => new Date(time + 9 * 3600_000).toISOString();
 export const koreanDate = time => inSeoul(time).slice(0, 10);
 export const koreanMinute = time =>
@@ -535,7 +538,7 @@ export async function audit(metrics, client, now = Date.now) {
 }
 
 function summary({ checkedAt, counts, results }) {
-  const lines = [`공개 수치 점검 · ${koreanMinute(Date.parse(checkedAt))}`, `같음 ${counts.same}건 · 바뀜 ${counts.changed}건 · 문제 ${counts.broken}건`];
+  const lines = [`공개 수치 점검 · ${koreanMinute(Date.parse(checkedAt))}`, `같음 ${counts.same}건 · 바뀜 ${counts.changed}건 · 문제 ${counts.broken}건`, `비교하지 않는 값: ${NOT_COMPARED}`];
   for (const [status, title] of [['broken', '문제'], ['changed', '바뀜']]) {
     const actions = Map.groupBy(results.filter(row => row.status === status), row => row.action);
     for (const [action, rows] of actions) {

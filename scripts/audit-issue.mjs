@@ -3,7 +3,7 @@
 //   (no argument)    reads that line from AUDIT_FINDINGS and creates, updates or closes the issue
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { createClient, currentText, isStarted, koreanMinute, plain, Problem } from './audit-metrics.mjs';
+import { createClient, currentText, isStarted, koreanMinute, NOT_COMPARED, plain, Problem } from './audit-metrics.mjs';
 
 export const TITLE = '공개 수치 점검';
 const AUTHOR = 'github-actions[bot]';
@@ -60,6 +60,7 @@ export function issueBody(report, repository, limit = 60_000) {
     `\`assets/metrics.json\`에 기록한 값과 공개 자료를 비교했습니다. 문제가 ${broken}건, 바뀐 값이 ${found.length - broken}건 있습니다.`,
     table,
     ...(omitted ? [`이 밖에 ${omitted}건이 더 있습니다. 전체 목록은 점검을 실행한 기록에 있습니다.`] : []),
+    `비교하지 않는 값: ${NOT_COMPARED}. 이 값은 사람이 확인합니다.`,
     `확인한 때: ${koreanMinute(Date.parse(report.checkedAt))}. 매일 다시 점검하고, 내용이 달라질 때만 이 글을 고칩니다. 남은 항목이 없으면 닫습니다.`,
     `표의 --apply는 \`node scripts/audit-metrics.mjs --gh --apply\`를 뜻합니다. 항목별 처리 방법과 집계 기준은 [공개 수치 갱신](https://github.com/${repository}/blob/HEAD/docs/public-metrics.md) 문서에 있습니다.`,
     mark,

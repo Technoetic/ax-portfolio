@@ -1,5 +1,7 @@
 # Portfolio Quality Implementation Plan
 
+> **이 문서는 2026년 9월 6일의 계획입니다.** 지금 구조와 맞지 않습니다. 여기에 나오는 Playwright와 axe-core는 더 이상 쓰지 않습니다. 현재의 구성과 시험 방법은 저장소 첫 화면의 `README.md`에 있습니다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Fix the audited usability and evidence-presentation problems and publish a coherent, accessible portfolio with a searchable CV PDF.

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "refresh": "npm run build && npm run export:pdf && npm run build && npm test",
+    "refresh": "npm run build && npm run export:pdf && npm run build && npm run retain:assets && npm test",
     "audit:metrics": "node scripts/audit-metrics.mjs",
     "retain:assets": "node scripts/retain-assets.mjs",
     "test": "node --test tests/*.test.mjs",

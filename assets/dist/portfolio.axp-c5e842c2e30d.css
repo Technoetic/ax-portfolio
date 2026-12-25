@@ -5,6 +5,7 @@
   --bg-2: #12161c;
   --bg-3: #1d232c;
   --line: #252c36;
+  --dot: #6f7a89;
   --fg: #e9eef5;
   --fg-dim: #9aa4b2;
   --fg-mute: #828d9c;
@@ -1754,12 +1755,15 @@ html:not(.js) .bar i {
 .dots {
   position: fixed;
   left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  /* Centred without a transform: a transform would keep the fixed name below inside this column. */
+  top: 0;
+  bottom: 0;
+  height: fit-content;
+  margin-block: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 10;
+  z-index: 12;
 }
 
 .dots button,
@@ -1782,14 +1786,39 @@ html:not(.js) .bar i {
   width: 8px;
   height: 8px;
   border-radius: 4px;
-  background: var(--line);
+  background: var(--dot);
   transition: background 0.3s, height 0.3s, top 0.3s;
+}
+
+.dots button:is(:hover, :focus-visible)::before {
+  background: var(--fg);
 }
 
 .dots button.on::before {
   background: var(--accent-2);
   height: 18px;
   top: 5px;
+}
+
+/* The name of the slide stands in the footer in place of the key hint, so it covers no slide. */
+.dots button:is(:hover, :focus-visible)::after {
+  content: attr(aria-label);
+  position: fixed;
+  left: clamp(24px, 4vw, 64px);
+  bottom: 0;
+  height: var(--footer-height);
+  max-width: calc(100% - 280px);
+  display: flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--fg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dots:has(button:is(:hover, :focus-visible)) ~ .hint {
+  visibility: hidden;
 }
 
 .hint {
