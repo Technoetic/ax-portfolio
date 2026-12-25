@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { APP_ROOT } from '../scripts/build.mjs';
+import { APP_ROOT, computeBuildArtifacts } from '../scripts/build.mjs';
+import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import {
   APPENDIX_SLIDE_IDS,
   BOOTSTRAP_PARAM,
@@ -138,9 +139,9 @@ test('reference-atlas.html redirects to index.html#sref', async () => {
   assert.match(redirectHtml, /index\.html#sref/);
 });
 
-test('mobile reading keeps the deck and its neighbors in normal document flow on screen only', async () => {
+test('phones and tablets keep the deck and its neighbors in normal document flow on screen only', async () => {
   const css = (await readFile(path.join(APP_ROOT, 'src/css/mobile-flow.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.match(css, /^\s*@media screen and \(max-width:\s*760px\)/);
+  assert.match(css, /^\s*@media screen and \(max-width: __FLOW_WIDTH__\)/);
   assert.match(css, /html\.js body\s*\{[^}]*height:\s*auto;[^}]*overflow:\s*visible;/);
   assert.match(css, /html\.js #deck\s*\{[^}]*height:\s*auto;/);
   const slide = css.match(/html\.js #deck > \.slide\s*\{([^}]+)\}/)?.[1];
@@ -157,11 +158,85 @@ test('mobile reading keeps the deck and its neighbors in normal document flow on
   assert.deepEqual(hidden?.split(',').map(item => item.trim()), [
     'html.js[data-part="main"] #deck > [data-part="appendix"]',
     'html.js[data-part="appendix"] #deck > .slide:not([data-part="appendix"])',
-  ], 'a phone shows the part that holds the current slide');
+  ], 'the flow shows the part that holds the current slide');
+});
+
+// The style sheet as a visitor gets it, cut down to the rules that apply to one window: the last value of each declaration
+// for each selector. Without a size it holds the rules outside of all media queries.
+const { distFiles } = await computeBuildArtifacts();
+const deckCss = [...distFiles].find(([name]) => name.endsWith('.css'))[1].replace(/\/\*[\s\S]*?\*\//g, '');
+function rulesFor(width, height) {
+  const found = new Map();
+  const add = text => {
+    for (const [, selectors, body] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      for (const selector of selectors.split(/,(?![^(]*\))/)) {
+        const known = found.get(selector.trim()) ?? {};
+        for (const [, name, value] of body.matchAll(/([\w-]+):\s*([^;]+);/g)) known[name] = value.trim();
+        found.set(selector.trim(), known);
+      }
+    }
+  };
+  const applies = query => query.split(',').some(one => !/print|prefers|pointer/.test(one)
+    && [...one.matchAll(/\((min|max)-(width|height):\s*(\d+)px\)/g)].every(([, side, axis, limit]) => {
+      const size = axis === 'width' ? width : height;
+      return side === 'min' ? size >= limit : size <= limit;
+    }));
+  for (const [, query, inside, plain] of deckCss.matchAll(/@media([^{]+)\{((?:[^{}]*\{[^{}]*\})*)\s*\}|((?:^|(?<=\}))[^{}@]+\{[^{}]*\})/g)) {
+    if (plain) add(plain);
+    else if (applies(query)) add(inside);
+  }
+  return selector => found.get(selector) ?? {};
+}
+
+test('the style sheets and the deck use one border for the reading flow', () => {
+  assert.equal(FLOW_WIDTH, 1050);
+  assert.doesNotMatch(deckCss, /__[A-Z_]+__/);
+  for (const [width, height] of [[390, 844], [760, 900], [761, 900], [768, 1024], [1024, 768], [1050, 700], [1051, 700], [1440, 789]]) {
+    const rule = rulesFor(width, height);
+    const flows = width <= FLOW_WIDTH;
+    const where = `${width}x${height}`;
+    assert.equal(rule('html.js #deck > .slide').position, flows ? 'relative' : undefined, where);
+    assert.equal(rule('html.js #deck > .slide').overflow, flows ? 'visible' : undefined, where);
+    assert.equal(rule('.dots').display, flows ? 'none' : 'flex', `${where}: dots`);
+    assert.equal(rule('.hint .desktop-only').display, flows ? 'none' : undefined, `${where}: hint`);
+    assert.equal(rule('.hint .mobile-only').display, flows ? 'inline' : 'none', `${where}: hint`);
+    // A tool whose demo stands below its text is too long for a deck with single slides.
+    const columns = rule('.project-layout')['grid-template-columns'];
+    assert.equal(columns, flows ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(0, 1.04fr)', `${where}: tool columns`);
+  }
+});
+
+test('tablets read in the flow without the phone layout', () => {
+  for (const [width, height] of [[761, 1024], [768, 1024], [820, 1180], [1024, 768], [1050, 1300]]) {
+    const rule = rulesFor(width, height);
+    const phone = rulesFor(760, height);
+    const where = `${width}x${height}`;
+    assert.equal(phone('.metrics')['grid-template-columns'], '1fr');
+    assert.notEqual(rule('.metrics')['grid-template-columns'], '1fr', `${where}: metrics`);
+    assert.equal(phone('.linkbtn .url').display, 'none');
+    assert.notEqual(rule('.linkbtn .url').display, 'none', `${where}: addresses on buttons`);
+    assert.equal(rule(':root')['--header-height'], '76px', where);
+    // The cover must not change its columns when it is no longer the current chapter.
+    const cover = rule('html.js:not([data-part="appendix"]) #deck > #s0');
+    assert.equal(cover.display, width > 900 ? 'grid' : 'flex', `${where}: cover`);
+    if (width > 900) assert.equal(cover['grid-template-columns'], rule('html.js #deck > #s0:is(.active, .is-entering, .is-leaving)')['grid-template-columns']);
+    // The first paint and the flow put the opened slide in the same place.
+    const entry = rule('html[data-entry-slide]:not(.js) #deck > .slide');
+    assert.deepEqual([entry['justify-content'], entry['padding-top']], ['flex-start', 'calc(var(--header-height) + 48px)'], `${where}: first paint`);
+    assert.equal(phone('html[data-entry-slide]:not(.js) #deck > .slide')['padding-top'], undefined, 'phones stay as they are');
+  }
+});
+
+test('low windows get lower bars, and only the deck with single slides gets closer text', () => {
+  for (const [width, low, close] of [[760, false, false], [844, true, false], [1024, true, false], [1050, true, false], [1051, true, true]]) {
+    const rule = rulesFor(width, 650);
+    assert.equal(rule(':root')['--header-height'], low ? '60px' : '76px', `${width}px: header`);
+    assert.equal(rule('.project-features')['font-size'], close ? '14px' : 'clamp(14px, 1.06vw, 16px)', `${width}px: text`);
+  }
 });
 
 // "#deck > #s0" has two ids and would win against the hiding rule, so it must name the part.
-test('no phone rule keeps a main slide on screen while the appendix is open', async () => {
+test('no rule of the flow keeps a main slide on screen while the appendix is open', async () => {
   const css = (await readFile(path.join(APP_ROOT, 'src/css/mobile-flow.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selectors, body]) => {
     const [, value, important] = body.match(/\bdisplay:\s*([\w-]+)(\s*!important)?/) ?? [];

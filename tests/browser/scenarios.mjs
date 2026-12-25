@@ -7,7 +7,6 @@
 // A scenario returns { problems, note }. Without problems it has passed.
 
 const DESK = { width: 1366, height: 641 };
-const PHONE = { width: 390, height: 844 };
 const PRESSES = 200;
 const NOTHING = '확인한 것이 없습니다.';
 
@@ -132,6 +131,20 @@ function tooWide({ ids, width }) {
     const inner = wide.filter(el => !wide.some(other => other !== el && el.contains(other))).slice(0, 3);
     const names = inner.map(el => el.localName + '.' + el.getAttribute('class') + ' "' + el.textContent.trim().slice(0, 30) + '"');
     found.push('#' + id + ' ' + slide.scrollWidth + 'px > ' + slide.clientWidth + 'px: ' + names.join(', '));
+  }
+  return found;
+}
+
+// In the flow each section starts where the one above it ends, and none keeps a scroll position of its own.
+function stacked(ids) {
+  const found = [];
+  let end = null;
+  for (const id of ids) {
+    const slide = document.getElementById(id);
+    const box = slide.getBoundingClientRect();
+    if (end !== null && Math.abs(box.top - end) > 1) found.push('#' + id + ': 앞 화면 바로 아래에 이어지지 않습니다(' + Math.round(box.top - end) + 'px).');
+    if (getComputedStyle(slide).overflowY !== 'visible') found.push('#' + id + ': 화면 안에서 따로 스크롤합니다.');
+    end = box.bottom;
   }
   return found;
 }
@@ -356,7 +369,8 @@ export async function addresses(page, { url, targets }) {
   return { problems, note: '주소 ' + count + '개' };
 }
 
-export async function widths(page, { url, parts, sizes }) {
+// `flow` is the largest width at which one document shows a whole part.
+export async function widths(page, { url, flow, parts, sizes }) {
   const problems = [];
   const looks = [];
   let count = 0;
@@ -365,8 +379,7 @@ export async function widths(page, { url, parts, sizes }) {
     await page.setViewport(size);
     for (const ids of parts) {
       await open(page, url, ids[0]);
-      // On phones one document shows a whole part.
-      for (const group of size.width <= 760 ? [ids] : ids.map(id => [id])) {
+      for (const group of size.width <= flow ? [ids] : ids.map(id => [id])) {
         await page.evaluate(id => { location.hash = id; }, group[0]);
         await arrive(page, group[0], '주소를 바꾼 뒤');
         looks.push(await settled(page));
@@ -380,39 +393,61 @@ export async function widths(page, { url, parts, sizes }) {
   return { problems, note: '창 크기 ' + sizes.length + '가지, 화면 ' + count + '번' + conditions(looks) };
 }
 
-// On a phone the document scrolls. `covered`: the window may be behind another one. Then the browser draws no frames
+// On phones and tablets the document scrolls. `covered`: the window may be behind another one. Then the browser draws no frames
 // and reports no scrolling, so this scenario reports the scrolling itself and gives the page a timer for its frames.
-export async function phone(page, { url, main, appendix, covered = false }) {
+export async function flow(page, { url, size, main, appendix, covered = false }) {
   const problems = [];
-  await page.setViewport(PHONE);
+  let tool;
+  // What one part shows: its sections and no others, one below the other, and nothing that reaches out of the window.
+  const check = async (name, ids) => {
+    const sections = await page.evaluate(shown, null);
+    if (sections.join() !== ids.join()) problems.push(name + '에 보이는 화면이 다릅니다: ' + sections.join(' '));
+    problems.push(...await page.evaluate(stacked, ids), ...await page.evaluate(tooWide, { ids, width: size.width }));
+  };
+  await page.setViewport(size);
   await page.media({ reducedMotion: 'reduce' });
   await open(page, url, main[0]);
   if (covered) await page.evaluate(() => { window.requestAnimationFrame = call => setTimeout(() => call(performance.now()), 16); }, null);
 
-  let sections = await page.evaluate(shown, null);
-  if (sections.join() !== main.join()) problems.push('본편에 보이는 화면이 다릅니다: ' + sections.join(' '));
-  for (const id of main) {
-    await page.evaluate(({ id, covered }) => {
-      const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
-      scrollTo({ top: scrollY + document.getElementById(id).getBoundingClientRect().top - header, behavior: 'instant' });
-      if (covered) dispatchEvent(new Event('scroll'));
-    }, { id, covered });
-    await until(page, '#' + id + ' 화면까지 스크롤해도 주소가 바뀌지 않습니다.', look, null, now => now.id === id && now.hash === id);
-  }
+  try {
+    await check('본편', main);
+    for (const id of main) {
+      await page.evaluate(({ id, covered }) => {
+        const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+        scrollTo({ top: scrollY + document.getElementById(id).getBoundingClientRect().top - header, behavior: 'instant' });
+        if (covered) dispatchEvent(new Event('scroll'));
+      }, { id, covered });
+      await until(page, '#' + id + ' 화면까지 스크롤해도 주소가 바뀌지 않습니다.', look, null, now => now.id === id && now.hash === id);
+    }
 
-  const tool = await page.evaluate(ids => [...document.querySelectorAll('#stools a[data-slide-target]')]
-    .map(link => link.hash.slice(1)).find(id => ids.includes(id)), appendix);
-  if (!tool) throw new Error('도구 목록에 부록으로 가는 링크가 없습니다.');
-  const near = distance => Math.abs(distance) <= 2;
-  await page.click('#stools a[href="#' + tool + '"]');
-  await until(page, '목록의 링크가 #' + tool + '를 열지 않습니다.', look, null, now => now.id === tool && now.hash === tool && now.part === 'appendix');
-  await until(page, '#' + tool + '의 처음이 머리글 바로 아래에 오지 않습니다.', place, tool, near);
-  sections = await page.evaluate(shown, null);
-  if (sections.join() !== appendix.join()) problems.push('부록에 보이는 화면이 다릅니다: ' + sections.join(' '));
-  await page.click('#' + tool + ' .project-back');
-  await until(page, '돌아가는 링크가 도구 목록을 열지 않습니다.', look, null, now => now.id === 'stools' && now.hash === 'stools' && now.part === 'main');
-  await until(page, '도구 목록의 처음이 머리글 바로 아래에 오지 않습니다.', place, 'stools', near);
-  return { problems, note: '본편 ' + main.length + '개, 부록 ' + appendix.length + '개, 목록과 #' + tool + ' 사이 왕복' };
+    tool = await page.evaluate(ids => [...document.querySelectorAll('#stools a[data-slide-target]')]
+      .map(link => link.hash.slice(1)).find(id => ids.includes(id)), appendix);
+    if (!tool) throw new Error('도구 목록에 부록으로 가는 링크가 없습니다.');
+    const near = distance => Math.abs(distance) <= 2;
+
+    // The browser draws the open list outside the page. So this makes the choice and reports it as the browser does.
+    for (const id of [appendix.at(-1), main[1], 'stools']) {
+      await page.evaluate(id => {
+        const list = document.querySelector('#section-select');
+        list.value = id;
+        list.dispatchEvent(new Event('change', { bubbles: true }));
+      }, id);
+      await until(page, '목차에서 고른 #' + id + ' 화면이 열리지 않습니다.', look, null, now => now.id === id && now.hash === id);
+      await until(page, '목차에서 고른 #' + id + '의 처음이 머리글 바로 아래에 오지 않습니다.', place, id, near);
+    }
+
+    await page.click('#stools a[href="#' + tool + '"]');
+    await until(page, '목록의 링크가 #' + tool + '를 열지 않습니다.', look, null, now => now.id === tool && now.hash === tool && now.part === 'appendix');
+    await until(page, '#' + tool + '의 처음이 머리글 바로 아래에 오지 않습니다.', place, tool, near);
+    await check('부록', appendix);
+    await page.click('#' + tool + ' .project-back');
+    await until(page, '돌아가는 링크가 도구 목록을 열지 않습니다.', look, null, now => now.id === 'stools' && now.hash === 'stools' && now.part === 'main');
+    await until(page, '도구 목록의 처음이 머리글 바로 아래에 오지 않습니다.', place, 'stools', near);
+  } catch (error) {
+    // What the measurements above have found often explains why a move fails.
+    problems.push(reason(error));
+  }
+  return { problems, note: '본편 ' + main.length + '개, 부록 ' + appendix.length + '개, 목차에서 3번 이동, 목록과 #' + tool + ' 사이 왕복' };
 }
 
 // Tells the test server what to answer, and gets its report.

@@ -1,4 +1,5 @@
 // What is run, in which order, and how a result is printed. Both drivers use it.
+import { FLOW_WIDTH } from '../../src/js/shared/reading-flow.js';
 import { APPENDIX_SLIDE_IDS, LEGACY_SLIDE_ALIASES, MAIN_SLIDE_IDS, SLIDE_IDS } from '../../src/js/shared/routes.js';
 
 const main = MAIN_SLIDE_IDS;
@@ -21,15 +22,17 @@ export function plan({ url, control, aside = false }) {
       name: 'widths-wide',
       title: '가로 넘침, 넓은 창',
       scenario: 'widths',
-      args: { url, parts: [main, appendix], sizes: [size(1920, 945), size(1440, 789), size(1366, 641)] },
+      args: { url, flow: FLOW_WIDTH, parts: [main, appendix], sizes: [size(1920, 945), size(1440, 789), size(1366, 641)] },
     },
     {
       name: 'widths-narrow',
       title: '가로 넘침, 좁은 창',
       scenario: 'widths',
-      args: { url, parts: [main, appendix], sizes: [size(1024, 768), size(768, 1024), size(390, 844), size(320, 568)] },
+      args: { url, flow: FLOW_WIDTH, parts: [main, appendix], sizes: [size(1024, 768), size(768, 1024), size(390, 844), size(320, 568)] },
     },
-    { name: 'phone', title: '휴대폰 390x844', scenario: 'phone', args: { url, main, appendix, covered: aside } },
+    { name: 'phone', title: '휴대폰 390x844', scenario: 'flow', args: { url, size: size(390, 844), main, appendix, covered: aside } },
+    { name: 'tablet-wide', title: '태블릿 1024x768', scenario: 'flow', args: { url, size: size(1024, 768), main, appendix, covered: aside } },
+    { name: 'tablet-tall', title: '태블릿 768x1024', scenario: 'flow', args: { url, size: size(768, 1024), main, appendix, covered: aside } },
     { name: 'deployment', title: '열린 화면에 새 버전 배포', scenario: 'deployment', args: { url, control, ids: main } },
     { name: 'typed-text', title: '입력한 글이 있을 때 새 버전 배포', scenario: 'typedText', args: { url, control, ids: ['spg', 'sref'] } },
     // The browser reports the status 404 of this page as an error.

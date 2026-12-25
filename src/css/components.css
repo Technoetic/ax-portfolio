@@ -1669,7 +1669,6 @@ html:not(.js) .bar i {
   .case-grid, .bcp-grid { grid-template-columns: 1fr; }
   .bcp-card .thumb { max-height: 320px; }
   .slide { padding-inline: 32px; justify-content: flex-start; }
-  .dots { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -1677,8 +1676,6 @@ html:not(.js) .bar i {
   .metrics { grid-template-columns: 1fr; }
   .cv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cv-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hint .desktop-only { display: none; }
-  .hint .mobile-only { display: inline; }
   #s6 .split { grid-template-columns: 1fr !important; gap: var(--s4) !important; }
 }
 

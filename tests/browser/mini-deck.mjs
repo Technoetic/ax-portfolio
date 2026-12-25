@@ -182,3 +182,79 @@ export function miniApp(slides, { tick, url, waits = false, late = 0, reloads = 
     evaluate: (question, argument) => page.evaluate(question, argument),
   };
 }
+
+// The deck as one long page, for the scenario `flow`. All sections are `tall`.
+// `parts` are two lists of ids. It behaves wrongly when a section `overlaps` the one above it, `scrolls` by itself or is `wide`,
+// when the address is `deaf` to scrolling, or when the chapter list is `dead` or lands `beside` the start of the section.
+export function miniFlow([main, appendix], { tick, tall = 900, overlaps = null, scrolls = null, wide = null, deaf = false, dead = false, beside = 0 }) {
+  const window = { width: 0, height: 0 };
+  let part = main;
+  let current = main[0];
+  let position = 0;
+  const topOf = id => HEADER + part.indexOf(id) * tall - position - (id === overlaps ? 40 : 0);
+  const show = (id, offset = 0) => {
+    part = main.includes(id) ? main : appendix;
+    current = id;
+    position = part.indexOf(id) * tall + offset;
+    page.location.hash = `#${id}`;
+  };
+  const sections = [...main, ...appendix].map(id => ({
+    id,
+    scrollTop: 0,
+    scrollHeight: tall,
+    clientHeight: tall,
+    style: { overflowY: id === scrolls ? 'auto' : 'visible' },
+    get offsetHeight() { return part.includes(id) ? tall : 0; },
+    get clientWidth() { return part.includes(id) ? window.width : 0; },
+    get scrollWidth() { return this.clientWidth + (id === wide ? 30 : 0); },
+    getAnimations: () => [],
+    getBoundingClientRect: () => (part.includes(id) ? box(0, topOf(id), window.width, tall) : box(0, 0, 0, 0)),
+    querySelectorAll: () => [],
+  }));
+  const find = id => sections.find(section => section.id === id);
+  const bar = className => ({
+    className,
+    get clientWidth() { return window.width; },
+    get scrollWidth() { return window.width; },
+    getBoundingClientRect: () => box(0, 0, window.width, HEADER),
+  });
+  const header = bar('site-header');
+  const list = { value: main[0], dispatchEvent: ({ type }) => { if (type === 'change' && !dead) show(list.value, beside); } };
+  const page = vm.createContext({
+    location: { hash: '' },
+    CSSTransition: class {},
+    Event: class { constructor(type) { this.type = type; } },
+    addEventListener() {},
+    getComputedStyle: ({ style }) => style,
+    get scrollY() { return position; },
+    scrollTo({ top }) {
+      position = top;
+      if (!deaf) show(part.findLast(id => topOf(id) <= HEADER) ?? part[0]);
+    },
+    document: {
+      documentElement: { classList: { contains: name => name === 'js' }, dataset: { get part() { return part === main ? 'main' : 'appendix'; } } },
+      readyState: 'complete',
+      fonts: Object.assign([{ status: 'loaded' }], { status: 'loaded' }),
+      scrollingElement: { get scrollWidth() { return window.width; } },
+      getElementById: find,
+      querySelector: selector => ({ '#deck > .slide.active': find(current), '.site-header': header, '#section-select': list })[selector] ?? null,
+      querySelectorAll: selector => ({
+        '#deck > .slide': sections,
+        '.site-header, .nav': [header, bar('nav')],
+        '#stools a[data-slide-target]': appendix.map(id => ({ hash: `#${id}` })),
+      })[selector],
+    },
+  });
+  page.window = page;
+  return {
+    goto: async url => show(new URL(url).hash.slice(1)),
+    setViewport: async size => { Object.assign(window, size); },
+    media: async () => {},
+    wait: async milliseconds => tick(milliseconds),
+    click: async selector => show(selector.endsWith('.project-back') ? 'stools' : /"#(.+)"/.exec(selector)[1]),
+    evaluate: async (question, argument = null) => {
+      const answer = await vm.runInContext(`(${question})`, page)(argument);
+      return answer === undefined ? undefined : JSON.parse(JSON.stringify(answer));
+    },
+  };
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DeckScreen } from '../src/js/screens/deck-screen.js';
+import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import { APPENDIX_SLIDE_IDS, MAIN_SLIDE_IDS, SLIDE_IDS } from '../src/js/shared/routes.js';
 
 const DEPLOYED = 'axp-build-b00001';
@@ -33,10 +34,15 @@ class NodeStub extends EventTarget {
 
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-function setup(t, { hash = '#s0', mobile = true } = {}) {
+function setup(t, { hash = '#s0', width = 390 } = {}) {
   const window = Object.assign(new EventTarget(), { emit: NodeStub.prototype.emit });
   const root = new NodeStub();
-  const query = Object.assign(new NodeStub(), { matches: mobile });
+  const query = new NodeStub();
+  const asked = [];
+  const matches = media => {
+    const [, limit] = /^\(max-width: (\d+)px\)$/.exec(media) ?? [];
+    return limit === undefined || window.innerWidth <= Number(limit);
+  };
   const frames = new Set();
   const entries = [];
   const checks = [];
@@ -63,9 +69,13 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
     get: () => scrollY = Math.max(0, Math.min(scrollY, html.scrollHeight - window.innerHeight)),
   });
   Object.assign(window, {
-    innerWidth: 390, innerHeight: 800,
+    innerWidth: width, innerHeight: 800,
     scrollTo({ top }) { scrollY = top; this.emit('scroll'); },
-    matchMedia: media => media === '(max-width: 760px)' ? query : Object.assign(new NodeStub(), { matches: true }),
+    matchMedia(media) {
+      if (!media.includes('width')) return Object.assign(new NodeStub(), { matches: true });
+      asked.push(media);
+      return Object.defineProperty(query, 'matches', { get: () => matches(media) });
+    },
     requestAnimationFrame(fn) { frames.add(fn); return fn; },
     cancelAnimationFrame(fn) { frames.delete(fn); },
     clearTimeout,
@@ -133,6 +143,14 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
     controls['section-select'].value = id;
     controls['section-select'].emit('change');
   };
+  // As in a browser: the resize event first, then the report of a query that has changed, then the frame.
+  const resize = width => {
+    const before = query.matches;
+    window.innerWidth = width;
+    window.emit('resize');
+    if (query.matches !== before) query.emit('change', { matches: query.matches });
+    frame();
+  };
   // Where each reload leads, without the random rest of the parameter.
   const reloads = () => replaced.map(href => href.replace(/(_axp=axp-build-\w+)-[^#]+/, '$1'));
   deck = new DeckScreen({ root, version, reducedMotion: true, replace: url => replaced.push(url) });
@@ -140,7 +158,7 @@ function setup(t, { hash = '#s0', mobile = true } = {}) {
   frame();
   return {
     deck, window, root, history, location, controls, slides, entries, checks, query, frame, frames,
-    layout, version, choose, reloads,
+    layout, version, choose, reloads, resize, asked,
   };
 }
 
@@ -247,7 +265,7 @@ test('the focus leaves the part that a phone hides, and stays in a chapter that 
 });
 
 test('a window that becomes wide hands the focus of a chapter that it closes to the current one', t => {
-  const { root, slides, query, window, frame, location } = setup(t, { hash: '#s3' });
+  const { root, slides, resize, window, frame, location } = setup(t, { hash: '#s3' });
   const link = new NodeStub('link');
   slides[2].appendChild(link);
   root.activeElement = link;
@@ -255,17 +273,17 @@ test('a window that becomes wide hands the focus of a chapter that it closes to 
   frame();
   assert.equal(location.hash, '#scv');
   assert.equal(root.activeElement, link);
-  query.emit('change', { matches: false });
+  resize(1440);
   assert.equal(slides[2].inert, true);
   assert.equal(root.activeElement, slides[3]);
 });
 
-test('a reflow within mobile keeps the chapter and its last reading position', t => {
+for (const width of [760, 768, FLOW_WIDTH]) test(`a reflow to ${width}px keeps the chapter and its last reading position`, t => {
   const { slides, window, frame, location, entries } = setup(t, { hash: '#sdhis' });
   window.scrollTo({ top: 1060 });
   frame();
   slides[1].getBoundingClientRect = () => ({ top: 1420 - window.scrollY, height: 740 });
-  window.innerWidth = 760;
+  window.innerWidth = width;
   window.emit('resize');
   frame();
   frame();
@@ -388,24 +406,78 @@ for (const { name, act, loads } of [
   });
 }
 
-test('crossing 760px restores the current desktop slide and cancels pending scroll work on disposal', async t => {
-  const { deck, slides, query, window, history, frames, frame, location } = setup(t, { hash: '#sxc', mobile: false });
+for (const width of [390, 761, 768, 1024, FLOW_WIDTH, FLOW_WIDTH + 1, 1440]) {
+  const flows = width <= 1050;
+  test(`a window of ${width}px ${flows ? 'reads all chapters in one page' : 'shows one slide at a time'}`, async t => {
+    const { deck, slides, window, history, location, checks, frame, choose, asked } = setup(t, { hash: '#sdhis', width });
+    assert.deepEqual(asked, ['(max-width: 1050px)'], 'one question for the reading mode');
+    assert.equal(slides.filter(slide => slide.inert).length, flows ? 0 : SLIDE_IDS.length - 1);
+    assert.equal(history.scrollRestoration, flows ? 'manual' : 'auto');
+    assert.equal(window.scrollY, flows ? 1000 : 0);
+    window.scrollTo({ top: 2050 });
+    frame();
+    assert.equal(location.hash, flows ? '#s3' : '#sdhis');
+    // The browser scrolls the page. Only the deck with single slides handles the wheel, a swipe and the keys.
+    window.emit('touchstart', { touches: [{ clientX: 300, clientY: 100 }] });
+    window.emit('touchend', { touches: [], changedTouches: [{ clientX: 100, clientY: 100 }] });
+    assert.equal(location.hash, '#s3');
+    if (flows) assert.equal(window.emit('keydown', { key: ' ' }), true);
+    await settle();
+    assert.equal(checks.length, flows ? 0 : 1);
+    choose('sbqa');
+    assert.equal(location.hash, '#sbqa');
+    assert.equal(slides[deck.currentIndex].id, 'sbqa');
+    if (flows) assert.equal(window.scrollY, 5000);
+  });
+}
+
+test('a tablet that is turned across the border keeps the place in the chapter', async t => {
+  const { deck, slides, window, frame, resize, choose } = setup(t, { hash: '#sbqa', width: 1180 });
+  const slide = slides[SLIDE_IDS.indexOf('sbqa')];
+  // The scrolling of a slide reaches the window in the capture phase, and the event names the slide.
+  const read = (el, top) => {
+    el.scrollTop = top;
+    window.dispatchEvent(Object.defineProperty(new Event('scroll'), 'target', { get: () => el }));
+  };
+  read(slide, 400);
+  // The slide has lost its own scrolling before the query reports the change.
+  window.innerWidth = 820;
+  read(slide, 0);
+  window.innerWidth = 1180;
+  resize(820);
+  assert.equal(window.scrollY, 5400);
+  assert.equal(slides[deck.currentIndex], slide);
+  window.scrollTo({ top: 5650 });
+  frame();
+  resize(1180);
+  assert.equal(slide.scrollTop, 650);
+
+  // A slide that opens again starts at its top, whatever was read before.
+  choose('svb6');
+  choose('sbqa');
+  await settle();
+  resize(820);
+  assert.equal(window.scrollY, 5000);
+});
+
+test('crossing the border restores the current desktop slide and cancels pending scroll work on disposal', async t => {
+  const { deck, slides, window, history, frames, location, resize } = setup(t, { hash: '#sxc', width: FLOW_WIDTH + 1 });
   const at = SLIDE_IDS.indexOf('sxc');
   assert.equal(slides.filter(slide => !slide.inert).length, 1);
   assert.equal(window.scrollY, 0);
-  query.emit('change', { matches: true });
-  frame();
+  resize(FLOW_WIDTH);
   assert.equal(window.scrollY, 2000);
   assert.ok(slides.every(slide => !slide.inert));
   assert.equal(history.scrollRestoration, 'manual');
-  query.emit('change', { matches: false });
+  resize(FLOW_WIDTH + 1);
   assert.equal(slides.filter(slide => !slide.inert).length, 1);
   assert.equal(slides[at]['aria-hidden'], 'false');
   assert.equal(history.scrollRestoration, 'auto');
   await deck.navigateToIndex(at + 1);
   assert.equal(location.hash, '#spg');
   assert.equal(slides[at + 1].inert, false);
-  query.emit('change', { matches: true });
+  resize(FLOW_WIDTH);
+  window.emit('scroll');
   assert.equal(frames.size, 1);
   deck.dispose();
   assert.equal(history.scrollRestoration, 'auto');
