@@ -26,7 +26,7 @@ function fixture({ reduced = false, noCanvas = false } = {}) {
   };
   const canvas = { getContext: () => noCanvas ? null : ctx };
   const attrs = new Set();
-  const nodes = ['atlas', 'vault', 'router', 'check', 'pg', 'trace', 'barcode'].map((orbit, i) => Object.assign(
+  const nodes = ['quote', 'trace', 'barcode', 'vb6', 'tools', 'field'].map((orbit, i) => Object.assign(
     new EventTarget(), { dataset: { orbit }, offsetLeft: 60 + 40 * i, offsetTop: 50 + i * 20 },
   ));
   const doc = Object.assign(new EventTarget(), { defaultView: win, hidden: false });

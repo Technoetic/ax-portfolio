@@ -26,9 +26,7 @@ for (const [id, count] of Object.entries(counts)) {
     const figure = section.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/)?.[0];
     assert.ok(figure && !figure.split('>')[0].includes('<div'));
     const [overview, detail] = figure.split('<details class="map-detail">');
-    assert.match(detail, ['spgt', 'sbqa', 'svb6', 'snaver'].includes(id)
-      ? /^\s*<summary>.*상세 예시 보기.*상세 예시 닫기.*<\/summary>/
-      : /^\s*<summary>.*상세 예시.*흐름으로 돌아가기.*<\/summary>/);
+    assert.match(detail, /^\s*<summary><span>상세 예시[^<]*<\/span><span>상세 예시 닫기<\/span><\/summary>/);
     assert.match(detail, id === 'spg' ? /data-pg-form/ : /class="demo-readout"/);
     assert.doesNotMatch(detail, /type="radio"|data-pg-mode=/);
     const { choices } = maps[id];
@@ -47,6 +45,7 @@ for (const [id, count] of Object.entries(counts)) {
       assert.ok(parts[2].includes('class="map-shape"'));
       assert.ok(parts[3].includes('<strong>' + htmlText(choice.title) + '</strong>'));
       assert.ok(parts[4].includes(htmlText(choice.result)));
+      assert.ok(parts[4].includes('<ol class="av-cycle" role="list" aria-label="' + htmlText(choice.label) + ' 순서">'), 'each list has a name of its own');
       if (id !== 'spg') assert.ok(detail.includes('data-view="' + value + '"'));
     }
   });

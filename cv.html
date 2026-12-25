@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KkECDH6buR0skRkFYSn3dVh4LNu1m6P04uAhMt3oc00='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="app-build-id" content="axp-21db71662fb3">
+  <meta name="app-build-id" content="axp-b9363fdb1d18">
   <title>전문준 · AX 엔지니어 · 이력서</title>
   <meta name="description" content="전문준 · AX 엔지니어. 빌딩 자동제어 11년의 경험을 바탕으로 제조기업에서 전산·AX팀을 이끌고 있습니다. 변압기 견적 사례와 직접 만든 공개 도구를 소개합니다.">
   <meta property="og:type" content="profile">
@@ -168,6 +168,7 @@ footer .contact-links { margin-top: 10px; }
   body { font-size: 10pt; line-height: 1.6; background: #fff; color: #111827; }
   nav.top, .skip-link, .actions, .cv-update-banner { display: none !important; }
   .print-only { display: block; }
+  .screen-only { display: none; }
   main { max-width: none; margin: 0; padding: 0; color: #111827; }
   .print-page + .print-page { break-before: page; }
   .print-page { break-after: auto; }
@@ -203,7 +204,6 @@ footer .contact-links { margin-top: 10px; }
   .card .meta { font-size: 9pt; margin-top: 4px; }
   .card .card-links { margin-top: 2px; gap: 2px 14px; }
   .card a { font-size: 9pt; min-height: 20px; }
-  .tools-lead { font-size: 9.5pt; }
   .tools h3 { font-size: 10pt; margin-top: 6px; }
   .tool-rows { margin-top: 2px; }
   .tool-rows li { grid-template-columns: 138px minmax(0, 1fr) auto; column-gap: 10px; }
@@ -217,6 +217,7 @@ footer .contact-links { margin-top: 10px; }
   #activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin-bottom: 0; }
   #activity .sec-title { grid-column: 1 / -1; }
   #activity .reading { margin-top: 0; padding-top: 6px; }
+  #activity .reading-wide { grid-column: 1 / -1; margin-top: 6px; }
   .reading p { font-size: 9.5pt; line-height: 1.5; }
   .reading a { font-size: 9pt; min-height: 20px; }
   .snapshot { font-size: 9pt; }
@@ -415,10 +416,10 @@ footer .contact-links { margin-top: 10px; }
       </header>
       <section id="about" aria-labelledby="about-title">
         <h2 class="sec-title" id="about-title">산업 현장의 의사결정을 설계합니다</h2>
-        <p class="about">코엑스 등에서 <strong>빌딩 자동제어(BAS)와 에너지 관리(BEMS) 시스템</strong>의 시공과 유지보수를 담당했습니다. 2023년부터 사내 업무에 대규모 언어 모델(LLM)을 적용했습니다. 제조 현장에서는 숙련자의 판단 근거와 예외를 분석해 <strong>시스템이 제안할 범위와 담당자가 확정할 조건</strong>을 구분합니다.</p>
+        <p class="about">코엑스 등에서 <strong>빌딩 자동제어(BAS)와 에너지 관리(BEMS) 시스템</strong>의 시공과 유지보수를 담당했습니다. 2023년부터 사내 업무에 대규모 언어 모델(LLM)을 적용했습니다. 제조 현장에서는 숙련자의 판단 근거와 예외를 분석해 <strong>AI가 제안할 범위와 사람이 확정할 조건</strong>을 나눕니다.</p>
         <div class="stats" aria-label="경력과 공개 활동 요약">
           <div class="stat" data-reveal><b><span class="countup-value cu-d2" data-countup-target="11" aria-hidden="true">11</span><span class="sr-only countup-sr">11</span>년</b><span>빌딩 자동제어 현장 경험</span><small>2014.10–2025.10</small></div>
-          <div class="stat" data-reveal data-reveal-stagger="1"><b><span class="countup-value cu-d2" data-countup-target="13" aria-hidden="true">13</span><span class="sr-only countup-sr">13</span>종</b><span>공개 도구</span><small>플러그인 11종 · <span class="nw">Windows 도우미</span> · <span class="nw">출처 지도</span></small></div>
+          <div class="stat" data-reveal data-reveal-stagger="1"><b><span class="countup-value cu-d2" data-countup-target="13" aria-hidden="true">13</span><span class="sr-only countup-sr">13</span>종</b><span>공개 도구</span><small>AI 개발 도구용 플러그인 11종 · <span class="nw">Windows 도우미</span> · <span class="nw">출처 지도</span></small></div>
           <div class="stat" data-reveal data-reveal-stagger="2"><b><span class="countup-value cu-d3" data-countup-target="177" aria-hidden="true">177</span><span class="sr-only countup-sr">177</span>개</b><span>GitHub 공개 저장소</span><small>2026.12.25 기준</small></div>
           <div class="stat" data-reveal data-reveal-stagger="3"><b><span class="countup-value cu-d3" data-countup-target="373" aria-hidden="true">373</span><span class="sr-only countup-sr">373</span>편</b><span>기술 블로그 기록</span><small>2026.12.25 기준</small></div>
         </div>
@@ -427,15 +428,15 @@ footer .contact-links { margin-top: 10px; }
       <section id="dhis" aria-labelledby="dhis-title">
         <h2 class="sec-title" id="dhis-title" data-reveal>제조 AX 사례</h2>
         <article class="case" data-reveal>
-          <h3>DHIS · 변압기 견적 프로세스 설계</h3>
-          <p class="meta">(주)디에이치아이에스 · 2026.07–2026.08 · 4주 위탁 프로젝트</p>
-          <p class="case-summary">변압기 사양에 따른 자재 구성과 예상 금액의 산출 과정을 자동화했습니다. <strong>최종 가격과 납기</strong>는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
+          <h3>DHIS · 변압기 견적 초안 작성 자동화</h3>
+          <p class="meta">(주)디에이치아이에스 · 2026.07–2026.08 · 4주 위탁 프로젝트 · 혼자 수행 · 업무 도구 10여 종</p>
+          <p class="case-summary">영업 데이터를 구조화하고, 변압기 사양에 맞는 자재 구성과 예상 금액을 산출해 견적 초안을 만드는 과정을 자동화했습니다. <strong>최종 가격과 납기</strong>는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
           <dl class="scope">
-            <div><dt>영업·견적</dt><dd>영업 데이터 구조화 및 견적 초안 자동 생성, 견적·수주 검토 지원</dd></div>
-            <div><dt>수출 업무</dt><dd>해외 문의 대응과 영문 기술·통관 문서의 초안 작성 및 검토 지원</dd></div>
-            <div><dt>문서·지식</dt><dd>사내 기술 문서와 양식의 항목을 추출·정리하고 업무 기준을 검색하는 지식관리 도구 개발</dd></div>
+            <div><dt>견적</dt><dd>견적 초안 자동 생성, 견적·수주 검토 지원</dd></div>
+            <div><dt>수출 업무</dt><dd>해외 문의 회신과 영문 기술·통관 문서의 초안 작성·검토 지원</dd></div>
+            <div><dt>문서와 지식</dt><dd>사내 기술 문서와 양식의 항목 추출·정리, 업무 기준을 검색하는 지식관리 도구 개발</dd></div>
           </dl>
-          <p class="case-note">공개 예시 화면은 <strong>준비된 예시이며 AI를 부르지 않습니다.</strong> 4주 프로젝트에 앞서 2026년 6월에 만들었고, 가상 문의 3건의 금액과 납기는 모두 샘플입니다.</p>
+          <p class="case-note">공개 예시 화면은 <strong>준비된 예시이며 AI를 부르지 않습니다.</strong> 프로젝트 결과물이 아니라, 4주 프로젝트에 앞서 2026년 6월에 만든 화면입니다. 가상 문의 3건의 금액과 납기는 모두 샘플입니다.</p>
 
           <div class="case-links"><a href="index.html#sdhis">견적 사례 →</a><a href="https://technoetic.github.io/dh-instantquote/">공개 예시 화면 ↗</a><a href="https://github.com/Technoetic/dh-instantquote">예시 화면 소스 ↗</a><a href="https://dh-elec.co.kr/">고객사 홈페이지 ↗</a></div>
         </article>
@@ -453,7 +454,8 @@ footer .contact-links { margin-top: 10px; }
           <article class="entry" data-reveal data-reveal-stagger="1">
             <p class="when">2026.07–2026.08</p><h3>(주)디에이치아이에스 · AX 영업혁신 4주 위탁 프로젝트</h3>
             <ul class="where">
-              <li>변압기 영업 데이터를 구조화하고 사양에 따른 견적 초안 생성을 자동화했습니다.</li>
+              <li>혼자 수행했고 업무 도구 10여 종을 만들었습니다.</li>
+              <li>변압기 영업 데이터를 구조화하고 견적 초안 작성을 자동화했습니다.</li>
               <li>금액 범위는 도구가 제안하고 최종 가격과 납기는 영업 담당자가 확정하도록 나눴습니다.</li>
               <li>영문 기술·통관 문서의 초안 작성을 지원하고, 사내 기술 문서를 검색하는 지식관리 도구를 개발했습니다.</li>
             </ul>
@@ -463,7 +465,7 @@ footer .contact-links { margin-top: 10px; }
             <p class="when">2025.12–2026.06</p><h3>KDT HDC랩스 · AI 엔지니어 과정</h3>
             <ul class="where">
               <li>KDT(K-디지털 트레이닝)는 고용노동부가 지원하는 디지털 직업훈련입니다. 전 과제 1위로 마쳤습니다.</li>
-              <li>팀 프로젝트로 서울 S-DoT 센서 대시보드, 썰매 경기기록 분석, 사주·MBTI 웹 서비스를 만들었습니다. <a class="nw" href="./#sbcp">팀 프로젝트 보기 →</a></li>
+              <li>팀 프로젝트로 서울 S-DoT 센서 대시보드, 썰매 경기 기록 분석, 사주·MBTI 웹 서비스를 만들었습니다. <a class="nw" href="./#sbcp">팀 프로젝트 보기 →</a></li>
             </ul>
           </article>
           <article class="entry" data-reveal>
@@ -503,19 +505,19 @@ footer .contact-links { margin-top: 10px; }
           <article class="card" id="epcis" data-reveal>
             <h3 id="pg-traceability">EPCIS &amp; CBV · 제조 이력 추적</h3>
             <p class="ds">불량 원료가 어느 제품에 쓰여 어디로 나갔는지 찾는 품질 담당자를 위한 도구입니다. 표준 기록 형식(EPCIS)과 표준 용어(CBV)로 기록을 검사하고, 출하된 제품과 공장에 남은 제품을 구분합니다.</p>
-            <p class="meta">v0.14.1 · 2026.12.25 측정 · PostgreSQL 17 합성 데이터 시험 45건 통과</p>
+            <p class="meta">v0.14.1 · 2026.12.25 측정 · PostgreSQL 17 합성 데이터 시험 45건 통과. 실제 공장의 성능은 시험하지 않았습니다.</p>
             <div class="card-links"><a href="./#spgt">추적 예시 →</a><a href="https://github.com/Technoetic/epcis-cbv">저장소 →</a><a href="https://github.com/Technoetic/epcis-cbv/actions/runs/51697807476">시험 기록 →</a></div>
           </article>
           <article class="card" id="mes-barcode-bqa" data-reveal data-reveal-stagger="1">
             <h3>BarcodeQA · 바코드 라벨 검증</h3>
             <p class="ds">바코드가 한 번에 읽히지 않는 원인을 찾는 현장 담당자를 위한 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독과 재시도, MES(제조 실행 시스템) 저장 확인을 따로 기록합니다.</p>
-            <p class="meta">v0.5.0 · 2026.12.25 측정 · 바코드 형식 8종 · 시험 139건 통과</p>
+            <p class="meta">v0.5.0 · 2026.12.25 측정 · 바코드 형식 8종 · 시험 139건 통과. 현장 첫 판독률은 재지 않았습니다.</p>
             <div class="card-links"><a href="./#sbqa">검증 예시 →</a><a href="https://github.com/Technoetic/bqa">저장소 →</a><a href="https://github.com/Technoetic/bqa/actions/runs/51694130558">시험 기록 →</a></div>
           </article>
           <article class="card" id="vb6-recovery" data-reveal data-reveal-stagger="2">
             <h3>VB6 Recovery · 옛 VB6 프로그램 소스 복원</h3>
             <p class="ds">소스가 사라진 VB6(Visual Basic 6) 프로그램을 옮겨야 하는 담당자를 위한 도구입니다. 파일을 실행하지 않고 읽어 검토용 코드를 만들고, 확정하지 못한 곳을 표시합니다.</p>
-            <p class="meta">v0.2.0 · 2026.12.23 측정 · 검토 필터 28가지 · Windows 시험 1,018건 통과</p>
+            <p class="meta">v0.2.0 · 2026.12.23 측정 · 검토 필터 28가지 · Windows 시험 1,018건 통과. 컴파일과 동작 일치는 따로 확인해야 합니다.</p>
             <div class="card-links"><a href="./#svb6">복원 예시 →</a><a href="https://github.com/Technoetic/vb6-recovery">저장소 →</a><a href="https://github.com/Technoetic/vb6-recovery/actions/runs/51150698289">시험 기록 →</a></div>
           </article>
         </div>
@@ -523,25 +525,25 @@ footer .contact-links { margin-top: 10px; }
       <section id="tools" aria-labelledby="tools-title">
         <h2 class="sec-title" id="tools-title" data-reveal>개발 도구</h2>
         <div class="tools" data-reveal>
-          <p class="tools-lead">도구마다 어떤 분을 위해 만들었는지 적었습니다. 이름을 누르면 설명이 열립니다.</p>
+          <p class="tools-lead screen-only">하는 일을 한 줄로 적었습니다. 이름을 누르면 설명이 열립니다.</p>
           <h3>AI 도구와 함께 일하기</h3>
           <ul class="tool-rows">
-            <li id="agentic-vault"><a class="tool-name" href="./#sav">Agentic Vault</a><span>AI 도구를 바꿀 때마다 지난 결정을 다시 설명하는 개발자</span><a href="https://github.com/Technoetic/agentic-vault">저장소<span class="sr-only"> Agentic Vault</span> →</a></li>
-            <li id="decision-router"><a class="tool-name" href="./#sdr">Decision Router</a><span>도구가 많아 요청마다 무엇을 쓸지 고르기 번거로운 개발자</span><a href="https://github.com/Technoetic/decision-router">저장소<span class="sr-only"> Decision Router</span> →</a></li>
-            <li id="backtick-check-hook"><a class="tool-name" href="./#sbt">백틱 검사 훅</a><span>AI 도구로 쓴 글이 백틱 때문에 깨지는 개발자</span><a href="https://github.com/Technoetic/backtick-check-hook">저장소<span class="sr-only"> 백틱 검사 훅</span> →</a></li>
-            <li id="webapp7"><a class="tool-name" href="./#sw7">webapp7</a><span>배포할 때 열린 탭과 쓰던 글이 걱정인 웹앱 개발자</span><a href="https://github.com/Technoetic/webapp7">저장소<span class="sr-only"> webapp7</span> →</a></li>
-            <li id="close-to-tray-helper"><a class="tool-name" href="./#sctt">close-to-tray-<wbr>helper</a><span>창을 닫으면 자동화가 끊기는 Aside 브라우저 사용자</span><a href="https://github.com/Technoetic/close-to-tray-helper">저장소<span class="sr-only"> close-to-tray-<wbr>helper</span> →</a></li>
+            <li id="agentic-vault"><a class="tool-name" href="./#sav">Agentic Vault</a><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span><a href="https://github.com/Technoetic/agentic-vault">저장소<span class="sr-only"> Agentic Vault</span> →</a></li>
+            <li id="decision-router"><a class="tool-name" href="./#sdr">Decision Router</a><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span><a href="https://github.com/Technoetic/decision-router">저장소<span class="sr-only"> Decision Router</span> →</a></li>
+            <li id="backtick-check-hook"><a class="tool-name" href="./#sbt">백틱 검사 훅</a><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span><a href="https://github.com/Technoetic/backtick-check-hook">저장소<span class="sr-only"> 백틱 검사 훅</span> →</a></li>
+            <li id="webapp7"><a class="tool-name" href="./#sw7">webapp7</a><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span><a href="https://github.com/Technoetic/webapp7">저장소<span class="sr-only"> webapp7</span> →</a></li>
+            <li id="close-to-tray-helper"><a class="tool-name" href="./#sctt">close-to-tray-<wbr>helper</a><span>Aside 창을 닫으면 트레이로 숨겨 자동화를 이어 갑니다</span><a href="https://github.com/Technoetic/close-to-tray-helper">저장소<span class="sr-only"> close-to-tray-<wbr>helper</span> →</a></li>
           </ul>
           <h3>데이터와 보안 점검</h3>
           <ul class="tool-rows">
-            <li id="semantic-crosscheck"><a class="tool-name" href="./#sxc">Semantic Crosscheck</a><span>같은 지표가 보고서마다 달라 원인을 찾는 데이터 팀</span><a href="https://github.com/Technoetic/semantic-crosscheck">저장소<span class="sr-only"> Semantic Crosscheck</span> →</a></li>
-            <li id="node-pg-defense"><a class="tool-name" href="./#spg">Node PG Defense</a><span>배포 전에 PostgreSQL 보안 허점을 찾는 Node.js 개발자</span><a href="https://github.com/Technoetic/node-pg-defense">저장소<span class="sr-only"> Node PG Defense</span> →</a></li>
+            <li id="semantic-crosscheck"><a class="tool-name" href="./#sxc">Semantic Crosscheck</a><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span><a href="https://github.com/Technoetic/semantic-crosscheck">저장소<span class="sr-only"> Semantic Crosscheck</span> →</a></li>
+            <li id="node-pg-defense"><a class="tool-name" href="./#spg">Node PG Defense</a><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span><a href="https://github.com/Technoetic/node-pg-defense">저장소<span class="sr-only"> Node PG Defense</span> →</a></li>
           </ul>
           <h3>글과 출처</h3>
           <ul class="tool-rows">
-            <li id="reference-atlas"><a class="tool-name" href="./#sref">Reference Atlas</a><span>도구의 설계 근거를 원문까지 확인하려는 개발자</span><a href="https://github.com/Technoetic/reference-atlas">저장소<span class="sr-only"> Reference Atlas</span> →</a></li>
-            <li id="md-viz"><a class="tool-name" href="./#smv">md-viz</a><span>README의 핵심을 한눈에 보여 주기 어려운 개발자</span><a href="https://github.com/Technoetic/md-viz">저장소<span class="sr-only"> md-viz</span> →</a></li>
-            <li id="naver-blog-seo-geo"><a class="tool-name" href="./#snaver">네이버 블로그 SEO·GEO</a><span>메모를 읽기 쉬운 글로 옮기려는 블로그 운영자</span><a href="https://github.com/Technoetic/naver-blog-seo-geo">저장소<span class="sr-only"> 네이버 블로그 SEO·GEO</span> →</a></li>
+            <li id="reference-atlas"><a class="tool-name" href="./#sref">Reference Atlas</a><span>공개 도구가 인용한 자료 857개를 원문 링크와 함께 모았습니다</span><a href="https://github.com/Technoetic/reference-atlas">저장소<span class="sr-only"> Reference Atlas</span> →</a></li>
+            <li id="md-viz"><a class="tool-name" href="./#smv">md-viz</a><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span><a href="https://github.com/Technoetic/md-viz">저장소<span class="sr-only"> md-viz</span> →</a></li>
+            <li id="naver-blog-seo-geo"><a class="tool-name" href="./#snaver">네이버 블로그 SEO·GEO</a><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span><a href="https://github.com/Technoetic/naver-blog-seo-geo">저장소<span class="sr-only"> 네이버 블로그 SEO·GEO</span> →</a></li>
           </ul>
         </div>
       </section>
@@ -552,18 +554,21 @@ footer .contact-links { margin-top: 10px; }
           <a href="https://github.com/Technoetic?tab=repositories">공개 저장소 둘러보기 →</a>
         </div>
         <div class="reading" data-reveal data-reveal-stagger="1">
-          <p><strong>기술 블로그 373편.</strong> 알고리즘·자료구조·암호학과 LLM·Claude Code 활용을 다룹니다. <span class="nw">2026.12.25 기준</span></p>
+          <p><strong>기술 블로그 373편.</strong> 알고리즘·자료구조·암호학, 데이터 아키텍처, LLM과 Claude Code 활용을 다룹니다. <span class="nw">2026.12.25 기준</span></p>
           <a href="https://blog.naver.com/hdc-labs-nova/224282219953">대표 글 「식당으로 이해하는 데이터 아키텍처」 읽기 →</a>
+        </div>
+        <div class="reading reading-wide" data-reveal data-reveal-stagger="2">
+          <p><strong>공개 저장소에서 쓴 기술.</strong> JavaScript(Node.js), Python, PowerShell, C#, TypeScript·Svelte, PostgreSQL, GitHub Actions</p>
         </div>
       </section>
       <footer id="contact" data-reveal>
         <h2>연락처</h2>
-        <p>공개한 사례와 도구에 관한 질문과 기술 교류를 환영합니다.</p>
+        <p>공개한 사례와 도구에 관한 질문, 기술 교류를 환영합니다. <span class="screen-only">자동화하려는 업무와 사람이 꼭 확인해야 할 부분을 적어 주시면 이야기를 시작하기 쉽습니다.</span></p>
         <div class="contact-links"><a href="mailto:technoetic@hotmail.com">technoetic@hotmail.com</a><a href="tel:+821076335021">010-7633-5021</a><a href="index.html">온라인 포트폴리오 →</a></div>
         <p class="snapshot">인천광역시 · 이력서 갱신 2026.12.25</p>
       </footer>
     </div>
   </main>
-  <script type="module" src="./assets/dist/cv-main.axp-21db71662fb3.js"></script>
+  <script type="module" src="./assets/dist/cv-main.axp-b9363fdb1d18.js"></script>
 </body>
 </html>

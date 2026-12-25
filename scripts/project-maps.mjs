@@ -36,13 +36,13 @@ function renderMap(id, inlineExample) {
   const spec = maps[id];
   if (!spec || spec.choices.length < 2 || spec.choices.length > 7) throw new Error('Invalid project map ' + id);
   const titles = [], outcomes = [];
-  spec.choices.forEach(({ title, note, steps, result }, index) => {
+  spec.choices.forEach(({ label, title, note, steps, result }, index) => {
     if (steps.length !== 3) throw new Error('Incomplete steps for ' + id);
     const items = steps.map(([stage, value]) =>
       `<li><b>${escapeText(stage)}</b><span>${escapeText(value)}</span></li>`);
     const caption = `<p data-av-note>${escapeText(note)}</p>`;
     titles.push(`<div data-view="${index + 1}"><strong>${escapeText(title)}</strong>${inlineExample ? '' : caption}</div>`);
-    outcomes.push(`<div data-view="${index + 1}">${inlineExample ? caption : ''}<ol class="av-cycle" role="list" aria-label="작동 예시">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
+    outcomes.push(`<div data-view="${index + 1}">${inlineExample ? caption : ''}<ol class="av-cycle" role="list" aria-label="${escapeText(label)} 순서">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
   });
   const steps = `<div class="map-stack">${outcomes.join('\n')}</div>`;
   const lower = inlineExample

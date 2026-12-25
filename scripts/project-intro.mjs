@@ -20,8 +20,10 @@ function projectIntro(id) {
     ? '<a class="project-back" href="#stools" data-slide-target>개발 도구 목록</a><span aria-hidden="true">/</span>' : '';
   const links = item.links ?? [['GitHub에서 보기', `{{repo.${repo}}}`]];
   const facts = stats.map(([value, label], index) => {
+    // Only the number counts up. Its unit stays in place.
+    const [, number, unit] = /^(\{\{.+\}\}|\d+)(.*)$/.exec(value) ?? [];
     const text = item.count && index === 0
-      ? `<span class="countup-value cu-d1" data-countup-target="${value}" aria-hidden="true">${value}</span><span class="sr-only countup-sr">${value}</span>`
+      ? `<span class="countup-value cu-d1" data-countup-target="${number}" aria-hidden="true">${number}</span><span class="sr-only countup-sr">${number}</span>${unit}`
       : value;
     return `<li><strong>${text}</strong><span>${label}</span></li>`;
   });
@@ -48,9 +50,9 @@ export function renderProjectIntros(source) {
 
 function toolGroup({ title, ids }) {
   const rows = ids.map(id => {
-    const { name, problem } = projects[id];
-    if (!problem) throw new Error('Missing list text: ' + id);
-    return `<li><a href="#${id}" data-slide-target><b>${name}</b><span>${problem}</span></a></li>`;
+    const { name, does } = projects[id];
+    if (!does) throw new Error('Missing list text: ' + id);
+    return `<li><a href="#${id}" data-slide-target><b>${name}</b><span>${does}</span></a></li>`;
   });
   return `<div class="tool-group"><h3>${title}</h3><ul>${rows.join('')}</ul></div>`;
 }
@@ -62,9 +64,9 @@ export function renderToolList(source) {
 // The CV lists the same tools with the same words. Each row keeps the address of its former card.
 function cvToolGroup({ title, ids }) {
   const rows = ids.map(id => {
-    const { repo, name, problem } = projects[id];
+    const { repo, name, does } = projects[id];
     const [key, repository] = repo ? [repo, `{{repo.${repo}}}`] : ['reference-atlas', 'https://github.com/Technoetic/reference-atlas'];
-    return `<li id="${key}"><a class="tool-name" href="./#${id}">${name}</a><span>${problem}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
+    return `<li id="${key}"><a class="tool-name" href="./#${id}">${name}</a><span>${does}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
   });
   return `<h3>${title}</h3>\n          <ul class="tool-rows">\n            ${rows.join('\n            ')}\n          </ul>`;
 }

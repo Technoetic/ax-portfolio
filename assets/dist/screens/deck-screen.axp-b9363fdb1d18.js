@@ -1,7 +1,7 @@
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-21db71662fb3.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-21db71662fb3.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-21db71662fb3.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-21db71662fb3.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-b9363fdb1d18.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-b9363fdb1d18.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-b9363fdb1d18.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-b9363fdb1d18.js';
 
 const APPENDIX = 'appendix';
 const LINE_SCROLL = 56;

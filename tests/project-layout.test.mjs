@@ -23,9 +23,9 @@ test('the tools outside the main flow are grouped in the list without gaps or re
   assert.deepEqual([...listed].sort(), [...APPENDIX_SLIDE_IDS].sort());
   assert.equal(new Set(listed).size, listed.length);
   assert.deepEqual(ids.filter(id => MAIN_SLIDE_IDS.includes(id)), ['spgt', 'sbqa', 'svb6']);
-  const problems = listed.map(id => projects[id].problem);
-  assert.ok(problems.every(Boolean) && new Set(problems).size === problems.length, 'each tool answers its own question');
-  for (const problem of problems) assert.ok(renderToolList('__TOOL_LIST__').includes(problem));
+  const lines = listed.map(id => projects[id].does);
+  assert.ok(lines.every(Boolean) && new Set(lines).size === lines.length, 'each tool has a line of its own');
+  for (const line of lines) assert.ok(renderToolList('__TOOL_LIST__').includes(line));
   // The page counts every tool, so the list says which ones the reader has already seen.
   const list = html.split('id="stools"')[1].split('</section>')[0];
   assert.ok(list.includes('제조 현장용 ' + (ids.length - listed.length) + '개를 뺀 나머지 ' + listed.length + '개'));
@@ -53,6 +53,13 @@ for (const id of ids) {
     assert.equal(intro.match(/<li>/g)?.length, 3);
     assert.equal(intro.match(/<dt>/g)?.length, 3);
     assert.equal(intro.match(/<dd>/g)?.length, 3);
+    // A bare number does not say what it counts. A version and a system name are not counts.
+    const facts = [...intro.split('class="project-stats"')[1].split('</ul>')[0].matchAll(/<li><strong>([\s\S]*?)<\/strong><span>([^<]+)<\/span>/g)];
+    assert.equal(facts.length, 3);
+    for (const [, value, label] of facts) {
+      const shown = value.replace(/<span class="sr-only[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, '');
+      if (!/버전$|Windows$/.test(label)) assert.doesNotMatch(shown, /^[\d,.·]+$/, label + ' needs a unit');
+    }
     const lead = intro.split('class="project-intro">')[1].split('</p>')[0].replace(/<[^>]*>/g, '');
     assert.match(lead.split('. ')[0], /(?:를|을) 위한 [^.]*(?:도구|플러그인|훅|도우미|지도|스킬)/, 'the first sentence names the reader');
     const figure = slide.match(/<figure\b[^>]+>/)?.[0];

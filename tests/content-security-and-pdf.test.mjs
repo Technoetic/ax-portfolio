@@ -23,6 +23,8 @@ const dotted = date => date.replaceAll('-', '.');
 const measuredLabel = ({ version, date }) => `v${version} · ${dotted(date)} 측정`;
 const toolOf = key => metrics.tools[key];
 const repositoryOf = key => OWNER_URL + toolOf(key).repository;
+// One line of the tool list names the number of sources, so it holds a token.
+const printedLine = text => text.replace('{{atlas.sources}}', count(metrics.referenceAtlas.sources));
 const slideOf = key => Object.entries(projects).find(([, project]) => project.repo === key)?.[0];
 
 async function walkFiles(dir) {
@@ -105,11 +107,11 @@ test('every version number on the pages carries its measuring date, and every ba
   }
 });
 
-test('the tool list opens every appendix slide once and tells who each tool is for', () => {
+test('the tool list opens every appendix slide once and says what each tool does', () => {
   const list = section('stools');
   const targets = [...list.matchAll(/<a href="#([\w-]+)" data-slide-target><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
   assert.deepEqual(targets.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
-  for (const [, id, , problem] of targets) assert.equal(problem, projects[id].problem.replaceAll('&', '&amp;'));
+  for (const [, id, , does] of targets) assert.equal(does, printedLine(projects[id].does));
   assert.doesNotMatch(list, /target="_blank"/);
   for (const id of APPENDIX_SLIDE_IDS) {
     assert.match(section(id), /<a class="project-back" href="#stools" data-slide-target>개발 도구 목록<\/a>/, `#${id} needs a way back`);
@@ -181,7 +183,8 @@ test('VB6 Recovery links the three tests behind its examples and says what the n
   const text = words(slide);
   assert.equal(measured.perspectives, 28);
   assert.ok(text.includes(`Windows 시험 ${count(measured.tests)}건 통과`));
-  assert.ok(text.includes(measured.pcodeExact) && text.includes(measured.nativeExact));
+  assert.ok(text.includes(`예제 ${measured.pcodePrograms}개에서 ${measured.pcodeExact}`) && text.includes(`예제 ${measured.nativePrograms}개에서 ${measured.nativeExact}`),
+    'each rate names the number of programs behind it');
   assert.ok(text.includes('실제 업무 프로그램의 복원율은 아닙니다') && text.includes('컴파일과 동작 일치는 별도 확인'));
   assert.ok(slide.includes('Recover.cmd') && slide.includes(`href="${measured.guide}"`));
   const pin = `${repositoryOf('vb6-recovery')}/blob/${measured.commit}/`;
@@ -202,7 +205,7 @@ test('EPCIS & CBV keeps its name, its exercises and three synthetic examples', (
   const catalog = 'https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis';
   const cover = section('s0');
   const slide = section('spgt');
-  assert.ok(cover.split('data-orbit="trace" href="#spgt"')[1].split('</a>')[0].includes(`<span>${name}</span>`));
+  assert.ok(cover.split('data-orbit="trace" href="#spgt"')[1].split('</a>')[0].includes(`<small>${name}</small>`));
   assert.ok(deck.includes(`id="spgt" data-title="${name}"`) && slide.includes(`<h2>${name}</h2>`));
   assert.ok(cv.includes(`id="pg-traceability">${name} · 제조 이력 추적</h3>`), 'keep the old CV bookmark');
   assert.ok(section('sref').includes('GS1 EPCIS 2.0.1 인용 사례'), 'keep the original GS1 standard title');
@@ -272,20 +275,46 @@ test('the cover explains AX, names field experience and opens the two case slide
   assert.doesNotMatch(cover, /PoC|변압기 견적 자동화|quote-preview/);
 });
 
-test('the quote case is presented as prepared samples, not as an AI result', () => {
+test('the finished client work comes before the public sample screen, and neither is taken for the other', () => {
   const field = section('sdhis');
-  const example = field.match(/<figure\b[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+  const [work, rest] = field.split('<figure');
+  assert.ok(rest && words(work).includes('변압기 견적 초안 작성을 자동화했습니다'));
+  for (const fact of ['4주 위탁 프로젝트', '혼자 수행', '업무 도구 10여 종', '최종 가격과 납기는 영업 담당자가']) {
+    assert.ok(words(work).includes(fact), `#sdhis: ${fact}`);
+    assert.ok(words(cv.split('id="dhis"')[1].split('</article>')[0]).includes(fact), `cv: ${fact}`);
+  }
+  assert.doesNotMatch(words(work), /샘플|예시|가상/, 'samples stay in their own box');
+  // The picture of the work says which step belongs to the tool and which one to a person.
+  const steps = [...work.matchAll(/<li(?: class="([\w-]+)")?><b>([^<]+)<\/b> <small>([^<]+)<\/small><\/li>/g)].map(match => match.slice(1));
+  assert.deepEqual(steps, [
+    [undefined, '요청 사양', '입력'], [undefined, '자재 구성', '도구'], [undefined, '예상 금액', '도구'],
+    [undefined, '견적 초안', '도구'], ['by-person', '최종 가격·납기', '영업 담당자'],
+  ]);
+
+  const example = rest.split('</figure>')[0];
   const text = words(example);
   assert.ok(text.includes(DEMO_NOTICE), 'the notice belongs next to the numbers');
-  assert.ok(text.includes('4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면'), 'the public screen predates the project');
-  const steps = [...example.matchAll(/<li>\s*<strong>([^<]+)<\/strong>/g)].map(([, title]) => title);
-  assert.deepEqual(steps, ['수작업일 때(가정)', '도구를 쓸 때(예시)', '담당자가 확정할 때']);
-  assert.doesNotMatch(text, /도입 전|도입 후/);
+  assert.ok(text.includes('프로젝트 결과물이 아니라, 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면'), 'the public screen predates the project');
+  assert.ok(example.includes('href="https://technoetic.github.io/dh-instantquote/"') && !work.includes('dh-instantquote'), 'the way to the sample screen starts inside its box');
   const samples = [...example.matchAll(/<p id="estimate-[\w-]+">([\s\S]*?)<\/p>/g)].map(([, body]) => body);
   assert.equal(samples.length, 3);
   for (const sample of samples) assert.match(sample, /^<em>샘플<\/em>/, 'each amount and lead time carries its own label');
-  assert.ok(words(field).includes('4주 위탁 프로젝트') && words(section('scv')).includes('4주 위탁 프로젝트'));
+  assert.doesNotMatch(words(field), /도입 전|도입 후/);
+  assert.ok(words(section('scv')).includes('4주 위탁 프로젝트'));
   assert.ok(words(cv.split('id="dhis"')[1].split('</article>')[0]).includes(DEMO_NOTICE));
+});
+
+test('the deck, the CV and the page descriptions tell the client work and the blog in the same words', () => {
+  const made = '변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다';
+  assert.ok(words(section('s0')).includes(made));
+  for (const name of ['name="description"', 'property="og:description"']) {
+    assert.ok(deck.split(`<meta ${name} content="`)[1].split('">')[0].includes(made), name);
+  }
+  assert.doesNotMatch(words(deck) + words(cv), /견적 산출을 자동화|견적 프로세스|시스템이 (?:제안|산출)할 범위|사람이 승인할/);
+  for (const page of [section('s0'), cv]) assert.ok(words(page).includes('AI가 제안할 범위와 사람이 확정할 조건'));
+  for (const page of [section('s7'), cv]) assert.ok(words(page).includes('알고리즘·자료구조·암호학, 데이터 아키텍처, LLM과 Claude Code 활용을 다룹니다'));
+  assert.equal(section('s7').split(`>${metrics.blogPosts.value}</span>`).length, 3, 'the number of posts is written once (and once for screen readers)');
+  for (const page of [deck, cv]) assert.doesNotMatch(words(page), /슬라이딩 경기|풀스택 SaaS/);
 });
 
 test('computeInternationalAge updates dynamically on birthday in KST (1988-12-20)', () => {
@@ -377,7 +406,7 @@ test('jeon-munjun-portfolio.pdf is a tagged 3-page printout of the current CV', 
     DEMO_NOTICE,
     count(metrics.publicRepos.value), count(metrics.blogPosts.value), dotted(metrics.updatedAt),
     ...['epcis', 'mes-barcode-bqa', 'vb6-recovery'].map(key => measuredLabel(toolOf(key).measured)),
-    ...Object.values(projects).map(({ problem }) => problem).filter(problem => cv.includes(problem)),
+    ...Object.values(projects).filter(({ does }) => does).map(({ does }) => printedLine(does)),
   ]) assert.ok(printed.includes(squash(text)), `the printout is older than the CV: ${text}`);
 
   const links = new Set([...latin.matchAll(/\/URI \(([^)]+)\)/g)].map(([, url]) => url));
@@ -520,9 +549,9 @@ test('#snaver reports both judges of the writing comparison', () => {
   const { measured } = toolOf('naver-blog-seo-geo');
   const text = words(section('snaver'));
   assert.ok(text.includes(`${count(measured.comparisons)}건`));
-  assert.ok(text.includes(`${measured.withSkillPercent}%`) && text.includes(`${measured.withoutSkillPercent}%`));
+  assert.ok(text.includes(`스킬을 쓴 답을 더 많이 골랐고(${measured.withSkillPercent}% 대 ${measured.withoutSkillPercent}%)`));
   assert.ok(measured.secondJudgeWith < measured.secondJudgeWithout, 'the second judge disagreed');
-  assert.ok(text.includes(`${measured.secondJudgeWith}건 대 ${measured.secondJudgeWithout}건으로 반대였습니다`),
+  assert.ok(text.includes(`쓰지 않은 답을 더 많이 골랐습니다(${measured.secondJudgeWithout}건 대 ${measured.secondJudgeWith}건)`),
     'the opposite result belongs next to the first one');
 });
 

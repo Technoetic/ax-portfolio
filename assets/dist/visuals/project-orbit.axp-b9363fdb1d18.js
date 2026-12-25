@@ -1,6 +1,6 @@
-// Keep links in the document. The canvas draws only light, orbits and the rotating atlas.
+// Keep links in the document. The canvas draws only light, orbits and the rotating globe.
 const TAU = Math.PI * 2;
-const TONES = { vault: '#68aaff', router: '#bf9dff', check: '#54e2c2', pg: '#ffad67', trace: '#ff9dc2', barcode: '#f4d77a' };
+const TONES = { quote: '#ff9dc2', trace: '#68aaff', barcode: '#bf9dff', vb6: '#54e2c2', tools: '#ffad67', field: '#f4d77a' };
 
 function disc(ctx, x, y, radius, color, alpha) {
   ctx.fillStyle = color;
@@ -44,8 +44,8 @@ function comet(ctx, path, t, length, color, strength) {
   disc(ctx, x, y, 2.1, '#f2ffff', strength);
 }
 
-function globe(ctx, r, time, tilt, active) {
-  halo(ctx, 0, 0, r * 1.89, '#296aff', active ? .9 : .56);
+function globe(ctx, r, time, tilt) {
+  halo(ctx, 0, 0, r * 1.89, '#296aff', .56);
   const glass = ctx.createRadialGradient(-.25 * r, -.19 * r, 0, 0, 0, r);
   glass.addColorStop(0, '#112546');
   glass.addColorStop(.64, '#0d2450');
@@ -78,7 +78,7 @@ function globe(ctx, r, time, tilt, active) {
     ctx.fillStyle = i % 5 ? '#8bc3ff' : '#c8ffff';
     ctx.fill();
   }
-  // Keep the link legible against the rotating mesh.
+  // Keep the label legible against the rotating mesh.
   const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
   shade.addColorStop(0, '#071731fa');
   shade.addColorStop(.46, '#071731bd');
@@ -87,7 +87,7 @@ function globe(ctx, r, time, tilt, active) {
   ctx.restore();
   const rim = t => [r * Math.cos(t), r * Math.sin(t)];
   stroke(ctx, rim, 0, TAU, 96, '#a9e8ff', 1, .75);
-  comet(ctx, rim, time * .43 + 4, .94, '#96edff', active ? 1 : .68);
+  comet(ctx, rim, time * .43 + 4, .94, '#96edff', .68);
 }
 
 export class ProjectOrbit {
@@ -138,7 +138,7 @@ export class ProjectOrbit {
         disc(ctx, x * spread, y * spread, i % 7 ? .75 : 1.35, '#9ccaff', .4 + .23 * Math.cos(i + time));
       }
       for (const [i, { key, x, y, trace }] of routes.entries()) {
-        const selected = key === active || active === 'atlas';
+        const selected = key === active;
         const power = selected ? 1 : active ? .28 : .77;
         const tone = TONES[key];
         halo(ctx, x, y, r * .97, tone, .58 * power);
@@ -152,7 +152,7 @@ export class ProjectOrbit {
         comet(ctx, trace, t, Math.min(t, .24), tone, power);
         comet(ctx, outer, angle * 1.7 + i * TAU / routes.length + .47, .41, tone, power);
       }
-      globe(ctx, r, time, slant, active === 'atlas');
+      globe(ctx, r, time, slant);
       // The foreground half of this ring grazes the globe. Its far half passes behind it.
       stroke(ctx, belt, 0, Math.PI, 74, '#91cbff', 1.1, .77);
       const t = (time * .49 + .82) % TAU;
@@ -193,9 +193,9 @@ export class ProjectOrbit {
       routes = nodes.filter(node => TONES[node.dataset.orbit]).map(node => {
         const key = node.dataset.orbit;
         const x = node.offsetLeft - width / 2, y = node.offsetTop - height / 2;
-        const side = key === 'vault' || key === 'pg';
-        const cx = width * (key === 'trace' ? -.12 : key === 'barcode' ? .09 : Math.sign(x) * (side ? .28 : -.032));
-        const cy = height * (key === 'trace' ? -.20 : key === 'barcode' ? .26 : Math.sign(y) * (side ? -.114 : .324));
+        const side = key === 'trace' || key === 'tools';
+        const cx = width * (key === 'quote' ? -.12 : key === 'field' ? .09 : Math.sign(x) * (side ? .28 : -.032));
+        const cy = height * (key === 'quote' ? -.20 : key === 'field' ? .26 : Math.sign(y) * (side ? -.114 : .324));
         const trace = t => {
           const v = 1 - t;
           return [v * (v * x + 2 * t * cx), v * (v * y + 2 * t * cy)];

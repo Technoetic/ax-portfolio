@@ -157,10 +157,10 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-stats { padding-block: 12px; margin-block: 2px; }
   .project-stats strong { font-size: clamp(15px, 4.5vw, 21px); }
   .project-stats li + li { padding-left: 11%; }
-  .project-stats li > span { font-size: 12px; }
+  .project-stats li > span { font-size: 13px; }
   .project-features { font-size: 14px; gap: 8px; }
   .project-features > div { grid-template-columns: 5.2em 1fr; gap: 8px; }
-  .project-proof { font-size: 12px; }
+  .project-proof { font-size: 13px; }
   .project-actions { gap: 8px; }
   .project-actions a { flex: 1 1 auto; padding-inline: 8px; font-size: 14px; gap: 6px; }
 }

@@ -292,7 +292,6 @@ test('deck and CV motion respect reduced motion, printing and accessible count-u
     .map(id => [id, countersIn(indexHtml.split(`id="${id}"`)[1].split('</section>')[0])])
     .filter(([, counters]) => counters.length));
   assert.deepEqual(deckCounters, {
-    scv: [11, publicRepos.value, toolCount, blogPosts.value],
     s6: [publicRepos.value, toolCount, githubPagesRepos.value],
     s7: [blogPosts.value],
     sav: [tools['agentic-vault'].hosts.length],

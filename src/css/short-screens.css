@@ -13,19 +13,22 @@
 
   #s0 h1 { font-size: clamp(34px, 3.9vw, 56px); }
   .cover-lead { margin-block: 12px 4px; font-size: 17px; line-height: 1.6; }
+  .cover-term { margin-top: 6px; font-size: 14px; line-height: 1.55; }
   .cover-facts { margin-top: 12px; padding-top: 10px; }
   .cover-facts dd { font-size: 29px; margin-bottom: 2px; }
   #s0 .hero-actions { margin-top: 14px; }
   #s0 .cover-resources { margin-top: 0; }
-  .cover-map-note { margin-top: 0; font-size: 13px; }
+  .cover-map-note { margin-top: 20px; font-size: 13px; }
 
-  .quote-example { padding-block: 13px; }
-  .quote-samples { margin-block: 8px 12px; }
-  .quote-source { margin-top: 9px; }
-  #sdhis .case-grid { margin-top: 10px; }
-  .cv { gap: 6px; }
-  .cv-lower .cv-block + .cv-block { margin-top: 10px; }
-  .cv-links { gap: 5px; }
+  .case-head, .work-grid { margin-bottom: 10px; }
+  .case-card { padding: 10px 16px; }
+  .work-flow { padding-block: 8px; }
+  .quote-example { padding-block: 11px; }
+  .quote-samples { margin-block: 8px; }
+  .quote-source { margin-top: 8px; }
+  .site { height: 72px; }
+  .cv { gap: 10px; }
+  .cv-line { padding-block: 6px; }
 
   .tool-list { margin-top: 10px; }
   .tool-group a { min-height: 44px; padding-block: 4px; }
