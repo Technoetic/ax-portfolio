@@ -325,11 +325,11 @@
   },
   "referenceAtlas": {
     "asOf": "2026-12-25",
-    "commit": "ffb044245e1eec16709d305e8c0b027513ce3c04",
-    "sha256": "3d5a6c1d9d31b4b970be2c3aad5737237557e37bf6f788ecf7f2c684a1e672b8",
+    "commit": "3bbf2d14522f209e745030d4a0f47e505e8c8288",
+    "sha256": "ca138deb05e133ae6ac3e03081695f95552ec2dbbe1de8422de17544f6fd53b5",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
-    "sources": 857,
-    "citations": 1674,
+    "sources": 1012,
+    "citations": 1904,
     "projects": [
       "agentic-vault",
       "semantic-crosscheck",
@@ -339,13 +339,13 @@
       "bqa"
     ],
     "sourceTypes": {
-      "paper": 332,
-      "project": 243,
-      "article": 198,
-      "format": 84
+      "paper": 358,
+      "project": 268,
+      "article": 271,
+      "format": 115
     },
-    "shared": 78,
-    "sharedByThree": 30,
+    "shared": 94,
+    "sharedByThree": 33,
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/link-proposals.md#L68",
       "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/THIRD_PARTY.md#L233",
