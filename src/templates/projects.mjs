@@ -1,5 +1,6 @@
 // Author-controlled copy. The build expands metric tokens only after rendering the shared structure.
-// The first sentence of every intro names the reader and the problem. `does` tells in one line what the tool does; the list slide and the CV show it.
+// The three manufacturing tools say first what they do and who uses them. The other intros name the reader and the problem first.
+// `does` tells in one line what a tool does; the list slide and the CV show it.
 const newTab = '<span class="sr-only"> (새 탭)</span>';
 
 export const projects = {
@@ -14,7 +15,7 @@ export const projects = {
       ['작업 인계', '다음 세션에서 미완료 작업과 확인할 사항을 불러옵니다.'],
       ['근거 추적', '검색 결과에서 원문 노트와 해당 줄까지 따라갑니다.'],
     ],
-    note: 'Windows 자동 시험 {{measured.agentic-vault.tests}}건 실행, 실패 없음({{measured.agentic-vault.skipped}}건 제외). 실제 로그인과 모델 대화는 시험에 없습니다.',
+    note: 'Windows 자동 시험 {{measured.agentic-vault.tests}}건 실행, 실패 없음({{measured.agentic-vault.skipped}}건 제외). 실제 로그인과 AI 모델과의 대화는 시험하지 않았습니다.',
   },
   sdr: {
     repo: 'decision-router', name: 'Decision Router', area: '작업 분류와 도구 검색',
@@ -32,14 +33,14 @@ export const projects = {
   sxc: {
     repo: 'semantic-crosscheck', name: 'Semantic Crosscheck', area: '업무 규칙 교차 검증',
     does: '보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다',
-    intro: '같은 지표가 SQL 보고서와 대시보드에서 다르게 나와 원인을 찾는 데이터 팀을 위한 도구입니다. 규칙 하나로 네 가지 모델을 만들고, 서로의 결과와 사람이 쓴 기준 SQL을 대조합니다.',
-    stats: [['4가지', '비교하는 모델'], ['SQL', '사람이 쓴 비교 기준'], ['3개', '지원 도구']],
+    intro: '같은 지표가 SQL 보고서와 대시보드에서 다르게 나와 원인을 찾는 데이터 팀을 위한 도구입니다. 업무 규칙 하나를 네 가지 방식(PostgreSQL, SHACL, OWL, Cube Core)으로 옮겨 계산한 뒤, 서로의 결과와 사람이 쓴 기준 SQL을 대조합니다.',
+    stats: [['4가지', '비교하는 계산 방식'], ['SQL', '사람이 쓴 비교 기준'], ['3개', '지원 도구']],
     features: [
       ['관계와 제약', '상하 관계와 데이터 규칙(SHACL)을 PostgreSQL 계산과 대조합니다.'],
       ['추론과 집계', '온톨로지(OWL) 추론과 Cube Core 집계를 SQL 결과와 비교합니다.'],
       ['검증 범위', '빠진 검사가 있으면 통과시키지 않고, 증명하지 못한 범위를 적습니다.'],
     ],
-    note: 'PostgreSQL 17을 쓰는 Linux 통합 작업에서 {{measured.semantic-crosscheck.tests}}건 통과. macOS에서는 Cube Core까지 잇는 시험을 하지 않았습니다.',
+    note: 'Linux에서 PostgreSQL {{measured.semantic-crosscheck.postgres}}과 연결한 통합 시험 {{measured.semantic-crosscheck.tests}}건 통과. macOS에서는 Cube Core까지 잇는 시험을 하지 않았습니다.',
   },
   spg: {
     repo: 'node-pg-defense', name: 'Node PG Defense', area: 'Node.js·PostgreSQL 보안 점검',
@@ -51,41 +52,41 @@ export const projects = {
       ['접근 권한', `{{measured.node-pg-defense.categories}}개 분류의 <a href="{{measured.node-pg-defense.controlsSource}}" target="_blank" rel="noopener">{{measured.node-pg-defense.controls}}개 항목${newTab}</a>에서 행 수준 보안과 인증 등을 확인합니다.`],
       ['암호 전환', '양자컴퓨터에 대비한 암호(PQC)로 옮길 때 볼 {{measured.node-pg-defense.pqc}}개 항목을 점검합니다.'],
     ],
-    note: 'Windows CI의 Node {{measured.node-pg-defense.node}}에서 {{measured.node-pg-defense.tests}}건 통과(제외 {{measured.node-pg-defense.skipped}}건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.',
+    note: 'Windows 자동 시험(Node.js {{measured.node-pg-defense.node}}) {{measured.node-pg-defense.tests}}건 통과(제외 {{measured.node-pg-defense.skipped}}건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.',
   },
   spgt: {
     repo: 'epcis', name: 'EPCIS &amp; CBV', area: '제조 이력 추적',
-    intro: '불량 원료가 어느 제품에 쓰여 어디로 나갔는지 찾아야 하는 품질 담당자를 위한 도구입니다. 제조·물류 사건의 표준 기록 형식(EPCIS)과 표준 용어(CBV)로 기록을 검사하고, 출하된 제품과 공장에 남은 제품을 구분합니다.',
-    stats: [['{{measured.epcis.eventTypes}}종', '기록하는 사건 유형'], ['{{measured.epcis.terms}}개', '검사하는 표준 용어'], ['{{measured.epcis.postgres}}', '시험한 PostgreSQL 버전']],
+    intro: '불량 원료가 들어간 제품을 찾아, 이미 출하된 것과 공장에 남은 것을 나눕니다. 품질 담당자가 회수 범위를 정할 때 쓰는 도구입니다. 기록이 제조·물류 사건의 표준 형식(EPCIS)과 표준 용어(CBV)를 지키는지도 검사합니다. 이력은 PostgreSQL {{measured.epcis.postgres}}에 쌓고, Node.js 명령이나 AI 개발 도구의 플러그인으로 씁니다. 2026년 12월에 처음 공개했습니다.',
+    stats: [['{{measured.epcis.eventTypes}}종', '기록하는 사건 유형'], ['{{measured.epcis.terms}}개', '검사하는 표준 용어'], ['{{measured.epcis.controls}}개', '데이터베이스 점검 항목']],
     features: [
       ['회수 범위', '원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.'],
       ['시점 비교', '부품별 장착·탈거 시각으로 출하 당시와 현재의 구성을 비교합니다.'],
       ['재전송', '같은 측정 ID로 다른 값이 오면 원본을 보존하고 새 값을 따로 격리합니다.'],
     ],
-    note: `합성 데이터로 만든 PostgreSQL 시험 {{measured.epcis.tests}}건 통과. 실제 공장의 성능과 백업 복구는 시험하지 않았습니다. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처${newTab}</a> · <a href="{{repo.epcis}}/releases/download/{{measured.epcis.version}}/epcis-cbv-{{measured.epcis.version}}.html">표준 용어 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repo.epcis}}/releases/download/{{measured.epcis.version}}/epcis-r7-{{measured.epcis.version}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>`,
+    note: `합성 데이터로 만든 PostgreSQL {{measured.epcis.postgres}} 시험 {{measured.epcis.tests}}건 통과. 실제 공장의 성능과 백업 복구는 시험하지 않았습니다. <a href="https://technoetic.github.io/reference-atlas/?view=sources&amp;plugin=epcis" target="_blank" rel="noopener">설계 출처${newTab}</a> · <a href="{{repo.epcis}}/releases/download/{{measured.epcis.version}}/epcis-cbv-{{measured.epcis.version}}.html">표준 용어 실습<span class="sr-only"> (HTML 파일)</span></a> · <a href="{{repo.epcis}}/releases/download/{{measured.epcis.version}}/epcis-r7-{{measured.epcis.version}}.html">출하 이력 실습<span class="sr-only"> (HTML 파일)</span></a>`,
   },
   sbqa: {
     repo: 'mes-barcode-bqa', name: 'BarcodeQA', area: '바코드 라벨 검증',
-    intro: '바코드가 한 번에 읽히지 않는데 라벨, 스캐너, 저장 중 어디가 문제인지 알기 어려운 현장 담당자를 위한 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 실패한 단계를 나눠 기록합니다.',
+    intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 단계별로 기록합니다. Node.js 명령으로 만든 HTML 파일을 브라우저에서 열어 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.',
     stats: [['{{measured.mes-barcode-bqa.symbologies}}종', '지원 바코드 형식'], ['{{measured.mes-barcode-bqa.degradations}}가지', '일부러 손상시켜 시험한 방법'], ['{{measured.mes-barcode-bqa.misread}}장', '손상 시험 {{measured.mes-barcode-bqa.degradedTotal}}장 중 잘못 읽은 라벨']],
     features: [
-      ['인쇄 전 승인', '선의 굵기와 여백, GS1 표준 필드를 검사하고 내장 판독기로 읽어 원문과 대조합니다.'],
+      ['인쇄 전 승인', '선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.'],
       ['사진 판독', '라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.'],
       ['첫 판독과 저장', '첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.'],
     ],
-    note: '합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 {{measured.mes-barcode-bqa.cleanCorrect}}/{{measured.mes-barcode-bqa.cleanTotal}}장, 손상 {{measured.mes-barcode-bqa.degradedCorrect}}/{{measured.mes-barcode-bqa.degradedTotal}}장 일치, 오독 {{measured.mes-barcode-bqa.misread}}장. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.',
+    note: '합성 이미지 시험(Code 128·QR·Data Matrix)에서 원본 {{measured.mes-barcode-bqa.cleanCorrect}}/{{measured.mes-barcode-bqa.cleanTotal}}장, 손상 {{measured.mes-barcode-bqa.degradedCorrect}}/{{measured.mes-barcode-bqa.degradedTotal}}장을 맞게 읽었습니다. 못 읽은 것은 {{measured.mes-barcode-bqa.degradedMiss}}장, 잘못 읽은 것은 {{measured.mes-barcode-bqa.misread}}장입니다. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.',
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: '옛 VB6 프로그램 소스 복원',
-    intro: '소스가 사라진 VB6(Visual Basic 6) 프로그램을 새 시스템으로 옮겨야 하는 담당자를 위한 도구입니다. 파일을 실행하지 않고 읽어 검토용 코드를 만들고, 확정하지 못한 곳을 표시합니다.',
-    stats: [['{{measured.vb6-recovery.perspectives}}가지', '함께 볼 함수를 고르는 필터'], ['2종', '읽는 코드(중간 코드·기계어)'], ['3종', '읽는 파일(EXE·DLL·OCX)']],
+    intro: '소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다. 옛 프로그램을 새 시스템으로 옮기는 담당자가 쓰는 도구입니다. 파일을 실행하지 않고, 확정하지 못한 곳에는 표식을 남깁니다. Windows에서는 ZIP을 풀어 바로 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.',
+    stats: [['{{measured.vb6-recovery.pcodeExact}}', '원본과 같은 문장(중간 코드 예제 {{measured.vb6-recovery.pcodePrograms}}개)'], ['{{measured.vb6-recovery.perspectives}}가지', '검토할 함수를 고르는 필터'], ['3종', '읽는 파일(EXE·DLL·OCX)']],
     features: [
       ['분석 시작', '분석 권한이 있는 EXE·DLL·OCX 파일 하나를 Recover.cmd에 끌어다 놓습니다.'],
       ['코드 검토', `<a href="{{measured.vb6-recovery.guide}}" target="_blank" rel="noopener">{{measured.vb6-recovery.perspectives}}가지 필터${newTab}</a>로 함께 볼 함수를 고르고, 확정하지 못한 줄을 표식으로 찾습니다.`],
       ['이관 준비', '검토용 VB6 프로젝트를 만듭니다. 컴파일과 동작 일치는 별도 확인이 필요합니다.'],
     ],
     // The file name holds the version, and an old file once had a security fault. So this link opens the newest release.
-    note: `Windows 시험 {{measured.vb6-recovery.tests}}건 통과. 원본과 같은 문장은 P-Code(중간 코드) 예제 {{measured.vb6-recovery.pcodePrograms}}개에서 {{measured.vb6-recovery.pcodeExact}}, 네이티브(기계어) 예제 {{measured.vb6-recovery.nativePrograms}}개에서 {{measured.vb6-recovery.nativeExact}}입니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="{{latest.vb6-recovery}}" target="_blank" rel="noopener">Windows x64용 ZIP 받기${newTab}</a>`,
+    note: `Windows 시험 {{measured.vb6-recovery.tests}}건 통과. 공개된 작은 VB6 예제 {{measured.vb6-recovery.samplePrograms}}개를 원본 소스와 문장 단위로 대조했습니다. 같은 문장은 P-Code(중간 코드) {{measured.vb6-recovery.pcodePrograms}}개에서 {{measured.vb6-recovery.pcodeExact}}, 네이티브(기계어) {{measured.vb6-recovery.nativePrograms}}개에서 {{measured.vb6-recovery.nativeExact}}입니다. 표식 없이 원본과 다른 {{measured.vb6-recovery.unmarkedLines}}줄은 하나씩 대조했고, 같은 계산을 다른 모양으로 적은 줄이었습니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="{{latest.vb6-recovery}}" target="_blank" rel="noopener">Windows x64용 ZIP 받기${newTab}</a>`,
   },
   sref: {
     name: 'Reference Atlas', area: '설계 근거와 인용 관계',
@@ -108,7 +109,7 @@ export const projects = {
     count: true,
     features: [
       ['구조와 관계', 'Mermaid 도식과 수식, GeoJSON 지도를 문서에 넣습니다.'],
-      ['수치와 변화', 'Python 표준 라이브러리로 막대·도넛 차트와 단계별 GIF를 만듭니다.'],
+      ['수치와 변화', 'Python 표준 라이브러리로 막대·도넛 차트와 반복 재생 GIF를 만듭니다.'],
       ['문서 검사', '끊어진 링크와 고치면서 없어진 제목·숫자·문장을 찾아 줍니다.'],
     ],
     note: 'Ubuntu와 Windows에서 각각 시험 {{measured.md-viz.tests}}건 실행, 실패 없음({{measured.md-viz.skippedWindows}}~{{measured.md-viz.skipped}}건 제외). 결과 문서를 사람이 평가한 적은 없습니다.',
@@ -140,7 +141,7 @@ export const projects = {
   },
   sctt: {
     repo: 'close-to-tray-helper', name: 'close-to-tray-<wbr>helper', area: 'Windows 브라우저 자동화 보조',
-    does: 'Aside 창을 닫으면 트레이로 숨겨 자동화를 이어 갑니다',
+    does: 'Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다',
     intro: 'Aside 브라우저의 마지막 창을 닫았다가 돌고 있던 자동화까지 끊기는 사용자를 위한 Windows 도우미입니다. ×를 누르면 창을 시스템 트레이로 숨겨 자동화가 계속 돌게 합니다.',
     stats: [['10·11', '지원 Windows'], ['2개', '메뉴 언어'], ['3개', '연동 도구']],
     features: [

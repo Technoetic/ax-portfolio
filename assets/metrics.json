@@ -293,6 +293,8 @@
         "nativeExact": "92.5%",
         "pcodePrograms": 27,
         "nativePrograms": 3,
+        "samplePrograms": 30,
+        "unmarkedLines": 40,
         "accuracySource": "https://github.com/Technoetic/vb6-recovery/actions/runs/51150698792",
         "windowsZip": "https://github.com/Technoetic/vb6-recovery/releases/download/v0.2.0/vb6-recovery-v0.2.0-win-x64.zip"
       }

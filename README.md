@@ -12,7 +12,7 @@
 | 불량 원료가 어느 제품에 들어갔는지 찾는 방법 | [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt) |
 | 바코드가 한 번에 읽히지 않는 원인 | [BarcodeQA](https://technoetic.github.io/ax-portfolio/#sbqa) |
 | 소스가 사라진 VB6 프로그램을 옮기는 방법 | [VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6) |
-| 개발자를 위한 도구 열 개 | [개발 도구 목록](https://technoetic.github.io/ax-portfolio/#stools) |
+| 그 밖의 공개 도구 열 개 | [개발 도구 목록](https://technoetic.github.io/ax-portfolio/#stools) |
 | 연락 방법 | [연락](https://technoetic.github.io/ax-portfolio/#s8) |
 
 본편은 13장이고, 개발 도구 열 개의 설명은 부록에 있습니다. 목록에서 이름을 누르면 부록이 열립니다.

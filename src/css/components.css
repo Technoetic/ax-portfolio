@@ -748,12 +748,8 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   flex: 1;
 }
 
-/* A pointer finds out by itself that a card opens. A finger gets the words. */
-.tut-go { display: none; color: var(--accent-2); font-size: 14px; font-weight: 600; }
-@media (hover: none), (max-width: 1050px) {
-  .tut-go { display: block; }
-  .tut-card .go { display: none; }
-}
+/* What a click does, in words: nobody has to find out by hovering. */
+.tut-go { color: var(--accent-2); font-size: 14px; font-weight: 600; }
 
 .tut-card .go {
   align-self: flex-start;
