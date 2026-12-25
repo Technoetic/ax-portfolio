@@ -4,7 +4,7 @@
   --bt-muted: #a4b5c8;
   --bt-line: #34465a;
   --bt-signal: var(--demo-accent);
-  --bt-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --bt-mono: var(--mono);
   --bt-pad: clamp(14px, 4cqi, 27px);
 }
 #sbt .project-demo:has(input[value="3"]:checked) { --bt-signal: #84e5c3; }

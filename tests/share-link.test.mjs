@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { APPENDIX_SLIDE_IDS, LEGACY_SLIDE_ALIASES, parseSlideHash, SLIDE_IDS } from '../src/js/shared/routes.js';
 import { mountShareLink } from '../src/js/shared/share-link.js';
 
 const published = 'https://technoetic.github.io/ax-portfolio/';
@@ -68,10 +69,28 @@ for (const mode of ['denied', 'unavailable']) {
 }
 
 test('a missing active slide resolves a legacy bookmark without leaking the preview URL', async t => {
-  const { root, writes, click } = setup(t);
+  const { root, win, writes, click } = setup(t);
   root.canonical = root.active = null;
   await click();
   assert.deepEqual(writes, [published + '#sdr']);
+  const addresses = { ...LEGACY_SLIDE_ALIASES, stools: 'stools', snaver: 'snaver', 'no-such-slide': 's0' };
+  for (const [hash, id] of Object.entries(addresses)) {
+    win.location.hash = '#' + hash;
+    await click();
+    assert.equal(writes.at(-1), published + '#' + id);
+  }
+});
+
+test('the copied link of every slide opens that slide again, in the main flow and in the appendix', async t => {
+  const { root, writes, click } = setup(t);
+  assert.ok(APPENDIX_SLIDE_IDS.length > 0);
+  for (const id of SLIDE_IDS) {
+    root.active = { id };
+    await click();
+    const copied = new URL(writes.at(-1));
+    assert.equal(copied.href, published + '#' + id);
+    assert.deepEqual(parseSlideHash(copied.hash), { id, aliased: false, unknown: false, hadHash: true });
+  }
 });
 
 test('stale and disposed clipboard requests cannot open an unrelated prompt', async t => {

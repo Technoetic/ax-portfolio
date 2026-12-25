@@ -1,5 +1,7 @@
 import { maps } from '../src/templates/project-maps.mjs';
-import { icons, illustration } from './project-map-art.mjs';
+import { projects } from '../src/templates/projects.mjs';
+import { plainText } from './project-intro.mjs';
+import { atlasPicture, icons, illustration } from './project-map-art.mjs';
 
 const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -36,13 +38,13 @@ function renderMap(id, inlineExample) {
   const spec = maps[id];
   if (!spec || spec.choices.length < 2 || spec.choices.length > 7) throw new Error('Invalid project map ' + id);
   const titles = [], outcomes = [];
-  spec.choices.forEach(({ title, note, steps, result }, index) => {
+  spec.choices.forEach(({ label, title, note, steps, result }, index) => {
     if (steps.length !== 3) throw new Error('Incomplete steps for ' + id);
     const items = steps.map(([stage, value]) =>
       `<li><b>${escapeText(stage)}</b><span>${escapeText(value)}</span></li>`);
     const caption = `<p data-av-note>${escapeText(note)}</p>`;
     titles.push(`<div data-view="${index + 1}"><strong>${escapeText(title)}</strong>${inlineExample ? '' : caption}</div>`);
-    outcomes.push(`<div data-view="${index + 1}">${inlineExample ? caption : ''}<ol class="av-cycle" role="list" aria-label="작동 예시">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
+    outcomes.push(`<div data-view="${index + 1}">${inlineExample ? caption : ''}<ol class="av-cycle" role="list" aria-label="${escapeText(label)} 순서">${items.join('')}</ol><p data-av-status>${escapeText(result)}</p></div>`);
   });
   const steps = `<div class="map-stack">${outcomes.join('\n')}</div>`;
   const lower = inlineExample
@@ -57,6 +59,19 @@ function renderMap(id, inlineExample) {
           </div>
           ${lower}
         </div>`;
+}
+
+// The catalogue names a project by its tool or by its repository. One that has no slide yet keeps the name of the catalogue.
+export function atlasProjects({ referenceAtlas, tools }) {
+  return referenceAtlas.projects.map(id => {
+    const tool = Object.hasOwn(tools, id) ? id : Object.keys(tools).find(key => tools[key].repository === id);
+    const slide = tool && Object.values(projects).find(({ repo }) => repo === tool);
+    return { id: escapeText(id), name: escapeText(slide ? plainText(slide.name) : id) };
+  });
+}
+
+export function renderAtlasPicture(source, metrics) {
+  return source.replace('__ATLAS_PICTURE__', () => atlasPicture(atlasProjects(metrics)));
 }
 
 // Share the native selection with the original detailed illustrations and PG form.

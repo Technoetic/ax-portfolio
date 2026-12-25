@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>없는 주소입니다 · AX 엔지니어 포트폴리오</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c10'/%3E%3Ctext x='16' y='23' font-size='19' fill='%233b82f6' text-anchor='middle' font-family='sans-serif' font-weight='bold'%3EAX%3C/text%3E%3C/svg%3E">
+<!-- GitHub Pages answers every unknown address with this file, at any depth. So it brings its own styles, and its links
+     name the whole path. The values are those of src/css/tokens.css; tests/public-files.test.mjs compares them. -->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0c10;
+    --bg-2: #12161c;
+    --fg: #e9eef5;
+    --fg-dim: #9aa4b2;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+    --sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 48px clamp(20px, 7vw, 112px);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  main { max-width: 40em; }
+  .kicker { margin-bottom: 18px; color: var(--accent-2); font-size: 13px; font-weight: 650; }
+  h1 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .lead { margin-top: 24px; color: var(--fg-dim); font-size: clamp(16px, 1.65vw, 20px); line-height: 1.7; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid #3b82f659;
+    border-radius: 8px;
+    background: var(--bg-2);
+    color: var(--accent-2);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover { border-color: var(--accent-2); background: #1d293b; }
+  nav .primary { border-color: #2563eb; background: #2563eb; color: #fff; }
+  nav .primary:hover { background: #1d4ed8; }
+  nav a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">404 · AX 엔지니어 포트폴리오</p>
+  <h1>없는 주소입니다</h1>
+  <p class="lead">이 주소에는 페이지가 없습니다. 주소가 바뀌었거나 잘못 적혔을 수 있습니다.</p>
+  <nav aria-label="다른 페이지">
+    <a class="primary" href="/ax-portfolio/">처음 화면으로</a>
+    <a href="/ax-portfolio/index.html#stools">개발 도구 목록</a>
+    <a href="/ax-portfolio/cv.html">이력서</a>
+  </nav>
+</main>
+</body>
+</html>

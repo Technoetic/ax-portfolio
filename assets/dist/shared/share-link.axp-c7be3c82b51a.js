@@ -1,4 +1,4 @@
-import { parseSlideHash } from './routes.axp-137aab5c1b2b.js';
+import { parseSlideHash } from './routes.axp-c7be3c82b51a.js';
 
 const PUBLIC_DECK = 'https://technoetic.github.io/ax-portfolio/';
 
@@ -38,12 +38,12 @@ export function mountShareLink(root = document) {
     } catch {
       if (request !== current) return;
       if (status) status.textContent = '대화상자에서 링크를 직접 복사하세요.';
-      win.prompt('현재 섹션 링크를 복사하세요.', link);
+      win.prompt('이 슬라이드의 링크를 복사하세요.', link);
       return;
     }
     if (request !== current) return;
     button.textContent = '복사 완료';
-    if (status) status.textContent = '현재 섹션 링크를 복사했습니다.';
+    if (status) status.textContent = '이 슬라이드의 링크를 복사했습니다.';
     timer = win.setTimeout(reset, 1800);
   };
 

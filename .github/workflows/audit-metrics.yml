@@ -5,13 +5,21 @@ on:
     - cron: '17 22 * * *' # 07:17 Asia/Seoul
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+# Two runs at the same time could both open the issue.
+concurrency:
+  group: audit-metrics
+  cancel-in-progress: false
 
 jobs:
-  compare:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      findings: ${{ steps.handover.outputs.findings }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,5 +27,35 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-      - name: Compare stable releases, Atlas and repository counts
-        run: node scripts/sync-metrics.mjs --check
+      # Exit code 1 means that something is broken and turns the run red. Changes alone do not.
+      - name: Compare the recorded numbers with the public sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/audit-metrics.mjs --json "$RUNNER_TEMP/report.json"
+      - name: Hand the findings over
+        id: handover
+        if: ${{ !cancelled() }}
+        run: node scripts/audit-issue.mjs --handover "$RUNNER_TEMP/report.json" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: check
+    # Runs after a failed check too. Without findings there is no report, for example after a timeout.
+    # The issue describes the published branch, so a run on another branch leaves it alone.
+    if: ${{ !cancelled() && needs.check.outputs.findings != '' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Update the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AUDIT_FINDINGS: ${{ needs.check.outputs.findings }}
+        run: node scripts/audit-issue.mjs

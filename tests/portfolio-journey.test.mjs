@@ -2,24 +2,71 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { renderQuoteMeasurement } from '../scripts/quote-measurement.mjs';
-import { SLIDE_IDS } from '../src/js/shared/routes.js';
+import { APPENDIX_SLIDE_IDS, MAIN_SLIDE_IDS, SLIDE_IDS } from '../src/js/shared/routes.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const index = await read('index.html');
 const cv = await read('cv.html');
 
-test('six chapters, hero graph and share button are connected to the public deck', () => {
+const slideOf = id => index.match(new RegExp('<section class="slide[^"]*" id="' + id + '"[^>]*>([\\s\\S]*?)</section>'))?.[1];
+
+test('five chapters and the appendix, hero graph and share button are connected to the public deck', () => {
   const groups = [...index.matchAll(/<section class="slide[^"]*" id="([^"]+)"[^>]+data-group="([^"]+)"/g)];
   assert.deepEqual(groups.map(m => m[1]), SLIDE_IDS);
-  assert.equal(new Set(groups.map(m => m[2])).size, 6);
+  const chapters = new Map();
+  for (const [, id, group] of groups) chapters.set(group, [...(chapters.get(group) ?? []), id]);
+  assert.deepEqual([...chapters], [
+    ['소개와 경력', ['s0', 'sdhis', 's3', 'scv']],
+    ['제조 도구', ['spgt', 'sbqa', 'svb6']],
+    ['개발 도구', ['stools']],
+    ['실습과 활동', ['stut', 'sbcp', 's6', 's7']],
+    ['연락', ['s8']],
+    ['부록 · 도구 상세', [...APPENDIX_SLIDE_IDS]],
+  ]);
   const orbit = index.match(/<nav class="project-orbit"[\s\S]+?<\/nav>/)?.[0];
   assert.ok(orbit);
   const links = [...orbit.matchAll(/href="#([^"]+)" data-slide-target/g)].map(m => m[1]);
-  assert.deepEqual(links.sort(), ['sav', 'sbqa', 'sdr', 'spg', 'spgt', 'sref', 'sxc']);
-  assert.match(orbit, /data-orbit="barcode" href="#sbqa" data-slide-target>[\s\S]*?<span>BarcodeQA<\/span>/);
-  assert.match(orbit, /stroke="#f4d77a" d="M500 696Q590 608 500 400"/);
-  assert.match(index, /id="share-link" aria-label="현재 섹션 링크 복사"/);
+  assert.deepEqual(links, ['sdhis', 'spgt', 'sbqa', 'svb6', 'stools', 's3'], 'the picture tells the same story as the sentence beside it');
+  // Each name says the job first. The product name below it is the title of the slide.
+  const jobs = [...orbit.matchAll(/<span><b>([^<]+)<\/b> <small>([^<]+)<\/small><\/span>/g)].map(match => match.slice(1));
+  assert.equal(jobs.length, links.length);
+  for (const [job] of jobs) assert.match(job, /[가-힣]/);
+  for (const [place, id] of links.entries()) {
+    if (['spgt', 'sbqa', 'svb6'].includes(id)) assert.ok(index.includes('id="' + id + '" data-title="' + jobs[place][1] + '"'), id);
+  }
+  assert.ok(jobs[4][0].endsWith(APPENDIX_SLIDE_IDS.length + '종'), 'the cover counts the tools of the list');
+  assert.match(orbit, /<p class="orbit-core">/, 'the centre is a label, not a link');
+  assert.match(index, /id="share-link" aria-label="이 슬라이드의 링크 복사"/);
   assert.doesNotMatch(index, /three\.min\.js|gsap\.min\.js/);
+});
+
+test('the tool list opens every appendix slide, and each of them leads back to the list', () => {
+  const list = slideOf('stools');
+  const tools = [...list.matchAll(/<a href="#([^"]+)" data-slide-target><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
+  assert.deepEqual(tools.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
+  assert.equal(list.match(/<a /g).length, tools.length, 'the list has no other links');
+  for (const [, id, name, purpose] of tools) {
+    const title = index.match(new RegExp('id="' + id + '"[^>]*data-title="([^"]+)"'))?.[1];
+    assert.equal(name.replace(/<wbr>/g, ''), title, 'the list and the slide use the same name');
+    assert.match(purpose, /니다$/, 'the list says what each tool does');
+    assert.ok(purpose.length <= 46, 'one line in the list: ' + purpose);
+    const back = [...slideOf(id).matchAll(/<a\b[^>]*href="#stools"[^>]*>/g)].map(([tag]) => tag);
+    assert.deepEqual(back, ['<a class="project-back" href="#stools" data-slide-target>']);
+  }
+  assert.doesNotMatch(MAIN_SLIDE_IDS.map(slideOf).join(''), /project-back/);
+});
+
+test('every link to a slide names a slide that exists and is handled inside the page', () => {
+  const links = [...index.matchAll(/<a\b[^>]*href="#([^"]*)"[^>]*>/g)].filter(([, id]) => id !== 'deck');
+  assert.ok(links.length > 20);
+  for (const [tag, id] of links) {
+    assert.ok(SLIDE_IDS.includes(id), tag);
+    assert.match(tag, /\sdata-slide-target[\s>]/, tag);
+  }
+  for (const id of APPENDIX_SLIDE_IDS) assert.ok(links.some(([, target]) => target === id), id);
+  const fromCv = [...cv.matchAll(/href="index\.html#([^"]+)"/g)].map(([, id]) => id);
+  assert.ok(fromCv.length > 0);
+  for (const id of fromCv) assert.ok(SLIDE_IDS.includes(id), 'the CV links to #' + id);
 });
 
 test('each accessible demo choice names one pinned sample, independent of field timing', async () => {

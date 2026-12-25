@@ -1,7 +1,16 @@
+import { FLOW_QUERY } from '../shared/reading-flow.js';
 import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.js';
 import { VaultInteraction } from '../visuals/vault-interaction.js';
 import { ProjectMotion } from '../visuals/project-motion.js';
 import { PgBindingDemo } from '../visuals/pg-binding-demo.js';
+
+const APPENDIX = 'appendix';
+const LINE_SCROLL = 56;
+const WHEEL_PAUSE = 250;
+
+// How far an element can still scroll up (-1) or down (1).
+const remaining = (el, direction) =>
+  direction > 0 ? el.scrollHeight - el.clientHeight - el.scrollTop : el.scrollTop;
 
 export class DeckScreen {
   constructor({
@@ -29,13 +38,17 @@ export class DeckScreen {
     this.total = this.slides.length;
     this.currentIndex = 0;
     this.navSeq = 0;
+    this.touchSeq = 0;
     this.wheelTimer = null;
     this.wheelLocked = false;
+    this.wheelAt = -Infinity;
+    this.wheelSlide = null;
+    this.wheelReading = false;
     this.hasUserInteracted = false;
     this.editState = { dirty: false, saving: false };
     this.disposed = false;
     this.flowFrame = null;
-    this.historyTarget = null;
+    this.handledHref = null;
   }
 
   setEditState(patch) {
@@ -51,7 +64,8 @@ export class DeckScreen {
     const interactions = { root: this.root, onInteract: () => { this.hasUserInteracted = true; } };
     this.vault = new VaultInteraction(interactions);
     this.projectMotion = new ProjectMotion(interactions);
-    this.pgBinding = new PgBindingDemo(interactions);
+    // Typed text stops the reload for a new deployment. It never stops a move or a link of the visitor.
+    this.pgBinding = new PgBindingDemo({ ...interactions, onEdit: dirty => this.setEditState({ dirty }) });
     this.counter = this.root.getElementById('counter');
     this.progress = this.root.getElementById('progress');
     this.dotsWrap = this.root.getElementById('dots');
@@ -70,23 +84,40 @@ export class DeckScreen {
     this.root.getElementById('loader')?.remove();
   }
 
+  _part(slide) {
+    return slide.dataset.part || 'main';
+  }
+
+  // Previous, next, the dots and the counter stay inside the part that holds the current slide.
+  _peers(slide = this.slides[this.currentIndex]) {
+    const part = this._part(slide);
+    return this.slides.filter(other => this._part(other) === part);
+  }
+
   _sectionTitle(slide) {
     return slide.dataset.title || slide.querySelector('h1, h2')?.textContent.trim() || slide.id;
   }
 
+  _sectionLabel(slide) {
+    const prefix = this._part(slide) === APPENDIX ? '부록 ' : '';
+    return `${prefix}${this._peers(slide).indexOf(slide) + 1}. ${this._sectionTitle(slide)}`;
+  }
+
   _buildNavigationControls() {
+    const signal = this.abort.signal;
     this.dotsWrap?.replaceChildren();
     this.slides.forEach((slide, index) => {
       slide.tabIndex = -1;
       if (!this.dotsWrap) return;
       const button = this.root.createElement('button');
       button.type = 'button';
-      button.setAttribute('aria-label', `${index + 1}. ${this._sectionTitle(slide)}`);
+      button.setAttribute('aria-label', this._sectionLabel(slide));
       button.setAttribute('aria-controls', slide.id);
-      button.addEventListener('click', () => {
+      button.addEventListener('click', event => {
         this.hasUserInteracted = true;
         this.navigateToIndex(index);
-      }, { signal: this.abort.signal });
+        this._returnKeys(event);
+      }, { signal });
       this.dotsWrap.appendChild(button);
     });
     this.dots = this.dotsWrap ? [...this.dotsWrap.children] : [];
@@ -94,7 +125,7 @@ export class DeckScreen {
     if (this.sectionSelect) {
       this.sectionSelect.replaceChildren();
       let group;
-      this.slides.forEach((slide, index) => {
+      this.slides.forEach(slide => {
         const label = slide.dataset.group;
         if (!label) group = null;
         else if (group?.label !== label) {
@@ -102,47 +133,55 @@ export class DeckScreen {
           group.label = label;
           this.sectionSelect.appendChild(group);
         }
-        const option = new Option(`${index + 1}. ${this._sectionTitle(slide)}`, slide.id);
-        (group || this.sectionSelect).appendChild(option);
+        (group || this.sectionSelect).appendChild(new Option(this._sectionLabel(slide), slide.id));
       });
       this.sectionSelect.addEventListener('change', () => {
         this.hasUserInteracted = true;
         const index = this.slides.findIndex(slide => slide.id === this.sectionSelect.value);
         if (index >= 0) this.navigateToIndex(index);
-      }, { signal: this.abort.signal });
+      }, { signal });
     }
   }
 
   _bindReadingFlow() {
     const signal = this.abort.signal;
-    const query = window.matchMedia?.('(max-width: 760px)');
+    const query = window.matchMedia?.(FLOW_QUERY);
     this.header = this.root.querySelector('.site-header');
-    this.mobile = Boolean(query?.matches);
+    this.flow = Boolean(query?.matches);
     this.savedRestoration = history.scrollRestoration;
     this._setReadingMode();
     query?.addEventListener('change', event => {
-      this.mobile = event.matches;
+      const reading = this.readingPosition;
+      this.flow = event.matches;
       this._setReadingMode();
       // Do not recreate the form, project tabs or chapter controls across a resize.
-      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true });
+      // Many tablets cross the border when they are turned, so the place in the chapter stays as well.
+      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true, reading });
     }, { signal });
 
     const schedule = () => {
-      if (!this.mobile || this.historyTarget || this.flowFrame != null) return;
+      if (!this.flow || this.flowFrame != null) return;
       this.flowFrame = window.requestAnimationFrame(() => {
         this.flowFrame = null;
-        if (this.mobile && !this.historyTarget && !this.disposed) this._syncReadingPosition();
+        if (this.flow && !this.disposed) this._syncReadingPosition();
       });
     };
     window.addEventListener('scroll', schedule, { passive: true, signal });
     window.addEventListener('resize', schedule, { passive: true, signal });
+    // On a wide window each slide scrolls by itself, and such an event does not bubble up to the window.
+    // A new layout may cut the position back before the change event comes, so this asks the query as well.
+    window.addEventListener('scroll', ({ target }) => {
+      const slide = this.slides[this.currentIndex];
+      if (this.flow || query?.matches || target !== slide) return;
+      this.readingPosition = { id: slide.id, width: window.innerWidth, offset: slide.scrollTop };
+    }, { passive: true, capture: true, signal });
   }
 
   _setReadingMode() {
     if (this.savedRestoration != null) {
-      history.scrollRestoration = this.mobile ? 'manual' : this.savedRestoration;
+      history.scrollRestoration = this.flow ? 'manual' : this.savedRestoration;
     }
-    if (this.mobile) {
+    if (this.flow) {
       // Desktop animations observe each slide as its own scroll container.
       // Settle pending content before exposing all sections in document order.
       this.reveal?.revealAll();
@@ -168,19 +207,24 @@ export class DeckScreen {
     }
     const top = this._headerBottom();
     const marker = top + this._readingInset(top);
-    let index = 0;
+    const peers = this._peers(current);
+    let slide = peers[0];
     if (window.scrollY + window.innerHeight >= this.root.documentElement.scrollHeight - 1) {
-      index = this.total - 1;
+      slide = peers.at(-1);
     } else {
-      for (let i = 1; i < this.total && this.slides[i].getBoundingClientRect().top <= marker; i++) index = i;
+      for (const next of peers.slice(1)) {
+        if (next.getBoundingClientRect().top > marker) break;
+        slide = next;
+      }
     }
-    const slide = this.slides[index];
     this.readingPosition = { id: slide.id, width: window.innerWidth, offset: top - slide.getBoundingClientRect().top };
-    if (index === this.currentIndex) return;
+    if (slide === current) return;
+    // A screen reader or the scroll bar reads on without any other event.
+    this.touchSeq++;
     this.hasUserInteracted = true;
     // Reading is not a navigation request. Never run a deployment check, steal
     // focus or add a history entry as a section passes the reading line.
-    this.showSlide(index, { historyMode: 'replace', fromScroll: true });
+    this.showSlide(this.slides.indexOf(slide), { historyMode: 'replace', fromScroll: true });
   }
 
   _scrollToSection(slide, saved) {
@@ -200,109 +244,95 @@ export class DeckScreen {
     window.scrollTo({ top: Math.max(0, top + offset), behavior: 'instant' });
   }
 
-  _cleanBaseHref() {
+  _slideHref(slide) {
     const clean = new URL(cleanBootstrapUrl(location.href, BOOTSTRAP_PARAM));
-    clean.hash = '';
+    clean.hash = encodeURIComponent(slide.id);
     return clean.href;
   }
 
+  _slideFromHash() {
+    const parsed = parseSlideHash(location.hash, this.slideIds);
+    return {
+      index: Math.max(0, this.slideIds.indexOf(parsed.id)),
+      historyMode: parsed.aliased || parsed.unknown ? 'replace' : 'none',
+    };
+  }
+
   _syncInitialHash() {
-    const parsed = parseSlideHash(location.hash, this.slideIds);
-    const index = Math.max(0, this.slideIds.indexOf(parsed.id));
-    const shouldReplace = parsed.aliased || parsed.unknown;
-    this.showSlide(index, {
-      historyMode: shouldReplace ? 'replace' : 'none',
-      focus: false,
-      immediate: true,
-    });
+    const { index, historyMode } = this._slideFromHash();
+    this.showSlide(index, { historyMode, focus: false, immediate: true });
   }
 
-  async _onHistoryChange() {
-    const parsed = parseSlideHash(location.hash, this.slideIds);
-    const index = Math.max(0, this.slideIds.indexOf(parsed.id));
-    const shouldReplace = parsed.aliased || parsed.unknown;
-    const target = location.href;
-    if (this.historyTarget === target) return;
-    this.historyTarget = target;
-    try {
-      await this.navigateToIndex(index, {
-        historyMode: shouldReplace ? 'replace' : 'none',
-        isHistoryNavigation: true,
-      });
-    } finally {
-      if (this.historyTarget === target) this.historyTarget = null;
+  _onHistoryChange(event) {
+    // Back and forward send popstate and then hashchange for one move. The first one has already moved.
+    if (event.type === 'hashchange' && this.handledHref === location.href) {
+      this.handledHref = null;
+      return;
     }
+    this.hasUserInteracted = true;
+    const { index, historyMode } = this._slideFromHash();
+    this.navigateToIndex(index, { historyMode, isHistoryNavigation: true });
+    this.handledHref = event.type === 'popstate' ? location.href : null;
   }
 
+  _step(delta) {
+    const peers = this._peers();
+    const next = peers[peers.indexOf(this.slides[this.currentIndex]) + delta];
+    if (next) this.navigateToIndex(this.slides.indexOf(next));
+  }
+
+  // Every slide is already in the document, so the move never waits for the network.
   async navigateToIndex(targetIndex, { historyMode = 'push', focus = false, isHistoryNavigation = false } = {}) {
     if (this.disposed) return;
-    const clamped = Math.max(0, Math.min(this.total - 1, targetIndex));
-    if (!this.mobile && !isHistoryNavigation && historyMode === 'push' && clamped === this.currentIndex) return;
-
-    const targetSlide = this.slides[clamped];
-    const targetHref = `${this._cleanBaseHref()}#${encodeURIComponent(targetSlide.id)}`;
+    const index = Math.max(0, Math.min(this.total - 1, targetIndex));
+    if (!this.flow && !isHistoryNavigation && historyMode === 'push' && index === this.currentIndex) return;
     const seq = ++this.navSeq;
-
-    const decision = await this.version.navigation(targetHref, () => this.readEditState());
-    if (this.disposed || seq !== this.navSeq) return;
-
-    this.syncUpdateBanner();
-
-    if (decision.kind === 'protect') {
-      // A select changes value before the asynchronous navigation guard runs.
-      const current = this.slides[this.currentIndex];
-      if (this.sectionSelect) this.sectionSelect.value = current.id;
-      if (isHistoryNavigation) {
-        history.replaceState(history.state, '', `#${encodeURIComponent(current.id)}`);
-      }
-      if (this.updateBanner) {
-        this.updateBanner.hidden = false;
-        this.updateBanner.textContent = decision.changed
-          ? '새 배포가 준비됐습니다. 진행 중인 입력·저장이 끝난 뒤 다음 이동에서 자동 적용됩니다.'
-          : '진행 중인 입력·저장이 있어 현재 화면을 유지합니다.';
-      }
-      return;
-    }
-
-    if (decision.kind === 'reload') {
-      const reloadHref = buildReloadUrl(targetHref, decision.buildId);
-      if (isHistoryNavigation || historyMode === 'replace') {
-        this.replace(reloadHref);
-      } else {
-        this.assign(reloadHref);
-      }
-      return;
-    }
-
-    this.showSlide(clamped, { historyMode, focus, restore: isHistoryNavigation });
+    this.showSlide(index, { historyMode, focus, restore: isHistoryNavigation });
+    await this._applyUpdate(seq);
   }
 
-  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false } = {}) {
+  // Load a new deployment on the slide that has just opened. Leave the page alone when
+  // the reader has moved on or started to use it, or when an input is not saved yet.
+  // Without a connection a reload would replace a working page with an error page.
+  async _applyUpdate(seq) {
+    const touches = this.touchSeq;
+    const href = this._slideHref(this.slides[this.currentIndex]);
+    const decision = await this.version.navigation(href, () => this.readEditState());
+    if (this.disposed || seq !== this.navSeq) return;
+    if (decision.kind === 'reload' && touches === this.touchSeq && this.version.status !== 'unavailable') {
+      this.replace(buildReloadUrl(href, decision.buildId));
+    } else this.syncUpdateBanner();
+  }
+
+  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false, reading = null } = {}) {
     const previous = this.slides[this.currentIndex];
     const nextIndex = Math.max(0, Math.min(this.total - 1, index));
     const nextSlide = this.slides[nextIndex];
     const changed = previous !== nextSlide;
-    const moveFocus = focus || (!this.mobile && changed && previous?.contains(this.root.activeElement));
-    if (this.mobile && changed && historyMode === 'push') {
+    const focused = this.root.activeElement;
+    if (this.flow && changed && historyMode === 'push') {
       const offset = this._headerBottom() - previous.getBoundingClientRect().top;
       history.replaceState({ ...history.state, readingPosition: { id: previous.id, offset } }, '');
     }
 
+    if (changed && !fromScroll) this.readingPosition = null;
     this.currentIndex = nextIndex;
+    this.root.documentElement.dataset.part = this._part(nextSlide);
 
-    if (this.mobile && fromScroll) {
+    if (this.flow && fromScroll) {
       previous.classList.remove('active');
       nextSlide.classList.add('active');
-    } else if (this.mobile || immediate || this.reducedMotion || !changed) {
+    } else if (this.flow || immediate || this.reducedMotion || !changed) {
       for (const timer of this.leaveTimers.values()) clearTimeout(timer);
       this.leaveTimers.clear();
       this.slides.forEach((slide, idx) => {
         const active = idx === nextIndex;
         slide.classList.remove('is-entering', 'is-leaving');
         slide.classList.toggle('active', active);
-        slide.inert = !this.mobile && !active;
+        slide.inert = !this.flow && !active;
         slide.setAttribute('aria-hidden', String(slide.inert));
       });
+      if (changed) nextSlide.scrollTop = 0;
     } else {
       if (previous) {
         clearTimeout(this.leaveTimers.get(previous));
@@ -329,39 +359,21 @@ export class DeckScreen {
       nextSlide.classList.remove('is-entering');
     }
 
-    this.dots.forEach((dot, idx) => {
-      const active = idx === nextIndex;
-      dot.classList.toggle('on', active);
-      if (active) dot.setAttribute('aria-current', 'step');
-      else dot.removeAttribute('aria-current');
-    });
-
-    if (this.sectionSelect) this.sectionSelect.value = nextSlide.id;
-    if (this.sectionStatus) {
-      this.sectionStatus.textContent = `${nextIndex + 1} / ${this.total} · ${this._sectionTitle(nextSlide)}`;
-    }
-    if (this.prevBtn) this.prevBtn.disabled = nextIndex === 0;
-    if (this.nextBtn) this.nextBtn.disabled = nextIndex === this.total - 1;
-    if (this.counter) {
-      this.counter.textContent = `${String(nextIndex + 1).padStart(2, '0')} / ${String(this.total).padStart(2, '0')}`;
-    }
-    if (this.progress) {
-      const ratio = this.total > 1 ? nextIndex / (this.total - 1) : 1;
-      this.progress.style.transform = `scaleX(${ratio})`;
-    }
+    this._syncControls(nextSlide);
 
     const hash = `#${encodeURIComponent(nextSlide.id)}`;
     if (historyMode !== 'none' && location.hash !== hash) {
-      const state = this.mobile ? { ...history.state, readingPosition: null } : history.state;
+      const state = this.flow ? { ...history.state, readingPosition: null } : history.state;
       history[historyMode === 'replace' ? 'replaceState' : 'pushState'](state, '', hash);
     }
 
-    if (this.mobile && !fromScroll) this._scrollToSection(nextSlide, restore && history.state?.readingPosition);
-    if (moveFocus) nextSlide.focus({ preventScroll: true });
+    if (this.flow && !fromScroll) this._scrollToSection(nextSlide, reading ?? (restore && history.state?.readingPosition));
+    else if (reading?.id === nextSlide.id) nextSlide.scrollTop = Math.max(0, reading.offset);
+    if (focus || (!fromScroll && this._losesFocus(focused, nextSlide))) nextSlide.focus({ preventScroll: true });
     this.vault?.activateSlide(nextSlide);
     this.projectMotion?.activateSlide(nextSlide);
     this.pgBinding?.activateSlide(nextSlide);
-    if (!this.mobile) {
+    if (!this.flow) {
       this.reveal?.activateSlide(nextSlide);
       this.countUp?.activateScope(nextSlide);
     }
@@ -370,15 +382,49 @@ export class DeckScreen {
     }
   }
 
+  // The move takes away what holds the focus: a slide that is not shown any more, a dot of the
+  // other part, or a button at the end of its part. A browser would drop the focus to the page.
+  _losesFocus(focused, slide) {
+    const holder = this.slides.find(other => other.contains(focused));
+    if (!holder) return Boolean(focused?.hidden || focused?.disabled);
+    return this.flow ? this._part(holder) !== this._part(slide) : holder !== slide;
+  }
+
+  _syncControls(slide) {
+    const peers = this._peers(slide);
+    const position = peers.indexOf(slide);
+    const appendix = this._part(slide) === APPENDIX;
+    this.dots.forEach((dot, index) => {
+      const active = this.slides[index] === slide;
+      dot.hidden = !peers.includes(this.slides[index]);
+      dot.classList.toggle('on', active);
+      if (active) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+    if (this.sectionSelect) this.sectionSelect.value = slide.id;
+    const prefix = appendix ? '부록 ' : '';
+    if (this.sectionStatus) {
+      this.sectionStatus.textContent = `${prefix}${position + 1} / ${peers.length} · ${this._sectionTitle(slide)}`;
+    }
+    if (this.prevBtn) this.prevBtn.disabled = position === 0;
+    if (this.nextBtn) this.nextBtn.disabled = position === peers.length - 1;
+    if (this.counter) {
+      const digits = value => String(value).padStart(2, '0');
+      this.counter.textContent = `${prefix}${digits(position + 1)} / ${digits(peers.length)}`;
+    }
+    if (this.progress) {
+      const ratio = peers.length > 1 ? position / (peers.length - 1) : 1;
+      this.progress.style.transform = `scaleX(${ratio})`;
+    }
+  }
+
   syncUpdateBanner() {
     if (!this.updateBanner) return;
-    if (this.version.pendingBuild) {
-      this.updateBanner.hidden = false;
-      this.updateBanner.textContent = '새 버전이 배포됐습니다. 다음 섹션 이동 시 새 문서로 자동 전환됩니다.';
-    } else {
-      this.updateBanner.hidden = true;
-      this.updateBanner.textContent = '';
-    }
+    this.updateBanner.hidden = !this.version.pendingBuild;
+    this.updateBanner.textContent = !this.version.pendingBuild ? ''
+      : this.editState.dirty || this.editState.saving
+        ? '새 버전이 배포됐습니다. 입력한 값이 사라지지 않게 지금 화면을 유지합니다. 새로 고치면 적용합니다.'
+        : '새 버전이 배포됐습니다. 다음 슬라이드로 이동하면 적용합니다.';
   }
 
   _isInteractive(target) {
@@ -387,17 +433,28 @@ export class DeckScreen {
     );
   }
 
-  _canScrollVertically(target, direction) {
-    for (let el = target instanceof Element ? target : this.slides[this.currentIndex]; el && el !== this.root.body; el = el.parentElement) {
-      if (el.scrollHeight > el.clientHeight + 2) {
-        const style = getComputedStyle(el);
-        if (/(auto|scroll)/.test(style.overflowY)) {
-          if (direction === 0) return true;
-          const atTop = el.scrollTop <= 1;
-          const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
-          if ((direction > 0 && !atBottom) || (direction < 0 && !atTop)) return true;
-        }
-      }
+  // True when the focused control itself answers this key. All other keys keep moving the deck.
+  _usesKey(target, key) {
+    const el = target instanceof Element
+      ? target.closest('a[href],button,input,textarea,select,summary,[role="button"],[contenteditable=""],[contenteditable="true"]')
+      : null;
+    if (!el || el.disabled) return false;
+    if (el.matches('input[type="radio"]')) return key.startsWith('Arrow') || (key === ' ' && !el.checked);
+    if (el.matches('input:not([type="checkbox"],[type="button"],[type="submit"],[type="reset"]),textarea,select,[contenteditable=""],[contenteditable="true"]')) return true;
+    return key === 'Enter' || (key === ' ' && !el.matches('a[href]'));
+  }
+
+  // After a mouse click the pressed control keeps the focus, and Space would press it again.
+  // Hand the keys back to the slide. Keyboard users keep their place in the controls.
+  _returnKeys(event) {
+    if (event.detail > 0) this.slides[this.currentIndex].focus({ preventScroll: true });
+  }
+
+  // A scroll area inside the slide, such as a long example, keeps the keys and the wheel until its end.
+  _canScrollInside(target, direction) {
+    const slide = this.slides[this.currentIndex];
+    for (let el = target; el instanceof Element && el !== slide && slide.contains(el); el = el.parentElement) {
+      if (remaining(el, direction) > 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
     }
     return false;
   }
@@ -411,22 +468,75 @@ export class DeckScreen {
     return false;
   }
 
+  // Space and PageDown read the current slide to its end before they open the next one.
+  // The header and the bottom bar cover part of the slide, so a step is smaller than the visible rest.
+  _page(direction) {
+    const slide = this.slides[this.currentIndex];
+    const left = remaining(slide, direction);
+    if (left <= 2) {
+      this._step(direction);
+      return;
+    }
+    const style = getComputedStyle(slide);
+    const covered = (parseFloat(style.scrollPaddingTop) || 0) + (parseFloat(style.scrollPaddingBottom) || 0);
+    const step = Math.max(80, (slide.clientHeight - covered) * 0.9);
+    this._scrollSlide(direction * Math.min(step, left));
+  }
+
+  _scrollSlide(distance) {
+    const behavior = this.reducedMotion || this.root.hidden ? 'instant' : 'smooth';
+    this.slides[this.currentIndex].scrollBy({ top: distance, behavior });
+  }
+
+  _keyAction({ key, shiftKey, target }) {
+    if (key === 'ArrowRight' || key === 'ArrowLeft') {
+      return this._insideHorizontalScroller(target) ? null : () => this._step(key === 'ArrowRight' ? 1 : -1);
+    }
+    const slide = this.slides[this.currentIndex];
+    const edge = { Home: 0, End: -1 }[key];
+    const goal = edge === undefined ? slide : this._peers().at(edge);
+    if (goal !== slide) return () => this.navigateToIndex(this.slides.indexOf(goal));
+    // In the flow the document scrolls by itself.
+    if (this.flow) return null;
+    const direction = {
+      ' ': shiftKey ? -1 : 1, PageDown: 1, PageUp: -1, ArrowDown: 1, ArrowUp: -1, End: 1, Home: -1,
+    }[key];
+    if (!direction || this._canScrollInside(target, direction)) return null;
+    if (edge !== undefined) return () => this._scrollSlide(direction * remaining(slide, direction));
+    if (!key.startsWith('Arrow')) return () => this._page(direction);
+    // The browser scrolls a slide that holds the focus. Without focus nothing would move.
+    if (slide.contains(target)) return null;
+    return () => {
+      slide.focus({ preventScroll: true });
+      slide.scrollBy({ top: direction * LINE_SCROLL, behavior: 'instant' });
+    };
+  }
+
   _bindEvents() {
     const signal = this.abort.signal;
 
-    this.prevBtn?.addEventListener('click', () => {
+    // The rest of the spin that opened the slide is not a new action. A click
+    // counts as well, because a screen reader sends it without a key or a pointer.
+    // Only the chapter list gets one from the browser itself, after the choice.
+    const touched = event => {
+      if (event.type === 'wheel' && this._isOldSpin(event)) return;
+      if (event.type === 'click' && this.sectionSelect?.contains(event.target)) return;
+      this.touchSeq++;
       this.hasUserInteracted = true;
-      this.navigateToIndex(this.currentIndex - 1);
-    }, { signal });
-
-    this.nextBtn?.addEventListener('click', () => {
-      this.hasUserInteracted = true;
-      this.navigateToIndex(this.currentIndex + 1);
-    }, { signal });
-
-    const onHistory = () => {
-      this._onHistoryChange();
     };
+    for (const type of ['pointerdown', 'touchstart', 'keydown', 'wheel', 'click']) {
+      window.addEventListener(type, touched, { passive: true, capture: true, signal });
+    }
+
+    for (const [button, delta] of [[this.prevBtn, -1], [this.nextBtn, 1]]) {
+      button?.addEventListener('click', event => {
+        this.hasUserInteracted = true;
+        this._step(delta);
+        this._returnKeys(event);
+      }, { signal });
+    }
+
+    const onHistory = event => this._onHistoryChange(event);
     window.addEventListener('popstate', onHistory, { signal });
     window.addEventListener('hashchange', onHistory, { signal });
 
@@ -449,6 +559,12 @@ export class DeckScreen {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!anchor) return;
 
+      if (anchor.matches('.skip-link')) {
+        event.preventDefault();
+        this.slides[this.currentIndex].focus({ preventScroll: true });
+        return;
+      }
+
       if (anchor.hasAttribute('data-slide-target')) {
         const parsed = parseSlideHash(anchor.hash, this.slideIds);
         const index = this.slideIds.indexOf(parsed.id);
@@ -467,51 +583,22 @@ export class DeckScreen {
       } catch {
         return;
       }
-      if (resolved.origin === location.origin && /\.html$/i.test(resolved.pathname)) {
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this._navigateDocumentLink(resolved.href);
-      }
+      if (resolved.origin === location.origin && /\.html$/i.test(resolved.pathname)) this._openDocument(event, resolved.href);
     }, { signal });
 
     window.addEventListener('keydown', event => {
-      if (event.defaultPrevented || this._isInteractive(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (this.mobile && ['PageDown', 'PageUp', ' '].includes(event.key)) return;
-      if (this._insideHorizontalScroller(event.target) && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) return;
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(this.currentIndex + 1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(this.currentIndex - 1);
-      } else if (event.key === 'PageDown' || event.key === ' ') {
-        if (this._canScrollVertically(event.target, 1)) return;
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(this.currentIndex + 1);
-      } else if (event.key === 'PageUp') {
-        if (this._canScrollVertically(event.target, -1)) return;
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(this.currentIndex - 1);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(0);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        this.hasUserInteracted = true;
-        this.navigateToIndex(this.total - 1);
-      }
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || this._usesKey(event.target, event.key)) return;
+      const action = this._keyAction(event);
+      if (!action) return;
+      event.preventDefault();
+      this.hasUserInteracted = true;
+      action();
     }, { signal });
 
     let touch = null;
     window.addEventListener('touchstart', event => {
       touch = null;
-      if (this.mobile || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
+      if (this.flow || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
       touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, vertical: false };
     }, { passive: true, signal });
 
@@ -538,43 +625,64 @@ export class DeckScreen {
       const dy = event.changedTouches[0].clientY - start.y;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
         this.hasUserInteracted = true;
-        this.navigateToIndex(this.currentIndex + (dx < 0 ? 1 : -1));
+        this._step(dx < 0 ? 1 : -1);
       }
     }, { passive: true, signal });
 
-    window.addEventListener('wheel', event => {
-      if (this.mobile) return;
-      if (
-        this._insideHorizontalScroller(event.target) ||
-        this._isInteractive(event.target) ||
-        event.ctrlKey ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      ) {
-        return;
-      }
-      if (this._canScrollVertically(event.target, event.deltaY > 0 ? 1 : -1)) return;
-      if (Math.abs(event.deltaY) < 8 || this.wheelLocked) return;
-      this.wheelLocked = true;
-      this.hasUserInteracted = true;
-      this.navigateToIndex(this.currentIndex + (event.deltaY > 0 ? 1 : -1));
-      this.wheelTimer = setTimeout(() => {
-        this.wheelLocked = false;
-      }, 680);
-    }, { passive: true, signal });
+    // Not passive, because the rest of a spin must not scroll the slide that has opened.
+    window.addEventListener('wheel', event => this._onWheel(event), { passive: false, signal });
   }
 
-  async _navigateDocumentLink(targetHref) {
-    const decision = await this.version.navigation(targetHref, () => this.readEditState());
-    if (this.disposed) return;
-    if (decision.kind === 'protect') {
-      this.syncUpdateBanner();
-      return;
+  // One spin of the wheel or one swipe is a run of events without a pause.
+  // It is old as soon as another slide is open than the one on which it began.
+  _isOldSpin({ timeStamp }) {
+    return timeStamp - this.wheelAt <= WHEEL_PAUSE && this.wheelSlide !== this.slides[this.currentIndex];
+  }
+
+  _onWheel(event) {
+    if (this.flow || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.timeStamp - this.wheelAt > WHEEL_PAUSE) {
+      this.wheelSlide = this.slides[this.currentIndex];
+      this.wheelReading = false;
     }
-    if (decision.kind === 'reload') {
-      this.assign(buildReloadUrl(targetHref, decision.buildId));
-      return;
+    this.wheelAt = event.timeStamp;
+    // The reader starts at the top of a new slide, and only one side scrolls: the deck or the
+    // browser. A browser that is already scrolling ignores this.
+    if (this._isOldSpin(event) || this._spin(event)) event.preventDefault();
+  }
+
+  // Returns true when the deck has scrolled or moved by itself.
+  _spin(event) {
+    if (event.target instanceof Element && event.target.closest('input,textarea,select')) return false;
+    if (this._insideHorizontalScroller(event.target)) return false;
+    const slide = this.slides[this.currentIndex];
+    const direction = event.deltaY > 0 ? 1 : -1;
+    if (this._canScrollInside(event.target, direction) || remaining(slide, direction) > 2) {
+      this.wheelReading = true;
+      // The browser scrolls what is under the pointer. The header and the bottom bar lie outside the slide.
+      if (slide.contains(event.target)) return false;
+      slide.scrollBy({ top: event.deltaY, behavior: 'instant' });
+      return true;
     }
-    this.assign(targetHref);
+    // The spin that reached the end of the slide does not also leave it.
+    if (this.wheelReading || this.wheelLocked || Math.abs(event.deltaY) < 8) return false;
+    this.wheelLocked = true;
+    this.wheelReading = true;
+    this.hasUserInteracted = true;
+    this._step(direction);
+    this.wheelTimer = setTimeout(() => {
+      this.wheelLocked = false;
+    }, 680);
+    return true;
+  }
+
+  // Another document replaces this one. Its own entry check loads the newest version,
+  // so a known deployment is the only reason to change the address here.
+  _openDocument(event, href) {
+    this.hasUserInteracted = true;
+    if (!this.version.pendingBuild) return;
+    event.preventDefault();
+    this.assign(buildReloadUrl(href, this.version.pendingBuild));
   }
 
   dispose() {

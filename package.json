@@ -9,10 +9,11 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "refresh": "npm run build && npm run export:pdf && npm test",
-    "audit:metrics": "node scripts/sync-metrics.mjs --check",
+    "refresh": "npm run build && npm run export:pdf && npm run build && npm run retain:assets && npm test",
+    "audit:metrics": "node scripts/audit-metrics.mjs",
     "retain:assets": "node scripts/retain-assets.mjs",
     "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/run.mjs",
     "export:pdf": "node scripts/export-pdf.mjs"
   }
 }

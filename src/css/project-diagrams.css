@@ -82,7 +82,7 @@
   --pg-mint: #75ead4;
   --pg-pqc: #82d4ff;
   --pg-line: #37535c;
-  --pg-mono: ui-monospace, Consolas, monospace;
+  --pg-mono: var(--mono);
   container-type: inline-size;
   min-width: 0;
   width: 100%;

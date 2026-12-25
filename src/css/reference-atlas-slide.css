@@ -11,3 +11,6 @@
   --pill-weight: 1.6;
   --pill-text: #f5f8ff;
 }
+@media (max-width: 600px) {
+  #sref .atlas-pill text { font-size: 14px; letter-spacing: -.05em; }
+}

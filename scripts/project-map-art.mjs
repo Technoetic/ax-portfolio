@@ -180,3 +180,94 @@ export function illustration(id, choices) {
     `<g data-view="${i + 1}" class="map-shape">${draw(id, i, icons[icon])}</g>`);
   return plinth.replace('__ART__', variants.join('\n')).replaceAll('flow-', id + '-flow-');
 }
+
+// The connection map of the Reference Atlas. The labels come from the reviewed record, in its order.
+// A project of the examples below that leaves the record leaves the map as well.
+const ATLAS_LOOK = {
+  'agentic-vault': { axis: 'vault', color: '#8ce7ff', mark: 'm-8.4-3.3 8.4-4.2 8.4 4.2-8.4 4.2zm0 0v7.6l8.4 4.2 8.4-4.2v-7.6M0 .9v7.6' },
+  'semantic-crosscheck': { axis: 'check', color: '#72efcd', mark: 'M-7.8-5.1h15.6m-15.6 5.1h11.2m-11.2 5.1h6.1m3.4.9 2.6 2.6 6-6.8' },
+  'node-pg-defense': { axis: 'pg', color: '#ffbf83', mark: 'M0-8.6 7.3-5.1v4.3c0 4.5-3 7.3-7.3 9.2-4.3-1.9-7.3-4.7-7.3-9.2v-4.3zM-2.9.4l2.1 2.1 4.4-4.5' },
+  'decision-router': { axis: 'router', color: '#f5a7d1', mark: 'M-8 0h5c4 0 4-5 8-5h3m-11 5c4 0 4 5 8 5h3m-3-8 3-2-3-2m0 10 3 2-3 2' },
+  epcis: { axis: 'trace', color: '#97dfff', mark: 'm-4-6 4-2 4 2v4L0 0l-4-2Zm0 0 4 2 4-2M0-4v7m-6 2V3H6v2M-8 5h4v3h-4zm12 0h4v3H4z' },
+  bqa: { axis: 'barcode', color: '#cdb2ff', mark: 'M-8-6V6M-5-6V6M-1.5-6V6M1-6V6M5-6V6M8-6V6' },
+};
+const ATLAS_EXAMPLES = [
+  { route: 'paper', y: 34, beacons: [[92, 50], [126, 86]], projects: ['agentic-vault'] },
+  { route: 'code', y: 86, beacons: [[96, 95], [130, 100]], projects: ['semantic-crosscheck'] },
+  { route: 'doc', y: 138, beacons: [[96, 130], [130, 124]], projects: ['agentic-vault', 'decision-router'] },
+  { route: 'spec', y: 190, beacons: [[92, 174], [128, 137]], projects: ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router'] },
+  { route: 'spec', y: 190, beacons: [[92, 174], [128, 137]], projects: ['epcis'] },
+];
+const ATLAS_HEIGHT = 224;
+const LABEL_GAP = 34; // a label is 30 high, and its border grows when an example selects it
+
+// `projects`: [{ id, name }] with names that are safe in HTML. More labels make the picture taller, never tighter.
+export function atlasPicture(projects) {
+  const steps = Math.max(1, projects.length - 1);
+  const span = Math.max(172, steps * LABEL_GAP);
+  const extra = span - 172;
+  const labels = projects.map(({ id, name }, i) => {
+    const y = Number((projects.length === 1 ? 112 : 112 - span / 2 + i * span / steps).toFixed(1));
+    const bend = share => Number((112 + (y - 112) * share).toFixed(1));
+    return { id, name, axis: id, color: '#cfd8ef', mark: '', ...ATLAS_LOOK[id], y, bends: [[202, bend(.45)], [234, bend(.72)]] };
+  });
+  const use = (href, attributes = '') => `<use${attributes && ' ' + attributes} href="#atlas-${href}"/>`;
+  const routes = labels.map(({ axis, y, bends }) =>
+    `<path id="atlas-to-${axis}" pathLength="1" d="M166 112 ${bends.map(point => point.join(' ')).join(' ')} 268 ${y}"/>`);
+  const pills = labels.map(({ id, name, axis, color, mark, y }) =>
+    `<g class="atlas-pill" data-axis="${axis}" data-plugin="${id}" transform="translate(0 ${y})" color="${color}">
+                <circle cx="282" cy="0" r="14.5" fill="#151c31" stroke="currentColor"/>
+                ${mark ? `<path d="${mark}" transform="translate(282 0)" stroke="currentColor" stroke-width="1.6"/>` : '<circle cx="282" cy="0" r="4" fill="currentColor"/>'}
+                <rect x="305" y="-15" width="157" height="30" rx="15"/>
+                <circle cx="317" cy="0" r="3" fill="currentColor"/><text x="327" y="4.5">${name}</text>
+              </g>`);
+  const views = ATLAS_EXAMPLES.map(({ route, y, beacons, projects: users }, i) => {
+    const targets = labels.filter(({ id }) => users.includes(id));
+    // One target lights both bends of its route, several light one each.
+    const lights = [...beacons, ...targets.flatMap(({ bends }) => targets.length === 1 ? bends : [bends[1]])];
+    return `<g data-view="${i + 1}" stroke="url(#atlas-ribbon)" stroke-width="2">
+              ${use(route + '-route')}${targets.map(({ axis, color }) => use('to-' + axis, `stroke="${color}"`)).join('')}
+              <g class="atlas-beacons" fill="#ede4ff" stroke="none">${lights.map(([x, top], n) => `<circle cx="${x}" cy="${top}" r="${n % 2 ? 2 : 3}"/>`).join('')}</g>
+              <use href="#atlas-in-stars" x="44" y="${y}" stroke="#e8c8ff"/>
+              <g class="atlas-stream" stroke="#f4ebff" stroke-width="4.5">${[route + '-route', ...targets.map(({ axis }) => 'to-' + axis)].map(href => use(href, 'class="optical-packet"')).join('')}</g>
+              ${targets.map(({ color, y: top }, n) => `<circle class="optical-halo atlas-arrival${['', ' atlas-second'][n] ?? ' atlas-third'}" cx="282" cy="${top}" r="20" stroke="${color}"/>`).join('')}
+            </g>`;
+  });
+  return `<svg viewBox="0 ${-extra / 2} 468 ${ATLAS_HEIGHT + extra}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <radialGradient id="atlas-sky"><stop stop-color="#6246b6" stop-opacity=".57"/><stop offset="1" stop-color="#3b3380" stop-opacity="0"/></radialGradient>
+              <radialGradient id="atlas-sphere" cx=".35" cy=".27" r=".8"><stop stop-color="#b6abef"/><stop offset=".38" stop-color="#6557a4"/><stop offset=".85" stop-color="#232440"/><stop offset="1" stop-color="#837bc1"/></radialGradient>
+              <linearGradient id="atlas-ribbon" x2="1" y2="0"><stop stop-color="#e7c7ff"/><stop offset=".56" stop-color="#b5acff"/><stop offset="1" stop-color="#7bdcff"/></linearGradient>
+              <path id="atlas-paper-mark" d="M-6-9H3.5l3.5 3.5V9H-6zM3.5-9v4H7M-2.5-1h6m-6 3.5h6m-6 3.5h3.5"/>
+              <path id="atlas-code-mark" d="m-4.5-4.5-4.5 4.5 4.5 4.5m9-9 4.5 4.5-4.5 4.5M1.8-7.2l-3.6 14.4"/>
+              <path id="atlas-doc-mark" d="M0-6.5c-2.8-1.5-6-1.3-8.5 0v13c2.5-1.3 5.7-1.5 8.5 0 2.8-1.5 6-1.3 8.5 0v-13c-2.5-1.3-5.7-1.5-8.5 0Zm0 0v13"/>
+              <path id="atlas-spec-mark" d="m-8-6.2 8-2.8 8 2.8v13.4l-8-2.8-8 2.8Zm8-2.8V4.4"/>
+              <g id="atlas-in-stars"><circle r="13" stroke-width="1.1"/><circle r="17.5" stroke-dasharray="1 5.5" opacity=".55"/></g>
+              <path id="atlas-paper-route" pathLength="1" d="M58 38 92 50 126 86 166 112"/>
+              <path id="atlas-code-route" pathLength="1" d="M58 88 96 95 130 100 166 112"/>
+              <path id="atlas-doc-route" pathLength="1" d="M58 136 96 130 130 124 166 112"/>
+              <path id="atlas-spec-route" pathLength="1" d="M58 186 92 174 128 137 166 112"/>
+              ${routes.join('\n              ')}
+            </defs>
+            <ellipse cx="166" cy="112" rx="146" ry="102" fill="url(#atlas-sky)"/>
+            <g fill="#d4d9ff" opacity=".62"><circle cx="16" cy="64" r="1.2"/><circle cx="78" cy="16" r="1.3"/><circle cx="102" cy="40" r="1.3"/><circle cx="130" cy="24" r="1"/><circle cx="222" cy="26" r="1.4"/><circle cx="246" cy="68" r="1.1"/><circle cx="228" cy="198" r="1.3"/><circle cx="108" cy="196" r="1.3"/><circle cx="14" cy="162" r="1.3"/><circle cx="146" cy="208" r="1"/></g>
+            <g stroke="#b5b2ef" stroke-opacity=".22"><path d="m78 16 24 24 28-16m92 2 24 42m-138 128 38 12"/><ellipse cx="166" cy="112" rx="88" ry="62" transform="rotate(-18 166 112)" stroke-dasharray="2 6"/></g>
+            <g stroke="#8378b2" stroke-width="1.2" opacity=".48">
+              <use href="#atlas-paper-route"/><use href="#atlas-code-route"/><use href="#atlas-doc-route"/><use href="#atlas-spec-route"/>
+              ${labels.map(({ axis }) => use('to-' + axis)).join('')}
+              <use href="#atlas-in-stars" x="44" y="34"/><use href="#atlas-in-stars" x="44" y="86"/><use href="#atlas-in-stars" x="44" y="138"/><use href="#atlas-in-stars" x="44" y="190"/>
+            </g>
+            <g stroke="#bcaddd" stroke-width="1.5"><use href="#atlas-paper-mark" x="44" y="34"/><use href="#atlas-code-mark" x="44" y="86"/><use href="#atlas-doc-mark" x="44" y="138"/><use href="#atlas-spec-mark" x="44" y="190"/></g>
+            <g class="atlas-labels" font-family="system-ui,sans-serif" font-size="13" font-weight="600">
+              ${pills.join('\n              ')}
+            </g>
+            ${views.join('\n            ')}
+            <g transform="rotate(-18 166 112)">
+              <circle cx="166" cy="112" r="31" fill="url(#atlas-sphere)" stroke="#d0bfff"/>
+              <g class="atlas-meridian" stroke="#c8c0ff" stroke-width=".9" opacity=".58"><ellipse cx="166" cy="112" rx="13.5" ry="31"/><ellipse cx="166" cy="112" rx="31" ry="11"/><path d="M135 112h62m-31-31v62"/></g>
+              <g class="atlas-armillary"><path d="M196 102c19-1 21 6 6 13-12 7-44 13-62 12-18 0-18-6-4-13" stroke="#cab2ff" stroke-width="2.1"/>
+                <path d="M135 124c11 2 27 0 39-4" stroke="#f4ebff" stroke-width="2.4"/></g>
+              <circle class="optical-halo atlas-relay" cx="166" cy="112" r="33" stroke="#e2ccff" stroke-width="1.6"/>
+            </g>
+          </svg>`;
+}

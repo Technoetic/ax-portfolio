@@ -46,7 +46,7 @@ function bootPortfolio() {
   });
 
   entry.start({
-    canReplace: () => !deck.hasUserInteracted && !deck.readEditState().dirty && !deck.readEditState().saving,
+    canReplace: () => !deck.hasUserInteracted,
   }).then(outcome => {
     if (outcome !== 'replaced') deck.syncUpdateBanner();
   });

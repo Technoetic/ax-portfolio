@@ -1,8 +1,8 @@
-import { EntryService } from './services/entry-service.axp-137aab5c1b2b.js';
-import { VersionService } from './services/version-service.axp-137aab5c1b2b.js';
-import { CountUp } from './visuals/count-up.axp-137aab5c1b2b.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-137aab5c1b2b.js';
-import { CvScreen } from './screens/cv-screen.axp-137aab5c1b2b.js';
+import { EntryService } from './services/entry-service.axp-c7be3c82b51a.js';
+import { VersionService } from './services/version-service.axp-c7be3c82b51a.js';
+import { CountUp } from './visuals/count-up.axp-c7be3c82b51a.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-c7be3c82b51a.js';
+import { CvScreen } from './screens/cv-screen.axp-c7be3c82b51a.js';
 
 function bootCv() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
@@ -25,11 +25,16 @@ function bootCv() {
     version,
     currentURL: location.href,
     replace: url => location.replace(url),
-    cleanUrl: url => history.replaceState(history.state, '', url),
+    cleanUrl: url => {
+      // The reader may have opened another section while the version check was in flight.
+      const clean = new URL(url);
+      clean.hash = location.hash;
+      history.replaceState(history.state, '', clean.href);
+    },
   });
 
   entry.start({
-    canReplace: () => !screen.hasUserInteracted && !screen.readEditState().dirty && !screen.readEditState().saving,
+    canReplace: () => !screen.hasUserInteracted,
   }).then(outcome => {
     if (outcome !== 'replaced') screen.syncBanner();
   });

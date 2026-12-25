@@ -31,7 +31,6 @@ function scene({ isConsole = false, tabCount = 3, inline = false } = {}) {
     art,
     radios,
     playing: () => attributes.has('data-playing'),
-    touring: () => attributes.has('data-touring'),
     checkedIndex: () => radios.findIndex(radio => radio.checked),
     choose(index, type) {
       radios.forEach((radio, i) => { radio.checked = i === index; });
@@ -88,48 +87,37 @@ function fixture({ tabCount = 3, reduced = false } = {}) {
   };
 }
 
-test('entry automatically tours all tabs in sequence without marking the visitor as dirty, and replays on revisit', () => {
-  const f = fixture({ tabCount: 3 });
+test('entry plays the selected tab once, ends within five seconds and leaves the other tabs to the visitor', () => {
+  const f = fixture({ tabCount: 7 });
   assert.equal(f.observers[0].target, f.first.figure, 'overview remains visible when detailed artwork is collapsed');
   f.visible(0.1);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
   f.visible(0.6);
   assert.equal(f.first.playing(), true);
-  assert.equal(f.first.touring(), true);
-  assert.equal(f.first.checkedIndex(), 0);
-  assert.equal(f.inputs(), 0);
-
-  f.advance(4100);
-  assert.equal(f.first.checkedIndex(), 1);
-  assert.equal(f.first.playing(), true);
-  assert.equal(f.first.touring(), true);
-
-  f.advance(4100);
-  assert.equal(f.first.checkedIndex(), 2);
-  assert.equal(f.first.playing(), true);
-  assert.equal(f.first.touring(), true);
-
-  f.advance(4600);
+  f.advance(4500);
+  assert.equal(f.first.playing(), true, 'the scene has the time to end');
+  f.advance(500);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
+  assert.equal(f.first.checkedIndex(), 0);
   assert.equal(f.timers.size, 0);
   assert.equal(f.inputs(), 0);
+  f.visible(1);
+  assert.equal(f.timers.size, 0, 'one visit plays the scene once');
 
-  // Revisiting the slide restarts the automatic tab tour from tab 0
+  // A new visit plays the tab that the visitor has left selected.
+  f.first.choose(2, 'click');
   f.revisit();
   f.visible(0.6);
-  assert.equal(f.first.touring(), true);
-  assert.equal(f.first.checkedIndex(), 0);
+  assert.equal(f.first.playing(), true);
+  assert.equal(f.first.checkedIndex(), 2);
   f.controller.dispose();
 });
 
-test('click, keyboard change, and focusin cancel the automatic tour and replay only the chosen tab', () => {
+test('click and keyboard change replay only the chosen tab, and focus before the entry keeps the scene still', () => {
   const f = fixture({ tabCount: 3 });
   f.visible(0.6);
-  assert.equal(f.first.touring(), true);
+  assert.equal(f.first.playing(), true);
   f.first.choose(0, 'click');
-  assert.equal(f.first.touring(), false);
   assert.equal(f.first.playing(), true);
   assert.equal(f.timers.size, 1);
 
@@ -149,12 +137,10 @@ test('click, keyboard change, and focusin cancel the automatic tour and replay o
   assert.equal(f.first.playing(), false);
   assert.equal(f.timers.size, 0);
 
-  // Focus inside picker cancels an active tour immediately
   f.revisit();
-  f.visible(0.6);
-  assert.equal(f.first.touring(), true);
   f.first.figure.dispatchEvent(new Event('focusin'));
-  assert.equal(f.first.touring(), false);
+  f.visible(0.6);
+  assert.equal(f.first.playing(), false);
   f.controller.dispose();
 });
 
@@ -163,10 +149,8 @@ test('a partially visible console waits for 60% visibility or an explicit select
   assert.ok(f.observers[0].thresholds.includes(0.6), 'the browser must notify when the console reaches 60%');
   f.visible(0.36);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
   f.first.choose(1, 'click');
   assert.equal(f.first.playing(), true);
-  assert.equal(f.first.touring(), false);
   const [manualTimer] = f.timers.keys();
   f.visible(0.6);
   assert.deepEqual([...f.timers.keys()], [manualTimer], 'scrolling must not restart an explicit replay');
@@ -180,17 +164,16 @@ test('a partially visible console waits for 60% visibility or an explicit select
   f.controller.activateSlide(other.slide);
   f.visible(0.2);
   assert.equal(other.playing(), true, 'other diagrams start at 20% visibility');
-  assert.equal(other.touring(), true);
+  assert.equal(other.playing(), true);
   f.controller.dispose();
 });
 
-test('viewport, motion preference, tab visibility and BFCache cancel active tours and suspend scenes', () => {
+test('viewport, motion preference, tab visibility and BFCache suspend scenes', () => {
   const f = fixture({ tabCount: 3 });
   f.visible(1);
-  assert.equal(f.first.touring(), true);
+  assert.equal(f.first.playing(), true);
   f.visible(0);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
   assert.equal(f.timers.size, 0);
 
   f.revisit();
@@ -198,7 +181,6 @@ test('viewport, motion preference, tab visibility and BFCache cancel active tour
   f.media.matches = true;
   f.media.dispatchEvent(new Event('change'));
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
   f.first.choose(1, 'click');
   assert.equal(f.first.playing(), false);
 
@@ -229,14 +211,13 @@ test('leaving a slide and disposing cancel work and ignore late callbacks from o
   const oldObserver = f.observers[0];
   f.controller.activateSlide(second.slide);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.first.touring(), false);
   assert.equal(oldObserver.target, null);
   oldObserver.report(1);
   f.first.choose(1, 'click');
   assert.equal(f.inputs(), 0);
   assert.equal(second.playing(), false);
   f.visible(1);
-  assert.equal(second.touring(), true);
+  assert.equal(second.playing(), true);
   const move = () => second.art.dispatchEvent(Object.assign(new Event('pointermove'), {
     pointerType: 'mouse', clientX: 40, clientY: 35,
   }));
@@ -251,7 +232,6 @@ test('leaving a slide and disposing cancel work and ignore late callbacks from o
   f.win.dispatchEvent(new Event('pageshow'));
   assert.equal(f.observers.at(-1).target, null);
   assert.equal(second.playing(), false);
-  assert.equal(second.touring(), false);
   assert.equal(f.timers.size, 0);
   assert.equal(f.frames.size, 0);
   assert.equal(f.inputs(), 0);
@@ -263,7 +243,6 @@ test('without a viewport observer, only an explicit selection starts the scene',
   const second = scene();
   f.controller.activateSlide(second.slide);
   assert.equal(second.playing(), false);
-  assert.equal(second.touring(), false);
   second.choose(1, 'click');
   assert.equal(second.playing(), true);
   f.win.dispatchEvent(new Event('pagehide'));
@@ -278,9 +257,8 @@ test('inline examples share one illustration and yield to disclosure focus', () 
   const single = scene({ inline: true });
   f.controller.activateSlide(single.slide);
   f.visible(1);
-  assert.equal(single.touring(), true);
+  assert.equal(single.playing(), true);
   single.figure.dispatchEvent(new Event('focusin'));
-  assert.equal(single.touring(), false);
   single.choose(2, 'change');
   assert.equal(single.playing(), true);
   f.advance(4800);

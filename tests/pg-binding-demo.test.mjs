@@ -70,7 +70,8 @@ function setup({ reduced = false, withPqc = false } = {}) {
     disconnect() {}
   };
   let interactions = 0;
-  const controller = new PgBindingDemo({ root, onInteract: () => interactions++ });
+  const typed = [];
+  const controller = new PgBindingDemo({ root, onInteract: () => interactions++, onEdit: dirty => typed.push(dirty) });
   controller.activateSlide(slide);
   const edit = value => { input.value = value; input.dispatchEvent(new Event('input')); };
   const advance = ms => {
@@ -87,7 +88,7 @@ function setup({ reduced = false, withPqc = false } = {}) {
   const revisit = () => { controller.activateSlide(null); controller.activateSlide(slide); };
   return { root, win, media, controller, figure, slide, form, input, values, result, explain, samples, modeButtons, pqcSamples,
     caption, codeEl, step1Label, step2Label, step3Label, sqliPanel, pqcPanel, timers, edit, advance,
-    revisit, interactions: () => interactions,
+    revisit, interactions: () => interactions, typed,
     seen: ratio => observe([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]) };
 }
 
@@ -122,6 +123,23 @@ test('edits and example buttons bind literal values, block SQL injection probes,
   assert.equal(f.values.textContent, '[""]');
   assert.match(f.result.textContent, /입력/);
   assert.equal(f.timers.size, 0);
+});
+
+test('only text of the visitor counts as an input that a new version must not remove', () => {
+  const f = setup();
+  f.seen(1);
+  f.advance(6000);
+  f.samples[1].dispatchEvent(new Event('click'));
+  assert.ok(f.typed.every(dirty => !dirty), 'neither the examples that play by themselves nor a chosen one');
+  f.edit('someone@example.org');
+  assert.equal(f.typed.at(-1), true);
+  f.revisit();
+  assert.equal(f.typed.at(-1), true, 'the text is still there on the next visit');
+  f.edit('');
+  assert.equal(f.typed.at(-1), false);
+  f.edit('someone@example.org');
+  f.samples[0].dispatchEvent(new Event('click'));
+  assert.equal(f.typed.at(-1), false);
 });
 
 test('the first visible visit previews each real sample including the SQLi probe once and never marks the visitor as dirty', () => {
@@ -305,45 +323,26 @@ test('dual-layer v0.9.0 mode switches cleanly between SQLi ($1) and all four PQC
   assert.deepEqual(JSON.parse(f.values.textContent), ['custom@example.org']);
 });
 
-test('dual-layer automatic tour completes full 1,400ms pulses across SQLi and all four PQC scenarios without marking dirty', () => {
+test('dual-layer automatic tour shows both layers with full 1,400ms pulses, ends within five seconds and never marks dirty', () => {
   const f = setup({ withPqc: true });
-  assert.equal(DUAL_TOUR_STEPS.length, 6);
+  assert.ok(DUAL_TOUR_STEPS.reduce((sum, { ms }) => sum + ms, 0) <= 5000);
+  assert.ok(DUAL_TOUR_STEPS.every(({ ms }) => ms >= 1400));
   f.seen(1);
   assert.equal(f.figure.dataset.pgTouring, '');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  assert.equal(f.figure.dataset.pgView, 'sqli');
-  assert.equal(f.result.textContent, '1행 · id 12');
-
-  // Step 0 finishes full 1,600ms pulse (covering 1,400ms CSS step-3 finish) then dwells 600ms
-  f.advance(1599);
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  f.advance(1);
-  assert.equal(f.figure.dataset.pgPlaying, undefined);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  f.advance(600);
-
-  // Step 1: SQLi probe blocked
-  assert.equal(f.figure.dataset.pgView, 'sqli');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  assert.equal(f.result.textContent, '공격 차단 · 0행');
-  f.advance(2200);
-
-  // Step 2–5: all four v0.9.0 PQC scenarios play to completion
-  for (const [idx, key] of ['tls', 'storage', 'sign', 'kms'].entries()) {
-    assert.equal(f.figure.dataset.pgView, 'pqc');
+  const shown = [['sqli', '1행 · id 12'], ['sqli', '공격 차단 · 0행'], ['pqc', PQC_SCENARIOS.tls.verdict]];
+  for (const [view, result] of shown) {
+    assert.equal(f.figure.dataset.pgView, view);
     assert.equal(f.figure.dataset.pgPlaying, '');
-    assert.equal(f.pqcSamples[idx]['aria-pressed'], 'true');
-    assert.equal(f.result.textContent, PQC_SCENARIOS[key].verdict);
-    if (idx < 3) f.advance(2200);
+    assert.equal(f.result.textContent, result);
+    f.advance(1599);
+    assert.equal(f.figure.dataset.pgPlaying, '');
+    assert.equal(f.figure.dataset.pgTouring, '');
+    f.advance(1);
   }
-  f.advance(1599);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  assert.equal(f.figure.dataset.pgPlaying, '');
-  f.advance(1);
   assert.equal(f.figure.dataset.pgTouring, undefined);
   assert.equal(f.figure.dataset.pgPlaying, undefined);
   assert.equal(f.result['aria-live'], 'polite');
-  assert.equal(f.pqcSamples[3]['aria-pressed'], 'true');
+  assert.equal(f.pqcSamples[0]['aria-pressed'], 'true');
   assert.equal(f.timers.size, 0);
   assert.equal(f.interactions(), 0);
 });

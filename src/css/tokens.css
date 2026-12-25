@@ -5,6 +5,7 @@
   --bg-2: #12161c;
   --bg-3: #1d232c;
   --line: #252c36;
+  --dot: #6f7a89;
   --fg: #e9eef5;
   --fg-dim: #9aa4b2;
   --fg-mute: #828d9c;
@@ -17,6 +18,8 @@
   --grass-3: #26a641;
   --grass-4: #39d353;
   --sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  /* Korean inside code falls back to a Korean font, not to the system monospace font. */
+  --mono: ui-monospace, "Cascadia Code", Consolas, "Pretendard Variable", "Pretendard", "Malgun Gothic", "Noto Sans KR", monospace;
   --s1: 8px;
   --s2: 16px;
   --s3: 24px;

@@ -2,11 +2,12 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import { LEGACY_SLIDE_ALIASES, SLIDE_IDS } from '../src/js/shared/routes.js';
 import { renderQuoteMeasurement } from './quote-measurement.mjs';
-import { renderProjectIntros } from './project-intro.mjs';
-import { renderProjectMaps } from './project-maps.mjs';
-import { renderMetrics } from './sync-metrics.mjs';
+import { renderCvToolList, renderProjectIntros, renderToolData, renderToolList } from './project-intro.mjs';
+import { renderAtlasPicture, renderProjectMaps } from './project-maps.mjs';
+import { renderLanguageRows, renderMetrics } from './render-metrics.mjs';
 
 export const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -14,13 +15,16 @@ const DECK_STYLES = [
   'tokens.css', 'base.css', 'components.css', 'vault-diagram.css', 'reference-atlas-slide.css',
   'project-diagrams.css', 'verification-atlas-motion.css', 'maker-motion.css', 'backtick-motion.css', 'tray-motion.css',
   'inline-examples.css', 'decision-router-motion.css', 'motion.css',
-  'project-orbit.css', 'portfolio-focus.css', 'project-layout.css', 'project-maps.css', 'mobile-flow.css',
+  'project-orbit.css', 'portfolio-focus.css', 'project-layout.css', 'project-maps.css', 'mobile-flow.css', 'short-screens.css',
 ];
 const CV_STYLES = ['cv-tokens.css', 'cv-base.css', 'cv-components.css', 'cv-motion.css'];
 
 const toLf = text => String(text).replace(/\r\n/g, '\n');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const toPosix = p => p.replaceAll('\\', '/');
+// The policy in the head names the inline scripts by their hashes. So this needs the finished page.
+const allowInlineScripts = html => html.replace('__INLINE_SCRIPTS__', [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`).join(' '));
 
 async function walkJsFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -57,7 +61,10 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const entrySelectors = SLIDE_IDS.map(id => `html[data-entry-slide="${id}"]:not(.js) #${id}`).join(',\n');
   const deckCss = (
     await Promise.all(DECK_STYLES.map(async name => toLf(await readFile(path.join(srcCssDir, name), 'utf8'))))
-  ).join('\n').replace('__ENTRY_SLIDE_SELECTORS__', entrySelectors);
+  ).join('\n').replace('__ENTRY_SLIDE_SELECTORS__', entrySelectors)
+    // A media query cannot read a variable. So the deck and its style sheets get their common border here.
+    .replaceAll('__FLOW_WIDTH__', `${FLOW_WIDTH}px`)
+    .replaceAll('__PAGED_WIDTH__', `${FLOW_WIDTH + 1}px`);
 
   const cvCss = (
     await Promise.all(CV_STYLES.map(async name => toLf(await readFile(path.join(srcCssDir, name), 'utf8'))))
@@ -67,8 +74,10 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const measurement = renderQuoteMeasurement(JSON.parse(await readFile(path.join(rootDir, 'assets', 'quote-measurement.json'), 'utf8')));
   async function renderTemplate(name) {
     const source = toLf(await readFile(path.join(templatesDir, name), 'utf8'));
-    return renderMetrics(renderProjectMaps(renderProjectIntros(source)), metrics).replace(/^([ \t]*)__FIELD_MEASUREMENT__$/m, (_, indent) =>
-      measurement ? `${indent}<p class="snapshot quote-measurement">${measurement}</p>` : '');
+    const page = renderAtlasPicture(renderProjectMaps(renderCvToolList(renderToolList(renderProjectIntros(source)))), metrics);
+    return renderToolData(renderMetrics(page, metrics), metrics).replace(/^([ \t]*)__FIELD_MEASUREMENT__$/m, (_, indent) =>
+      measurement ? `${indent}<p class="snapshot quote-measurement">${measurement}</p>` : '')
+      .replace(/^([ \t]*)__LANGUAGE_ROWS__$/m, (_, indent) => renderLanguageRows(metrics.languages).map(row => indent + row).join('\n'));
   }
   const indexTemplate = (await renderTemplate('index.template.html'))
     .replace('__ENTRY_ROUTES__', JSON.stringify({ ...entryRoutes, ...LEGACY_SLIDE_ALIASES }));
@@ -110,18 +119,18 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     distFiles.set(`assets/dist/${hashedRel}`, rewritten);
   }
 
-  const indexHtml = indexTemplate
+  const indexHtml = allowInlineScripts(indexTemplate
     .replaceAll('__BUILD_ID__', buildId)
     .replaceAll('__PORTFOLIO_CSS__', `./${cssRelPath}`)
-    .replaceAll('__PORTFOLIO_JS__', `./assets/dist/${moduleMap.get('main.js')}`);
+    .replaceAll('__PORTFOLIO_JS__', `./assets/dist/${moduleMap.get('main.js')}`));
 
-  const cvHtml = cvTemplate
+  const cvHtml = allowInlineScripts(cvTemplate
     .replaceAll('__BUILD_ID__', buildId)
     .replaceAll('__CV_CSS__', cvCss.trimEnd())
-    .replaceAll('__CV_JS__', `./assets/dist/${moduleMap.get('cv-main.js')}`);
+    .replaceAll('__CV_JS__', `./assets/dist/${moduleMap.get('cv-main.js')}`));
 
-  if (/__[A-Z_]+__/.test(indexHtml) || /__[A-Z_]+__/.test(cvHtml)) {
-    throw new Error('Unresolved template placeholder in HTML output');
+  if ([indexHtml, cvHtml, deckCss].some(text => /__[A-Z_]+__/.test(text))) {
+    throw new Error('Unresolved placeholder in the pages or in the style sheet of the deck');
   }
 
   const versionJson = `${JSON.stringify({ schema: 1, buildId }, null, 2)}\n`;
@@ -155,6 +164,30 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   };
 }
 
+const SITE = 'https://technoetic.github.io/ax-portfolio/';
+const PDF = 'jeon-munjun-portfolio.pdf';
+const todayInKorea = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+// The day beside an address changes only when the content does. The mark beside the day is a hash of that content:
+// the next build and the tests compare it, so the day cannot go stale unnoticed.
+export async function computeSitemap({ indexHtml, cvHtml, buildId }, today = todayInKorea()) {
+  const previous = toLf(await readFile(path.join(APP_ROOT, 'sitemap.xml'), 'utf8').catch(() => ''));
+  const days = new Map([...previous.matchAll(/<loc>(.+)<\/loc>\n\s*<lastmod>(.+)<\/lastmod> <!-- (.+) -->/g)]
+    .map(([, address, day, mark]) => [`${address} ${mark}`, day]));
+  // The build id is in both pages and changes with every source file. It is no content.
+  const urls = [
+    ['', indexHtml.replaceAll(buildId, '')],
+    ['cv.html', cvHtml.replaceAll(buildId, '')],
+    [PDF, await readFile(path.join(APP_ROOT, PDF))],
+  ].map(([name, content]) => {
+    const address = SITE + name;
+    const mark = sha256(content).slice(0, 12);
+    const day = days.get(`${address} ${mark}`) ?? today;
+    return `  <url>\n    <loc>${address}</loc>\n    <lastmod>${day}</lastmod> <!-- ${mark} -->\n  </url>\n`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('')}</urlset>\n`;
+}
+
 export async function build({ outDir = APP_ROOT, tag = '', cleanDist = true } = {}) {
   const outRoot = path.resolve(outDir);
   const artifacts = await computeBuildArtifacts({ rootDir: APP_ROOT, tag });
@@ -174,6 +207,7 @@ export async function build({ outDir = APP_ROOT, tag = '', cleanDist = true } = 
   await writeFile(path.join(outRoot, 'cv.html'), artifacts.cvHtml, 'utf8');
   await writeFile(path.join(outRoot, 'version.json'), artifacts.versionJson, 'utf8');
   await writeFile(path.join(outRoot, 'pages-manifest.json'), artifacts.manifestJson, 'utf8');
+  await writeFile(path.join(outRoot, 'sitemap.xml'), await computeSitemap(artifacts), 'utf8');
 
   const summary = {
     buildId: artifacts.buildId,
