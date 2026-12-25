@@ -176,7 +176,7 @@ test('a record that matches the public sources has no finding, and --apply leave
   assert.equal(new Set(report.results.map(row => row.id)).size, report.results.length);
   assert.equal(report.schema, 1);
   assert.equal(report.checkedAt, '2026-12-25T22:17:00.000Z');
-  assert.match(output, /2026\.12\.26 07:17\(한국 시간\)\n같음 30건 · 바뀜 0건 · 문제 0건/);
+  assert.match(output, /2026\.12\.26 07:17\(한국 시간\)\n같음 30건 · 바뀜 0건 · 문제 0건\n비교하지 않는 값: .*도구 수/);
   assert.match(output, /반영할 값이 없습니다/);
   assert.equal(after, before);
   assert.deepEqual(files, ['metrics.json', 'report.json']);
@@ -872,6 +872,7 @@ test('the handover is one line that fits into an environment variable, and the i
   assert.equal(report.results[0].item, '도구 899'); // what is broken comes first and is dropped last
   const { body } = issueBody(report, 'o/r');
   assert.ok(body.length < 65_536);
+  assert.match(body, /^비교하지 않는 값: .*시험 건수, 블로그 글 수, .*도구 수\. /m);
   const shownRows = tableLines(body).length - 2;
   assert.match(body, new RegExp(`이 밖에 ${900 - shownRows}건이 더 있습니다`));
   assert.equal(JSON.parse(handover(reportOf([]))).omitted, 0);

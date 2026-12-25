@@ -50,6 +50,10 @@ test('every tool in metrics.json names its repository, the counted version and t
     assert.ok(measured.date <= metrics.updatedAt, `${key} was counted after the file was updated`);
     assert.match(measured.commit, /^[a-f0-9]{40}$/, key);
     assert.match(measured.source, new RegExp(`^${OWNER_URL}${tool.repository}/actions/runs/\\d+$`), key);
+    // GitHub deletes a run after 90 days at most, so the pages link a file of the counted commit or the release.
+    const home = OWNER_URL + tool.repository;
+    assert.ok([`${home}/blob/${measured.commit}/`, `${home}/releases/tag/v${measured.version}`].some((start, exact) =>
+      exact ? measured.record === start : measured.record?.startsWith(start)), `${key} needs a permanent record`);
     assert.ok((measured.tests ?? measured.testsPerJob) > 0, key);
   }
   const { executions, passed, skipped, testsPerJob, jobs } = toolOf('backtick-check-hook').measured;
@@ -130,8 +134,14 @@ test('the CV lists the 13 public tools with a link to the slide and the reposito
     const card = cvEntry(key);
     const { measured } = toolOf(key);
     assert.ok(words(card).includes(measuredLabel(measured)) && words(card).includes(`${count(measured.tests)}건`), key);
-    assert.ok(card.includes(`href="${measured.source}"`), `${key} needs a link to the counted run`);
+    assert.ok(card.includes(`href="${measured.record}"`), `${key} needs a link to the permanent record`);
   }
+});
+
+test('no page links to a run of GitHub Actions, because GitHub deletes the runs', async () => {
+  const pages = (await readdir(APP_ROOT)).filter(name => name.endsWith('.html'));
+  assert.ok(pages.includes('index.html') && pages.includes('cv.html'));
+  for (const name of pages) assert.deepEqual((await read(name)).match(/[^"]*\/actions\/runs\/[^"]*/g) ?? [], [], name);
 });
 
 test('Decision Router names its six models and four routes', () => {
@@ -385,10 +395,11 @@ test('jeon-munjun-portfolio.pdf is a tagged 3-page printout of the current CV', 
     assert.ok(links.has(`https://technoetic.github.io/ax-portfolio/#${id}`), `missing printed link to #${id}`);
     assert.ok(links.has(repo ? repositoryOf(repo) : 'https://github.com/Technoetic/reference-atlas'), id);
   }
-  for (const key of ['epcis', 'mes-barcode-bqa', 'vb6-recovery']) assert.ok(links.has(toolOf(key).measured.source), key);
+  for (const key of ['epcis', 'mes-barcode-bqa', 'vb6-recovery']) assert.ok(links.has(toolOf(key).measured.record), `the printout is older than the CV: ${key}`);
   assert.ok(links.has('https://technoetic.github.io/dh-instantquote/') && links.has(OWNER_URL + 'dh-instantquote'));
   for (const url of links) {
     assert.doesNotMatch(url, /releases\/(?:tag|download)\/|dh-instantquote\/blob\/|mes-barcode-bqa$|EPCIS-CBV$/, 'an old address in the PDF');
+    assert.doesNotMatch(url, /\/actions\/runs\//, 'a run is deleted after 90 days at most');
     assert.doesNotMatch(url, /agentic-vault-decision-router|nova\.igrowth\.kr|claude-code-commands|harness20|^file:|127\.0\.0\.1/);
   }
 });

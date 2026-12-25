@@ -9,13 +9,25 @@
 | 위치 | 내용 | 출처 |
 |---|---|---|
 | `tools.<도구>.repository`, `repositoryId` | 저장소 이름과 번호입니다. 번호는 이름이 바뀌어도 그대로여서, 점검은 번호로 저장소를 찾습니다. | GitHub 저장소 |
-| `tools.<도구>.measured` | 한 버전에서 잰 수치입니다. `version`은 시험한 버전, `commit`은 그 버전 태그의 커밋, `date`는 잰 날입니다. | `measured.source`와 같은 묶음의 https 링크 |
+| `tools.<도구>.measured` | 한 버전에서 잰 수치입니다. `version`은 시험한 버전, `commit`은 그 버전 태그의 커밋, `date`는 잰 날입니다. `source`는 수치를 센 Actions 실행 기록이고, `record`는 지워지지 않는 문서입니다. | `measured.source`와 같은 묶음의 https 링크 |
 | `referenceAtlas` | 공개 인용 대장의 집계, 대장 파일의 커밋과 SHA-256, 화면에 연결한 인용 예시(`evidence`)입니다. | `referenceAtlas.source` |
 | `publicRepos`, `githubPagesRepos`, `languages` | 공개 저장소 수, Pages를 설정한 저장소 수, 주 언어별 저장소 수입니다. 주 언어는 GitHub가 저장소마다 하나씩 정한 값이고, 코드가 없는 저장소에는 없습니다. | 각 항목의 `source` |
 | `blogPosts`, `activityChart` | 블로그 글 수와 활동 차트의 집계 기간입니다. | 손으로 집계합니다. |
 | `updatedAt` | 이력서를 고친 날입니다. | 손으로 적습니다. |
 
 화면은 시험 건수 옆에 `measured`의 버전과 날짜를 함께 표시합니다. 새 릴리스가 나와도 이미 적힌 문장은 그 버전의 기록으로 남습니다.
+
+## 지워지지 않는 근거
+
+GitHub는 Actions 실행 기록을 길어도 90일 뒤에 지우고, 내려받은 PDF의 링크는 고칠 수 없습니다. 그래서 이력서와 PDF는 `source`가 아니라 `record`를 연결합니다. `record`에는 측정한 커밋에 고정한 저장소 문서를 적고, 알맞은 문서가 없으면 그 버전의 릴리스 글을 적습니다.
+
+`record`를 적을 때는 그 문서를 열어 화면에 쓴 수치가 있는지 확인합니다. 2026-12-25에 확인한 결과는 다음과 같습니다.
+
+- **시험 건수가 있는 도구:** Decision Router, Node PG Defense, EPCIS & CBV, BarcodeQA, 백틱 검사 훅, close-to-tray-helper
+- **다른 수치만 있는 도구:** VB6 Recovery에는 원본과 대조한 정확도가, 네이버 블로그 SEO·GEO에는 비교 시험의 결과가 있습니다. 시험 건수는 없습니다.
+- **시험 건수가 없는 도구:** Agentic Vault, Semantic Crosscheck, md-viz, webapp7. 릴리스 글을 연결했습니다.
+
+건수가 없는 도구는 `source`가 지워지면 건수를 다시 확인할 공개 기록이 없습니다. 다음 릴리스 글에 건수를 적으면 풀립니다.
 
 ## 매일 하는 점검
 
@@ -41,6 +53,8 @@ node scripts/audit-metrics.mjs --json report.json   # 결과를 파일로도 저
 - 도구의 시험을 다시 돌리지 않습니다. 기록한 시험 건수가 맞는지는 사람이 판단합니다.
 - 파일을 고치거나 커밋하거나 배포하지 않습니다.
 - 블로그 글 수와 활동 차트는 보지 않습니다.
+- 도구 수는 보지 않습니다. 화면의 도구 수는 `metrics.json`에 적은 도구를 센 값이므로, 새 도구를 공개하면 사람이 추가합니다.
+- 도구 설명의 원본 문장에 직접 적은 숫자는 보지 않습니다.
 - 화면 문구에 직접 쓴 주소는 보지 않습니다. `measured.version`으로 만드는 내려받기 주소가 여기에 해당합니다.
 
 항목은 하나씩 따로 점검합니다. 한 항목이 실패해도 나머지는 끝까지 비교합니다. 요청 한도, 서버 오류, 끊긴 연결은 시간을 두고 다시 물어봅니다. 다시 묻기 위해 기다리는 것은 실행을 시작한 뒤 3분까지입니다. 6분이 지나면 새 요청을 보내지 않고, 남은 항목을 문제로 적어 결과를 냅니다. github.com이 링크 확인을 거절하면 같은 내용을 GitHub API로 확인합니다.
@@ -67,7 +81,7 @@ node scripts/audit-metrics.mjs --json report.json   # 결과를 파일로도 저
 문제
 
 - **요청 한도, 서버 오류, 연결 실패, 접근 거부:** 다음 점검에서 사라지면 할 일이 없습니다. 계속되면 직접 열어 확인합니다.
-- **없어진 링크(응답 404·410):** 열리는 근거로 바꿉니다. GitHub는 공개 저장소의 Actions 실행 기록을 [길어도 90일 뒤에 지웁니다](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). 오래 둘 근거는 릴리스 글이나, 커밋을 고정한 저장소 문서로 적습니다.
+- **없어진 링크(응답 404·410):** 열리는 근거로 바꿉니다. GitHub는 공개 저장소의 Actions 실행 기록을 [길어도 90일 뒤에 지웁니다](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). `source`가 없어졌으면 같은 측정의 `record`를 근거로 남깁니다.
 - **없어졌거나 비공개인 저장소:** 저장소를 되돌리거나 목록과 화면에서 뺍니다.
 - **릴리스가 없거나 기록보다 오래됨:** 릴리스가 지워졌는지 확인하고 `measured`를 고칩니다.
 - **저장소에 없는 커밋:** 남아 있는 커밋에서 잰 기록으로 `measured`를 고칩니다.
@@ -78,9 +92,9 @@ node scripts/audit-metrics.mjs --json report.json   # 결과를 파일로도 저
 1. `node scripts/audit-metrics.mjs --gh`로 달라진 항목을 봅니다. `--gh`는 GitHub CLI의 로그인을 쓰므로, 처음이면 `gh auth status`로 로그인을 확인합니다.
 2. `node scripts/audit-metrics.mjs --gh --apply`를 실행하고 `git diff -- assets/metrics.json`으로 바뀐 값을 확인합니다. 로그인 없이 한 시간 안에 두 번 실행하면 두 번째 점검은 요청 한도에 걸려 실패하고, 확인하지 못한 묶음은 반영되지 않습니다. 이 명령은 사람의 판단이 필요 없는 값만 씁니다. 저장소 이름, 인용 대장의 집계·프로젝트·날짜·커밋·SHA-256, 공개 저장소 수와 Pages 설정 저장소 수입니다. `measured`는 쓰지 않습니다. 인용 대장의 값과 두 저장소 수는 화면에서 각각 한 날짜로 표시하므로, 묶음에 문제가 하나라도 있으면 그 묶음 전체를 그대로 둡니다.
 3. 새 릴리스가 나온 도구는 릴리스 글과 시험 기록을 읽습니다. 어느 환경에서 무엇을 몇 건 시험했고 무엇을 제외했는지 확인합니다.
-4. `measured`를 손으로 고칩니다. 버전, 날짜, 커밋, 수치, 링크는 한 시험의 값이므로 함께 바꿉니다.
+4. `measured`를 손으로 고칩니다. 버전, 날짜, 커밋, 수치, 링크는 한 시험의 값이므로 함께 바꿉니다. `record`가 그 버전의 문서를 가리키고 수치가 거기에 있는지도 확인합니다.
 5. `npm run build`로 HTML을 만들고 `npm run export:pdf`로 PDF를 다시 만듭니다. 바뀐 숫자가 문장과 맞는지 읽고, 버전으로 만드는 내려받기 주소를 열어 봅니다.
-6. `npm test`를 실행합니다.
+6. `npm run retain:assets`로 지금 공개된 파일을 받아 둔 다음 `npm test`를 실행합니다. 5번과 6번은 `npm run refresh` 하나로 할 수 있습니다.
 7. 1번의 명령을 다시 실행해 남은 항목을 확인합니다.
 
 이력서 내용을 고쳤으면 `updatedAt`도 그날로 바꿉니다.

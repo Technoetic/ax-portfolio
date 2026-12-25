@@ -1,7 +1,10 @@
 name: Portfolio source verification
 
+# A branch is checked through its pull request. A second run for the push would share the name of the
+# required check and could cancel the run that looks for the retained files.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -13,11 +16,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  source-checks:
+  unit-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
@@ -26,6 +31,10 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Verify build parity, routes, deployment updates, assets, and PDF
         run: npm test
+      # Only before a merge: afterwards the published site changes and there is nothing left to retain.
+      - name: Look for the files that open tabs of the published site still ask for
+        if: github.event_name == 'pull_request'
+        run: node scripts/retain-assets.mjs --check
 
   browser-checks:
     runs-on: ubuntu-latest
@@ -49,3 +58,21 @@ jobs:
           path: test-results/browser
           if-no-files-found: ignore
           retention-days: 7
+
+  # The branch protection of main requires the check with exactly this name. Keep the name, and add every
+  # new job to "needs" and to the test below. Without always() a failed job would skip this one, and GitHub
+  # lets a skipped check pass. A skipped or cancelled job is not a success here.
+  source-checks:
+    needs: [unit-checks, browser-checks]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require that every job succeeded
+        env:
+          UNIT: ${{ needs.unit-checks.result }}
+          BROWSER: ${{ needs.browser-checks.result }}
+        run: |
+          echo "unit-checks: $UNIT, browser-checks: $BROWSER"
+          [ "$UNIT" = success ] && [ "$BROWSER" = success ]

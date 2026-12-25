@@ -1,5 +1,7 @@
 # Portfolio quality specification
 
+> **이 문서는 2026년 9월 6일 계획의 요구 사항입니다.** 지금 구조와 맞지 않습니다. 여기에 나오는 Playwright와 axe-core는 더 이상 쓰지 않습니다. 현재의 구성과 시험 방법은 저장소 첫 화면의 `README.md`에 있습니다.
+
 The user requested improvements after the 2026-09-06 live portfolio audit. Preserve the dark blue visual identity, working project demos, and Claude Code / Codex support claims. Publish the verified result to the existing GitHub Pages site.
 
 - All content must remain reachable and readable at 320, 390, 768, 1280, and 1440px widths. Reserve space for navigation; no lost content above scroll origins.
