@@ -1,6 +1,10 @@
 import { projects, toolGroups } from '../src/templates/projects.mjs';
 import { APPENDIX_SLIDE_IDS } from '../src/js/shared/routes.js';
+import { renderMetrics, repositoryUrl } from './render-metrics.mjs';
 
+// The Reference Atlas is a website without a release, so the record has no tool for it.
+const ATLAS_REPOSITORY = repositoryUrl({ repository: 'reference-atlas' });
+const PERSON = 'https://technoetic.github.io/ax-portfolio/#person'; // the @id of the person in the page's data
 const external = 'target="_blank" rel="noopener"';
 const hint = '<span class="sr-only"> (새 탭)</span>';
 const arrow = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg>';
@@ -65,7 +69,7 @@ export function renderToolList(source) {
 function cvToolGroup({ title, ids }) {
   const rows = ids.map(id => {
     const { repo, name, does } = projects[id];
-    const [key, repository] = repo ? [repo, `{{repo.${repo}}}`] : ['reference-atlas', 'https://github.com/Technoetic/reference-atlas'];
+    const [key, repository] = repo ? [repo, `{{repo.${repo}}}`] : ['reference-atlas', ATLAS_REPOSITORY];
     return `<li id="${key}"><a class="tool-name" href="./#${id}">${name}</a><span>${does}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
   });
   return `<h3>${title}</h3>\n          <ul class="tool-rows">\n            ${rows.join('\n            ')}\n          </ul>`;
@@ -73,4 +77,26 @@ function cvToolGroup({ title, ids }) {
 
 export function renderCvToolList(source) {
   return source.replace('__CV_TOOL_LIST__', () => toolGroups.map(cvToolGroup).join('\n          '));
+}
+
+// Author-controlled HTML as the text that a reader sees.
+export const plainText = html => html.replace(/<[^>]*>/g, '')
+  .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+
+// The tools as schema.org data, with the same words as the slides. A tool without a list text is told by
+// the first sentence of its intro.
+export function toolData(metrics) {
+  const text = html => plainText(renderMetrics(html, metrics));
+  return Object.values(projects).map(({ repo, name, does, intro }) => ({
+    '@type': 'SoftwareSourceCode',
+    name: text(name),
+    description: text(does ?? /^.*?\.(?=\s|$)/.exec(intro)[0]),
+    codeRepository: repo ? repositoryUrl(metrics.tools[repo]) : ATLAS_REPOSITORY,
+    author: { '@id': PERSON },
+  }));
+}
+
+export function renderToolData(source, metrics) {
+  // An escaped < cannot end the script element.
+  return source.replace('__TOOL_DATA__', () => JSON.stringify(toolData(metrics), null, 2).replaceAll('<', '\\u003c').replaceAll('\n', '\n  '));
 }

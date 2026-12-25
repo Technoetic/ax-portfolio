@@ -438,8 +438,7 @@ class AuditRun {
     const gone = known.filter(project => !found.projects.includes(project));
     const projects = [...known.filter(project => !gone.includes(project)), ...added];
     const changes = [added.length && `추가: ${added.join(', ')}`, gone.length && `빠짐: ${gone.join(', ')}`].filter(Boolean).join(' / ');
-    return Promise.all([
-      version,
+    const rows = await Promise.all([
       this.settle(facts('totals', '대장의 자체 합계', '다시 센 값과 같음', TODO.totals), () => {
         const [first, ...others] = found.contradictions;
         if (first) throw new Problem(`적힌 합계가 다시 센 값과 다릅니다(${first}${others.length ? ` 외 ${others.length}건` : ''})`);
@@ -451,6 +450,10 @@ class AuditRun {
       compare('sharedByThree', '세 프로젝트 이상이 쓴 출처', count('개')),
       compare('projects', '프로젝트', value => amount(value?.length, '개') + (value === projects && changes ? ` (${changes})` : ''), projects, TODO.projects),
     ]);
+    // The catalogue file also changes when no count does. That asks nobody to act, so it is no change here.
+    // As soon as a count differs, the file is reported with it, and --apply writes both.
+    const counted = rows.some(row => row.status === 'changed');
+    return [version.status === 'changed' && !counted ? { ...version, status: 'same', action: '' } : version, ...rows];
   }
 
   addRepositories({ publicRepos, githubPagesRepos }) {

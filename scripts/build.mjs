@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import { LEGACY_SLIDE_ALIASES, SLIDE_IDS } from '../src/js/shared/routes.js';
 import { renderQuoteMeasurement } from './quote-measurement.mjs';
-import { renderCvToolList, renderProjectIntros, renderToolList } from './project-intro.mjs';
-import { renderProjectMaps } from './project-maps.mjs';
+import { renderCvToolList, renderProjectIntros, renderToolData, renderToolList } from './project-intro.mjs';
+import { renderAtlasPicture, renderProjectMaps } from './project-maps.mjs';
 import { renderLanguageRows, renderMetrics } from './render-metrics.mjs';
 
 export const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -74,7 +74,8 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const measurement = renderQuoteMeasurement(JSON.parse(await readFile(path.join(rootDir, 'assets', 'quote-measurement.json'), 'utf8')));
   async function renderTemplate(name) {
     const source = toLf(await readFile(path.join(templatesDir, name), 'utf8'));
-    return renderMetrics(renderProjectMaps(renderCvToolList(renderToolList(renderProjectIntros(source)))), metrics).replace(/^([ \t]*)__FIELD_MEASUREMENT__$/m, (_, indent) =>
+    const page = renderAtlasPicture(renderProjectMaps(renderCvToolList(renderToolList(renderProjectIntros(source)))), metrics);
+    return renderToolData(renderMetrics(page, metrics), metrics).replace(/^([ \t]*)__FIELD_MEASUREMENT__$/m, (_, indent) =>
       measurement ? `${indent}<p class="snapshot quote-measurement">${measurement}</p>` : '')
       .replace(/^([ \t]*)__LANGUAGE_ROWS__$/m, (_, indent) => renderLanguageRows(metrics.languages).map(row => indent + row).join('\n'));
   }

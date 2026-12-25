@@ -1,5 +1,7 @@
 import { maps } from '../src/templates/project-maps.mjs';
-import { icons, illustration } from './project-map-art.mjs';
+import { projects } from '../src/templates/projects.mjs';
+import { plainText } from './project-intro.mjs';
+import { atlasPicture, icons, illustration } from './project-map-art.mjs';
 
 const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -57,6 +59,19 @@ function renderMap(id, inlineExample) {
           </div>
           ${lower}
         </div>`;
+}
+
+// The catalogue names a project by its tool or by its repository. One that has no slide yet keeps the name of the catalogue.
+export function atlasProjects({ referenceAtlas, tools }) {
+  return referenceAtlas.projects.map(id => {
+    const tool = Object.hasOwn(tools, id) ? id : Object.keys(tools).find(key => tools[key].repository === id);
+    const slide = tool && Object.values(projects).find(({ repo }) => repo === tool);
+    return { id: escapeText(id), name: escapeText(slide ? plainText(slide.name) : id) };
+  });
+}
+
+export function renderAtlasPicture(source, metrics) {
+  return source.replace('__ATLAS_PICTURE__', () => atlasPicture(atlasProjects(metrics)));
 }
 
 // Share the native selection with the original detailed illustrations and PG form.

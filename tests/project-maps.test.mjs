@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { renderProjectMaps } from '../scripts/project-maps.mjs';
+import { atlasPicture } from '../scripts/project-map-art.mjs';
+import { atlasProjects, renderProjectMaps } from '../scripts/project-maps.mjs';
 import { maps } from '../src/templates/project-maps.mjs';
 
 const htmlText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -62,4 +63,38 @@ test('Naver disclosure keeps its picker, book and title outside the switching te
   assert.match(panel, /<dt>제목<\/dt>[\s\S]*<dt>첫 문장<\/dt>/);
   assert.match(panel, /<dt>수정 전<\/dt>[\s\S]*<dt>수정 후<\/dt>/);
   assert.match(panel, /오류 2건[\s\S]*유효 관측[\s\S]*2\/8 = 25%[\s\S]*AI 답변 표시[\s\S]*2\/5 = 40%/);
+});
+
+const labelsOf = svg => [...svg.matchAll(/class="atlas-pill"[^>]*data-plugin="([^"]+)" transform="translate\(0 ([\d.-]+)\)"[\s\S]*?<text[^>]*>([^<]*)<\/text>/g)]
+  .map(([, id, y, name]) => ({ id, y: Number(y), name }));
+
+test('the Reference Atlas map names every project of the record', async () => {
+  const metrics = JSON.parse(await readFile(new URL('../assets/metrics.json', import.meta.url), 'utf8'));
+  const section = html.split('id="sref"')[1].split('</section>')[0];
+  const labels = labelsOf(section);
+  assert.deepEqual(labels.map(({ id }) => id), metrics.referenceAtlas.projects);
+  const names = {
+    'agentic-vault': 'Agentic Vault', 'semantic-crosscheck': 'Semantic Crosscheck', 'node-pg-defense': 'Node PG Defense',
+    'decision-router': 'Decision Router', epcis: 'EPCIS &amp; CBV', bqa: 'BarcodeQA',
+  };
+  for (const { id, name } of labels) assert.equal(name, names[id] ?? id);
+  // A project that the pages do not know yet keeps the name of the catalogue.
+  assert.deepEqual(atlasProjects({ ...metrics, referenceAtlas: { projects: ['bqa', 'new-kit'] } }),
+    [{ id: 'bqa', name: 'BarcodeQA' }, { id: 'new-kit', name: 'new-kit' }]);
+});
+
+test('the labels of the Reference Atlas map stay apart and inside the picture for any number of projects', () => {
+  const known = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis', 'bqa'];
+  for (let number = 1; number <= 14; number++) {
+    const projects = Array.from({ length: number }, (_, i) => ({ id: known[i] ?? 'kit-' + i, name: 'Kit ' + i }));
+    const svg = atlasPicture(projects);
+    const labels = labelsOf(svg);
+    assert.equal(labels.length, number);
+    const [, top, height] = /viewBox="0 ([\d.-]+) 468 ([\d.]+)"/.exec(svg).map(Number);
+    assert.ok(labels[0].y - 16 >= top && labels.at(-1).y + 16 <= top + height, String(number));
+    for (let i = 1; i < number; i++) assert.ok(labels[i].y - labels[i - 1].y >= 32, String(number));
+    // Every reference of the picture has its target, also when an example names a project that is gone.
+    for (const [, target] of svg.matchAll(/<use[^>]*href="#([^"]+)"/g)) assert.ok(svg.includes(`id="${target}"`), target);
+    assert.doesNotMatch(svg, /undefined|NaN/);
+  }
 });

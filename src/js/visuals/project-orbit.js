@@ -1,5 +1,9 @@
 // Keep links in the document. The canvas draws only light, orbits and the rotating globe.
 const TAU = Math.PI * 2;
+// The picture comes to rest within five seconds (WCAG 2.2.2). It moves again only while the pointer is over it
+// or a name has the focus, and slows down for SLOW_MS after that.
+const INTRO_MS = 4600;
+const SLOW_MS = 1500;
 const TONES = { quote: '#ff9dc2', trace: '#68aaff', barcode: '#bf9dff', vb6: '#54e2c2', tools: '#ffad67', field: '#f4d77a' };
 
 function disc(ctx, x, y, radius, color, alpha) {
@@ -113,13 +117,16 @@ export class ProjectOrbit {
     let width = 0, height = 0, r = 0, frame = null, last = null, time = 0;
     let visible = !win.IntersectionObserver, hover = '', focus = '';
     let routes = [], tilt = -.31, target = -.31;
+    let left = INTRO_MS, over = false; // left: how long the picture still moves without the visitor
+
+    const engaged = () => over || focus !== '';
+    const moves = () => !motion?.matches && Boolean(win.requestAnimationFrame) && (engaged() || left > 0);
 
     function paint() {
       if (!width || !height || !visible || doc.hidden) return;
       const active = hover || focus;
       ctx.clearRect(-width / 2, -height / 2, width, height);
       const angle = time * .12;
-      tilt += (target - tilt) * .09;
       const slant = motion?.matches ? -.31 : tilt + .08 * Math.sin(time * .32);
       const cos = Math.cos(slant), sin = Math.sin(slant);
       const belt = t => {
@@ -141,7 +148,9 @@ export class ProjectOrbit {
         const selected = key === active;
         const power = selected ? 1 : active ? .28 : .77;
         const tone = TONES[key];
-        halo(ctx, x, y, r * .97, tone, .58 * power);
+        // The light of a point near the border ends at the border and is not cut off.
+        const room = Math.min(width / 2 - Math.abs(x), height / 2 - Math.abs(y));
+        if (room > 0) halo(ctx, x, y, Math.min(r * .97, room), tone, .58 * power);
         stroke(ctx, trace, 0, 1, 38, tone, selected ? 11 : 6, .09 * power);
         stroke(ctx, trace, 0, 1, 38, tone, selected ? 2 : 1.3, power);
         for (let k = 1; k < 14; k++) {
@@ -162,19 +171,29 @@ export class ProjectOrbit {
 
     function tick(now) {
       if (now - last >= 31 || last === null) {
-        if (last !== null) time += Math.min(now - last, 80) / 1000;
+        const passed = last === null ? 0 : now - last;
+        left = engaged() ? Math.min(SLOW_MS, left + passed * 3) : Math.max(0, left - passed);
+        const share = Math.min(left / SLOW_MS, 1);
+        const pace = share * share * (3 - 2 * share);
+        time += pace * Math.min(passed, 80) / 1000;
+        tilt += pace * (target - tilt) * .09;
         last = now;
         paint();
       }
-      frame = win.requestAnimationFrame(tick);
+      if (moves()) frame = win.requestAnimationFrame(tick);
+      else frame = last = null;
     }
 
     function sync() {
       if (frame !== null) win.cancelAnimationFrame(frame);
       frame = last = null;
       if (!width || !height || !visible || doc.hidden || signal.aborted) return;
-      if (motion?.matches || !win.requestAnimationFrame) paint();
-      else frame = win.requestAnimationFrame(tick);
+      if (moves()) frame = win.requestAnimationFrame(tick);
+      else paint();
+    }
+
+    function wake() {
+      if (frame === null && moves()) sync();
     }
 
     function resize() {
@@ -202,26 +221,38 @@ export class ProjectOrbit {
         };
         return { key, x, y, trace };
       });
-      if (!motion?.matches && win.requestAnimationFrame) paint();
+      // A moving picture gets its new size at once. One at rest is painted by sync().
+      if (moves()) paint();
       sync();
     }
 
     for (const node of nodes) {
       node.addEventListener('pointerenter', () => { hover = node.dataset.orbit; paint(); }, { signal });
       node.addEventListener('pointerleave', () => { hover = ''; paint(); }, { signal });
-      node.addEventListener('focus', () => { focus = node.dataset.orbit; paint(); }, { signal });
+      node.addEventListener('focus', () => { focus = node.dataset.orbit; paint(); wake(); }, { signal });
       node.addEventListener('blur', () => { focus = ''; paint(); }, { signal });
     }
+    const enter = event => {
+      if (event.pointerType === 'touch') return;
+      over = true;
+      wake();
+    };
+    host.addEventListener('pointerenter', enter, { signal });
     host.addEventListener('pointermove', event => {
+      enter(event);
       if (motion?.matches || event.pointerType === 'touch') return;
       const rect = host.getBoundingClientRect();
       target = -.31 + .31 * ((event.clientY - rect.top) / rect.height - .5);
     }, { signal });
-    host.addEventListener('pointerleave', () => { target = -.31; }, { signal });
+    host.addEventListener('pointerleave', () => { over = false; target = -.31; }, { signal });
     doc.addEventListener('visibilitychange', sync, { signal });
     motion?.addEventListener?.('change', sync, { signal });
     const observer = win.IntersectionObserver && new win.IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      // A picture that scrolls away may not hear that the pointer left. The next pointer move tells it again.
+      if (!visible) over = false;
+      // A hidden slide can lose the focus without a blur event.
+      focus = nodes.find(node => node === doc.activeElement)?.dataset.orbit ?? '';
       sync();
     });
     const size = win.ResizeObserver && new win.ResizeObserver(resize);

@@ -251,6 +251,23 @@ test('a new project, a renamed one and another number of example rows are change
   assert.deepEqual(evidence, world.metrics.referenceAtlas.evidence);
 });
 
+test('a newer catalogue file with the same counts is no change and is not written alone', async () => {
+  const newer = { ...catalogOf(ENTRIES, STATED), updatedAt: '2026-12-25T01:00:00Z' };
+  const world = scene();
+  world.setCatalog(JSON.stringify(newer), sha('e'));
+  assert.deepEqual((await compare(world)).notSame(), []);
+  const quiet = await command(world, ['--apply']);
+  assert.equal(quiet.code, 0);
+  assert.equal(quiet.after, quiet.before);
+
+  // One count that differs brings the file with it.
+  world.metrics.referenceAtlas.citations = 7;
+  assert.deepEqual((await compare(world)).notSame(), ['referenceAtlas.citations changed', 'referenceAtlas.commit changed']);
+  const { after } = await command(world, ['--apply']);
+  const { citations, commit, asOf, sha256 } = JSON.parse(after).referenceAtlas;
+  assert.deepEqual({ citations, commit, asOf, sha256 }, { citations: 8, commit: sha('e'), asOf: '2026-12-25', sha256: digest(JSON.stringify(newer)) });
+});
+
 test('a catalogue that contradicts itself is reported, the counts are still compared and none is written', async () => {
   const cases = [
     [{ ...STATED, counts: { ...STATED.counts, shared: 3 } }, 'shared 적힌 값 3, 다시 센 값 2'],
