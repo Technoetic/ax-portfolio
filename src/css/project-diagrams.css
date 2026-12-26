@@ -246,11 +246,11 @@
 .pg-example [data-pg-explain] { margin-top: 8px; color: var(--fg-dim); font-size: 13px; line-height: 1.5; }
 .pg-example[data-pg-attack="yes"] [data-pg-explain],
 .pg-example[data-pg-view="pqc"] [data-pg-explain] { color: #cfe6e2; }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .pg-example[data-pg-playing] .pg-step:where(:not(:last-child))::after {
     background-image: linear-gradient(to bottom, var(--pg-line) 32%, var(--pg-mint) 49%, color-mix(in srgb, var(--pg-mint) 24%, white) 52%, var(--pg-line) 68%);
     background-size: 100% 300%;
-    animation: pg-bind-trace 440ms linear var(--pg-travel-delay, 0ms) both;
+    animation: pg-bind-trace 2.2s linear var(--pg-travel-delay, 0ms) infinite backwards;
   }
   .pg-example[data-pg-playing] .pg-step:where(:not(:last-child)) h3::after {
     content: "";
@@ -265,40 +265,48 @@
     box-shadow: 0 0 6px 2px var(--pg-mint);
     transform: translate(-50%, -50%);
     opacity: 0;
-    animation: pg-bind-packet 440ms ease-in-out var(--pg-travel-delay, 0ms) both;
+    animation: pg-bind-packet 2.2s ease-in-out var(--pg-travel-delay, 0ms) infinite backwards;
   }
-  .pg-sql { --pg-travel-delay: 490ms; }
-  .pg-example[data-pg-playing] .pg-step::before { animation: pg-bind-node 500ms ease-out; }
-  .pg-example[data-pg-playing] .pg-sql::before { animation-delay: 420ms; }
-  .pg-example[data-pg-playing] .pg-result::before { animation-delay: 900ms; }
+  .pg-sql { --pg-travel-delay: 520ms; }
+  .pg-example[data-pg-playing] .pg-step::before { animation: pg-bind-node 2.2s ease-out infinite backwards; }
+  .pg-example[data-pg-playing] .pg-sql::before { animation-delay: 480ms; }
+  .pg-example[data-pg-playing] .pg-result::before { animation-delay: 980ms; }
   .pg-example[data-pg-playing] .pg-values code,
   .pg-example[data-pg-playing] .pg-sql b,
   .pg-example[data-pg-playing] .pg-result output,
-  .pg-example[data-pg-playing] .pg-step h3 { animation: pg-bind-highlight 480ms ease-out; }
-  .pg-example[data-pg-playing] .pg-sql :is(b, h3) { animation-delay: 420ms; }
-  .pg-example[data-pg-playing] .pg-result :is(output, h3) { animation-delay: 900ms; }
+  .pg-example[data-pg-playing] .pg-step h3 { animation: pg-bind-highlight 2.2s ease-out infinite backwards; }
+  .pg-example[data-pg-playing] .pg-sql :is(b, h3) { animation-delay: 480ms; }
+  .pg-example[data-pg-playing] .pg-result :is(output, h3) { animation-delay: 980ms; }
 }
-@keyframes pg-bind-trace { from { background-position: 0 100%; } to { background-position: 0 0; } }
+@keyframes pg-bind-trace {
+  0% { background-position: 0 100%; }
+  26%, 100% { background-position: 0 0; }
+}
 @keyframes pg-bind-packet {
   0% { top: 19px; opacity: 0; }
-  18%, 80% { opacity: 1; }
-  100% { top: calc(100% + 19px); opacity: 0; }
+  6%, 22% { opacity: 1; }
+  28%, 100% { top: calc(100% + 19px); opacity: 0; }
 }
 @keyframes pg-bind-node {
-  35% {
+  0%, 34%, 100% { background: #203c41; box-shadow: none; }
+  12% {
     background: var(--pg-mint);
     box-shadow:
       0 0 0 4px color-mix(in srgb, var(--pg-mint) 18%, transparent),
       0 0 10px color-mix(in srgb, var(--pg-mint) 52%, transparent);
   }
 }
-@keyframes pg-bind-highlight { 40% { color: #fff; text-shadow: 0 0 10px var(--pg-mint); } }
+@keyframes pg-bind-highlight {
+  0%, 32%, 100% { filter: none; text-shadow: none; }
+  14% { filter: brightness(1.38); text-shadow: 0 0 10px var(--pg-mint); }
+}
 @media (forced-colors: active) {
   .pg-presets button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
 @media print {
   .pg-example[data-pg-ready] .pg-mode-tabs,
   .pg-example[data-pg-ready] .pg-controls { display: none; }
+  .pg-example *, .pg-example *::before, .pg-example *::after { animation: none !important; transition: none !important; }
   .pg-query { print-color-adjust: exact; break-inside: avoid; }
   .pg-example [data-pg-caption], .pg-example [data-pg-explain] { color: #172c43; }
 }
@@ -319,7 +327,7 @@
   visibility: visible;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :where(.project-demo[data-playing]) .demo-art [data-view] { animation: project-appear 400ms ease-out; }
   :where(.project-demo[data-playing]) .demo-trace { animation: project-trace 1.2s cubic-bezier(.2,.75,.25,1); }
   :where(.project-demo[data-playing]) .demo-appear { animation: project-appear 700ms ease-in; }
@@ -330,7 +338,7 @@
   }
   :where(.project-demo[data-playing]) .demo-bars rect:nth-child(2) { animation-delay: 75ms; }
   :where(.project-demo[data-playing]) .demo-bars rect:nth-child(3) { animation-delay: 150ms; }
-  :where(.project-demo[data-playing]) .demo-orbit { animation: project-orbit 1050ms ease-in-out; }
+  :where(.project-demo[data-playing]) .demo-orbit { animation: project-orbit 2.8s linear infinite; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .demo-art > svg {

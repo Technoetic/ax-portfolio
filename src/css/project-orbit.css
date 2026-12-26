@@ -52,12 +52,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.project-orbit [data-orbit="quote"] { left: 50%; top: 18%; --tone: #ff9dc2; }
-.project-orbit [data-orbit="trace"] { left: 17.5%; top: 37%; --tone: #68aaff; }
-.project-orbit [data-orbit="barcode"] { left: 82.5%; top: 37%; --tone: #bf9dff; }
-.project-orbit [data-orbit="vb6"] { left: 24%; top: 71%; --tone: #54e2c2; }
-.project-orbit [data-orbit="tools"] { left: 76%; top: 71%; --tone: #ffad67; }
-.project-orbit [data-orbit="field"] { left: 50%; top: 87%; --tone: #f4d77a; }
+.project-orbit [data-orbit="quote"] { left: 50%; top: 18%; --tone: #ff9dc2; --orbit-delay: 0s; }
+.project-orbit [data-orbit="trace"] { left: 17.5%; top: 37%; --tone: #68aaff; --orbit-delay: -.6s; }
+.project-orbit [data-orbit="barcode"] { left: 82.5%; top: 37%; --tone: #bf9dff; --orbit-delay: -1.2s; }
+.project-orbit [data-orbit="vb6"] { left: 24%; top: 71%; --tone: #54e2c2; --orbit-delay: -1.8s; }
+.project-orbit [data-orbit="tools"] { left: 76%; top: 71%; --tone: #ffad67; --orbit-delay: -2.4s; }
+.project-orbit [data-orbit="field"] { left: 50%; top: 87%; --tone: #f4d77a; --orbit-delay: -3s; }
 
 .project-orbit .orbit-node::before {
   content: "";
@@ -68,6 +68,28 @@
   border: 1px solid var(--tone);
   box-shadow: 0 0 0 5px #071326b3, inset 0 0 9px #5caff935, 0 0 25px #498eff47;
   transition: scale .24s ease, box-shadow .24s ease;
+}
+
+.project-orbit .orbit-node::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid var(--tone);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .project-orbit[data-orbit-live] .orbit-node::after {
+    animation: axp-orbit-ping 3.6s cubic-bezier(.16, .84, .32, 1) var(--orbit-delay, 0s) infinite;
+  }
+}
+
+@keyframes axp-orbit-ping {
+  0% { transform: scale(.96); opacity: 0; }
+  16% { opacity: .62; }
+  78%, 100% { transform: scale(1.52); opacity: 0; }
 }
 
 .project-orbit .orbit-node svg {
@@ -158,6 +180,10 @@
   .project-orbit .orbit-core { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
   .project-orbit .orbit-node span { background: Canvas; }
   .project-orbit .orbit-node svg { stroke: LinkText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-orbit .orbit-node::after { animation: none; opacity: 0; }
 }
 
 @media print {

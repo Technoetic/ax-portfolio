@@ -138,27 +138,97 @@
 .map-detail summary:hover { color: white; text-decoration: underline; text-underline-offset: .26em; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is([data-playing], [data-pg-playing]) .map-beam { animation: av-packet-in 455ms ease-out both; }
-  :is([data-playing], [data-pg-playing]) .map-shape { animation: map-arrive 630ms var(--av-ease) both; }
-  :is([data-playing], [data-pg-playing]) .project-map .av-vault::after {
-    animation: av-wave 470ms 415ms var(--av-ease) both;
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-beam {
+    animation: map-beam-loop 3.2s cubic-bezier(.34, 0, .2, 1) infinite backwards;
   }
-  :is([data-playing], [data-pg-playing]) .map-stack .av-cycle li::before {
-    animation: map-progress 480ms both;
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-shape {
+    animation:
+      map-arrive 630ms var(--av-ease) both,
+      map-float 3.6s ease-in-out 630ms infinite;
   }
-  :is([data-playing], [data-pg-playing]) .map-stack .av-cycle li:nth-child(2)::before { animation-delay: 420ms; }
-  :is([data-playing], [data-pg-playing]) .map-stack .av-cycle li:last-child::before { animation: map-finish 880ms both; }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-vault::after {
+    animation: map-wave-loop 3.2s cubic-bezier(.16, .84, .32, 1) infinite backwards;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-halo {
+    animation: map-halo-breathe 4.4s ease-in-out infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-ring {
+    animation: map-ring-breathe 3.2s ease-in-out infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-ring ellipse[stroke-dasharray] {
+    animation: map-ring-dash 12s linear infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-layer-upper {
+    animation: map-layer-upper 3.6s ease-in-out infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-layer-lower {
+    animation: map-layer-lower 3.6s ease-in-out infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-sparks {
+    animation: map-sparks-twinkle 2.8s ease-in-out infinite;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .project-map .av-core-art > circle {
+    animation: map-beacon-pulse 3.2s ease-in-out infinite backwards;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-stack .av-cycle li::before {
+    animation: map-cycle-pulse 3.2s ease-in-out infinite backwards;
+  }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-stack .av-cycle li:nth-child(1)::before { animation-delay: .42s; }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-stack .av-cycle li:nth-child(2)::before { animation-delay: 1.08s; }
+  :is([data-playing], [data-pg-playing], [data-pg-live]) .map-stack .av-cycle li:nth-child(3)::before { animation-delay: 1.74s; }
+}
+@keyframes map-beam-loop {
+  0% { stroke-dashoffset: var(--pulse-dash, .22); opacity: 0; }
+  4% { opacity: 1; }
+  25% { opacity: 1; }
+  31%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes map-wave-loop {
+  0%, 24% { opacity: 0; transform: scale(.32); }
+  36% { opacity: .66; }
+  58%, 100% { opacity: 0; transform: scale(1.08); }
 }
 @keyframes map-arrive {
   from { opacity: .35; transform: translateY(8px) scale(.91); }
   70% { opacity: 1; transform: translateY(-1px) scale(1.025); }
-  to { transform: none; }
+  to { opacity: 1; transform: none; }
 }
-@keyframes map-progress {
-  35% { background: #defbff; box-shadow: 0 0 9px 2px var(--active); transform: scale(1.2); }
+@keyframes map-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4.5px) scale(1.018); }
 }
-@keyframes map-finish {
-  0%, 88% { background: #63718b; box-shadow: none; transform: none; }
+@keyframes map-halo-breathe {
+  0%, 100% { opacity: .76; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.09); }
+}
+@keyframes map-ring-breathe {
+  0%, 100% { transform: scale(1); opacity: .92; }
+  34% { transform: scale(1.055); opacity: 1; }
+  66% { transform: scale(.985); opacity: .82; }
+}
+@keyframes map-ring-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -70; }
+}
+@keyframes map-layer-upper {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+@keyframes map-layer-lower {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.8px); }
+}
+@keyframes map-sparks-twinkle {
+  0%, 100% { opacity: .55; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes map-beacon-pulse {
+  0%, 20%, 50%, 100% { transform: scale(1); opacity: .75; }
+  30% { transform: scale(1.42); opacity: 1; }
+}
+@keyframes map-cycle-pulse {
+  0%, 42%, 100% { background: #63718b; box-shadow: none; transform: none; }
+  18% { background: #defbff; box-shadow: 0 0 9px 2px var(--active); transform: scale(1.24); }
 }
 @media (prefers-reduced-motion: reduce) {
   .av-hosts .map-option, .map-option::before, .map-option::after, .map-option svg { transition: none; }

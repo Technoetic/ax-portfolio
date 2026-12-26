@@ -1,22 +1,22 @@
 /* The cursor hits the close button, the window folds into the tray, then the same session returns. */
-@media (prefers-reduced-motion: no-preference) {
-  :where(.project-demo[data-playing]) .tray-pointer-close { animation: tray-click 1.6s ease-in-out both; }
-  :where(.project-demo[data-playing]) .tray-pointer-open { animation: tray-click 1s ease-out both; }
-  :where(.project-demo[data-playing]) .tray-close-key { animation: tray-key 950ms 1s ease-out; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(.project-demo[data-playing]) .tray-pointer-close { animation: tray-click 4.6s ease-in-out infinite backwards; }
+  :where(.project-demo[data-playing]) .tray-pointer-open { animation: tray-click 4.6s ease-out infinite backwards; }
+  :where(.project-demo[data-playing]) .tray-close-key { animation: tray-key 4.6s 1s ease-out infinite backwards; }
   :where(.project-demo[data-playing]) .tray-wave {
     transform-origin: 0 0;
-    animation: tray-wave 1.3s 1.05s ease-out;
+    animation: tray-wave 4.6s 1.05s ease-out infinite backwards;
   }
   :where(.project-demo[data-playing]) [data-view="2"] .tray-wave { animation-delay: 1.65s; }
-  :where(.project-demo[data-playing]) [data-view="3"] .tray-wave { animation-delay: .65s; }
+  :where(.project-demo[data-playing]) [data-view="3"] .tray-wave { animation-delay: 1s; }
   :where(.project-demo[data-playing]) .demo-stow {
-    animation: tray-fold 1.7s .2s cubic-bezier(.5,.1,.7,.9) backwards;
+    animation: tray-stow 4.6s .2s cubic-bezier(.5,.1,.7,.9) infinite backwards;
   }
   :where(.project-demo[data-playing]) .demo-restore {
-    animation: tray-fold 1.25s .75s cubic-bezier(.45,.1,.65,.95) reverse backwards;
+    animation: tray-restore 4.6s cubic-bezier(.22,.82,.34,1) infinite backwards;
   }
   :where(.project-demo[data-playing]) .tray-afterimage {
-    animation: tray-echo .55s .65s ease-out backwards;
+    animation: tray-echo 4.6s .65s ease-out infinite backwards;
   }
   :where(.project-demo[data-playing]) .tray-afterimage-small { animation-delay: 1.12s; }
   :where(.project-demo[data-playing]) .tray-telemetry,
@@ -24,35 +24,47 @@
     stroke: #d9fff5;
     stroke-width: 3;
     filter: drop-shadow(0 0 2px #68ffc9);
-    animation: tray-signal 1.3s 2s ease-in-out;
+    animation: tray-signal 3.6s 1.4s ease-in-out infinite backwards;
   }
-  :where(.project-demo[data-playing]) .tray-comet { animation-delay: .72s; }
-  :where(.project-demo[data-playing]) [data-view="2"] .tray-comet { animation-iteration-count: 2; }
+  :where(.project-demo[data-playing]) .tray-comet { animation-delay: .6s; }
+  :where(.project-demo[data-playing]) [data-view="2"] .tray-comet { animation-duration: 2.6s; }
 }
 @keyframes tray-click {
   0% { transform: translate(-108px, 49px); opacity: .3; }
-  62% { transform: translate(0); opacity: 1; }
-  77% { transform: translate(2px, 3px); }
-  100% { transform: translate(0); }
+  22% { transform: translate(0); opacity: 1; }
+  28% { transform: translate(2px, 3px); }
+  38%, 100% { transform: translate(0); opacity: 1; }
 }
 @keyframes tray-key {
-  30% { fill: #d87563; filter: drop-shadow(0 0 6px #ffab80); }
+  0%, 24%, 100% { fill: #874b49; filter: none; }
+  8% { fill: #d87563; filter: drop-shadow(0 0 6px #ffab80); }
 }
 @keyframes tray-wave {
   0% { opacity: 0; transform: scale(.25); }
-  24% { opacity: .95; }
-  100% { opacity: 0; transform: scale(2.5); }
+  8% { opacity: .95; }
+  30%, 100% { opacity: 0; transform: scale(2.5); }
 }
-@keyframes tray-fold {
+@keyframes tray-stow {
   0% { transform: translate(0) scale(1); opacity: 1; }
-  14% { transform: translate(-3px, -4px) scale(1.02); opacity: 1; }
-  60% { transform: translate(135px, 68px) scale(.56) rotate(4deg); opacity: .94; }
-  90% { transform: translate(256px, 157px) scale(.15); opacity: .85; }
-  100% { transform: translate(274px, 181px) scale(.06); opacity: 0; }
+  6% { transform: translate(-3px, -4px) scale(1.02); opacity: 1; }
+  26% { transform: translate(135px, 68px) scale(.56) rotate(4deg); opacity: .94; }
+  38% { transform: translate(256px, 157px) scale(.15); opacity: .85; }
+  44%, 88% { transform: translate(274px, 181px) scale(.06); opacity: 0; }
+  96%, 100% { transform: translate(0) scale(1); opacity: 1; }
 }
-@keyframes tray-echo { from { opacity: 0; } }
+@keyframes tray-restore {
+  0%, 22% { transform: translate(274px, 181px) scale(.06); opacity: 0; }
+  28% { transform: translate(256px, 157px) scale(.16); opacity: .85; }
+  40% { transform: translate(120px, 60px) scale(.62) rotate(3deg); opacity: .95; }
+  54%, 88% { transform: translate(0) scale(1); opacity: 1; }
+  96%, 100% { transform: translate(274px, 181px) scale(.06); opacity: 0; }
+}
+@keyframes tray-echo {
+  0%, 100% { opacity: 0; }
+  20%, 74% { opacity: 1; }
+}
 @keyframes tray-signal {
   0% { opacity: 0; stroke-dasharray: .16 1; stroke-dashoffset: .16; }
-  18%, 78% { opacity: 1; }
-  100% { opacity: 0; stroke-dasharray: .16 1; stroke-dashoffset: -1; }
+  8%, 34% { opacity: 1; }
+  42%, 100% { opacity: 0; stroke-dasharray: .16 1; stroke-dashoffset: -1; }
 }

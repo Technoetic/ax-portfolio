@@ -37,8 +37,13 @@
   .cv { gap: 10px; }
   .cv-line { padding-block: 6px; }
 
-  .tool-list { margin-top: 10px; }
-  .tool-group a { min-height: 44px; padding-block: 3px; row-gap: 0; }
+  #stools h2 { margin-bottom: 6px; font-size: clamp(26px, 2.8vw, 38px); }
+  #stools .lead { font-size: 14.5px; line-height: 1.48; }
+  .tool-origin-strip { margin-top: 6px; gap: 6px 8px; }
+  .tool-origin-strip li { padding: 3px 10px; font-size: 12px; line-height: 1.3; }
+  .tool-list { margin-top: 6px; row-gap: 4px; }
+  .tool-group h3 { margin-bottom: 2px; font-size: 14px; }
+  .tool-group a { min-height: 44px; padding-block: 2px; row-gap: 0; font-size: 13.5px; line-height: 1.32; }
 
   .tut-grid, .bcp-grid { margin-top: 12px; }
   .tut-card .thumb, .bcp-card .thumb { aspect-ratio: 21 / 10; }
@@ -69,6 +74,13 @@
   .case-card { padding-block: 8px; }
   .quote-example { padding-block: 9px; }
   .quote-samples { margin-block: 6px 0; }
+  #stools .kicker { margin-bottom: 6px; }
+  #stools h2 { margin-bottom: 4px; font-size: clamp(24px, 2.5vw, 32px); }
+  #stools .lead { font-size: 13.5px; line-height: 1.42; }
+  .tool-origin-strip { margin-top: 4px; }
+  .tool-origin-strip li { padding: 2px 9px; font-size: 11.5px; }
+  .tool-list { margin-top: 4px; row-gap: 2px; }
+  .tool-group a { min-height: 44px; padding-block: 1px; }
   .project-layout { --project-inset: 1px; }
   .project-copy { gap: 6px; }
   .project-map .av-core-art { width: min(43cqi, 25vh); }

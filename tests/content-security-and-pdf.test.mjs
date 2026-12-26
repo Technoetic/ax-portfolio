@@ -118,6 +118,9 @@ test('the tool list opens every appendix slide once and says what each tool does
   assert.deepEqual(targets.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
   for (const [, id, , does] of targets) assert.equal(does, printedLine(projects[id].does));
   assert.doesNotMatch(list, /target="_blank"/);
+  assert.match(words(list), /직접 개발한 오리지널 도구 10종/);
+  assert.match(words(list), /외부 도구가 아닙니다/);
+  assert.match(list, /class="tool-origin-strip\b/);
   for (const id of APPENDIX_SLIDE_IDS) {
     assert.match(section(id), /<a class="project-back" href="#stools" data-slide-target>개발 도구 목록<\/a>/, `#${id} needs a way back`);
   }
@@ -303,7 +306,8 @@ test('the cover keeps the lead, experience, resources and map without a separate
     ['빌딩 자동제어', '11년'],
     ['제조기업 전산·AX팀', '리드'],
   ]);
-  assert.match(words(cover), /한순간의 판단에 접힌 오랜 시간을 한 줄씩 코드로 펼칩니다\./);
+  assert.match(words(cover), /찰나의 판단에 접힌 침묵의 지층을 명징한 질서의 문법으로 펼칩니다\./);
+  assert.doesNotMatch(words(cover.match(/<p class="cover-lead\b[^"]*">([\s\S]*?)<\/p>/)?.[1] ?? ''), /코드/);
   assert.doesNotMatch(cover, /hero-actions|변압기 견적 사례|현장 경험 보기/);
   const resources = cover.match(/<div class="cover-resources\b[^"]*">([\s\S]*?)<\/div>/)[1];
   assert.deepEqual([...resources.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),

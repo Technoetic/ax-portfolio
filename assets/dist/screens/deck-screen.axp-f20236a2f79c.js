@@ -1,8 +1,8 @@
-import { FLOW_QUERY } from '../shared/reading-flow.axp-c7be3c82b51a.js';
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-c7be3c82b51a.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-c7be3c82b51a.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-c7be3c82b51a.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-c7be3c82b51a.js';
+import { FLOW_QUERY } from '../shared/reading-flow.axp-f20236a2f79c.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-f20236a2f79c.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-f20236a2f79c.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-f20236a2f79c.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-f20236a2f79c.js';
 
 const APPENDIX = 'appendix';
 const LINE_SCROLL = 56;
@@ -74,6 +74,8 @@ export class DeckScreen {
     this.updateBanner = this.root.getElementById('update-status');
     this.prevBtn = this.root.getElementById('prev');
     this.nextBtn = this.root.getElementById('next');
+    this.tabIcon = this.root.querySelector('link[rel="icon"]');
+    this.defaultIcon = this.tabIcon?.getAttribute('href');
 
     this._buildNavigationControls();
     this._bindReadingFlow();
@@ -318,6 +320,12 @@ export class DeckScreen {
     if (changed && !fromScroll) this.readingPosition = null;
     this.currentIndex = nextIndex;
     this.root.documentElement.dataset.part = this._part(nextSlide);
+    // Reuse the list artwork for deep links, history navigation and reading mode.
+    if (this.defaultIcon) {
+      const mark = this.root.getElementById(`tool-icon-${nextSlide.id}`);
+      const href = mark?.getAttribute('src') || this.defaultIcon;
+      if (this.tabIcon.getAttribute('href') !== href) this.tabIcon.setAttribute('href', href);
+    }
 
     if (this.flow && fromScroll) {
       previous.classList.remove('active');

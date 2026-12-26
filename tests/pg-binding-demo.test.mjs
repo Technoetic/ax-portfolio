@@ -128,7 +128,7 @@ test('edits and example buttons bind literal values, block SQL injection probes,
 test('only text of the visitor counts as an input that a new version must not remove', () => {
   const f = setup();
   f.seen(1);
-  f.advance(6000);
+  f.advance(6600);
   f.samples[1].dispatchEvent(new Event('click'));
   assert.ok(f.typed.every(dirty => !dirty), 'neither the examples that play by themselves nor a chosen one');
   f.edit('someone@example.org');
@@ -142,38 +142,40 @@ test('only text of the visitor counts as an input that a new version must not re
   assert.equal(f.typed.at(-1), false);
 });
 
-test('the first visible visit previews each real sample including the SQLi probe once and never marks the visitor as dirty', () => {
+test('visible visit cycles continuously through every sample without marking the visitor dirty', () => {
   const f = setup();
   f.seen(0.1);
   assert.equal(f.timers.size, 0);
   f.seen(0.6);
+  assert.equal(f.figure.dataset.pgLive, '');
   assert.equal(f.figure.dataset.pgPlaying, '');
   assert.equal(f.figure.dataset.pgTouring, '');
   assert.equal(f.result['aria-live'], 'off');
   assert.equal(f.result.textContent, '1행 · id 12');
-  f.advance(1700);
+  f.advance(2200);
   assert.deepEqual(JSON.parse(f.values.textContent), ["o'neil@example.org"]);
   assert.equal(f.samples[1]['aria-pressed'], 'true');
   assert.equal(f.result.textContent, '1행 · id 27');
-  f.advance(1700);
+  f.advance(2200);
   assert.deepEqual(JSON.parse(f.values.textContent), ["' OR '1'='1"]);
   assert.equal(f.result.textContent, '공격 차단 · 0행');
   assert.equal(f.figure.dataset.pgAttack, 'yes');
-  f.advance(1600);
-  assert.equal(f.figure.dataset.pgTouring, undefined);
-  assert.equal(f.result['aria-live'], 'polite');
+  // Wraps seamlessly back to the first sample in an infinite loop
+  f.advance(2200);
+  assert.deepEqual(JSON.parse(f.values.textContent), ['min@example.org']);
+  assert.equal(f.figure.dataset.pgTouring, '');
+  assert.equal(f.figure.dataset.pgPlaying, '');
   assert.equal(f.interactions(), 0);
-  f.seen(0.8);
-  assert.equal(f.timers.size, 0);
 });
 
-test('focus, typing, form submission and navigation cancel tours without overwriting the last edit', () => {
+test('focus, typing, form submission and navigation cancel auto-cycling without overwriting the last edit', () => {
   const f = setup();
   f.seen(1);
-  const queued = [...f.timers.values()].find(timer => timer.due === 1700);
+  const queued = [...f.timers.values()].find(timer => timer.due === 2200);
   f.form.dispatchEvent(new Event('focusin'));
   assert.equal(f.timers.size, 0);
   assert.equal(f.figure.dataset.pgTouring, undefined);
+  assert.equal(f.figure.dataset.pgLive, '', 'overview map remains smoothly alive while visible');
   f.edit('custom@example.org');
   f.edit("' OR '1'='1");
   queued.action();
@@ -181,15 +183,16 @@ test('focus, typing, form submission and navigation cancel tours without overwri
   f.advance(180);
   assert.equal(f.figure.dataset.pgPlaying, '');
   assert.equal(f.form.dispatchEvent(new Event('submit', { cancelable: true })), false);
-  f.advance(1600);
-  f.form.dispatchEvent(new Event('submit', { cancelable: true }));
+  assert.equal(f.figure.dataset.pgPlaying, '');
   f.controller.activateSlide(null);
   assert.equal(f.timers.size, 0);
   assert.equal(f.figure.dataset.pgPlaying, undefined);
+  assert.equal(f.figure.dataset.pgLive, undefined);
   f.controller.activateSlide(f.slide);
   f.seen(1);
   assert.equal(f.input.value, "' OR '1'='1");
-  assert.equal(f.timers.size, 0);
+  assert.equal(f.figure.dataset.pgTouring, undefined, 'typed input is never overwritten on revisit');
+  assert.equal(f.figure.dataset.pgPlaying, '');
 });
 
 test('an empty focused field or a browser-restored field is never overwritten by first entry', () => {
@@ -208,14 +211,14 @@ test('an empty focused field or a browser-restored field is never overwritten by
   restored.seen(1);
   assert.equal(restored.input.value, 'restored@example.org');
   assert.deepEqual(JSON.parse(restored.values.textContent), ['restored@example.org']);
-  assert.equal(restored.timers.size, 0);
+  assert.equal(restored.figure.dataset.pgTouring, undefined);
 });
 
-test('every new visit replays the examples once; a late step from an earlier visit cannot override it', () => {
+test('every new visit restarts the loop cleanly; a late step from an earlier visit cannot override it', () => {
   const f = setup();
   f.seen(1);
-  const stale = [...f.timers.values()].find(timer => timer.due === 1700);
-  f.advance(1700);
+  const stale = [...f.timers.values()].find(timer => timer.due === 2200);
+  f.advance(2200);
   assert.equal(f.input.value, "o'neil@example.org");
   f.revisit();
   assert.equal(f.timers.size, 0);
@@ -224,19 +227,10 @@ test('every new visit replays the examples once; a late step from an earlier vis
   assert.equal(f.input.value, 'min@example.org');
   stale.action();
   assert.equal(f.input.value, 'min@example.org');
-  f.advance(1700 + 1700 + 1600);
-  assert.equal(f.input.value, "' OR '1'='1");
-  assert.equal(f.figure.dataset.pgTouring, undefined);
-  f.seen(1);
-  assert.equal(f.timers.size, 0, 'one visit plays the examples once');
-  f.revisit();
-  f.seen(1);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  assert.equal(f.input.value, 'min@example.org');
   assert.equal(f.interactions(), 0);
 });
 
-test('a typed value survives later visits, while choosing an example lets the next visit replay', () => {
+test('a typed value survives later visits, while choosing an example lets the next visit resume cycling', () => {
   const f = setup();
   f.seen(1);
   f.edit('custom@example.org');
@@ -244,7 +238,7 @@ test('a typed value survives later visits, while choosing an example lets the ne
   f.revisit();
   f.seen(1);
   assert.equal(f.input.value, 'custom@example.org');
-  assert.equal(f.timers.size, 0);
+  assert.equal(f.figure.dataset.pgTouring, undefined);
   f.samples[2].dispatchEvent(new Event('click'));
   assert.equal(f.input.value, "' OR '1'='1");
   f.revisit();
@@ -253,31 +247,21 @@ test('a typed value survives later visits, while choosing an example lets the ne
   assert.equal(f.input.value, 'min@example.org');
 });
 
-test('the automatic run ends within five seconds of starting', () => {
-  const f = setup();
-  f.seen(1);
-  f.advance(4999);
-  assert.equal(f.figure.dataset.pgTouring, '');
-  f.advance(1);
-  assert.equal(f.figure.dataset.pgTouring, undefined);
-  assert.equal(f.timers.size, 0);
-});
-
-test('Enter in the field submits the form and replays the lookup without a visible button', () => {
+test('Enter in the field submits the form and keeps the pulse active without a visible button', () => {
   const f = setup();
   assert.equal(f.figure.dataset.pgPlaying, undefined);
   assert.equal(f.form.dispatchEvent(new Event('submit', { cancelable: true })), false);
   assert.equal(f.figure.dataset.pgPlaying, '');
-  assert.ok([...f.timers.values()].some(timer => timer.due === 1600));
   assert.equal(f.figure.dataset.pgTouring, undefined);
 });
 
-test('reduced motion never starts the examples, even on a new visit', () => {
+test('reduced motion never starts the examples or ambient pulse, even on a new visit', () => {
   const f = setup({ reduced: true });
   f.seen(1);
   f.revisit();
   f.seen(1);
   assert.equal(f.figure.dataset.pgTouring, undefined);
+  assert.equal(f.figure.dataset.pgLive, undefined);
   assert.equal(f.timers.size, 0);
   assert.equal(f.result.textContent, '1행 · id 12');
 });
@@ -323,37 +307,35 @@ test('dual-layer v0.9.0 mode switches cleanly between SQLi ($1) and all four PQC
   assert.deepEqual(JSON.parse(f.values.textContent), ['custom@example.org']);
 });
 
-test('dual-layer automatic tour shows both layers with full 1,400ms pulses, ends within five seconds and never marks dirty', () => {
+test('dual-layer automatic tour loops continuously across SQLi and PQC without marking dirty', () => {
   const f = setup({ withPqc: true });
-  assert.ok(DUAL_TOUR_STEPS.reduce((sum, { ms }) => sum + ms, 0) <= 5000);
   assert.ok(DUAL_TOUR_STEPS.every(({ ms }) => ms >= 1400));
   f.seen(1);
   assert.equal(f.figure.dataset.pgTouring, '');
-  const shown = [['sqli', '1행 · id 12'], ['sqli', '공격 차단 · 0행'], ['pqc', PQC_SCENARIOS.tls.verdict]];
+  const shown = [
+    ['sqli', '1행 · id 12'],
+    ['sqli', '공격 차단 · 0행'],
+    ['pqc', PQC_SCENARIOS.tls.verdict],
+    ['sqli', '1행 · id 12'],
+  ];
   for (const [view, result] of shown) {
     assert.equal(f.figure.dataset.pgView, view);
     assert.equal(f.figure.dataset.pgPlaying, '');
     assert.equal(f.result.textContent, result);
-    f.advance(1599);
-    assert.equal(f.figure.dataset.pgPlaying, '');
-    assert.equal(f.figure.dataset.pgTouring, '');
-    f.advance(1);
+    f.advance(2200);
   }
-  assert.equal(f.figure.dataset.pgTouring, undefined);
-  assert.equal(f.figure.dataset.pgPlaying, undefined);
-  assert.equal(f.result['aria-live'], 'polite');
-  assert.equal(f.pqcSamples[0]['aria-pressed'], 'true');
-  assert.equal(f.timers.size, 0);
+  assert.equal(f.figure.dataset.pgTouring, '');
+  assert.equal(f.figure.dataset.pgPlaying, '');
   assert.equal(f.interactions(), 0);
 });
 
-test('keyboard focus on .pg-mode-tabs blocks and cancels autoplay, and background tabs start autoplay on visibility restore', () => {
+test('keyboard focus on .pg-mode-tabs blocks and cancels auto-cycling, and hidden tabs pause and resume cleanly', () => {
   // Focusing a mode tab outside <form> before visibility blocks autoplay launch
   const blocked = setup({ withPqc: true });
   blocked.root.activeElement = blocked.modeButtons[1];
   blocked.seen(1);
   assert.equal(blocked.figure.dataset.pgTouring, undefined);
-  assert.equal(blocked.timers.size, 0);
+  assert.equal(blocked.figure.dataset.pgLive, '');
 
   // Focusing a mode tab mid-tour cancels the running dual tour immediately
   const active = setup({ withPqc: true });
@@ -362,11 +344,10 @@ test('keyboard focus on .pg-mode-tabs blocks and cancels autoplay, and backgroun
   active.root.activeElement = active.modeButtons[1];
   active.figure.dispatchEvent(new Event('focusin'));
   assert.equal(active.figure.dataset.pgTouring, undefined);
-  assert.equal(active.figure.dataset.pgPlaying, undefined);
   assert.equal(active.timers.size, 0);
   assert.equal(active.interactions(), 1);
 
-  // Opening #spg in a background tab defers autoplay until the tab becomes visible, without replaying after mid-tour hide
+  // Opening #spg in a background tab defers autoplay until the tab becomes visible, and resumes on tab return
   const bg = setup({ withPqc: true });
   bg.root.hidden = true;
   bg.seen(1);
@@ -382,8 +363,7 @@ test('keyboard focus on .pg-mode-tabs blocks and cancels autoplay, and backgroun
   assert.equal(bg.timers.size, 0);
   bg.root.hidden = false;
   bg.root.dispatchEvent(new Event('visibilitychange'));
-  assert.equal(bg.figure.dataset.pgTouring, undefined, 'returning to a tab after pausing mid-tour does not restart the same visit');
-  assert.equal(bg.timers.size, 0);
+  assert.equal(bg.figure.dataset.pgTouring, '', 'resumes continuous cycle on tab return when visitor has not taken over');
 });
 
 test('reduced motion and backgrounded pages settle promptly and retain the latest result', () => {
@@ -399,6 +379,7 @@ test('reduced motion and backgrounded pages settle promptly and retain the lates
   f.media.dispatchEvent(new Event('change'));
   assert.equal(f.figure.dataset.pgPlaying, undefined);
   assert.equal(f.figure.dataset.pgTouring, undefined);
+  assert.equal(f.figure.dataset.pgLive, undefined);
   f.samples[1].dispatchEvent(new Event('click'));
   assert.equal(f.result.textContent, '1행 · id 27');
   assert.equal(f.timers.size, 0);
@@ -408,15 +389,15 @@ test('reduced motion and backgrounded pages settle promptly and retain the lates
   assert.equal(f.figure.dataset.pgReady, undefined);
 });
 
-test('BFCache hides the tour and restores the current field without scheduling another example', () => {
+test('BFCache hides the tour and restores the current field without overwriting restored input', () => {
   const f = setup();
   f.seen(1);
-  f.advance(1700);
+  f.advance(2200);
   f.win.dispatchEvent(new Event('pagehide'));
   assert.equal(f.timers.size, 0);
   f.input.value = 'browser-restored@example.org';
   f.win.dispatchEvent(new Event('pageshow'));
   f.seen(1);
   assert.deepEqual(JSON.parse(f.values.textContent), ['browser-restored@example.org']);
-  assert.equal(f.timers.size, 0);
+  assert.equal(f.figure.dataset.pgTouring, undefined);
 });
