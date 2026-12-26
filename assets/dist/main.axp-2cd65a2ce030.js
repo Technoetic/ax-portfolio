@@ -1,12 +1,12 @@
-import { syncKoreanAgeElements } from './shared/korean-age.axp-d9e570a53102.js';
-import { EntryService } from './services/entry-service.axp-d9e570a53102.js';
-import { VersionService } from './services/version-service.axp-d9e570a53102.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-d9e570a53102.js';
-import { ProjectOrbit } from './visuals/project-orbit.axp-d9e570a53102.js';
-import { mountShareLink } from './shared/share-link.axp-d9e570a53102.js';
-import { CountUp } from './visuals/count-up.axp-d9e570a53102.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-d9e570a53102.js';
-import { DeckScreen } from './screens/deck-screen.axp-d9e570a53102.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-2cd65a2ce030.js';
+import { EntryService } from './services/entry-service.axp-2cd65a2ce030.js';
+import { VersionService } from './services/version-service.axp-2cd65a2ce030.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-2cd65a2ce030.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-2cd65a2ce030.js';
+import { mountShareLink } from './shared/share-link.axp-2cd65a2ce030.js';
+import { CountUp } from './visuals/count-up.axp-2cd65a2ce030.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-2cd65a2ce030.js';
+import { DeckScreen } from './screens/deck-screen.axp-2cd65a2ce030.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
@@ -46,7 +46,7 @@ function bootPortfolio() {
   });
 
   entry.start({
-    canReplace: () => !deck.hasUserInteracted && !deck.readEditState().dirty && !deck.readEditState().saving,
+    canReplace: () => !deck.hasUserInteracted,
   }).then(outcome => {
     if (outcome !== 'replaced') deck.syncUpdateBanner();
   });

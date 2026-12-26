@@ -14,8 +14,7 @@
   .cover-term { margin-top: 6px; font-size: 14px; line-height: 1.55; }
   .cover-facts { margin-top: 12px; padding-top: 10px; }
   .cover-facts dd { font-size: 29px; margin-bottom: 2px; }
-  #s0 .hero-actions { margin-top: 14px; }
-  #s0 .cover-resources { margin-top: 0; }
+  #s0 .cover-resources { margin-top: 8px; }
   .cover-map-note { margin-top: 20px; font-size: 13px; }
 }
 
@@ -39,7 +38,7 @@
   .cv-line { padding-block: 6px; }
 
   .tool-list { margin-top: 10px; }
-  .tool-group a { min-height: 44px; padding-block: 4px; }
+  .tool-group a { min-height: 44px; padding-block: 3px; row-gap: 0; }
 
   .tut-grid, .bcp-grid { margin-top: 12px; }
   .tut-card .thumb, .bcp-card .thumb { aspect-ratio: 21 / 10; }

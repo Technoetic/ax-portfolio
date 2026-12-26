@@ -1,6 +1,7 @@
 import { projects, toolGroups } from '../src/templates/projects.mjs';
 import { APPENDIX_SLIDE_IDS } from '../src/js/shared/routes.js';
 import { renderMetrics, repositoryUrl } from './render-metrics.mjs';
+import { toolIcon } from './tool-icons.mjs';
 
 // The Reference Atlas is a website without a release, so the record has no tool for it.
 const ATLAS_REPOSITORY = repositoryUrl({ repository: 'reference-atlas' });
@@ -58,7 +59,7 @@ function toolGroup({ title, ids }) {
   const rows = ids.map(id => {
     const { name, does } = projects[id];
     if (!does) throw new Error('Missing list text: ' + id);
-    return `<li><a href="#${id}" data-slide-target><b>${name}</b><span>${does}</span></a></li>`;
+    return `<li><a href="#${id}" data-slide-target>${toolIcon(id)}<b>${name}</b><span>${does}</span></a></li>`;
   });
   return `<div class="tool-group"><h3>${title}</h3><ul>${rows.join('')}</ul></div>`;
 }
@@ -72,7 +73,7 @@ function cvToolGroup({ title, ids }) {
   const rows = ids.map(id => {
     const { repo, name, does } = projects[id];
     const [key, repository] = repo ? [repo, `{{repo.${repo}}}`] : ['reference-atlas', ATLAS_REPOSITORY];
-    return `<li id="${key}"><a class="tool-name" href="./#${id}">${name}</a><span>${does}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
+    return `<li id="${key}"><a class="tool-name" href="./#${id}">${toolIcon(id)}<b>${name}</b></a><span>${does}</span><a href="${repository}">저장소<span class="sr-only"> ${name}</span> →</a></li>`;
   });
   return `<h3>${title}</h3>\n          <ul class="tool-rows">\n            ${rows.join('\n            ')}\n          </ul>`;
 }

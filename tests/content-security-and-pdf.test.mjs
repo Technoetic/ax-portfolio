@@ -114,7 +114,7 @@ test('every version number on the pages carries its measuring date, and every ba
 
 test('the tool list opens every appendix slide once and says what each tool does', () => {
   const list = section('stools');
-  const targets = [...list.matchAll(/<a href="#([\w-]+)" data-slide-target><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
+  const targets = [...list.matchAll(/<a href="#([\w-]+)" data-slide-target><img class="tool-icon" [^>]+><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
   assert.deepEqual(targets.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
   for (const [, id, , does] of targets) assert.equal(does, printedLine(projects[id].does));
   assert.doesNotMatch(list, /target="_blank"/);
@@ -124,6 +124,24 @@ test('the tool list opens every appendix slide once and says what each tool does
   const toolSlides = MAIN_SLIDE_IDS.filter(id => Object.hasOwn(projects, id) || id === 'stools');
   assert.ok(toolSlides.length <= 5, 'the main flow keeps at most five tool slides');
   assert.ok(MAIN_SLIDE_IDS.indexOf('s3') < 5, 'field experience belongs to the first five slides');
+});
+
+test('the deck and CV share one distinct, self-contained, decorative icon per appendix tool', () => {
+  const urls = new Set();
+  for (const id of APPENDIX_SLIDE_IDS) {
+    const row = cvEntry(projects[id].repo ?? 'reference-atlas');
+    const img = new RegExp(`<img class="tool-icon" id="tool-icon-${id}" [^>]+>`, 'g');
+    const tags = section('stools').match(img);
+    assert.equal(tags?.length, 1, id);
+    assert.deepEqual(row.match(img), tags, id);
+    const [tag] = tags;
+    assert.match(tag, /alt="" aria-hidden="true"/);
+    const svg = decodeURIComponent(tag.match(/src="data:image\/svg\+xml,([^"]+)"/)[1]);
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 40 40".*<\/svg>$/);
+    assert.doesNotMatch(svg, /<(?:script|image|foreignObject|text)|href=|url\(|\bon\w+=/i);
+    urls.add(svg);
+  }
+  assert.equal(urls.size, APPENDIX_SLIDE_IDS.length);
 });
 
 test('the CV lists the 13 public tools with a link to the slide and the repository', () => {
@@ -276,7 +294,7 @@ test('Reference Atlas shows one dated snapshot and links the pinned sentences', 
   assert.ok(!slide.includes('plugin=decision-router'), 'Keep only the main Atlas action');
 });
 
-test('the cover explains AX, names field experience and opens the two case slides', () => {
+test('the cover keeps the lead, experience, resources and map without a separate case button row', () => {
   const cover = section('s0');
   assert.match(cover, /<h1\b[^>]*>[\s\S]*?의사결정[\s\S]*?<\/h1>/);
   assert.match(words(cover), /AX\(AI 전환\)는 AI로 업무 방식을 바꾸는 일입니다/);
@@ -285,11 +303,12 @@ test('the cover explains AX, names field experience and opens the two case slide
     ['빌딩 자동제어', '11년'],
     ['제조기업 전산·AX팀', '리드'],
   ]);
-  const links = [...cover.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-  assert.deepEqual(links.slice(0, 2).map(([, href, label]) => [href, label.trim()]), [
-    ['#sdhis', '변압기 견적 사례'],
-    ['#s3', '현장 경험 보기'],
-  ]);
+  assert.match(words(cover), /한순간의 판단에 접힌 오랜 시간을 한 줄씩 코드로 펼칩니다\./);
+  assert.doesNotMatch(cover, /hero-actions|변압기 견적 사례|현장 경험 보기/);
+  const resources = cover.match(/<div class="cover-resources\b[^"]*">([\s\S]*?)<\/div>/)[1];
+  assert.deepEqual([...resources.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
+    ['#s8', 'cv.html', 'jeon-munjun-portfolio.pdf']);
+  assert.match(cover, /data-orbit="quote" href="#sdhis"/);
   assert.doesNotMatch(cover, /PoC|변압기 견적 자동화|quote-preview/);
 });
 
@@ -325,7 +344,7 @@ test('the finished client work comes before the public sample screen, and neithe
 
 test('the deck, the CV and the page descriptions tell the client work and the blog in the same words', () => {
   const made = '변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다';
-  assert.ok(words(section('s0')).includes(made));
+  assert.ok(!words(section('s0')).includes(made));
   for (const name of ['name="description"', 'property="og:description"']) {
     assert.ok(deck.split(`<meta ${name} content="`)[1].split('">')[0].includes(made), name);
   }
