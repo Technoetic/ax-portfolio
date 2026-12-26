@@ -52,7 +52,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.project-orbit [data-orbit="quote"] { left: 50%; top: 18%; --tone: #ff9dc2; --orbit-delay: 0s; }
+.project-orbit [data-orbit="vault"] { left: 50%; top: 18%; --tone: #ff9dc2; --orbit-delay: 0s; }
 .project-orbit [data-orbit="trace"] { left: 17.5%; top: 37%; --tone: #68aaff; --orbit-delay: -.6s; }
 .project-orbit [data-orbit="barcode"] { left: 82.5%; top: 37%; --tone: #bf9dff; --orbit-delay: -1.2s; }
 .project-orbit [data-orbit="vb6"] { left: 24%; top: 71%; --tone: #54e2c2; --orbit-delay: -1.8s; }
@@ -123,7 +123,7 @@
   letter-spacing: 0;
 }
 
-.project-orbit :is([data-orbit="quote"], [data-orbit="trace"], [data-orbit="barcode"]) span { bottom: 100%; }
+.project-orbit :is([data-orbit="vault"], [data-orbit="trace"], [data-orbit="barcode"]) span { bottom: 100%; }
 .project-orbit :is([data-orbit="vb6"], [data-orbit="tools"], [data-orbit="field"]) span { top: 100%; }
 
 .project-orbit .orbit-core {

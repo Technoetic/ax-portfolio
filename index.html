@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CWhK1lKSzSAgSQoCmHiWjMoW0AKScKTkBUQfO2vgjjE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1BX+IDL5mboF5Zg557QtQD68EZwHhCVdoyQ9vl+Fs0M='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style media="screen">html[data-entry-slide] { overflow: hidden; }</style>
 <script>
   {
     // A fragment may only become :target after the deferred modules finish.
-    const routes = {"s0":"s0","sdhis":"sdhis","s3":"s3","scv":"scv","spgt":"spgt","sbqa":"sbqa","svb6":"svb6","stools":"stools","stut":"stut","sbcp":"sbcp","s6":"s6","s7":"s7","s8":"s8","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","snaver":"snaver","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
+    const routes = {"s0":"s0","s3":"s3","scv":"scv","spgt":"spgt","sbqa":"sbqa","svb6":"svb6","stools":"stools","sdhis":"sdhis","stut":"stut","sbcp":"sbcp","s6":"s6","s7":"s7","s8":"s8","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","snaver":"snaver","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
     let fragment = '';
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Malformed bookmark: use the cover. */ }
     const root = document.documentElement;
@@ -19,7 +19,7 @@
     document.addEventListener('load', ({ target }) => { if (target.id === 'web-font') target.media = 'all'; }, true);
   }
 </script>
-<meta name="app-build-id" content="axp-f223a40b6aed">
+<meta name="app-build-id" content="axp-ceedd9045d80">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX(AI 전환) 엔지니어. 빌딩 자동제어 11년의 경험을 바탕으로 변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -178,7 +178,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link id="web-font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-f223a40b6aed.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-ceedd9045d80.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -238,9 +238,9 @@
       </svg>
       <canvas class="orbit-field" aria-hidden="true"></canvas>
       <p class="orbit-core">현장의<br>판단</p>
-      <a class="orbit-node" data-orbit="quote" href="#sdhis" data-slide-target>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 11h6M9 15h6M9 19h3"/></svg>
-        <span><b>변압기 견적 초안</b> <small>4주 위탁 프로젝트</small></span>
+      <a class="orbit-node" data-orbit="vault" href="#sav" data-slide-target>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="11" r="3"/><path d="M12 8V6m0 10v-2M9 11H7m10 0h-2M8 18h8"/></svg>
+        <span><b>AI 지식·인계 볼트</b> <small>Agentic Vault</small></span>
       </a>
       <a class="orbit-node" data-orbit="trace" href="#spgt" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 5-2.5L17 5v5l-5 2.5L7 10zM7 5l5 2.5L17 5m-5 2.5v8M5 18v-2.5h14V18"/><rect x="2.5" y="18" width="5" height="3.5" rx=".7"/><rect x="16.5" y="18" width="5" height="3.5" rx=".7"/></svg>
@@ -264,57 +264,6 @@
       </a>
     </nav>
     </div>
-  </section>
-
-  <section class="slide" id="sdhis" data-title="변압기 견적 사례" data-group="소개와 경력">
-    <div class="case-head rise">
-      <div>
-        <div class="kicker">제조 AX 사례</div>
-        <h2>변압기 견적 초안 작성을 <span class="accent">자동화했습니다</span></h2>
-        <ul class="case-meta"><li>(주)디에이치아이에스</li><li>2026.07–08</li><li>4주 위탁 프로젝트</li><li>혼자 수행</li><li>업무 도구 10여 종</li></ul>
-      </div>
-      <div class="hero-actions">
-        <a class="action-link" href="cv.html#dhis">프로젝트 이력</a>
-        <a class="action-link" href="#s8" data-slide-target>기술 문의</a>
-      </div>
-    </div>
-    <div class="work-grid rise">
-      <article class="case-card work-main" data-reveal>
-        <h3>견적</h3>
-        <p>영업 데이터를 구조화했습니다. 요청 사양을 넣으면 도구가 자재 구성과 예상 금액을 산출하고 견적 초안을 만듭니다.</p>
-        <ol class="work-flow" aria-label="견적이 확정되기까지">
-          <li><b>요청 사양</b> <small>입력</small></li>
-          <li><b>자재 구성</b> <small>도구</small></li>
-          <li><b>예상 금액</b> <small>도구</small></li>
-          <li><b>견적 초안</b> <small>도구</small></li>
-          <li class="by-person"><b>최종 가격·납기</b> <small>영업 담당자</small></li>
-        </ol>
-        <p>최종 가격과 납기는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
-      </article>
-      <article class="case-card" data-reveal data-reveal-stagger="1"><h3>수출 업무</h3><p>해외 문의에 대한 회신과 영문 기술·통관 문서의 초안 작성·검토를 지원했습니다.</p></article>
-      <article class="case-card" data-reveal data-reveal-stagger="2"><h3>문서와 지식</h3><p>사내 기술 문서와 양식의 항목을 추출·정리하고, 업무 기준을 검색하는 지식관리 도구를 개발했습니다.</p></article>
-    </div>
-
-    <figure class="quote-example rise">
-      <figcaption>견적 예시 화면 <span>가상 문의 3건</span></figcaption>
-      <img class="quote-shot" src="assets/shots/quote-sample.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면. 문의 세 건 가운데 하나를 고르면 설계사양, 자재 구성, 견적, 납기 카드가 나옵니다. 모든 값은 샘플입니다.">
-      <p class="quote-notice">문의 하나를 고르면 사양, 자재 구성, 금액 범위, 납기를 한 화면에서 보여 줍니다. <b>준비된 예시이며 AI를 부르지 않습니다.</b> 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다. 금액과 납기는 모두 샘플입니다.</p>
-      <div class="quote-samples" role="radiogroup" aria-label="가상 문의 선택">
-        <input type="radio" class="sr-only" name="rfq" id="rfq-dc" aria-describedby="estimate-dc" checked>
-        <label for="rfq-dc">데이터센터</label>
-        <p id="estimate-dc"><em>샘플</em> 22.9 kV · 2,000 kVA <b>4,820만~5,310만 원</b> <span>표준 5주 · 긴급 3주</span></p>
-        <input type="radio" class="sr-only" name="rfq" id="rfq-parking" aria-describedby="estimate-parking">
-        <label for="rfq-parking">지하주차장</label>
-        <p id="estimate-parking"><em>샘플</em> 22.9 kV · 1,000 kVA <b>2,680만~2,960만 원</b> <span>표준 4주 · 긴급 2주</span></p>
-        <input type="radio" class="sr-only" name="rfq" id="rfq-marine" aria-describedby="estimate-marine">
-        <label for="rfq-marine">해상용</label>
-        <p id="estimate-marine"><em>샘플</em> 6.6 kV · 1,500 kVA <b>4,150만~4,720만 원</b> <span>표준 6주 · 긴급 3주</span></p>
-      </div>
-      <div class="quote-source">
-        <a class="action-link" href="https://technoetic.github.io/dh-instantquote/" target="_blank" rel="noopener">공개 예시 화면 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>
-        <p>구리 가격 지수가 100일 때의 샘플 금액<br><a href="https://github.com/Technoetic/dh-instantquote/blob/805e5363f12eedd060c2aa774104e567fed07944/src/lib/data/rfqPresets.ts#L25-L167" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
-      </div>
-    </figure>
   </section>
 
   <section class="slide" id="s3" data-title="현장 경험" data-group="소개와 경력">
@@ -471,7 +420,7 @@
         <div class="project-title"><h2>BarcodeQA</h2><a class="project-version" href="https://github.com/Technoetic/bqa/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
         <p class="project-intro">바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 기록합니다.</p>
         <ul class="project-stats" aria-label="주요 지표"><li><strong>8종</strong><span>지원 바코드 형식</span></li><li><strong>13가지</strong><span>시험한 손상 방법</span></li><li><strong>0장</strong><span>1,170장 중 잘못 읽음</span></li></ul>
-        <dl class="project-features"><div><dt>인쇄 전 승인</dt><dd>선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.</dd></div><div><dt>사진 판독</dt><dd>라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.</dd></div><div><dt>첫 판독과 저장</dt><dd>첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.</dd></div></dl>
+        <dl class="project-features"><div><dt>인쇄 전 승인</dt><dd>선 굵기·여백·GS1 규격을 검사하고 내장 판독기로 원문을 대조합니다.</dd></div><div><dt>사진 판독</dt><dd>라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.</dd></div><div><dt>첫 판독과 저장</dt><dd>첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.</dd></div></dl>
         <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#bqa" target="_blank" rel="noopener">v0.5.0 · 2026.12.25 측정<span class="sr-only"> (새 탭)</span></a></b> 세 형식의 합성 이미지 시험에서 원본 90/90장, 손상 981/1,170장을 맞게 읽었습니다. 못 읽은 것은 189장, 잘못 읽은 것은 0장입니다. 현장 첫 판독률과 인쇄 등급은 재지 않았습니다.</p>
         <div class="project-actions"><a href="https://github.com/Technoetic/bqa" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
       </div>
@@ -669,6 +618,57 @@
       <div class="tool-group"><h3>데이터와 보안 점검</h3><ul><li><a href="#sxc" data-slide-target><img class="tool-icon" id="tool-icon-sxc" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2351e4c6%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2351e4c6%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2351e4c6%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2012h4c6%200%2010%2016%2016%2016h4M8%2028h4c6%200%2010-16%2016-16h4%22%2F%3E%3Cpath%20d%3D%22m27%207%205%205-5%205m0%206%205%205-5%205%22%20stroke%3D%22%23d6fff3%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2228%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Semantic Crosscheck</b><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span></a></li><li><a href="#spg" data-slide-target><img class="tool-icon" id="tool-icon-spg" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffce6b%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffce6b%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffce6b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m20%205%2013%205v8q0%2010-13%2017Q7%2028%207%2018v-8z%22%20stroke-width%3D%222.8%22%2F%3E%3Cg%20stroke%3D%22%23ffebba%22%20stroke-width%3D%222.3%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M14%2015v7c0%204%2012%204%2012%200v-7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Node PG Defense</b><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span></a></li></ul></div>
       <div class="tool-group"><h3>글과 출처</h3><ul><li><a href="#sref" data-slide-target><img class="tool-icon" id="tool-icon-sref" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23d3fc70%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23d3fc70%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d3fc70%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2214%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20stroke%3D%22%23f6fff0%22%20stroke-width%3D%224%22%20d%3D%22M15%2026V15m0%206q1-6%207-6%22%2F%3E%3Cpath%20d%3D%22M22%2018%2032%208m-7%200h7v7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Reference Atlas</b><span>공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다</span></a></li><li><a href="#smv" data-slide-target><img class="tool-icon" id="tool-icon-smv" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2365dfff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2365dfff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365dfff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%2020%2014-14%207%207%22%2F%3E%3Cpath%20stroke%3D%22%23eb91ff%22%20d%3D%22m27%2013%207%207-7%207%22%2F%3E%3Cpath%20stroke%3D%22%23ffdc78%22%20d%3D%22m27%2027-7%207-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23a2ffbb%22%20d%3D%22m13%2027-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23f1fbff%22%20stroke-width%3D%222.4%22%20d%3D%22M12%2021h4l3-7%203%2012%203-7h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>md-viz</b><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span></a></li><li><a href="#snaver" data-slide-target><img class="tool-icon" id="tool-icon-snaver" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2356e68e%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2356e68e%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2356e68e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%2356e68e%22%20stroke%3D%22none%22%20d%3D%22M12%207h16q6%200%206%206v11q0%206-6%206h-4l-5%205v-5h-7q-6%200-6-6V13q0-6%206-6z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23083322%22%20d%3D%22M13%2025V12h4.5l5%207v-7H27v13h-4.5l-5-7v7z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>네이버 블로그 SEO·GEO</b><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span></a></li></ul></div>
     </div>
+  </section>
+
+  <section class="slide" id="sdhis" data-title="변압기 견적 사례" data-group="실습과 활동">
+    <div class="case-head rise">
+      <div>
+        <div class="kicker">제조 AX 사례</div>
+        <h2>변압기 견적 초안 작성을 <span class="accent">자동화했습니다</span></h2>
+        <ul class="case-meta"><li>(주)디에이치아이에스</li><li>2026.07–08</li><li>4주 위탁 프로젝트</li><li>혼자 수행</li><li>업무 도구 10여 종</li></ul>
+      </div>
+      <div class="hero-actions">
+        <a class="action-link" href="cv.html#dhis">프로젝트 이력</a>
+        <a class="action-link" href="#s8" data-slide-target>기술 문의</a>
+      </div>
+    </div>
+    <div class="work-grid rise">
+      <article class="case-card work-main" data-reveal>
+        <h3>견적</h3>
+        <p>영업 데이터를 구조화했습니다. 요청 사양을 넣으면 도구가 자재 구성과 예상 금액을 산출하고 견적 초안을 만듭니다.</p>
+        <ol class="work-flow" aria-label="견적이 확정되기까지">
+          <li><b>요청 사양</b> <small>입력</small></li>
+          <li><b>자재 구성</b> <small>도구</small></li>
+          <li><b>예상 금액</b> <small>도구</small></li>
+          <li><b>견적 초안</b> <small>도구</small></li>
+          <li class="by-person"><b>최종 가격·납기</b> <small>영업 담당자</small></li>
+        </ol>
+        <p>최종 가격과 납기는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
+      </article>
+      <article class="case-card" data-reveal data-reveal-stagger="1"><h3>수출 업무</h3><p>해외 문의에 대한 회신과 영문 기술·통관 문서의 초안 작성·검토를 지원했습니다.</p></article>
+      <article class="case-card" data-reveal data-reveal-stagger="2"><h3>문서와 지식</h3><p>사내 기술 문서와 양식의 항목을 추출·정리하고, 업무 기준을 검색하는 지식관리 도구를 개발했습니다.</p></article>
+    </div>
+
+    <figure class="quote-example rise">
+      <figcaption>견적 예시 화면 <span>가상 문의 3건</span></figcaption>
+      <img class="quote-shot" src="assets/shots/quote-sample.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면. 문의 세 건 가운데 하나를 고르면 설계사양, 자재 구성, 견적, 납기 카드가 나옵니다. 모든 값은 샘플입니다.">
+      <p class="quote-notice">문의 하나를 고르면 사양, 자재 구성, 금액 범위, 납기를 한 화면에서 보여 줍니다. <b>준비된 예시이며 AI를 부르지 않습니다.</b> 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다. 금액과 납기는 모두 샘플입니다.</p>
+      <div class="quote-samples" role="radiogroup" aria-label="가상 문의 선택">
+        <input type="radio" class="sr-only" name="rfq" id="rfq-dc" aria-describedby="estimate-dc" checked>
+        <label for="rfq-dc">데이터센터</label>
+        <p id="estimate-dc"><em>샘플</em> 22.9 kV · 2,000 kVA <b>4,820만~5,310만 원</b> <span>표준 5주 · 긴급 3주</span></p>
+        <input type="radio" class="sr-only" name="rfq" id="rfq-parking" aria-describedby="estimate-parking">
+        <label for="rfq-parking">지하주차장</label>
+        <p id="estimate-parking"><em>샘플</em> 22.9 kV · 1,000 kVA <b>2,680만~2,960만 원</b> <span>표준 4주 · 긴급 2주</span></p>
+        <input type="radio" class="sr-only" name="rfq" id="rfq-marine" aria-describedby="estimate-marine">
+        <label for="rfq-marine">해상용</label>
+        <p id="estimate-marine"><em>샘플</em> 6.6 kV · 1,500 kVA <b>4,150만~4,720만 원</b> <span>표준 6주 · 긴급 3주</span></p>
+      </div>
+      <div class="quote-source">
+        <a class="action-link" href="https://technoetic.github.io/dh-instantquote/" target="_blank" rel="noopener">공개 예시 화면 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>
+        <p>구리 가격 지수가 100일 때의 샘플 금액<br><a href="https://github.com/Technoetic/dh-instantquote/blob/805e5363f12eedd060c2aa774104e567fed07944/src/lib/data/rfqPresets.ts#L25-L167" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
+      </div>
+    </figure>
   </section>
 
   <section class="slide" id="stut" data-title="직접 조작하는 실습" data-group="실습과 활동">
@@ -2319,6 +2319,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-f223a40b6aed.js"></script>
+<script type="module" src="./assets/dist/main.axp-ceedd9045d80.js"></script>
 </body>
 </html>

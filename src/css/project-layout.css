@@ -86,7 +86,6 @@ a.project-version:hover { border-color: var(--accent-2); }
 .project-features dd { color: #b7c3d3; }
 .project-features a, .project-proof a { color: var(--accent-2); text-underline-offset: .2em; }
 .project-proof {
-  margin-top: auto;
   color: #a2b1c7;
   line-height: 1.55;
   font-size: 13px;

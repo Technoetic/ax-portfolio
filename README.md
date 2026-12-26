@@ -8,7 +8,7 @@
 
 | 궁금한 것 | 여는 화면 |
 | --- | --- |
-| 어떤 일을 했는지 | [변압기 견적 사례](https://technoetic.github.io/ax-portfolio/#sdhis), [현장 경험](https://technoetic.github.io/ax-portfolio/#s3), [이력 요약](https://technoetic.github.io/ax-portfolio/#scv) |
+| 어떤 일을 했는지 | [현장 경험](https://technoetic.github.io/ax-portfolio/#s3), [이력 요약](https://technoetic.github.io/ax-portfolio/#scv), [변압기 견적 사례](https://technoetic.github.io/ax-portfolio/#sdhis) |
 | 불량 원료가 어느 제품에 들어갔는지 찾는 방법 | [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt) |
 | 바코드가 한 번에 읽히지 않는 원인 | [BarcodeQA](https://technoetic.github.io/ax-portfolio/#sbqa) |
 | 소스가 사라진 VB6 프로그램을 옮기는 방법 | [VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6) |
@@ -23,7 +23,7 @@
 - `Space`와 `PageDown`은 화면보다 긴 장을 끝까지 읽어 내려간 다음에 다음 장을 엽니다. `Shift`+`Space`와 `PageUp`은 거꾸로 움직입니다.
 - `Home`과 `End`는 첫 장과 마지막 장을 엽니다. 부록에서는 부록 안에서만 움직입니다.
 - 화면 폭이 1050px 이하이면 모든 장이 한 문서로 이어져 그대로 내려 읽습니다.
-- 장마다 주소가 따로 있습니다. 하단의 ‘링크 복사’로 지금 보는 장의 주소를 공유할 수 있습니다. 예전에 쓰던 `#s4`, `#s5`, `#spr`, `#sw6` 주소도 해당 도구의 설명으로 이어집니다.
+- 장마다 주소가 따로 있습니다. 브라우저 주소창의 `#` 주소로 지금 보는 장을 바로 공유할 수 있습니다. 예전에 쓰던 `#s4`, `#s5`, `#spr`, `#sw6` 주소도 해당 도구의 설명으로 이어집니다.
 
 움직임을 줄이도록 설정한 기기에서는 애니메이션을 재생하지 않습니다. JavaScript가 꺼져 있으면 전체 내용이 한 문서로 나옵니다.
 

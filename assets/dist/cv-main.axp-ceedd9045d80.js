@@ -1,8 +1,8 @@
-import { EntryService } from './services/entry-service.axp-f20236a2f79c.js';
-import { VersionService } from './services/version-service.axp-f20236a2f79c.js';
-import { CountUp } from './visuals/count-up.axp-f20236a2f79c.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-f20236a2f79c.js';
-import { CvScreen } from './screens/cv-screen.axp-f20236a2f79c.js';
+import { EntryService } from './services/entry-service.axp-ceedd9045d80.js';
+import { VersionService } from './services/version-service.axp-ceedd9045d80.js';
+import { CountUp } from './visuals/count-up.axp-ceedd9045d80.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-ceedd9045d80.js';
+import { CvScreen } from './screens/cv-screen.axp-ceedd9045d80.js';
 
 function bootCv() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';

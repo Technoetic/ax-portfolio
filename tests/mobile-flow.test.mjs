@@ -189,12 +189,12 @@ test('scroll updates chapter controls once per frame without changing focus, che
   slides[0].appendChild(input);
   deck.setEditState({ dirty: true });
   window.scrollTo({ top: 600 });
-  window.scrollTo({ top: 4400 });
+  window.scrollTo({ top: 3400 });
   assert.equal(frames.size, 1);
   frame();
   assert.equal(controls['section-select'].value, 'spgt');
-  assert.equal(controls.counter.textContent, '05 / 13');
-  assert.equal(controls.dots.children[4]['aria-current'], 'step');
+  assert.equal(controls.counter.textContent, '04 / 13');
+  assert.equal(controls.dots.children[3]['aria-current'], 'step');
   assert.equal(location.hash, '#spgt');
   assert.equal(entries.length, 0);
   assert.equal(checks.length, 0);
@@ -242,14 +242,14 @@ test('the focus leaves the part that a phone hides, and stays in a chapter that 
   slide('stools').appendChild(link);
   root.activeElement = link;
   window.emit('keydown', { key: 'ArrowRight' });
-  assert.equal(location.hash, '#stut');
+  assert.equal(location.hash, '#sdhis');
   assert.equal(root.activeElement, link);
   await deck.navigateToIndex(SLIDE_IDS.indexOf('sxc'));
   assert.equal(root.activeElement, slide('sxc'));
   history.back();
   await settle();
-  assert.equal(location.hash, '#stut');
-  assert.equal(root.activeElement, slide('stut'), 'back from a tool');
+  assert.equal(location.hash, '#sdhis');
+  assert.equal(root.activeElement, slide('sdhis'), 'back from a tool');
   controls['section-select'].focus();
   await deck.navigateToIndex(SLIDE_IDS.indexOf('sxc'));
   assert.equal(root.activeElement, controls['section-select'], 'the header is there in both parts');
@@ -270,19 +270,19 @@ test('the focus leaves the part that a phone hides, and stays in a chapter that 
 test('a window that becomes wide hands the focus of a chapter that it closes to the current one', t => {
   const { root, slides, resize, window, frame, location } = setup(t, { hash: '#s3' });
   const link = new NodeStub('link');
-  slides[2].appendChild(link);
+  slides[1].appendChild(link);
   root.activeElement = link;
-  window.scrollTo({ top: 3000 });
+  window.scrollTo({ top: 2000 });
   frame();
   assert.equal(location.hash, '#scv');
   assert.equal(root.activeElement, link);
   resize(1440);
-  assert.equal(slides[2].inert, true);
-  assert.equal(root.activeElement, slides[3]);
+  assert.equal(slides[1].inert, true);
+  assert.equal(root.activeElement, slides[2]);
 });
 
 for (const width of [760, 768, FLOW_WIDTH]) test(`a reflow to ${width}px keeps the chapter and its last reading position`, t => {
-  const { slides, window, frame, location, entries } = setup(t, { hash: '#sdhis' });
+  const { slides, window, frame, location, entries } = setup(t, { hash: '#s3' });
   window.scrollTo({ top: 1060 });
   frame();
   slides[1].getBoundingClientRect = () => ({ top: 1420 - window.scrollY, height: 740 });
@@ -290,12 +290,12 @@ for (const width of [760, 768, FLOW_WIDTH]) test(`a reflow to ${width}px keeps t
   window.emit('resize');
   frame();
   frame();
-  assert.equal(location.hash, '#sdhis');
+  assert.equal(location.hash, '#s3');
   assert.equal(slides[1].getBoundingClientRect().top, 56);
   assert.equal(entries.length, 0);
 });
 
-for (const { from, top } of [{ from: 'sbqa', top: 5250 }, { from: 's7', top: 11250 }]) {
+for (const { from, top } of [{ from: 'sbqa', top: 4250 }, { from: 's7', top: 11250 }]) {
   test(`explicit chapter navigation from ${from} preserves the reading offset on back and ignores duplicate hashchange`, async t => {
     const { root, controls, history, entries, window, location, checks, frame, choose } = setup(t);
     window.scrollTo({ top });
@@ -412,25 +412,25 @@ for (const { name, act, loads } of [
 for (const width of [390, 761, 768, 1024, FLOW_WIDTH, FLOW_WIDTH + 1, 1440]) {
   const flows = width <= 1050;
   test(`a window of ${width}px ${flows ? 'reads all chapters in one page' : 'shows one slide at a time'}`, async t => {
-    const { deck, slides, window, history, location, checks, frame, choose, asked } = setup(t, { hash: '#sdhis', width });
+    const { deck, slides, window, history, location, checks, frame, choose, asked } = setup(t, { hash: '#s3', width });
     assert.deepEqual(asked, ['(max-width: 1050px)'], 'one question for the reading mode');
     assert.equal(slides.filter(slide => slide.inert).length, flows ? 0 : SLIDE_IDS.length - 1);
     assert.equal(history.scrollRestoration, flows ? 'manual' : 'auto');
     assert.equal(window.scrollY, flows ? 1000 : 0);
     window.scrollTo({ top: 2050 });
     frame();
-    assert.equal(location.hash, flows ? '#s3' : '#sdhis');
+    assert.equal(location.hash, flows ? '#scv' : '#s3');
     // The browser scrolls the page. Only the deck with single slides handles the wheel, a swipe and the keys.
     window.emit('touchstart', { touches: [{ clientX: 300, clientY: 100 }] });
     window.emit('touchend', { touches: [], changedTouches: [{ clientX: 100, clientY: 100 }] });
-    assert.equal(location.hash, '#s3');
+    assert.equal(location.hash, '#scv');
     if (flows) assert.equal(window.emit('keydown', { key: ' ' }), true);
     await settle();
     assert.equal(checks.length, flows ? 0 : 1);
     choose('sbqa');
     assert.equal(location.hash, '#sbqa');
     assert.equal(slides[deck.currentIndex].id, 'sbqa');
-    if (flows) assert.equal(window.scrollY, 5000);
+    if (flows) assert.equal(window.scrollY, 4000);
   });
 }
 
@@ -447,9 +447,9 @@ test('a tablet that is turned across the border keeps the place in the chapter',
   read(slide, 0);
   window.innerWidth = 1180;
   resize(820);
-  assert.equal(window.scrollY, 5400);
+  assert.equal(window.scrollY, 4400);
   assert.equal(slides[deck.currentIndex], slide);
-  window.scrollTo({ top: 5650 });
+  window.scrollTo({ top: 4650 });
   frame();
   resize(1180);
   assert.equal(slide.scrollTop, 650);
@@ -459,7 +459,7 @@ test('a tablet that is turned across the border keeps the place in the chapter',
   choose('sbqa');
   await settle();
   resize(820);
-  assert.equal(window.scrollY, 5000);
+  assert.equal(window.scrollY, 4000);
 });
 
 test('crossing the border restores the current desktop slide and cancels pending scroll work on disposal', async t => {

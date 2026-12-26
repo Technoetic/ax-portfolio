@@ -57,7 +57,7 @@ test('the main flow holds 13 slides, the appendix holds 10 tools, and #s5/#s4 st
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
   ]);
 
-  const main = ['s0', 'sdhis', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'stut', 'sbcp', 's6', 's7', 's8'];
+  const main = ['s0', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'sdhis', 'stut', 'sbcp', 's6', 's7', 's8'];
   const appendix = ['sav', 'sdr', 'sxc', 'spg', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
   assert.deepEqual(MAIN_SLIDE_IDS, main);
   assert.deepEqual(APPENDIX_SLIDE_IDS, appendix);

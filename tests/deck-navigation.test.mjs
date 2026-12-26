@@ -444,7 +444,7 @@ test('the chapter list and the slide links lead from one part to the other', t =
   assert.equal(el('counter').textContent, '부록 03 / 10');
   click(back);
   assert.equal(look(), 'stools');
-  assert.equal(el('counter').textContent, '08 / 13');
+  assert.equal(el('counter').textContent, '07 / 13');
   choose('snaver');
   assert.equal(look(), 'snaver');
   assert.equal(document.activeElement, el('section-select'));
@@ -454,25 +454,25 @@ test('the chapter list and the slide links lead from one part to the other', t =
 test('a move is on screen before the version request is answered', async t => {
   openDeck(t);
   press('ArrowRight');
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   assert.equal(history.length, 2);
   press('ArrowRight');
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.equal(page.requests.length, 1, 'two fast moves share one request');
   await page.answer(LOADED);
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.deepEqual(page.replaced, []);
   assert.equal(banner(), '');
 });
 
 for (const { name, act, slide } of [
-  { name: 'a key', act: () => press('ArrowRight'), slide: 'sdhis' },
-  { name: 'two fast keys', act: () => { press('ArrowRight'); press('ArrowRight'); }, slide: 's3' },
-  { name: 'a double click', act: () => { click(el('next')); click(el('next'), { detail: 2 }); }, slide: 's3' },
+  { name: 'a key', act: () => press('ArrowRight'), slide: 's3' },
+  { name: 'two fast keys', act: () => { press('ArrowRight'); press('ArrowRight'); }, slide: 'scv' },
+  { name: 'a double click', act: () => { click(el('next')); click(el('next'), { detail: 2 }); }, slide: 'scv' },
   { name: 'a dot', act: () => click(dotFor('s6')), slide: 's6' },
   { name: 'the chapter list in Chrome and Edge', act: () => choose('sxc'), slide: 'sxc' },
   { name: 'the chapter list in Firefox', act: () => choose('sxc', list => list.querySelectorAll('option').at(-1)), slide: 'sxc' },
-  { name: 'the wheel', act: () => spin(20, 100), slide: 'sdhis' },
+  { name: 'the wheel', act: () => spin(20, 100), slide: 's3' },
   { name: 'an address edited by hand', act: () => page.jump('#spr'), slide: 'sdr' },
   { name: 'an address edited while a check is running', act: () => { press('ArrowRight'); page.jump('#s6'); }, slide: 's6' },
   { name: 'a step back while a check is running', act: () => { press('End'); press('Home'); history.back(); }, slide: 's8' },
@@ -491,15 +491,15 @@ for (const type of TOUCHES) {
   test(`${type} after a move keeps the page and leaves the update to the next move`, async t => {
     openDeck(t);
     press('ArrowRight');
-    dispatch(el('sdhis'), type, { key: 'Tab', deltaX: 0, deltaY: 1, timeStamp: page.now, touches: [] });
+    dispatch(el('s3'), type, { key: 'Tab', deltaX: 0, deltaY: 1, timeStamp: page.now, touches: [] });
     await page.answer(DEPLOYED);
     assert.deepEqual(page.replaced, []);
     assert.match(banner(), /다음 슬라이드로 이동하면 적용합니다/);
-    assert.equal(look(), 'sdhis');
-    press('ArrowRight');
     assert.equal(look(), 's3');
+    press('ArrowRight');
+    assert.equal(look(), 'scv');
     await page.answer(DEPLOYED);
-    assert.deepEqual(page.reloads(), [`${DEPLOYED} #s3`]);
+    assert.deepEqual(page.reloads(), [`${DEPLOYED} #scv`]);
   });
 }
 
@@ -518,7 +518,7 @@ test('an unsaved input never stops a move, only the reload', async t => {
   const deck = openDeck(t);
   deck.setEditState({ dirty: true });
   press('ArrowRight');
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   await page.answer(DEPLOYED);
   assert.match(banner(), /입력한 값이 사라지지 않게/);
   deck.setEditState({ dirty: false });
@@ -526,23 +526,23 @@ test('an unsaved input never stops a move, only the reload', async t => {
   press('ArrowRight');
   deck.setEditState({ saving: true });
   await page.answer(DEPLOYED);
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.deepEqual(page.replaced, [], 'an input that appears during the request counts as well');
   deck.setEditState({ saving: false });
   press('ArrowRight');
   await page.answer(DEPLOYED);
-  assert.deepEqual(page.reloads(), [`${DEPLOYED} #scv`]);
+  assert.deepEqual(page.reloads(), [`${DEPLOYED} #spgt`]);
 });
 
 test('a lost or slow version request leaves the opened slide alone', async t => {
   openDeck(t);
   press('ArrowRight');
   await page.loseNetwork();
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   press('ArrowRight');
   page.wait(1800);
   await settle();
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.equal(page.requests.length, 0);
   assert.deepEqual(page.replaced, []);
   assert.equal(banner(), '');
@@ -557,12 +557,12 @@ test('a known deployment is not loaded while the server cannot be reached', asyn
   await page.answer(DEPLOYED);
   press('ArrowRight');
   await page.loseNetwork();
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.deepEqual(page.replaced, [], 'a reload would replace a working page with an error page');
   assert.match(banner(), /새 버전이 배포됐습니다/);
   press('ArrowRight');
   await page.answer(DEPLOYED);
-  assert.deepEqual(page.reloads(), [`${DEPLOYED} #scv`]);
+  assert.deepEqual(page.reloads(), [`${DEPLOYED} #spgt`]);
 });
 
 test('a return to the tab shows a new deployment but does not load it', async t => {
@@ -585,7 +585,7 @@ test('a return to the tab shows a new deployment but does not load it', async t 
 test('a disposed deck ignores the answer it was waiting for and every later input', async t => {
   const deck = openDeck(t);
   spin(1, 100);
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   deck.dispose();
   await page.answer(DEPLOYED);
   page.wait(2000);
@@ -594,19 +594,19 @@ test('a disposed deck ignores the answer it was waiting for and every later inpu
   press('ArrowRight');
   click(el('next'));
   history.back();
-  assert.equal(document.querySelector('.slide.active').id, 'sdhis');
+  assert.equal(document.querySelector('.slide.active').id, 's3');
   assert.equal(window.listeners.length + document.listeners.length, 0);
 });
 
 test('Space and PageDown read a long slide to its end before they open the next one', t => {
-  openDeck(t, '#sdhis', { tall: { sdhis: 2000 } });
-  const slide = el('sdhis');
+  openDeck(t, '#s3', { tall: { s3: 2000 } });
+  const slide = el('s3');
   const readable = 800 - 90 - 110;
   for (const [key, back] of [[' ', { shiftKey: true }], ['PageDown', {}]]) {
     const stops = [0];
     while (stops.at(-1) < 1200) {
       assert.equal(press(key), 'deck');
-      assert.equal(look(), 'sdhis');
+      assert.equal(look(), 's3');
       const step = slide.scrollTop - stops.at(-1);
       assert.ok(step > 0 && step <= readable, `a step of ${step}px must not skip a line`);
       stops.push(slide.scrollTop);
@@ -614,13 +614,13 @@ test('Space and PageDown read a long slide to its end before they open the next 
     assert.equal(slide.scrollBehavior, 'smooth');
     assert.equal(stops.length, 4);
     press(key);
-    assert.equal(look(), 's3');
+    assert.equal(look(), 'scv');
     const up = key === ' ' ? ' ' : 'PageUp';
     press(up, back);
-    assert.equal(look(), 'sdhis', 'the same keys lead back');
+    assert.equal(look(), 's3', 'the same keys lead back');
     slide.scrollTop = 1200;
     press(up, back);
-    assert.equal(look(), 'sdhis');
+    assert.equal(look(), 's3');
     assert.ok(slide.scrollTop < 1200 && slide.scrollTop >= 1200 - readable);
     slide.scrollTop = 0;
   }
@@ -629,14 +629,14 @@ test('Space and PageDown read a long slide to its end before they open the next 
 });
 
 test('a slide without overflow is left at once, and reduced motion scrolls without animation', t => {
-  openDeck(t, '', { reducedMotion: true, tall: { sdhis: 1000 } });
-  press(' ');
-  assert.equal(look(), 'sdhis');
-  press(' ');
-  assert.equal(look(), 'sdhis');
-  assert.equal(el('sdhis').scrollBehavior, 'instant');
+  openDeck(t, '', { reducedMotion: true, tall: { s3: 1000 } });
   press(' ');
   assert.equal(look(), 's3');
+  press(' ');
+  assert.equal(look(), 's3');
+  assert.equal(el('s3').scrollBehavior, 'instant');
+  press(' ');
+  assert.equal(look(), 'scv');
 });
 
 test('Home and End lead to the start and the end of a long slide that is already open', t => {
@@ -706,7 +706,7 @@ for (const { name, tag, attributes, checked, keeps } of [
     const deck = openDeck(t, '#s3', { inside: { s3: [control] }, tall: { s3: 3000 } });
     for (const place of tag === 'button' ? [control, label] : [control]) {
       for (const key of KEYS) {
-        deck.showSlide(2, { historyMode: 'replace', immediate: true });
+        deck.showSlide(1, { historyMode: 'replace', immediate: true });
         el('s3').scrollTop = 500;
         place.focus();
         // Up and down scroll the slide around the control, which the browser does by itself.
@@ -714,7 +714,7 @@ for (const { name, tag, attributes, checked, keeps } of [
         assert.equal(press(key), deckKey ? 'deck' : 'browser', `${name}: ${JSON.stringify(key)}`);
       }
     }
-    deck.showSlide(2, { historyMode: 'replace', immediate: true });
+    deck.showSlide(1, { historyMode: 'replace', immediate: true });
     control.focus();
     for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
       assert.equal(press('ArrowRight', { [modifier]: true }), 'browser');
@@ -733,45 +733,45 @@ test('a key that another script has taken does not move the deck', t => {
 });
 
 test('arrow keys scroll the slide even when the focus is in the header', t => {
-  openDeck(t, '#sdhis', { tall: { sdhis: 2000 } });
+  openDeck(t, '#s3', { tall: { s3: 2000 } });
   el('cv').focus();
   assert.equal(press('ArrowDown'), 'deck');
-  assert.ok(el('sdhis').scrollTop > 0);
-  assert.equal(document.activeElement, el('sdhis'));
-  const { scrollTop } = el('sdhis');
+  assert.ok(el('s3').scrollTop > 0);
+  assert.equal(document.activeElement, el('s3'));
+  const { scrollTop } = el('s3');
   assert.equal(press('ArrowDown'), 'browser', 'the slide holds the focus now and scrolls by itself');
-  assert.ok(el('sdhis').scrollTop > scrollTop);
+  assert.ok(el('s3').scrollTop > scrollTop);
   press('ArrowUp');
   press('ArrowUp');
   el('contact').focus();
   assert.equal(press(' '), 'deck', 'Space does not open a link');
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   assert.equal(document.activeElement, el('contact'));
   assert.equal(press('ArrowRight'), 'deck');
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.equal(document.activeElement, el('contact'), 'a move does not take the focus out of the header');
 });
 
 test('after a mouse click on a control the keys belong to the slide, after a key they stay', t => {
-  openDeck(t, '', { tall: { sdhis: 2000 } });
-  for (const control of [() => el('next'), () => dotFor('sdhis')]) {
+  openDeck(t, '', { tall: { s3: 2000 } });
+  for (const control of [() => el('next'), () => dotFor('s3')]) {
     click(control());
-    assert.equal(look(), 'sdhis');
-    assert.equal(document.activeElement, el('sdhis'));
+    assert.equal(look(), 's3');
+    assert.equal(document.activeElement, el('s3'));
     press(' ');
-    assert.equal(look(), 'sdhis', 'Space must not press the button again');
-    assert.ok(el('sdhis').scrollTop > 0);
+    assert.equal(look(), 's3', 'Space must not press the button again');
+    assert.ok(el('s3').scrollTop > 0);
     click(el('prev'));
     assert.equal(document.activeElement, el('s0'));
   }
   el('next').focus();
   press('Enter');
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   assert.equal(document.activeElement, el('next'));
   press('PageDown');
-  assert.ok(el('sdhis').scrollTop > 0);
+  assert.ok(el('s3').scrollTop > 0);
   press(' ');
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   assert.equal(document.activeElement, el('next'));
   dotFor('s6').focus();
   press('Enter');
@@ -780,7 +780,7 @@ test('after a mouse click on a control the keys belong to the slide, after a key
 });
 
 test('a button that has just been switched off at the end of the part keeps neither the focus nor a key', t => {
-  openDeck(t, '#sdhis', { tall: { s8: 1000 } });
+  openDeck(t, '#s3', { tall: { s8: 1000 } });
   el('prev').focus();
   press('Enter');
   assert.equal(look(), 's0');
@@ -827,67 +827,67 @@ test('the focus leaves a dot that disappears with its part', t => {
 });
 
 test('a spin that reaches the end of a slide does not also leave it', t => {
-  openDeck(t, '#sdhis', { tall: { sdhis: 2000 } });
+  openDeck(t, '#s3', { tall: { s3: 2000 } });
   spin(60, 100);
-  assert.equal(el('sdhis').scrollTop, 1200);
-  assert.equal(look(), 'sdhis');
+  assert.equal(el('s3').scrollTop, 1200);
+  assert.equal(look(), 's3');
   page.wait(300);
   spin(1, 100);
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
   page.wait(1000);
   spin(1, -100);
-  assert.equal(look(), 'sdhis');
-  assert.equal(el('sdhis').scrollTop, 0);
+  assert.equal(look(), 's3');
+  assert.equal(el('s3').scrollTop, 0);
   page.wait(1000);
   spin(1, 100);
   page.wait(1000);
   spin(5, -100);
-  assert.equal(look(), 'sdhis', 'the same holds at the top');
+  assert.equal(look(), 's3', 'the same holds at the top');
 });
 
 test('one long spin opens one slide, however short the slides are', t => {
   openDeck(t);
   spin(150, 40);
-  assert.equal(look(), 'sdhis');
-  page.wait(300);
-  spin(150, 40);
   assert.equal(look(), 's3');
   page.wait(300);
+  spin(150, 40);
+  assert.equal(look(), 'scv');
+  page.wait(300);
   spin(150, -40);
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
 });
 
 for (const { name, rest } of [
   { name: 'reaches the slide under the pointer', rest: () => ({}) },
   // Chromium sends a gesture to the element on which it began. Once it scrolls, no script can stop it.
-  { name: 'still belongs to the closing slide', rest: () => ({ over: el('sdhis'), cancelable: false }) },
+  { name: 'still belongs to the closing slide', rest: () => ({ over: el('s3'), cancelable: false }) },
 ]) {
   test(`the spin that opens a long slide leaves it at its top, when the rest ${name}`, t => {
-    openDeck(t, '#sdhis', { tall: { s3: 1600 } });
+    openDeck(t, '#s3', { tall: { scv: 1600 } });
     spin(60, 40, rest());
-    assert.equal(look(), 's3');
-    assert.equal(el('s3').scrollTop, 0);
+    assert.equal(look(), 'scv');
+    assert.equal(el('scv').scrollTop, 0);
     page.wait(300);
     spin(3, 40, rest());
-    assert.equal(el('s3').scrollTop, 120, 'the next spin reads the slide');
+    assert.equal(el('scv').scrollTop, 120, 'the next spin reads the slide');
   });
 }
 
 test('the rest of a spin scrolls the opened slide neither over its controls nor after a key', t => {
   const field = new El('textarea');
   const wide = Object.assign(new El('pre'), { css: { overflowX: 'auto' }, scrollWidth: 2000 });
-  openDeck(t, '#sdhis', { tall: { s3: 1600, scv: 1600 }, inside: { s3: [field, wide] } });
+  openDeck(t, '#s3', { tall: { scv: 1600, spgt: 1600 }, inside: { scv: [field, wide] } });
   spin(1, 100);
-  assert.equal(look(), 's3');
-  for (const over of [field, wide, el('cv'), el('s3')]) spin(20, 40, { over });
-  assert.equal(el('s3').scrollTop, 0);
+  assert.equal(look(), 'scv');
+  for (const over of [field, wide, el('cv'), el('scv')]) spin(20, 40, { over });
+  assert.equal(el('scv').scrollTop, 0);
   page.wait(300);
   spin(5, 40);
-  assert.equal(el('s3').scrollTop, 200);
+  assert.equal(el('scv').scrollTop, 200);
   press('ArrowRight');
   spin(20, 40);
-  assert.equal(look(), 'scv');
-  assert.equal(el('scv').scrollTop, 0, 'the swipe was meant for the slide before');
+  assert.equal(look(), 'spgt');
+  assert.equal(el('spgt').scrollTop, 0, 'the swipe was meant for the slide before');
 });
 
 test('a spin that finds no further slide can turn back at once', t => {
@@ -900,40 +900,40 @@ test('a spin that finds no further slide can turn back at once', t => {
 });
 
 test('the spin that opens a slide is no touch, however long it is', async t => {
-  openDeck(t, '', { tall: { sdhis: 1600 } });
+  openDeck(t, '', { tall: { s3: 1600 } });
   spin(100, 40);
   await page.answer(DEPLOYED);
-  assert.deepEqual(page.reloads(), [`${DEPLOYED} #sdhis`]);
+  assert.deepEqual(page.reloads(), [`${DEPLOYED} #s3`]);
 });
 
 test('a second spin counts as a touch, however soon the reader begins to read', async t => {
-  openDeck(t, '', { tall: { sdhis: 1600 } });
+  openDeck(t, '', { tall: { s3: 1600 } });
   spin(1, 100);
   page.wait(300);
   spin(1, 40);
-  assert.equal(el('sdhis').scrollTop, 40);
+  assert.equal(el('s3').scrollTop, 40);
   await page.answer(DEPLOYED);
   assert.deepEqual(page.reloads(), []);
   assert.match(banner(), /다음 슬라이드로 이동하면 적용합니다/);
 });
 
 test('small wheel deltas read a slide but never leave it', t => {
-  openDeck(t, '#sdhis', { tall: { sdhis: 1000 } });
+  openDeck(t, '#s3', { tall: { s3: 1000 } });
   spin(200, 4);
-  assert.equal(el('sdhis').scrollTop, 200);
+  assert.equal(el('s3').scrollTop, 200);
   page.wait(300);
   spin(400, 4);
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   page.wait(300);
   for (const delta of [1, 3, 7, 14]) spin(1, delta);
-  assert.equal(look(), 's3', 'a spin that starts slowly still counts');
+  assert.equal(look(), 'scv', 'a spin that starts slowly still counts');
 });
 
 test('the wheel works over the header and ignores zoom, sideways turns and form fields', t => {
   const field = new El('input', { type: 'email' });
-  openDeck(t, '#sdhis', { tall: { sdhis: 1000 }, inside: { sdhis: [field] } });
+  openDeck(t, '#s3', { tall: { s3: 1000 }, inside: { s3: [field] } });
   spin(1, 100, { over: el('cv') });
-  assert.equal(el('sdhis').scrollTop, 100);
+  assert.equal(el('s3').scrollTop, 100);
   const event = dispatch(el('cv'), 'wheel', { deltaX: 0, deltaY: 0.5, timeStamp: page.now });
   assert.equal(event.defaultPrevented, true, 'the deck scrolls here, so the browser must not do it as well');
   spin(1, 100, { over: el('cv') });
@@ -941,15 +941,15 @@ test('the wheel works over the header and ignores zoom, sideways turns and form 
   spin(3, 100, { ctrlKey: true });
   spin(3, 50, { deltaX: 90 });
   spin(3, 100, { over: field });
-  assert.equal(look(), 'sdhis');
+  assert.equal(look(), 's3');
   page.wait(300);
   spin(1, 100, { over: el('cv') });
-  assert.equal(look(), 's3');
+  assert.equal(look(), 'scv');
 });
 
 for (const { name, points, over = () => el('s3'), opens = 's3' } of [
   { name: 'a swipe to the left opens the next slide', points: [[600, 300], [500, 305], [420, 310]], opens: 'scv' },
-  { name: 'a swipe to the right opens the previous slide', points: [[300, 300], [380, 296], [480, 290]], opens: 'sdhis' },
+  { name: 'a swipe to the right opens the previous slide', points: [[300, 300], [380, 296], [480, 290]], opens: 's0' },
   { name: 'a drag that begins downwards and ends sideways only scrolls', points: [[600, 300], [590, 400], [400, 420]] },
   { name: 'a steep swipe does not move', points: [[600, 300], [500, 390]] },
   { name: 'a short swipe does not move', points: [[600, 300], [560, 300]] },
@@ -1003,7 +1003,7 @@ test('back and forward are handled once and add no history', async t => {
   press('ArrowRight');
   await page.answer(LOADED);
   assert.equal(history.length, 3);
-  for (const [step, slide] of [['back', 'sdhis'], ['back', 's0'], ['forward', 'sdhis'], ['forward', 's3']]) {
+  for (const [step, slide] of [['back', 's3'], ['back', 's0'], ['forward', 's3'], ['forward', 'scv']]) {
     const checks = page.screen.navSeq;
     history[step]();
     assert.equal(look(), slide);
@@ -1017,7 +1017,7 @@ test('back and forward are handled once and add no history', async t => {
   assert.equal(history.length, 3);
   history.forward();
   await page.answer(DEPLOYED);
-  assert.deepEqual(page.reloads(), [`${DEPLOYED} #sdhis`], 'a step back or forward also loads a new deployment');
+  assert.deepEqual(page.reloads(), [`${DEPLOYED} #s3`], 'a step back or forward also loads a new deployment');
 });
 
 test('old addresses are replaced and unknown ones open the cover, at the start and by hand', t => {
@@ -1128,7 +1128,7 @@ for (const { name, act } of [
     assert.match(banner(), /다음 슬라이드로 이동하면 적용합니다/);
     press('ArrowRight');
     await page.answer(DEPLOYED);
-    assert.deepEqual(page.reloads(), [`${DEPLOYED} #sdhis`]);
+    assert.deepEqual(page.reloads(), [`${DEPLOYED} #s3`]);
   });
 }
 
