@@ -105,6 +105,44 @@ function fixture({ tabCount = 3, reduced = false, isConsole = true, inline = fal
   };
 }
 
+test('the five-step quote flow only plays in view and never creates a tab timer', () => {
+  const f = fixture();
+  const attrs = new Set();
+  const flow = Object.assign(new EventTarget(), {
+    matches: selector => selector === '.work-flow',
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    setAttribute: name => attrs.add(name),
+    hasAttribute: name => attrs.has(name),
+    removeAttribute: name => attrs.delete(name),
+  });
+  f.controller.activateSlide({ querySelector: s => s.includes('.work-flow') ? flow : null });
+  assert.equal(f.observers.at(-1).target, flow);
+  const playing = () => attrs.has('data-playing');
+  assert.equal(playing(), false);
+  f.visible(1);
+  assert.equal(playing(), true);
+  assert.equal(f.timers.size, 0);
+  f.visible(0);
+  assert.equal(playing(), false);
+  f.visible(1);
+  f.root.hidden = true;
+  f.root.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(playing(), false);
+  f.root.hidden = false;
+  f.root.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(playing(), true);
+  f.media.matches = true;
+  f.media.dispatchEvent(new Event('change'));
+  assert.equal(playing(), false);
+  f.media.matches = false;
+  f.media.dispatchEvent(new Event('change'));
+  assert.equal(playing(), true);
+  f.controller.activateSlide(f.first.slide);
+  assert.equal(playing(), false);
+  f.controller.dispose();
+});
+
 test('inline project-map steps sequentially through tabs 1 -> 2 -> 3 -> 1 infinitely while replaying each tab from frame 0', () => {
   const f = fixture({ isConsole: false, inline: true, tabCount: 3 });
   f.visible(0.5);

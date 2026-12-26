@@ -4,7 +4,7 @@ const TAU = Math.PI * 2;
 const BASE_PACE = 1;
 const ACTIVE_PACE = 1.68;
 const FRAME_MS = 24;
-const TONES = { quote: '#ff9dc2', trace: '#68aaff', barcode: '#bf9dff', vb6: '#54e2c2', tools: '#ffad67', field: '#f4d77a' };
+const TONES = { vault: '#ff9dc2', trace: '#68aaff', barcode: '#bf9dff', vb6: '#54e2c2', tools: '#ffad67', field: '#f4d77a' };
 
 function disc(ctx, x, y, radius, color, alpha) {
   if (!(radius > 0) || alpha <= 0) return;
@@ -309,8 +309,8 @@ export class ProjectOrbit {
         const key = node.dataset.orbit;
         const x = node.offsetLeft - width / 2, y = node.offsetTop - height / 2;
         const side = key === 'trace' || key === 'tools';
-        const cx = width * (key === 'quote' ? -.12 : key === 'field' ? .09 : Math.sign(x) * (side ? .28 : -.032));
-        const cy = height * (key === 'quote' ? -.20 : key === 'field' ? .26 : Math.sign(y) * (side ? -.114 : .324));
+        const cx = width * (key === 'vault' ? -.12 : key === 'field' ? .09 : Math.sign(x) * (side ? .28 : -.032));
+        const cy = height * (key === 'vault' ? -.20 : key === 'field' ? .26 : Math.sign(y) * (side ? -.114 : .324));
         const trace = t => {
           const v = 1 - t;
           return [v * (v * x + 2 * t * cx), v * (v * y + 2 * t * cy)];

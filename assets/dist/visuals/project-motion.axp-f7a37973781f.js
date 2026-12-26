@@ -58,7 +58,7 @@ export class ProjectMotion {
   }
 
   activateSlide(slide) {
-    const next = slide?.querySelector('.project-demo') ?? null;
+    const next = slide?.querySelector('.project-demo, .work-flow') ?? null;
     if (next === this.figure) return;
     this.stop();
     this.slideEvents?.abort();
@@ -81,7 +81,8 @@ export class ProjectMotion {
       ? CONSOLE_STEP_MS
       : TAB_STEP_MS;
     // Inline details keep the map illustration instead of mounting a second scene.
-    if (!this.art && !next?.querySelector('.project-map')) return;
+    // The quote flow uses the same visibility lifecycle without an interactive picker.
+    if (!this.art && !next?.querySelector('.project-map') && !next?.matches?.('.work-flow')) return;
 
     this.slideEvents = new AbortController();
     const options = { signal: this.slideEvents.signal };
