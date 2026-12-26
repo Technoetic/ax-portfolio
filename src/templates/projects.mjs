@@ -56,7 +56,7 @@ export const projects = {
   },
   spgt: {
     repo: 'epcis', name: 'EPCIS &amp; CBV', area: '제조 이력 추적',
-    intro: '불량 원료가 들어간 제품을 찾아, 이미 출하된 것과 공장에 남은 것을 나눕니다. 품질 담당자가 회수 범위를 정할 때 쓰는 도구입니다. 기록이 제조·물류 사건의 표준 형식(EPCIS)과 표준 용어(CBV)를 지키는지도 검사합니다. 이력은 PostgreSQL {{measured.epcis.postgres}}에 쌓고, Node.js 명령이나 AI 개발 도구의 플러그인으로 씁니다. 2026년 12월에 처음 공개했습니다.',
+    intro: '불량 원료가 들어간 제품을 찾아, 이미 출하된 것과 공장에 남은 것을 나눕니다. 품질 담당자가 회수 범위를 정할 때 쓰는 도구입니다. 기록이 제조·물류 사건의 표준 형식(EPCIS)과 표준 용어(CBV)를 지키는지도 검사합니다.',
     stats: [['{{measured.epcis.eventTypes}}종', '기록하는 사건 유형'], ['{{measured.epcis.terms}}개', '검사하는 표준 용어'], ['{{measured.epcis.controls}}개', '데이터베이스 점검 항목']],
     features: [
       ['회수 범위', '원료 분할과 조립 이력을 따라 출하품과 공장 내 보류 대상을 구분합니다.'],
@@ -67,7 +67,7 @@ export const projects = {
   },
   sbqa: {
     repo: 'mes-barcode-bqa', name: 'BarcodeQA', area: '바코드 라벨 검증',
-    intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 기록합니다. Node.js 명령으로 HTML 파일을 만들어 브라우저에서 쓰고, AI 개발 도구의 플러그인으로도 씁니다. 2026년 12월에 처음 공개했습니다.',
+    intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 기록합니다.',
     stats: [['{{measured.mes-barcode-bqa.symbologies}}종', '지원 바코드 형식'], ['{{measured.mes-barcode-bqa.degradations}}가지', '시험한 손상 방법'], ['{{measured.mes-barcode-bqa.misread}}장', '{{measured.mes-barcode-bqa.degradedTotal}}장 중 잘못 읽음']],
     features: [
       ['인쇄 전 승인', '선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.'],
@@ -78,7 +78,7 @@ export const projects = {
   },
   svb6: {
     repo: 'vb6-recovery', name: 'VB6 Recovery', area: '옛 VB6 프로그램 소스 복원',
-    intro: '소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다. 옛 프로그램을 새 시스템으로 옮기는 담당자가 쓰는 도구입니다. 파일을 실행하지 않고, 확정하지 못한 곳에는 표식을 남깁니다. Windows에서는 ZIP을 풀어 바로 쓰고, AI 개발 도구에 플러그인으로도 설치합니다. 2026년 12월에 처음 공개했습니다.',
+    intro: '소스가 사라진 VB6(Visual Basic 6) 프로그램을 읽어 검토용 코드를 만듭니다. 옛 프로그램을 새 시스템으로 옮기는 담당자가 쓰는 도구입니다. 파일을 실행하지 않고, 확정하지 못한 곳에는 표식을 남깁니다.',
     stats: [['{{measured.vb6-recovery.pcodeExact}}', '원본과 같은 문장(중간 코드)'], ['{{measured.vb6-recovery.perspectives}}가지', '검토할 함수를 고르는 필터'], ['3종', '읽는 파일(EXE·DLL·OCX)']],
     features: [
       ['분석 시작', '분석 권한이 있는 EXE·DLL·OCX 파일을 Recover.cmd에 끌어다 놓습니다.'],

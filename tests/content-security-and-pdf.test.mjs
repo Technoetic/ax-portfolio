@@ -119,7 +119,8 @@ test('the tool list opens every appendix slide once and says what each tool does
   for (const [, id, , does] of targets) assert.equal(does, printedLine(projects[id].does));
   assert.doesNotMatch(list, /target="_blank"/);
   assert.match(words(list), /직접 개발한 오리지널 도구 10종/);
-  assert.match(words(list), /외부 도구가 아닙니다/);
+  assert.match(words(list), /문제 정의부터 설계·구현·검증까지 직접 만든 오리지널 도구입니다\./);
+  assert.doesNotMatch(words(list), /이름을 누르면 설명이 열립니다|외부 도구가 아닙니다/);
   assert.match(list, /class="tool-origin-strip\b/);
   for (const id of APPENDIX_SLIDE_IDS) {
     assert.match(section(id), /<a class="project-back" href="#stools" data-slide-target>개발 도구 목록<\/a>/, `#${id} needs a way back`);

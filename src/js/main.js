@@ -3,7 +3,6 @@ import { EntryService } from './services/entry-service.js';
 import { VersionService } from './services/version-service.js';
 import { ActivityCharts } from './visuals/activity-charts.js';
 import { ProjectOrbit } from './visuals/project-orbit.js';
-import { mountShareLink } from './shared/share-link.js';
 import { CountUp } from './visuals/count-up.js';
 import { ScrollReveal } from './visuals/scroll-reveal.js';
 import { DeckScreen } from './screens/deck-screen.js';
@@ -31,7 +30,6 @@ function bootPortfolio() {
   deck.mount();
 
   new ProjectOrbit(document).mount();
-  mountShareLink(document);
 
   const entry = new EntryService({
     version,

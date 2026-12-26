@@ -35,14 +35,6 @@
   text-wrap: pretty;
 }
 .cover-map { justify-self: center; width: 100%; max-width: 820px; min-width: 0; }
-.cover-map-note {
-  max-width: 34em;
-  margin: 22px auto 0;
-  color: var(--fg-dim);
-  font-size: 14px;
-  text-align: center;
-  text-wrap: balance;
-}
 .cover-facts {
   display: flex;
   gap: clamp(20px, 3vw, 58px);
@@ -64,12 +56,6 @@
 }
 .cover-facts dd span { font-size: .58em; margin-left: .13em; }
 #s0 .cover-resources { gap: 0 24px; margin-top: clamp(12px, 2.2vh, 22px); }
-.nav #share-link {
-  width: 84px;
-  font: 600 13px var(--sans);
-  color: var(--fg-dim);
-  border-radius: 22px;
-}
 
 #sdhis h2 {
   margin-bottom: 0;
@@ -91,8 +77,7 @@
   #s0 .cover-facts dd { font-size: clamp(21px, 6.4vw, 26px); white-space: nowrap; }
   #s0 .cover-facts { margin-top: 18px; padding-top: 14px; gap: 8px; }
   #s0 .cover-facts dt { font-size: clamp(12px, 3.2vw, 13px); }
-  .hint { max-width: calc(100% - 280px); }
-  .cover-map-note { font-size: 13px; }
+  .hint { max-width: calc(100% - 190px); }
 }
 @media (max-width: 355px) {
   .hint { display: none; }

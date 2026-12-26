@@ -26,9 +26,9 @@ test('the tools outside the main flow are grouped in the list without gaps or re
   const lines = listed.map(id => projects[id].does);
   assert.ok(lines.every(Boolean) && new Set(lines).size === lines.length, 'each tool has a line of its own');
   for (const line of lines) assert.ok(renderToolList('__TOOL_LIST__').includes(line));
-  // The page counts every tool, so the list says which ones the reader has already seen.
+  // The list slide names the self-authored original tools.
   const list = html.split('id="stools"')[1].split('</section>')[0];
-  assert.ok(list.includes('제조 현장용 ' + (ids.length - listed.length) + '개를 뺀 나머지 ' + listed.length + '개'));
+  assert.ok(list.includes('직접 개발한 오리지널 도구 ' + listed.length + '종'));
 });
 
 test('removed action links stay out of the portfolio and CV', async () => {
@@ -68,7 +68,7 @@ for (const id of ids) {
       const [first, second] = lead.split('. ');
       assert.doesNotMatch(first, /위한|알기 어려운|찾아야 하는|옮겨야 하는/, 'the first sentence says what the tool does');
       assert.match(first + '. ' + second, /담당자가 [^.]*도구입니다/, 'the first two sentences name the reader');
-      assert.match(lead, /20\d\d년 \d{1,2}월에 처음 공개했습니다/, 'the age of the tool is told');
+      assert.doesNotMatch(lead, /처음 공개했습니다|AI 개발 도구의? 플러그인|HTML 파일을 만들어|ZIP을 풀어/, 'main intros stay concise without delivery or publication-date tails');
     }
     const figure = slide.match(/<figure\b[^>]+>/)?.[0];
     const labelId = figure?.match(/aria-labelledby="([^"]+)"/)?.[1];
