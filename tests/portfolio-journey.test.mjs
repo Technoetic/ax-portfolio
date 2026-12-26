@@ -16,23 +16,23 @@ test('five chapters and the appendix, hero graph and share button are connected 
   const chapters = new Map();
   for (const [, id, group] of groups) chapters.set(group, [...(chapters.get(group) ?? []), id]);
   assert.deepEqual([...chapters], [
-    ['소개와 경력', ['s0', 'sdhis', 's3', 'scv']],
+    ['소개와 경력', ['s0', 's3', 'scv']],
     ['제조 도구', ['spgt', 'sbqa', 'svb6']],
     ['개발 도구', ['stools']],
-    ['실습과 활동', ['stut', 'sbcp', 's6', 's7']],
+    ['실습과 활동', ['sdhis', 'stut', 'sbcp', 's6', 's7']],
     ['연락', ['s8']],
     ['부록 · 도구 상세', [...APPENDIX_SLIDE_IDS]],
   ]);
   const orbit = index.match(/<nav class="project-orbit"[\s\S]+?<\/nav>/)?.[0];
   assert.ok(orbit);
   const links = [...orbit.matchAll(/href="#([^"]+)" data-slide-target/g)].map(m => m[1]);
-  assert.deepEqual(links, ['sdhis', 'spgt', 'sbqa', 'svb6', 'stools', 's3'], 'the picture tells the same story as the sentence beside it');
+  assert.deepEqual(links, ['sav', 'spgt', 'sbqa', 'svb6', 'stools', 's3'], 'the picture tells the same story as the sentence beside it');
   // Each name says the job first. The product name below it is the title of the slide.
   const jobs = [...orbit.matchAll(/<span><b>([^<]+)<\/b> <small>([^<]+)<\/small><\/span>/g)].map(match => match.slice(1));
   assert.equal(jobs.length, links.length);
   for (const [job] of jobs) assert.match(job, /[가-힣]/);
   for (const [place, id] of links.entries()) {
-    if (['spgt', 'sbqa', 'svb6'].includes(id)) assert.ok(index.includes('id="' + id + '" data-title="' + jobs[place][1] + '"'), id);
+    if (['sav', 'spgt', 'sbqa', 'svb6'].includes(id)) assert.match(index, new RegExp('id="' + id + '"[^>]*data-title="' + jobs[place][1] + '"'), id);
   }
   assert.ok(jobs[4][0].endsWith(APPENDIX_SLIDE_IDS.length + '종'), 'the cover counts the tools of the list');
   assert.match(orbit, /<p class="orbit-core">/, 'the centre is a label, not a link');

@@ -41,6 +41,18 @@ test('removed action links stay out of the portfolio and CV', async () => {
   }
 });
 
+test('project proof spacing is uniform and #sbqa pre-print feature fits on one line', async () => {
+  const layoutCss = await readFile(new URL('../src/css/project-layout.css', import.meta.url), 'utf8');
+  const proofBlocks = [...layoutCss.matchAll(/\.project-proof\s*\{([^}]*)\}/g)].map(m => m[1]);
+  assert.ok(proofBlocks.length > 0, 'project-layout.css must define .project-proof');
+  for (const block of proofBlocks) {
+    assert.doesNotMatch(block, /margin-top\s*:\s*auto\b/, 'proof gap must not expand unevenly across slides');
+  }
+  const prePrint = projects.sbqa.features[0][1];
+  assert.doesNotMatch(prePrint, /바코드 표준을 정하는 국제 단체/);
+  assert.ok(prePrint.length <= 42, `expected concise single-line copy, got ${prePrint.length} chars`);
+});
+
 for (const id of ids) {
   test('#' + id + ' says who it helps, shows dated evidence and has a working demo', () => {
     const slide = html.split('id="' + id + '"')[1].split('</section>')[0];

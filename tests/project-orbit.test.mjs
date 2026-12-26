@@ -18,17 +18,23 @@ function fixture({ reduced = false, noCanvas = false } = {}) {
   });
   const gradient = () => ({ addColorStop() {} });
   const lights = [];
+  const strokes = [];
+  let path = [];
   const ctx = {
-    clearRect() { paints++; }, beginPath() {}, stroke() {}, fill() {}, save() {}, restore() {},
+    strokeStyle: '',
+    clearRect() { paints++; },
+    beginPath() { path = []; },
+    stroke() { strokes.push({ style: this.strokeStyle, points: path }); },
+    fill() {}, save() {}, restore() {},
     arc(x, y, r) { assert.ok(Number.isFinite(x + y + r) && r > 0); },
-    lineTo(x, y) { assert.ok(Number.isFinite(x + y)); },
+    lineTo(x, y) { assert.ok(Number.isFinite(x + y)); path.push([x, y]); },
     moveTo() {}, setTransform() {}, rotate() {},
     createLinearGradient: gradient,
     createRadialGradient(x0, y0, r0, x, y, r) { lights.push([x, y, r]); return gradient(); },
   };
   const canvas = { getContext: () => noCanvas ? null : ctx };
   const attrs = new Set();
-  const nodes = ['quote', 'trace', 'barcode', 'vb6', 'tools', 'field'].map((orbit, i) => Object.assign(
+  const nodes = ['vault', 'trace', 'barcode', 'vb6', 'tools', 'field'].map((orbit, i) => Object.assign(
     new EventTarget(), { dataset: { orbit }, offsetLeft: 60 + 40 * i, offsetTop: 50 + i * 20 },
   ));
   const doc = Object.assign(new EventTarget(), { defaultView: win, hidden: false });
@@ -42,7 +48,7 @@ function fixture({ reduced = false, noCanvas = false } = {}) {
   });
   doc.querySelector = () => host;
   return {
-    win, host, lights, orbit: new ProjectOrbit(doc).mount(), canvas, nodes, media, doc,
+    win, host, lights, strokes, orbit: new ProjectOrbit(doc).mount(), canvas, nodes, media, doc,
     visible: isIntersecting => report([{ isIntersecting }]),
     pending: () => frames.size, paints: () => paints,
     hasCanvas: () => attrs.has('data-drawn'),
@@ -241,5 +247,22 @@ test('absent canvas support preserves the SVG and native navigation', () => {
   const f = fixture({ noCanvas: true });
   assert.equal(f.hasCanvas(), false);
   assert.equal(f.pending(), 0);
+  f.orbit.destroy();
+});
+
+test('the 12 o’clock vault node curves cleanly into the centre instead of collapsing to a vertical line', () => {
+  const f = fixture({ reduced: true });
+  // Place the 12 o'clock vault node at exact horizontal centre and trigger a real resize recompute.
+  Object.assign(f.nodes[0], { offsetLeft: 160, offsetTop: 47 });
+  f.host.clientWidth = 320;
+  f.host.clientHeight = 260;
+  f.win.dispatchEvent(new Event('resize'));
+  f.strokes.length = 0;
+  f.visible(true);
+  // Vault route uses TONES.vault (#ff9dc2); centered vault curves left via cx = -0.12 * 320 = -38.4 -> mid x = -19.2.
+  const vaultRoutes = f.strokes.filter(s => s.style === '#ff9dc2' && s.points.length === 39);
+  assert.ok(vaultRoutes.length >= 1, 'must paint the #ff9dc2 vault route');
+  const mid = vaultRoutes[0].points[19];
+  assert.ok(mid[0] < -15 && mid[0] > -24, `centered vault midpoint x must curve left (~-19.2), got ${mid[0]}`);
   f.orbit.destroy();
 });

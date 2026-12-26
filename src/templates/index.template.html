@@ -120,9 +120,9 @@
       </svg>
       <canvas class="orbit-field" aria-hidden="true"></canvas>
       <p class="orbit-core">현장의<br>판단</p>
-      <a class="orbit-node" data-orbit="quote" href="#sdhis" data-slide-target>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 11h6M9 15h6M9 19h3"/></svg>
-        <span><b>변압기 견적 초안</b> <small>4주 위탁 프로젝트</small></span>
+      <a class="orbit-node" data-orbit="vault" href="#sav" data-slide-target>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="11" r="3"/><path d="M12 8V6m0 10v-2M9 11H7m10 0h-2M8 18h8"/></svg>
+        <span><b>AI 지식·인계 볼트</b> <small>Agentic Vault</small></span>
       </a>
       <a class="orbit-node" data-orbit="trace" href="#spgt" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 5-2.5L17 5v5l-5 2.5L7 10zM7 5l5 2.5L17 5m-5 2.5v8M5 18v-2.5h14V18"/><rect x="2.5" y="18" width="5" height="3.5" rx=".7"/><rect x="16.5" y="18" width="5" height="3.5" rx=".7"/></svg>
@@ -146,57 +146,6 @@
       </a>
     </nav>
     </div>
-  </section>
-
-  <section class="slide" id="sdhis" data-title="변압기 견적 사례" data-group="소개와 경력">
-    <div class="case-head rise">
-      <div>
-        <div class="kicker">제조 AX 사례</div>
-        <h2>변압기 견적 초안 작성을 <span class="accent">자동화했습니다</span></h2>
-        <ul class="case-meta"><li>(주)디에이치아이에스</li><li>2026.07–08</li><li>4주 위탁 프로젝트</li><li>혼자 수행</li><li>업무 도구 10여 종</li></ul>
-      </div>
-      <div class="hero-actions">
-        <a class="action-link" href="cv.html#dhis">프로젝트 이력</a>
-        <a class="action-link" href="#s8" data-slide-target>기술 문의</a>
-      </div>
-    </div>
-    <div class="work-grid rise">
-      <article class="case-card work-main" data-reveal>
-        <h3>견적</h3>
-        <p>영업 데이터를 구조화했습니다. 요청 사양을 넣으면 도구가 자재 구성과 예상 금액을 산출하고 견적 초안을 만듭니다.</p>
-        <ol class="work-flow" aria-label="견적이 확정되기까지">
-          <li><b>요청 사양</b> <small>입력</small></li>
-          <li><b>자재 구성</b> <small>도구</small></li>
-          <li><b>예상 금액</b> <small>도구</small></li>
-          <li><b>견적 초안</b> <small>도구</small></li>
-          <li class="by-person"><b>최종 가격·납기</b> <small>영업 담당자</small></li>
-        </ol>
-        <p>최종 가격과 납기는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
-      </article>
-      <article class="case-card" data-reveal data-reveal-stagger="1"><h3>수출 업무</h3><p>해외 문의에 대한 회신과 영문 기술·통관 문서의 초안 작성·검토를 지원했습니다.</p></article>
-      <article class="case-card" data-reveal data-reveal-stagger="2"><h3>문서와 지식</h3><p>사내 기술 문서와 양식의 항목을 추출·정리하고, 업무 기준을 검색하는 지식관리 도구를 개발했습니다.</p></article>
-    </div>
-    __FIELD_MEASUREMENT__
-    <figure class="quote-example rise">
-      <figcaption>견적 예시 화면 <span>가상 문의 3건</span></figcaption>
-      <img class="quote-shot" src="assets/shots/quote-sample.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면. 문의 세 건 가운데 하나를 고르면 설계사양, 자재 구성, 견적, 납기 카드가 나옵니다. 모든 값은 샘플입니다.">
-      <p class="quote-notice">문의 하나를 고르면 사양, 자재 구성, 금액 범위, 납기를 한 화면에서 보여 줍니다. <b>준비된 예시이며 AI를 부르지 않습니다.</b> 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다. 금액과 납기는 모두 샘플입니다.</p>
-      <div class="quote-samples" role="radiogroup" aria-label="가상 문의 선택">
-        <input type="radio" class="sr-only" name="rfq" id="rfq-dc" aria-describedby="estimate-dc" checked>
-        <label for="rfq-dc">데이터센터</label>
-        <p id="estimate-dc"><em>샘플</em> 22.9 kV · 2,000 kVA <b>4,820만~5,310만 원</b> <span>표준 5주 · 긴급 3주</span></p>
-        <input type="radio" class="sr-only" name="rfq" id="rfq-parking" aria-describedby="estimate-parking">
-        <label for="rfq-parking">지하주차장</label>
-        <p id="estimate-parking"><em>샘플</em> 22.9 kV · 1,000 kVA <b>2,680만~2,960만 원</b> <span>표준 4주 · 긴급 2주</span></p>
-        <input type="radio" class="sr-only" name="rfq" id="rfq-marine" aria-describedby="estimate-marine">
-        <label for="rfq-marine">해상용</label>
-        <p id="estimate-marine"><em>샘플</em> 6.6 kV · 1,500 kVA <b>4,150만~4,720만 원</b> <span>표준 6주 · 긴급 3주</span></p>
-      </div>
-      <div class="quote-source">
-        <a class="action-link" href="https://technoetic.github.io/dh-instantquote/" target="_blank" rel="noopener">공개 예시 화면 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>
-        <p>구리 가격 지수가 100일 때의 샘플 금액<br><a href="https://github.com/Technoetic/dh-instantquote/blob/805e5363f12eedd060c2aa774104e567fed07944/src/lib/data/rfqPresets.ts#L25-L167" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
-      </div>
-    </figure>
   </section>
 
   <section class="slide" id="s3" data-title="현장 경험" data-group="소개와 경력">
@@ -375,6 +324,57 @@
     <div class="tool-list rise">
       __TOOL_LIST__
     </div>
+  </section>
+
+  <section class="slide" id="sdhis" data-title="변압기 견적 사례" data-group="실습과 활동">
+    <div class="case-head rise">
+      <div>
+        <div class="kicker">제조 AX 사례</div>
+        <h2>변압기 견적 초안 작성을 <span class="accent">자동화했습니다</span></h2>
+        <ul class="case-meta"><li>(주)디에이치아이에스</li><li>2026.07–08</li><li>4주 위탁 프로젝트</li><li>혼자 수행</li><li>업무 도구 10여 종</li></ul>
+      </div>
+      <div class="hero-actions">
+        <a class="action-link" href="cv.html#dhis">프로젝트 이력</a>
+        <a class="action-link" href="#s8" data-slide-target>기술 문의</a>
+      </div>
+    </div>
+    <div class="work-grid rise">
+      <article class="case-card work-main" data-reveal>
+        <h3>견적</h3>
+        <p>영업 데이터를 구조화했습니다. 요청 사양을 넣으면 도구가 자재 구성과 예상 금액을 산출하고 견적 초안을 만듭니다.</p>
+        <ol class="work-flow" aria-label="견적이 확정되기까지">
+          <li><b>요청 사양</b> <small>입력</small></li>
+          <li><b>자재 구성</b> <small>도구</small></li>
+          <li><b>예상 금액</b> <small>도구</small></li>
+          <li><b>견적 초안</b> <small>도구</small></li>
+          <li class="by-person"><b>최종 가격·납기</b> <small>영업 담당자</small></li>
+        </ol>
+        <p>최종 가격과 납기는 영업 담당자가 최신 원가표와 생산 일정을 대조해 확정합니다.</p>
+      </article>
+      <article class="case-card" data-reveal data-reveal-stagger="1"><h3>수출 업무</h3><p>해외 문의에 대한 회신과 영문 기술·통관 문서의 초안 작성·검토를 지원했습니다.</p></article>
+      <article class="case-card" data-reveal data-reveal-stagger="2"><h3>문서와 지식</h3><p>사내 기술 문서와 양식의 항목을 추출·정리하고, 업무 기준을 검색하는 지식관리 도구를 개발했습니다.</p></article>
+    </div>
+    __FIELD_MEASUREMENT__
+    <figure class="quote-example rise">
+      <figcaption>견적 예시 화면 <span>가상 문의 3건</span></figcaption>
+      <img class="quote-shot" src="assets/shots/quote-sample.jpg" width="720" height="547" loading="lazy" alt="견적 예시 화면. 문의 세 건 가운데 하나를 고르면 설계사양, 자재 구성, 견적, 납기 카드가 나옵니다. 모든 값은 샘플입니다.">
+      <p class="quote-notice">문의 하나를 고르면 사양, 자재 구성, 금액 범위, 납기를 한 화면에서 보여 줍니다. <b>준비된 예시이며 AI를 부르지 않습니다.</b> 4주 프로젝트에 앞서 2026년 6월에 만든 공개 화면이고 프로젝트 결과물이 아닙니다. 금액과 납기는 모두 샘플입니다.</p>
+      <div class="quote-samples" role="radiogroup" aria-label="가상 문의 선택">
+        <input type="radio" class="sr-only" name="rfq" id="rfq-dc" aria-describedby="estimate-dc" checked>
+        <label for="rfq-dc">데이터센터</label>
+        <p id="estimate-dc"><em>샘플</em> 22.9 kV · 2,000 kVA <b>4,820만~5,310만 원</b> <span>표준 5주 · 긴급 3주</span></p>
+        <input type="radio" class="sr-only" name="rfq" id="rfq-parking" aria-describedby="estimate-parking">
+        <label for="rfq-parking">지하주차장</label>
+        <p id="estimate-parking"><em>샘플</em> 22.9 kV · 1,000 kVA <b>2,680만~2,960만 원</b> <span>표준 4주 · 긴급 2주</span></p>
+        <input type="radio" class="sr-only" name="rfq" id="rfq-marine" aria-describedby="estimate-marine">
+        <label for="rfq-marine">해상용</label>
+        <p id="estimate-marine"><em>샘플</em> 6.6 kV · 1,500 kVA <b>4,150만~4,720만 원</b> <span>표준 6주 · 긴급 3주</span></p>
+      </div>
+      <div class="quote-source">
+        <a class="action-link" href="https://technoetic.github.io/dh-instantquote/" target="_blank" rel="noopener">공개 예시 화면 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>
+        <p>구리 가격 지수가 100일 때의 샘플 금액<br><a href="https://github.com/Technoetic/dh-instantquote/blob/805e5363f12eedd060c2aa774104e567fed07944/src/lib/data/rfqPresets.ts#L25-L167" target="_blank" rel="noopener">샘플 값의 원본<span class="sr-only">(새 탭)</span></a> · <a href="https://github.com/Technoetic/dh-instantquote" target="_blank" rel="noopener">화면 소스 <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a></p>
+      </div>
+    </figure>
   </section>
 
   <section class="slide" id="stut" data-title="직접 조작하는 실습" data-group="실습과 활동">

@@ -70,7 +70,7 @@ export const projects = {
     intro: '바코드가 한 번에 읽히지 않을 때 현장 담당자가 라벨, 스캐너, 저장 가운데 어디서 막혔는지 찾는 도구입니다. 인쇄 전에 라벨과 원문을 대조하고, 첫 판독부터 MES(제조 실행 시스템) 저장까지 기록합니다.',
     stats: [['{{measured.mes-barcode-bqa.symbologies}}종', '지원 바코드 형식'], ['{{measured.mes-barcode-bqa.degradations}}가지', '시험한 손상 방법'], ['{{measured.mes-barcode-bqa.misread}}장', '{{measured.mes-barcode-bqa.degradedTotal}}장 중 잘못 읽음']],
     features: [
-      ['인쇄 전 승인', '선의 굵기와 여백, GS1(바코드 표준을 정하는 국제 단체) 규격의 항목을 검사하고 내장 판독기로 읽어 원문과 대조합니다.'],
+      ['인쇄 전 승인', '선 굵기·여백·GS1 규격을 검사하고 내장 판독기로 원문을 대조합니다.'],
       ['사진 판독', '라벨 사진을 기기 안에서 읽습니다. 라벨이 둘 이상이면 판정을 보류합니다.'],
       ['첫 판독과 저장', '첫 시도와 재시도, MES 저장 확인을 따로 기록합니다.'],
     ],

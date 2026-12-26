@@ -313,7 +313,8 @@ test('the cover keeps the lead, experience, resources and map without a separate
   const resources = cover.match(/<div class="cover-resources\b[^"]*">([\s\S]*?)<\/div>/)[1];
   assert.deepEqual([...resources.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
     ['#s8', 'cv.html', 'jeon-munjun-portfolio.pdf']);
-  assert.match(cover, /data-orbit="quote" href="#sdhis"/);
+  assert.match(cover, /data-orbit="vault" href="#sav"/);
+  assert.doesNotMatch(cover, /data-orbit="quote"|href="#sdhis"|변압기 견적 초안/);
   assert.doesNotMatch(cover, /PoC|변압기 견적 자동화|quote-preview/);
 });
 
