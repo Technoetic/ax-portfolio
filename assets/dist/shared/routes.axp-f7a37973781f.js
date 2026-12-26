@@ -1,6 +1,6 @@
 // The main flow is what a visitor reads by pressing "next". It ends with the contact slide.
 export const MAIN_SLIDE_IDS = Object.freeze([
-  's0', 'sdhis', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'stut', 'sbcp', 's6', 's7', 's8',
+  's0', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'sdhis', 'stut', 'sbcp', 's6', 's7', 's8',
 ]);
 
 // Tool details open from the list (#stools), the cover map or a direct address.
