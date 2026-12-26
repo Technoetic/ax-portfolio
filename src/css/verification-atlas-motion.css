@@ -10,86 +10,93 @@
 }
 .atlas-armillary { transform-origin: 166px 112px; }
 
-/* The file feeds a junction, then each branch lights its destination. */
-.sxc-stream { --travel: 900ms; }
-.sxc-stream :first-child { --launch: 0ms; --travel: 520ms; }
-.sxc-stream :nth-child(2) { --launch: 470ms; }
-.sxc-stream :nth-child(3) { --launch: 900ms; }
-.sxc-stream :nth-child(4) { --launch: 1330ms; }
-.sxc-stream :nth-child(5) { --launch: 1760ms; }
-.sxc-relay { --hit: 380ms; }
-.sxc-models rect:nth-child(1) { --hit: 1230ms; }
-.sxc-models rect:nth-child(2) { --hit: 1660ms; }
-.sxc-models rect:nth-child(3) { --hit: 2090ms; }
-.sxc-models rect:nth-child(4) { --hit: 2520ms; }
-.sxc-compare-stream { --launch: 300ms; --travel: 2450ms; }
-.sxc-difference { --hit: 1380ms; }
+/* The file feeds a junction, then each branch lights its destination in synced 4.2s cycles. */
+.sxc-stream :first-child { --launch: 0ms; }
+.sxc-stream :nth-child(2) { --launch: 960ms; }
+.sxc-stream :nth-child(3) { --launch: 1260ms; }
+.sxc-stream :nth-child(4) { --launch: 1560ms; }
+.sxc-stream :nth-child(5) { --launch: 1860ms; }
+.sxc-relay { --hit: 920ms; }
+.sxc-models rect:nth-child(1) { --hit: 1880ms; }
+.sxc-models rect:nth-child(2) { --hit: 2180ms; }
+.sxc-models rect:nth-child(3) { --hit: 2480ms; }
+.sxc-models rect:nth-child(4) { --hit: 2780ms; }
+.sxc-compare-stream { --launch: 300ms; }
+.sxc-difference { --hit: 1180ms; }
 .sxc-rows > :first-child { --hit: 340ms; }
 .sxc-rows > :nth-child(2) { --hit: 1290ms; }
 .sxc-rows > :nth-child(3) { --hit: 2260ms; }
 
 /* The atlas highlights the plugins that cite the selected example. */
-.atlas-stream { --travel: 1250ms; --launch: 160ms; }
-.atlas-stream :nth-child(2) { --launch: 1430ms; }
-.atlas-stream :nth-child(3) { --launch: 1730ms; }
-.atlas-stream :nth-child(4) { --launch: 2030ms; }
-.atlas-relay { --hit: 1260ms; }
-.atlas-arrival { --hit: 2490ms; }
-.atlas-second { --hit: 2790ms; }
-.atlas-third { --hit: 3090ms; }
+.atlas-stream { --launch: 160ms; }
+.atlas-stream :nth-child(2) { --launch: 1280ms; }
+.atlas-stream :nth-child(3) { --launch: 1560ms; }
+.atlas-stream :nth-child(4) { --launch: 1840ms; }
+.atlas-relay { --hit: 1160ms; }
+.atlas-arrival { --hit: 2280ms; }
+.atlas-second { --hit: 2560ms; }
+.atlas-third { --hit: 2840ms; }
 .atlas-beacons :nth-child(1) { --hit: 440ms; }
 .atlas-beacons :nth-child(2) { --hit: 830ms; }
 .atlas-beacons :nth-child(3) { --hit: 1940ms; }
 .atlas-beacons :nth-child(4) { --hit: 2220ms; }
 .atlas-beacons :nth-child(5) { --hit: 2520ms; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :where(.project-demo[data-playing]) .optical-packet {
-    animation: optical-travel var(--travel) linear var(--launch) both;
+    animation: optical-travel 4.2s linear var(--launch) infinite backwards;
     filter: drop-shadow(0 0 2px #bdfffb);
   }
+  :where(.project-demo[data-playing]) .sxc-compare-stream :last-child {
+    animation-name: optical-travel-reverse;
+  }
   :where(.project-demo[data-playing]) .optical-halo {
-    animation: optical-arrival 920ms ease-out var(--hit) both;
+    animation: optical-arrival 4.2s ease-out var(--hit) infinite backwards;
   }
   :where(.project-demo[data-playing]) .sxc-models rect {
-    animation: sxc-model-lock 830ms ease-out var(--hit);
+    animation: sxc-model-lock 4.2s ease-out var(--hit) infinite backwards;
   }
-  :where(.project-demo[data-playing]) .sxc-compare-stream :last-child { animation-direction: reverse; }
-  :where(.project-demo[data-playing]) .sxc-sweep { animation: sxc-compare-sweep 3150ms ease-in-out 120ms both; }
-  :where(.project-demo[data-playing]) .sxc-reader { animation: sxc-read-lines 3200ms ease-in-out 140ms both; }
+  :where(.project-demo[data-playing]) .sxc-sweep { animation: sxc-compare-sweep 4.2s ease-in-out 120ms infinite backwards; }
+  :where(.project-demo[data-playing]) .sxc-reader { animation: sxc-read-lines 4.2s ease-in-out 140ms infinite backwards; }
   :where(.project-demo[data-playing]) .sxc-rows > g { animation: sxc-write-row 850ms ease-out var(--hit) backwards; }
   :where(.project-demo[data-playing]) .atlas-beacons circle {
-    animation: atlas-ignite 850ms ease-out var(--hit);
+    animation: atlas-ignite 4.2s ease-out var(--hit) infinite backwards;
   }
-  :where(.project-demo[data-playing]) .atlas-meridian { animation: atlas-turn 3150ms ease-in-out; }
-  :where(.project-demo[data-playing]) .atlas-armillary { animation: atlas-tilt 3350ms ease-in-out; }
+  :where(.project-demo[data-playing]) .atlas-meridian { animation: atlas-turn 4.2s ease-in-out infinite; }
+  :where(.project-demo[data-playing]) .atlas-armillary { animation: atlas-tilt 4.6s ease-in-out infinite; }
 }
 
 @keyframes optical-travel {
   0% { stroke-dashoffset: .16; opacity: 0; }
-  9%, 90% { opacity: 1; }
-  100% { stroke-dashoffset: -1; opacity: 0; }
+  4%, 24% { opacity: 1; }
+  28%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes optical-travel-reverse {
+  0% { stroke-dashoffset: -1; opacity: 0; }
+  4%, 24% { opacity: 1; }
+  28%, 100% { stroke-dashoffset: .16; opacity: 0; }
 }
 @keyframes optical-arrival {
   0% { transform: scale(.66); opacity: 0; }
-  23% { opacity: .95; }
-  100% { transform: scale(1.42); opacity: 0; }
+  6% { opacity: .95; }
+  24%, 100% { transform: scale(1.42); opacity: 0; }
 }
 @keyframes sxc-model-lock {
-  30% { transform: scale(1.10); stroke: #d6fff4; stroke-width: 2.5; filter: drop-shadow(0 0 4px #72efcd); }
+  0%, 24%, 100% { transform: scale(1); stroke-width: 1.5; filter: none; }
+  8% { transform: scale(1.10); stroke-width: 2.5; filter: brightness(1.45) drop-shadow(0 0 4px #72efcd); }
 }
 @keyframes sxc-compare-sweep {
   0% { transform: translateX(0); opacity: 0; }
-  12% { opacity: .8; }
-  43%, 57% { transform: translateX(80px); opacity: .85; }
-  100% { transform: translateX(179px); opacity: 0; }
+  10% { opacity: .8; }
+  36%, 48% { transform: translateX(80px); opacity: .85; }
+  80%, 100% { transform: translateX(179px); opacity: 0; }
 }
 @keyframes sxc-read-lines {
   0% { transform: translateY(-18px); opacity: 0; }
-  14%, 22% { transform: translateY(0); opacity: .55; }
-  42%, 50% { transform: translateY(27px); opacity: .58; }
-  73%, 81% { transform: translateY(54px); opacity: .58; }
-  100% { transform: translateY(64px); opacity: 0; }
+  12%, 18% { transform: translateY(0); opacity: .55; }
+  36%, 44% { transform: translateY(27px); opacity: .58; }
+  62%, 70% { transform: translateY(54px); opacity: .58; }
+  84%, 100% { transform: translateY(64px); opacity: 0; }
 }
 @keyframes sxc-write-row {
   from { opacity: .35; transform: translateX(-7px); }
@@ -97,7 +104,8 @@
   to { opacity: 1; transform: translateX(0); }
 }
 @keyframes atlas-ignite {
-  35% { transform: scale(1.8); fill: #fff; filter: drop-shadow(0 0 3px #d5b9ff); }
+  0%, 24%, 100% { transform: scale(1); fill: #ede4ff; filter: none; }
+  8% { transform: scale(1.8); fill: #fff; filter: drop-shadow(0 0 3px #d5b9ff); }
 }
 @keyframes atlas-turn {
   0%, 100% { transform: scaleX(1); }

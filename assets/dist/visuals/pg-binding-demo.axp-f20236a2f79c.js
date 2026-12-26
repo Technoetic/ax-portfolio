@@ -1,8 +1,7 @@
 // This slide models both live $1 equality lookup (SQLi defense) and v0.9.0 PQC defense scenarios.
 const PEOPLE = new Map([['min@example.org', 12], ["o'neil@example.org", 27]]);
-const PLAYBACK_MS = 1600;
-// Legacy 3-sample SQLi run: 1700 + 1700 + 1600 = 5000 ms.
-const SAMPLE_INTERVAL_MS = 1700;
+const PLAYBACK_MS = 2200;
+const SAMPLE_INTERVAL_MS = 2200;
 const ATTACK_PATTERN = /(?:'\s*(?:or|and)\b|;\s*(?:drop|delete|insert|update|alter|copy|create)\b|--|\bunion\s+select\b)/i;
 
 const SQLI_CAPTION = '입력값이 달라져도 SQL 문장은 일정합니다';
@@ -92,9 +91,7 @@ export const PQC_SCENARIOS = Object.freeze({
   }),
 });
 
-// The automatic tour shows both layers: SQLi (normal + attack), then the first PQC scenario.
-// Each step completes the 1,400 ms 3-stage CSS pulse. Three of them (4,800 ms) stay below the five seconds
-// that WCAG 2.2.2 allows for movement without a stop button. The other scenarios play when a visitor selects them.
+// Continuous dual-layer cycle across SQLi ($1 binding) and PQC scenarios while visible and idle.
 export const DUAL_TOUR_STEPS = Object.freeze([
   Object.freeze({ mode: 'sqli', sample: 'min@example.org', ms: PLAYBACK_MS }),
   Object.freeze({ mode: 'sqli', sample: "' OR '1'='1", ms: PLAYBACK_MS }),
@@ -136,15 +133,15 @@ export class PgBindingDemo {
     this.inView = false;
     this.mode = 'sqli';
     this.pqcKey = 'tls';
-    // previewed: the current visit has already played the examples or the visitor took over.
-    this.previewed = false;
+    // manualHold: visitor took control via focus, typing, or explicit selection.
+    this.manualHold = false;
     // typed: the visitor wrote their own value, which a later visit must not overwrite.
     this.typed = false;
     this.pageHidden = false;
     const options = { signal: this.events.signal };
 
     const update = (typing = false) => {
-      this.previewed = true;
+      this.manualHold = true;
       onInteract?.();
       this.stopTour();
       this.render();
@@ -152,7 +149,7 @@ export class PgBindingDemo {
         this.stop();
         if (this.canAnimate && this.input.value !== '') this.timer = this.win.setTimeout(() => this.play(), 180);
       } else {
-        this.play();
+        this.play({ restart: true });
       }
     };
     this.input.addEventListener('input', () => {
@@ -161,11 +158,12 @@ export class PgBindingDemo {
       onEdit?.(this.input.value !== '');
       update(true);
     }, options);
-    // Listen on the whole figure so keyboard focus on .pg-mode-tabs (outside <form>) also halts autoplay.
+    // Listen on the whole figure so keyboard focus on .pg-mode-tabs (outside <form>) also halts auto-cycling.
     this.figure.addEventListener('focusin', () => {
-      this.previewed = true;
+      this.manualHold = true;
       onInteract?.();
-      this.pause();
+      this.stopTour();
+      this.syncLive();
     }, options);
     for (const sample of this.samples) {
       sample.addEventListener('click', () => {
@@ -212,18 +210,24 @@ export class PgBindingDemo {
       this.maybeStartTour();
     }, options);
     const syncMotion = () => {
-      if (!this.motion?.matches) return;
-      this.previewed = true;
-      this.pause();
+      if (this.motion?.matches) {
+        this.pause();
+      } else {
+        this.maybeStartTour();
+      }
     };
     this.motion?.addEventListener('change', syncMotion, options);
     syncMotion();
     if (this.win.IntersectionObserver) {
       this.observer = new this.win.IntersectionObserver(entries => {
         const entry = entries[entries.length - 1];
-        this.inView = Boolean(entry.isIntersecting && entry.intersectionRatio >= 0.35);
-        if (!entry.isIntersecting) this.pause();
-        else if (this.inView) this.maybeStartTour();
+        if (!entry.isIntersecting) {
+          this.inView = false;
+          this.pause();
+        } else if (entry.intersectionRatio >= 0.35) {
+          this.inView = true;
+          this.maybeStartTour();
+        }
       }, { threshold: [0, 0.35] });
     }
     this.render();
@@ -321,12 +325,23 @@ export class PgBindingDemo {
     return Boolean(this.figure.contains?.(active) || this.form?.contains?.(active));
   }
 
+  syncLive() {
+    if (this.inView && this.canAnimate) {
+      this.figure.dataset.pgLive = '';
+    } else {
+      delete this.figure.dataset.pgLive;
+    }
+  }
+
   maybeStartTour() {
-    if (!this.inView || this.previewed || !this.canAnimate) return;
-    this.previewed = true;
-    // A browser can restore form state without sending an input event, so only a sample value replays.
-    if (!this.typed && this.isSample(this.input.value) && !this.hasActiveFocus()) this.startTour();
-    else this.render();
+    this.syncLive();
+    if (!this.inView || !this.canAnimate) return;
+    if (this.manualHold || this.typed || !this.isSample(this.input.value) || this.hasActiveFocus()) {
+      this.render();
+      if (this.mode === 'pqc' || this.input.value !== '') this.play();
+      return;
+    }
+    this.startTour();
   }
 
   activateSlide(slide) {
@@ -334,9 +349,7 @@ export class PgBindingDemo {
     this.active = slide === this.slide;
     this.inView = false;
     if (this.active) {
-      // Every visit to the slide plays the examples once while it is visible.
-      // A run cut short by scrolling away or hiding the tab starts again on the next visit.
-      this.previewed = Boolean(this.motion?.matches);
+      this.manualHold = false;
       this.observer?.observe(this.figure);
     } else {
       this.observer?.disconnect();
@@ -344,16 +357,19 @@ export class PgBindingDemo {
     }
   }
 
-  play(durationMs = PLAYBACK_MS) {
-    const replay = 'pgPlaying' in this.figure.dataset;
-    this.stop();
-    if (!this.canAnimate || (this.mode === 'sqli' && this.input.value === '')) return;
-    if (replay) void this.figure.offsetWidth;
+  play({ restart = false } = {}) {
+    const replay = restart && 'pgPlaying' in this.figure.dataset;
+    this.win.clearTimeout(this.timer);
+    this.timer = null;
+    if (!this.canAnimate || (this.mode === 'sqli' && this.input.value === '')) {
+      delete this.figure.dataset.pgPlaying;
+      return;
+    }
+    if (replay) {
+      delete this.figure.dataset.pgPlaying;
+      void this.figure.offsetWidth;
+    }
     this.figure.dataset.pgPlaying = '';
-    const id = this.win.setTimeout(() => {
-      if (this.timer === id) this.stop();
-    }, durationMs);
-    this.timer = id;
   }
 
   stop() {
@@ -370,10 +386,10 @@ export class PgBindingDemo {
     const useDual = this.modeButtons.length > 0 && this.pqcSamples.length > 0;
     const steps = useDual
       ? DUAL_TOUR_STEPS
-      : [...this.samples].map((sample, idx, arr) => ({
+      : [...this.samples].map(sample => ({
           mode: 'sqli',
           sample: sample.dataset.pgSample,
-          ms: idx + 1 === arr.length ? PLAYBACK_MS : SAMPLE_INTERVAL_MS,
+          ms: SAMPLE_INTERVAL_MS,
         }));
     const show = index => {
       if (this.tour !== tour) return;
@@ -385,16 +401,10 @@ export class PgBindingDemo {
         this.pqcKey = step.pqc;
       }
       this.render();
-      this.play(Math.min(PLAYBACK_MS, step.ms));
-      const last = index + 1 === steps.length;
+      this.play({ restart: true });
       tour.timer = this.win.setTimeout(() => {
         if (this.tour !== tour) return;
-        if (last) {
-          this.stopTour();
-          this.stop();
-        } else {
-          show(index + 1);
-        }
+        show((index + 1) % steps.length);
       }, step.ms);
     };
     show(0);
@@ -411,6 +421,7 @@ export class PgBindingDemo {
   pause() {
     this.stopTour();
     this.stop();
+    delete this.figure.dataset.pgLive;
   }
 
   dispose() {

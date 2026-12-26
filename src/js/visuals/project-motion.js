@@ -1,6 +1,5 @@
-// CSS draws every scene. This controller plays the selected one once when the figure comes into view.
-// Nothing moves by itself for longer than five seconds (WCAG 2.2.2): the other tabs play when a visitor selects them.
-const SCENE_MS = 4600;
+// CSS draws every scene. This controller runs the active scene continuously while in view,
+// replays from frame 0 on explicit tab selection, and pauses off-screen, in hidden tabs or under reduced motion.
 const ENTRY_RATIO = 0.2;
 const CONSOLE_ENTRY_RATIO = 0.6;
 
@@ -15,19 +14,14 @@ export class ProjectMotion {
     this.art = null;
     this.observer = null;
     this.slideEvents = null;
-    this.timer = null;
     this.frame = null;
     this.inView = false;
     this.canAutoplay = false;
-    this.previewed = false;
     this.pageHidden = false;
 
     const options = { signal: this.events.signal };
     const refresh = () => this.syncPlayback();
-    this.motion?.addEventListener?.('change', () => {
-      if (this.motion.matches) this.previewed = true;
-      refresh();
-    }, options);
+    this.motion?.addEventListener?.('change', refresh, options);
     root.addEventListener('visibilitychange', refresh, options);
     this.win.addEventListener('pagehide', () => {
       this.pageHidden = true;
@@ -56,7 +50,6 @@ export class ProjectMotion {
     this.art = next?.querySelector('.demo-art') ?? null;
     this.inView = false;
     this.canAutoplay = false;
-    this.previewed = Boolean(this.motion?.matches);
     // Inline details keep the map illustration instead of mounting a second scene.
     if (!this.art && !next?.querySelector('.project-map')) return;
 
@@ -67,13 +60,9 @@ export class ProjectMotion {
       if (radio.type !== 'radio' || !radio.checked) return;
       // Pointer activation sends both click and change. Native keyboard selection may send change alone.
       if (event.type === 'change' && this.lastChoice === radio) return;
-      this.previewed = true;
       this.onInteract?.();
-      this.play();
+      this.play({ restart: true });
     };
-    next.addEventListener('focusin', () => {
-      this.previewed = true;
-    }, options);
     next.addEventListener('click', select, options);
     next.addEventListener('change', select, options);
     this.art?.addEventListener('pointermove', event => this.tilt(event), options);
@@ -84,7 +73,7 @@ export class ProjectMotion {
       this.inView = true;
       return;
     }
-    // Let visitors reach the command before its first timed reveal on a scrolling slide.
+    // Let visitors reach the command before its first reveal on a scrolling slide.
     const isConsole = this.art?.classList.contains('bt-console');
     const autoplayRatio = isConsole ? CONSOLE_ENTRY_RATIO : ENTRY_RATIO;
     this.observer = new this.win.IntersectionObserver((entries, observer) => {
@@ -106,25 +95,19 @@ export class ProjectMotion {
       this.stop();
       return;
     }
-    if (!this.observer || this.timer !== null || this.previewed) return;
-    this.previewed = true;
+    if (!this.observer || this.figure?.hasAttribute('data-playing')) return;
     this.play();
   }
 
-  play() {
+  play({ restart = false } = {}) {
     this.lastChoice = this.figure?.querySelector('input:checked') ?? null;
     if (!this.visible || !this.figure) return;
-    this.win.clearTimeout(this.timer);
-    if (this.figure.hasAttribute('data-playing')) {
+    if (restart && this.figure.hasAttribute('data-playing')) {
       this.figure.removeAttribute('data-playing');
-      // Flush the reset so tapping a selected radio retraces from frame 0.
+      // Flush the reset so selecting a tab retraces smoothly from frame 0 before continuing infinitely.
       void this.figure.offsetWidth;
     }
     this.figure.setAttribute('data-playing', '');
-    this.timer = this.win.setTimeout(() => {
-      this.figure.removeAttribute('data-playing');
-      this.timer = null;
-    }, SCENE_MS);
   }
 
   tilt(event) {
@@ -151,8 +134,6 @@ export class ProjectMotion {
   }
 
   stop() {
-    this.win.clearTimeout(this.timer);
-    this.timer = null;
     this.figure?.removeAttribute('data-playing');
     this.resetTilt();
   }

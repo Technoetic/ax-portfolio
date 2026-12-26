@@ -75,28 +75,28 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .pr-demo[data-playing] .pr-packet-in {
     stroke-dasharray: 14 115;
-    animation: pr-flow 900ms cubic-bezier(.25,.6,.5,1) 120ms both;
+    animation: pr-flow 3.4s cubic-bezier(.25,.6,.5,1) 120ms infinite;
   }
   .pr-demo[data-playing] .pr-packet-out {
     stroke-dasharray: 14 115;
-    animation: pr-flow 950ms cubic-bezier(.25,.6,.5,1) 820ms both;
+    animation: pr-flow 3.4s cubic-bezier(.25,.6,.5,1) 820ms infinite;
   }
   .pr-demo[data-playing] .pr-packet-second {
     stroke-dasharray: 14 115;
-    animation: pr-flow 820ms cubic-bezier(.25,.6,.5,1) 1520ms both;
+    animation: pr-flow 3.4s cubic-bezier(.25,.6,.5,1) 1520ms infinite;
   }
   .pr-demo[data-playing] .pr-hub {
     transform-box: fill-box;
     transform-origin: center;
-    animation: pr-pulse 780ms ease-out 760ms backwards;
+    animation: pr-pulse 3.4s ease-out 760ms infinite;
   }
   .pr-demo[data-playing] .pr-target {
     transform-box: fill-box;
     transform-origin: center;
-    animation: pr-lock 820ms ease-out 1480ms backwards;
+    animation: pr-lock 3.4s ease-out 1480ms infinite;
   }
   .pr-demo[data-playing] .demo-readout strong {
-    animation: pr-reveal 520ms ease-out 1720ms backwards;
+    animation: pr-reveal 520ms ease-out 420ms backwards;
   }
 }
 /* On phones the letters in this picture would be 5 to 7 pixels high. The text below says the same. */
@@ -105,14 +105,16 @@
 }
 @keyframes pr-flow {
   0% { stroke-dashoffset: 14; opacity: 0; }
-  14%, 86% { opacity: 1; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
+  4%, 25% { opacity: 1; }
+  30%, 100% { stroke-dashoffset: -100; opacity: 0; }
 }
 @keyframes pr-pulse {
-  40% { transform: scale(1.06); }
+  0%, 24%, 100% { transform: scale(1); }
+  10% { transform: scale(1.06); }
 }
 @keyframes pr-lock {
-  38% { transform: scale(1.03); }
+  0%, 24%, 100% { transform: scale(1); }
+  10% { transform: scale(1.03); }
 }
 @keyframes pr-reveal {
   from { opacity: 0; transform: translateY(5px); }

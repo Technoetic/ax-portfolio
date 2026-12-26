@@ -9,10 +9,13 @@ function scene({ isConsole = false, tabCount = 3, inline = false } = {}) {
     style: { removeProperty() {} },
   });
   const attributes = new Set();
+  let resets = 0;
   const figure = Object.assign(new EventTarget(), {
     hasAttribute: name => attributes.has(name),
     setAttribute: name => attributes.add(name),
-    removeAttribute: name => attributes.delete(name),
+    removeAttribute(name) {
+      if (attributes.delete(name) && name === 'data-playing') resets++;
+    },
     contains: node => radios.includes(node),
     querySelector(key) {
       if (key === '.demo-art') return inline ? null : art;
@@ -31,6 +34,7 @@ function scene({ isConsole = false, tabCount = 3, inline = false } = {}) {
     art,
     radios,
     playing: () => attributes.has('data-playing'),
+    resets: () => resets,
     checkedIndex: () => radios.findIndex(radio => radio.checked),
     choose(index, type) {
       radios.forEach((radio, i) => { radio.checked = i === index; });
@@ -46,10 +50,8 @@ function fixture({ tabCount = 3, reduced = false } = {}) {
   const win = root.defaultView = new EventTarget();
   const media = Object.assign(new EventTarget(), { matches: reduced });
   win.matchMedia = () => media;
-  const timers = new Map(), frames = new Map(), observers = [];
-  let nextId = 0, inputs = 0, now = 0;
-  win.setTimeout = (action, delay) => { timers.set(++nextId, { action, delay, due: now + delay }); return nextId; };
-  win.clearTimeout = id => timers.delete(id);
+  const frames = new Map(), observers = [];
+  let nextId = 0, inputs = 0;
   win.requestAnimationFrame = action => { frames.set(++nextId, action); return nextId; };
   win.cancelAnimationFrame = id => frames.delete(id);
   win.IntersectionObserver = class {
@@ -65,19 +67,8 @@ function fixture({ tabCount = 3, reduced = false } = {}) {
   const controller = new ProjectMotion({ root, onInteract: () => inputs++ });
   const first = scene({ isConsole: true, tabCount });
   controller.activateSlide(first.slide);
-  const advance = ms => {
-    const end = now + ms;
-    while (timers.size) {
-      const [id, timer] = [...timers].sort((a, b) => a[1].due - b[1].due)[0];
-      if (timer.due > end) break;
-      now = timer.due;
-      timers.delete(id);
-      timer.action();
-    }
-    now = end;
-  };
   return {
-    first, root, win, media, timers, frames, observers, controller, advance,
+    first, root, win, media, frames, observers, controller,
     inputs: () => inputs,
     visible: ratio => observers.at(-1).report(ratio),
     revisit: (target = first) => {
@@ -87,22 +78,20 @@ function fixture({ tabCount = 3, reduced = false } = {}) {
   };
 }
 
-test('entry plays the selected tab once, ends within five seconds and leaves the other tabs to the visitor', () => {
+test('entry plays the active tab continuously while in view without expiring after five seconds', () => {
   const f = fixture({ tabCount: 7 });
   assert.equal(f.observers[0].target, f.first.figure, 'overview remains visible when detailed artwork is collapsed');
   f.visible(0.1);
   assert.equal(f.first.playing(), false);
   f.visible(0.6);
   assert.equal(f.first.playing(), true);
-  f.advance(4500);
-  assert.equal(f.first.playing(), true, 'the scene has the time to end');
-  f.advance(500);
-  assert.equal(f.first.playing(), false);
   assert.equal(f.first.checkedIndex(), 0);
-  assert.equal(f.timers.size, 0);
   assert.equal(f.inputs(), 0);
+  // Staying visible keeps data-playing active without resetting.
+  const resetsBefore = f.first.resets();
   f.visible(1);
-  assert.equal(f.timers.size, 0, 'one visit plays the scene once');
+  assert.equal(f.first.playing(), true);
+  assert.equal(f.first.resets(), resetsBefore);
 
   // A new visit plays the tab that the visitor has left selected.
   f.first.choose(2, 'click');
@@ -113,34 +102,25 @@ test('entry plays the selected tab once, ends within five seconds and leaves the
   f.controller.dispose();
 });
 
-test('click and keyboard change replay only the chosen tab, and focus before the entry keeps the scene still', () => {
+test('click and keyboard change retrigger from frame 0 and keep playing continuously', () => {
   const f = fixture({ tabCount: 3 });
   f.visible(0.6);
   assert.equal(f.first.playing(), true);
+
+  const beforeClick = f.first.resets();
   f.first.choose(0, 'click');
   assert.equal(f.first.playing(), true);
-  assert.equal(f.timers.size, 1);
-
-  const [firstTimer] = f.timers.keys();
-  f.first.choose(0, 'click');
-  assert.ok(!f.timers.has(firstTimer), 'clicking the current case restarts its animation');
+  assert.equal(f.first.resets(), beforeClick + 1, 'clicking the current case restarts from frame 0');
 
   f.first.choose(1, 'click');
-  const [timerAfterClick] = f.timers.keys();
+  const resetsAfterClick = f.first.resets();
   f.first.choose(1, 'change');
-  assert.deepEqual([...f.timers.keys()], [timerAfterClick]);
-  assert.equal(f.inputs(), 3);
+  assert.equal(f.first.resets(), resetsAfterClick, 'duplicate change after click does not double-reset');
+  assert.equal(f.inputs(), 2);
 
   f.first.choose(2, 'change');
-  assert.equal(f.inputs(), 4);
-  f.advance(4600);
-  assert.equal(f.first.playing(), false);
-  assert.equal(f.timers.size, 0);
-
-  f.revisit();
-  f.first.figure.dispatchEvent(new Event('focusin'));
-  f.visible(0.6);
-  assert.equal(f.first.playing(), false);
+  assert.equal(f.inputs(), 3);
+  assert.equal(f.first.playing(), true);
   f.controller.dispose();
 });
 
@@ -151,9 +131,9 @@ test('a partially visible console waits for 60% visibility or an explicit select
   assert.equal(f.first.playing(), false);
   f.first.choose(1, 'click');
   assert.equal(f.first.playing(), true);
-  const [manualTimer] = f.timers.keys();
+  const resetsAfterManual = f.first.resets();
   f.visible(0.6);
-  assert.deepEqual([...f.timers.keys()], [manualTimer], 'scrolling must not restart an explicit replay');
+  assert.equal(f.first.resets(), resetsAfterManual, 'scrolling must not restart an active scene');
   f.visible(0.36);
   assert.equal(f.first.playing(), false);
   f.visible(0.19);
@@ -164,17 +144,15 @@ test('a partially visible console waits for 60% visibility or an explicit select
   f.controller.activateSlide(other.slide);
   f.visible(0.2);
   assert.equal(other.playing(), true, 'other diagrams start at 20% visibility');
-  assert.equal(other.playing(), true);
   f.controller.dispose();
 });
 
-test('viewport, motion preference, tab visibility and BFCache suspend scenes', () => {
+test('viewport, motion preference, tab visibility and BFCache suspend and resume scenes', () => {
   const f = fixture({ tabCount: 3 });
   f.visible(1);
   assert.equal(f.first.playing(), true);
   f.visible(0);
   assert.equal(f.first.playing(), false);
-  assert.equal(f.timers.size, 0);
 
   f.revisit();
   f.visible(1);
@@ -186,13 +164,11 @@ test('viewport, motion preference, tab visibility and BFCache suspend scenes', (
 
   f.media.matches = false;
   f.media.dispatchEvent(new Event('change'));
-  f.first.choose(1, 'click');
-  assert.equal(f.first.playing(), true);
+  assert.equal(f.first.playing(), true, 'resumes continuously when reduced motion turns off');
 
   f.root.hidden = true;
   f.root.dispatchEvent(new Event('visibilitychange'));
   assert.equal(f.first.playing(), false);
-  assert.equal(f.timers.size, 0);
 
   f.win.dispatchEvent(new Event('pagehide'));
   f.root.hidden = false;
@@ -200,8 +176,7 @@ test('viewport, motion preference, tab visibility and BFCache suspend scenes', (
   assert.equal(f.first.playing(), false);
 
   f.win.dispatchEvent(new Event('pageshow'));
-  f.first.choose(0, 'click');
-  assert.equal(f.first.playing(), true);
+  assert.equal(f.first.playing(), true, 'resumes continuously after BFCache restore');
   f.controller.dispose();
 });
 
@@ -232,7 +207,6 @@ test('leaving a slide and disposing cancel work and ignore late callbacks from o
   f.win.dispatchEvent(new Event('pageshow'));
   assert.equal(f.observers.at(-1).target, null);
   assert.equal(second.playing(), false);
-  assert.equal(f.timers.size, 0);
   assert.equal(f.frames.size, 0);
   assert.equal(f.inputs(), 0);
 });
@@ -248,21 +222,17 @@ test('without a viewport observer, only an explicit selection starts the scene',
   f.win.dispatchEvent(new Event('pagehide'));
   f.win.dispatchEvent(new Event('pageshow'));
   assert.equal(second.playing(), false);
-  assert.equal(f.timers.size, 0);
   f.controller.dispose();
 });
 
-test('inline examples share one illustration and yield to disclosure focus', () => {
+test('inline project-map slides play continuously and retrigger on tab changes', () => {
   const f = fixture();
   const single = scene({ inline: true });
   f.controller.activateSlide(single.slide);
   f.visible(1);
   assert.equal(single.playing(), true);
-  single.figure.dispatchEvent(new Event('focusin'));
   single.choose(2, 'change');
-  assert.equal(single.playing(), true);
-  f.advance(4800);
   assert.equal(single.checkedIndex(), 2);
-  assert.equal(single.playing(), false);
+  assert.equal(single.playing(), true);
   f.controller.dispose();
 });

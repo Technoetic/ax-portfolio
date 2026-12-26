@@ -399,6 +399,40 @@
 
 .av-core-sparks { opacity: .88; }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .av-map[data-av-live="true"] .av-core-halo { animation: av-ambient-halo 4.2s ease-in-out infinite; }
+  .av-map[data-av-live="true"] .av-core-ring ellipse[stroke-dasharray] { animation: av-ambient-dash 12s linear infinite; }
+  .av-map[data-av-live="true"]:not([data-phase="store"]) .av-core-layer-upper { animation: av-ambient-upper 3.6s ease-in-out infinite; }
+  .av-map[data-av-live="true"] .av-core-layer-lower { animation: av-ambient-lower 3.6s ease-in-out infinite; }
+  .av-map[data-av-live="true"]:not([data-phase="store"]) .av-core-note { animation: av-ambient-note 3.6s ease-in-out infinite; }
+  .av-map[data-av-live="true"]:not([data-phase="receive"]) .av-core-sparks { animation: av-ambient-sparks 2.8s ease-in-out infinite; }
+}
+
+@keyframes av-ambient-halo {
+  0%, 100% { opacity: .78; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+@keyframes av-ambient-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -70; }
+}
+@keyframes av-ambient-upper {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.8px); }
+}
+@keyframes av-ambient-lower {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.6px); }
+}
+@keyframes av-ambient-note {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.4px); }
+}
+@keyframes av-ambient-sparks {
+  0%, 100% { opacity: .62; transform: scale(.93); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
 .av-map[data-phase="store"] .av-core-ring { animation: av-resonance 470ms var(--av-ease-io) both; }
 .av-map[data-phase="store"] .av-core-layer-upper { animation: av-glass-lift 470ms var(--av-ease-io) both; }
 .av-map[data-phase="store"] .av-core-note { animation: av-note-store 470ms var(--av-ease-io) both; }
@@ -536,6 +570,7 @@ html:not(.js, [data-entry-slide]) .av-map:not([data-av-ready="true"]) [data-av-s
 
 @media print {
   .av-map, .av-hosts button { background: white; }
+  .av-map *, .av-map *::before, .av-map *::after { animation: none !important; transition: none !important; }
   .av-hosts button::before { display: none; }
   .av-vault-copy strong, .av-cycle b, .av-hosts button { color: #16283c; }
   .av-vault [data-av-note], .av-cycle span { color: #415065; }

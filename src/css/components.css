@@ -38,6 +38,27 @@
   left: -12vw;
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bg-glow {
+    animation: axp-bg-drift 20s ease-in-out infinite alternate;
+  }
+  .bg-glow.two {
+    animation: axp-bg-drift-two 26s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes axp-bg-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2.8vw, 2.2vh, 0) scale(1.07); }
+  100% { transform: translate3d(1.6vw, -1.8vh, 0) scale(0.96); }
+}
+
+@keyframes axp-bg-drift-two {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2.6vw, -2.4vh, 0) scale(1.09); }
+  100% { transform: translate3d(-1.4vw, 1.8vh, 0) scale(0.95); }
+}
+
 .bg-noise {
   position: absolute;
   inset: 0;
@@ -1098,6 +1119,47 @@ a.lg:hover {
 .cv-line .org span { color: var(--fg-dim); font-size: 14.5px; }
 .cv-line .d { color: #c2ccda; font-size: 15px; text-wrap: pretty; }
 .cv-line .d a { color: var(--accent-2); text-underline-offset: 3px; }
+
+/* Originality strip above the self-authored tool list (#stools). */
+#stools .lead {
+  max-width: 60em;
+}
+
+.tool-origin-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.tool-origin-strip li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid #2c4363;
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tool-origin-strip b {
+  color: var(--accent-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tool-origin-strip span {
+  color: var(--fg-dim);
+}
+
+@media print {
+  .tool-origin-strip li { background: none; border-color: #94a3b8; }
+  .tool-origin-strip b { color: #174f93; }
+  .tool-origin-strip span { color: #334155; }
+}
 
 /* The icon and both lines of text share one link into the appendix. */
 .tool-list {

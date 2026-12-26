@@ -55,13 +55,15 @@ function fixture({ reduced = false } = {}) {
     interactions: () => interactions, click: id => hosts[id].dispatchEvent(new Event('click')) };
 }
 
-test('visible entry settles briefly, relays Claude -> Codex -> Antigravity continuously, replays on revisit, and selecting the current host repeats handoff', () => {
+test('visible entry loops Claude -> Codex -> Antigravity -> Claude continuously and yields to manual selection', () => {
   const f = fixture();
   assert.equal(f.map.dataset.avReady, 'true');
   assert.equal(f.hosts.codex.disabled, false);
   f.visible(0.1);
   assert.equal(f.map.dataset.phase, 'idle');
+  assert.equal(f.map.dataset.avLive, undefined);
   f.visible();
+  assert.equal(f.map.dataset.avLive, 'true');
   assert.equal(f.map.dataset.avTouring, '');
   assert.equal(f.status['aria-live'], 'off');
   assert.equal(f.map.dataset.source, 'claude');
@@ -69,49 +71,45 @@ test('visible entry settles briefly, relays Claude -> Codex -> Antigravity conti
   assert.equal(f.map.dataset.phase, 'prepare');
   assert.equal(f.hosts.claude['aria-pressed'], 'true');
 
-  // Slide crossfade settles before Leg 1 launches
+  // Leg 1: Claude -> Codex
   f.tick(520);
   assert.equal(f.map.dataset.phase, 'send');
-  assert.equal(f.hosts.claude['aria-pressed'], 'true');
   f.tick(640);
   assert.equal(f.map.dataset.phase, 'store');
   f.tick(480);
   assert.equal(f.map.dataset.phase, 'receive');
   f.tick(720);
-
-  // Smooth intermediate relay at Codex (no abrupt "done" stop prompt mid-tour)
   assert.equal(f.map.dataset.phase, 'relay');
   assert.equal(f.hosts.codex['aria-pressed'], 'true');
-  assert.match(f.note.textContent, /Codex/);
   assert.match(f.status.textContent, /Claude Code → Codex · 인계 완료/);
 
-  // Automatic second leg: Codex -> Antigravity
-  f.tick(320);
+  // Leg 2: Codex -> Antigravity
+  f.tick(480);
   assert.equal(f.map.dataset.source, 'codex');
   assert.equal(f.map.dataset.target, 'antigravity');
-  assert.equal(f.map.dataset.phase, 'send');
-  assert.equal(f.hosts.codex['aria-pressed'], 'true');
   f.tick(640); f.tick(480); f.tick(720);
-  assert.equal(f.map.dataset.phase, 'done');
+  assert.equal(f.map.dataset.phase, 'relay');
   assert.equal(f.hosts.antigravity['aria-pressed'], 'true');
-  assert.match(f.status.textContent, /Antigravity.*선택/);
-  assert.equal(f.map.dataset.avTouring, undefined);
-  assert.equal(f.status['aria-live'], 'polite');
-  assert.equal(f.timers.size, 0);
-  assert.equal(f.interactions(), 0);
 
-  // Revisiting replays the tour cleanly after entry settle from Claude -> Codex
-  f.controller.activateSlide({ id: 's0' });
-  f.controller.activateSlide(f.slide);
-  f.visible();
-  assert.equal(f.map.dataset.avTouring, '');
-  assert.equal(f.map.dataset.phase, 'prepare');
+  // Leg 3: Antigravity -> Claude (infinite continuous loop)
+  f.tick(480);
+  assert.equal(f.map.dataset.source, 'antigravity');
+  assert.equal(f.map.dataset.target, 'claude');
+  f.tick(640); f.tick(480); f.tick(720);
+  assert.equal(f.map.dataset.phase, 'relay');
+  assert.equal(f.hosts.claude['aria-pressed'], 'true');
+
+  // Wraps seamlessly back to Leg 1: Claude -> Codex
+  f.tick(480);
   assert.equal(f.map.dataset.source, 'claude');
   assert.equal(f.map.dataset.target, 'codex');
+  assert.equal(f.map.dataset.avTouring, '');
+  assert.equal(f.interactions(), 0);
 
-  // Manual click cancels prepare/tour immediately and takes over without delay
+  // Manual click cancels auto-tour immediately while preserving ambient live state
   f.click('antigravity');
   assert.equal(f.map.dataset.avTouring, undefined);
+  assert.equal(f.map.dataset.avLive, 'true');
   assert.equal(f.map.dataset.target, 'antigravity');
   assert.equal(f.map.dataset.phase, 'send');
   f.tick(640); f.tick(480); f.tick(720);
@@ -160,6 +158,7 @@ test('rapid retargets replace pending timers; leaving, BFCache and motion change
   f.tick(640);
   f.controller.activateSlide({ id: 's0' });
   assert.equal(f.timers.size, 0);
+  assert.equal(f.map.dataset.avLive, undefined);
   assert.equal(f.map.dataset.phase, 'done');
   f.controller.activateSlide(f.slide);
   f.visible();
@@ -174,6 +173,7 @@ test('rapid retargets replace pending timers; leaving, BFCache and motion change
   f.media.matches = true;
   f.media.dispatchEvent(new Event('change'));
   assert.equal(f.timers.size, 0);
+  assert.equal(f.map.dataset.avLive, undefined);
   assert.equal(f.map.dataset.phase, 'done');
   assert.equal(f.hosts.codex['aria-pressed'], 'true');
   f.controller.dispose();
@@ -202,6 +202,7 @@ test('reduced-motion visitors choose any destination instantly, including replay
   const f = fixture({ reduced: true });
   f.visible();
   assert.equal(f.map.dataset.phase, 'idle');
+  assert.equal(f.map.dataset.avLive, undefined);
   assert.equal(f.map.dataset.avTouring, undefined);
   f.click('claude');
   assert.equal(f.map.dataset.source, 'codex');
