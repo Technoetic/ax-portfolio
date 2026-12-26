@@ -74,6 +74,8 @@ export class DeckScreen {
     this.updateBanner = this.root.getElementById('update-status');
     this.prevBtn = this.root.getElementById('prev');
     this.nextBtn = this.root.getElementById('next');
+    this.tabIcon = this.root.querySelector('link[rel="icon"]');
+    this.defaultIcon = this.tabIcon?.getAttribute('href');
 
     this._buildNavigationControls();
     this._bindReadingFlow();
@@ -318,6 +320,12 @@ export class DeckScreen {
     if (changed && !fromScroll) this.readingPosition = null;
     this.currentIndex = nextIndex;
     this.root.documentElement.dataset.part = this._part(nextSlide);
+    // Reuse the list artwork for deep links, history navigation and reading mode.
+    if (this.defaultIcon) {
+      const mark = this.root.getElementById(`tool-icon-${nextSlide.id}`);
+      const href = mark?.getAttribute('src') || this.defaultIcon;
+      if (this.tabIcon.getAttribute('href') !== href) this.tabIcon.setAttribute('href', href);
+    }
 
     if (this.flow && fromScroll) {
       previous.classList.remove('active');

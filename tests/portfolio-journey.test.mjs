@@ -42,7 +42,7 @@ test('five chapters and the appendix, hero graph and share button are connected 
 
 test('the tool list opens every appendix slide, and each of them leads back to the list', () => {
   const list = slideOf('stools');
-  const tools = [...list.matchAll(/<a href="#([^"]+)" data-slide-target><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
+  const tools = [...list.matchAll(/<a href="#([^"]+)" data-slide-target><img class="tool-icon" [^>]+><b>([\s\S]*?)<\/b><span>([^<]+)<\/span><\/a>/g)];
   assert.deepEqual(tools.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
   assert.equal(list.match(/<a /g).length, tools.length, 'the list has no other links');
   for (const [, id, name, purpose] of tools) {

@@ -418,6 +418,18 @@ for (const { part, ids, prefix } of [
   });
 }
 
+test('a direct tool link uses its mark in the tab and leaving the appendix restores the portfolio mark', t => {
+  const icon = new El('link', { rel: 'icon', href: 'portfolio.svg' });
+  const vault = new El('img', { id: 'tool-icon-sav', src: 'vault.svg' });
+  const router = new El('img', { id: 'tool-icon-sdr', src: 'router.svg' });
+  openDeck(t, '#sav', { inside: { stools: [icon, vault, router] } });
+  assert.equal(icon.getAttribute('href'), 'vault.svg');
+  choose('sdr');
+  assert.equal(icon.getAttribute('href'), 'router.svg');
+  choose('stools');
+  assert.equal(icon.getAttribute('href'), 'portfolio.svg');
+});
+
 test('the chapter list and the slide links lead from one part to the other', t => {
   const open = new El('a', { href: '#sxc', 'data-slide-target': '' });
   const back = new El('a', { href: '#stools', 'data-slide-target': '' });

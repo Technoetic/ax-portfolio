@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KkECDH6buR0skRkFYSn3dVh4LNu1m6P04uAhMt3oc00='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="app-build-id" content="axp-c7be3c82b51a">
+  <meta name="app-build-id" content="axp-2cd65a2ce030">
   <title>전문준 · AX 엔지니어 · 이력서</title>
   <meta name="description" content="전문준 · AX 엔지니어. 빌딩 자동제어 11년의 경험을 바탕으로 제조기업에서 전산·AX팀을 이끌고 있습니다. 변압기 견적 사례와 직접 만든 공개 도구를 소개합니다.">
   <meta property="og:type" content="profile">
@@ -102,13 +102,28 @@ strong { color: var(--fg); }
 .card .meta { font-size: 12px; }
 .card .card-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
 .card a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+@media screen and (min-width: 861px) {
+  .cards { row-gap: 0; }
+  .card { display: grid; grid-template-rows: auto 1fr auto auto; padding-inline: clamp(16px, 2vw, 22px); }
+  @supports (grid-template-rows: subgrid) {
+    .card { grid-row: span 4; grid-template-rows: subgrid; }
+  }
+  .card .card-links { justify-content: space-between; gap: 4px 6px; align-self: end; }
+  .card a { white-space: nowrap; font-size: clamp(13px, 1.48vw, 14px); }
+}
 .tools h3 { margin-top: 20px; color: var(--accent); font-size: 15px; }
 .tools-lead { color: var(--muted); font-size: 15px; }
 .tool-rows { list-style: none; margin: 6px 0 0; padding: 0; }
 .tool-rows li { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; align-items: center; column-gap: 16px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
-.tool-rows span { color: var(--muted); font-size: 15px; }
+.tool-rows li > span { color: var(--muted); font-size: 15px; }
 .tool-rows a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; }
 .tool-rows .tool-name { font-size: 15px; font-weight: 700; }
+.tool-name b { font-weight: inherit; }
+@media screen {
+  .tool-rows li { grid-template-columns: 228px minmax(0, 1fr) auto; padding-block: 4px; }
+  .tool-rows .tool-name { gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .tool-name .tool-icon { width: 32px; height: 32px; flex: none; }
+}
 .chips { margin-top: 12px; gap: 8px; }
 .chip { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border: 1px solid #35547d; border-radius: 6px; color: var(--accent); font-size: 12px; line-height: 1.5; }
 a.chip { min-height: 44px; text-decoration: none; }
@@ -145,7 +160,7 @@ footer .contact-links { margin-top: 10px; }
   h1 span { display: block; margin: 8px 0 0; }
   .cards, .scope { grid-template-columns: 1fr; }
   .tool-rows li { grid-template-columns: minmax(0, 1fr) auto; }
-  .tool-rows span { grid-row: 2; grid-column: 1 / -1; padding-bottom: 10px; }
+  .tool-rows li > span { grid-row: 2; grid-column: 1 / -1; padding-bottom: 10px; }
   .case, .card { padding: 20px; }
   .scope { gap: 14px; }
   .credentials li { align-items: flex-start; flex-wrap: wrap; gap: 4px 12px; }
@@ -163,6 +178,7 @@ footer .contact-links { margin-top: 10px; }
 
 @page { size: A4; margin: 15mm 16mm 17mm; }
 @media print {
+  .tool-icon { display: none; }
   :root { color-scheme: light; --bg: #fff; --panel: #f7f9fc; --line: #cbd5e1; --fg: #111827; --muted: #374151; --accent: #174f93; }
   html { scroll-behavior: auto; }
   body { font-size: 10pt; line-height: 1.6; background: #fff; color: #111827; }
@@ -207,7 +223,7 @@ footer .contact-links { margin-top: 10px; }
   .tools h3 { font-size: 10pt; margin-top: 6px; }
   .tool-rows { margin-top: 2px; }
   .tool-rows li { grid-template-columns: 138px minmax(0, 1fr) auto; column-gap: 10px; }
-  .tool-rows span { font-size: 9pt; line-height: 1.45; }
+  .tool-rows li > span { font-size: 9pt; line-height: 1.45; }
   .tool-rows a { font-size: 9pt; min-height: 22px; }
   .tool-rows .tool-name { font-size: 9.5pt; }
   .chip { font-size: 9pt; min-height: 22px; padding: 1px 8px; }
@@ -528,22 +544,22 @@ footer .contact-links { margin-top: 10px; }
           <p class="tools-lead screen-only">하는 일을 한 줄로 적었습니다. 이름을 누르면 설명이 열립니다.</p>
           <h3>AI 도구와 함께 일하기</h3>
           <ul class="tool-rows">
-            <li id="agentic-vault"><a class="tool-name" href="./#sav">Agentic Vault</a><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span><a href="https://github.com/Technoetic/agentic-vault">저장소<span class="sr-only"> Agentic Vault</span> →</a></li>
-            <li id="decision-router"><a class="tool-name" href="./#sdr">Decision Router</a><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span><a href="https://github.com/Technoetic/decision-router">저장소<span class="sr-only"> Decision Router</span> →</a></li>
-            <li id="backtick-check-hook"><a class="tool-name" href="./#sbt">백틱 검사 훅</a><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span><a href="https://github.com/Technoetic/backtick-check-hook">저장소<span class="sr-only"> 백틱 검사 훅</span> →</a></li>
-            <li id="webapp7"><a class="tool-name" href="./#sw7">webapp7</a><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span><a href="https://github.com/Technoetic/webapp7">저장소<span class="sr-only"> webapp7</span> →</a></li>
-            <li id="close-to-tray-helper"><a class="tool-name" href="./#sctt">close-to-tray-<wbr>helper</a><span>Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다</span><a href="https://github.com/Technoetic/close-to-tray-helper">저장소<span class="sr-only"> close-to-tray-<wbr>helper</span> →</a></li>
+            <li id="agentic-vault"><a class="tool-name" href="./#sav"><img class="tool-icon" id="tool-icon-sav" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2370c8ff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2370c8ff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2370c8ff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20stroke%3D%22none%22%3E%3Cpath%20fill%3D%22%238783ff%22%20d%3D%22m6%2022%2014%207%2014-7v5l-14%207-14-7z%22%2F%3E%3Cpath%20fill%3D%22%2351d7ff%22%20d%3D%22m6%2015%2014%207%2014-7v5l-14%207-14-7z%22%2F%3E%3Cpath%20fill%3D%22%23f1f7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22m6%2012%2014-7%2014%207-14%207zM15%2012l5%202.5%205-2.5-5-2.5z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Agentic Vault</b></a><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span><a href="https://github.com/Technoetic/agentic-vault">저장소<span class="sr-only"> Agentic Vault</span> →</a></li>
+            <li id="decision-router"><a class="tool-name" href="./#sdr"><img class="tool-icon" id="tool-icon-sdr" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2359daff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2359daff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2359daff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2020h3c8%200%206-10%2014-10h5m-5-5%205%205-5%205%22%2F%3E%3Cpath%20stroke%3D%22%2397a2ff%22%20d%3D%22M12%2020c8%200%206%2010%2014%2010h5m-5-5%205%205-5%205%22%2F%3E%3Ccircle%20fill%3D%22%23f1fbff%22%20stroke%3D%22none%22%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Decision Router</b></a><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span><a href="https://github.com/Technoetic/decision-router">저장소<span class="sr-only"> Decision Router</span> →</a></li>
+            <li id="backtick-check-hook"><a class="tool-name" href="./#sbt"><img class="tool-icon" id="tool-icon-sbt" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffae69%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffae69%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffae69%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%208l5%206M7%2029h8%22%2F%3E%3Cpath%20stroke%3D%22%23ffdb9b%22%20stroke-width%3D%224%22%20d%3D%22m16%2022%205%205%2011-13%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>백틱 검사 훅</b></a><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span><a href="https://github.com/Technoetic/backtick-check-hook">저장소<span class="sr-only"> 백틱 검사 훅</span> →</a></li>
+            <li id="webapp7"><a class="tool-name" href="./#sw7"><img class="tool-icon" id="tool-icon-sw7" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2376aaff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2376aaff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2376aaff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%2228%22%20height%3D%2224%22%20rx%3D%224%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M7%2014h26%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M11%2011h.1m4%200h.1%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20stroke%3D%22%23e6f5ff%22%20stroke-width%3D%223.5%22%20d%3D%22M15%2019h10l-6%209%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>webapp7</b></a><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span><a href="https://github.com/Technoetic/webapp7">저장소<span class="sr-only"> webapp7</span> →</a></li>
+            <li id="close-to-tray-helper"><a class="tool-name" href="./#sctt"><img class="tool-icon" id="tool-icon-sctt" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23c49bff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23c49bff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c49bff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207v15m-7-7%207%207%207-7%22%20stroke%3D%22%23ebdcff%22%2F%3E%3Cpath%20d%3D%22M7%2021v6a4%204%200%200%200%204%204h18a4%204%200%200%200%204-4v-6%22%2F%3E%3Cpath%20d%3D%22M16%2031h8%22%20stroke%3D%22%23f5eeff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>close-to-tray-<wbr>helper</b></a><span>Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다</span><a href="https://github.com/Technoetic/close-to-tray-helper">저장소<span class="sr-only"> close-to-tray-<wbr>helper</span> →</a></li>
           </ul>
           <h3>데이터와 보안 점검</h3>
           <ul class="tool-rows">
-            <li id="semantic-crosscheck"><a class="tool-name" href="./#sxc">Semantic Crosscheck</a><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span><a href="https://github.com/Technoetic/semantic-crosscheck">저장소<span class="sr-only"> Semantic Crosscheck</span> →</a></li>
-            <li id="node-pg-defense"><a class="tool-name" href="./#spg">Node PG Defense</a><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span><a href="https://github.com/Technoetic/node-pg-defense">저장소<span class="sr-only"> Node PG Defense</span> →</a></li>
+            <li id="semantic-crosscheck"><a class="tool-name" href="./#sxc"><img class="tool-icon" id="tool-icon-sxc" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2351e4c6%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2351e4c6%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2351e4c6%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2012h4c6%200%2010%2016%2016%2016h4M8%2028h4c6%200%2010-16%2016-16h4%22%2F%3E%3Cpath%20d%3D%22m27%207%205%205-5%205m0%206%205%205-5%205%22%20stroke%3D%22%23d6fff3%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2228%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Semantic Crosscheck</b></a><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span><a href="https://github.com/Technoetic/semantic-crosscheck">저장소<span class="sr-only"> Semantic Crosscheck</span> →</a></li>
+            <li id="node-pg-defense"><a class="tool-name" href="./#spg"><img class="tool-icon" id="tool-icon-spg" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffce6b%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffce6b%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffce6b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m20%205%2013%205v8q0%2010-13%2017Q7%2028%207%2018v-8z%22%20stroke-width%3D%222.8%22%2F%3E%3Cg%20stroke%3D%22%23ffebba%22%20stroke-width%3D%222.3%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M14%2015v7c0%204%2012%204%2012%200v-7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Node PG Defense</b></a><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span><a href="https://github.com/Technoetic/node-pg-defense">저장소<span class="sr-only"> Node PG Defense</span> →</a></li>
           </ul>
           <h3>글과 출처</h3>
           <ul class="tool-rows">
-            <li id="reference-atlas"><a class="tool-name" href="./#sref">Reference Atlas</a><span>공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다</span><a href="https://github.com/Technoetic/reference-atlas">저장소<span class="sr-only"> Reference Atlas</span> →</a></li>
-            <li id="md-viz"><a class="tool-name" href="./#smv">md-viz</a><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span><a href="https://github.com/Technoetic/md-viz">저장소<span class="sr-only"> md-viz</span> →</a></li>
-            <li id="naver-blog-seo-geo"><a class="tool-name" href="./#snaver">네이버 블로그 SEO·GEO</a><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span><a href="https://github.com/Technoetic/naver-blog-seo-geo">저장소<span class="sr-only"> 네이버 블로그 SEO·GEO</span> →</a></li>
+            <li id="reference-atlas"><a class="tool-name" href="./#sref"><img class="tool-icon" id="tool-icon-sref" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23d3fc70%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23d3fc70%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d3fc70%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2214%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20stroke%3D%22%23f6fff0%22%20stroke-width%3D%224%22%20d%3D%22M15%2026V15m0%206q1-6%207-6%22%2F%3E%3Cpath%20d%3D%22M22%2018%2032%208m-7%200h7v7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Reference Atlas</b></a><span>공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다</span><a href="https://github.com/Technoetic/reference-atlas">저장소<span class="sr-only"> Reference Atlas</span> →</a></li>
+            <li id="md-viz"><a class="tool-name" href="./#smv"><img class="tool-icon" id="tool-icon-smv" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2365dfff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2365dfff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365dfff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%2020%2014-14%207%207%22%2F%3E%3Cpath%20stroke%3D%22%23eb91ff%22%20d%3D%22m27%2013%207%207-7%207%22%2F%3E%3Cpath%20stroke%3D%22%23ffdc78%22%20d%3D%22m27%2027-7%207-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23a2ffbb%22%20d%3D%22m13%2027-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23f1fbff%22%20stroke-width%3D%222.4%22%20d%3D%22M12%2021h4l3-7%203%2012%203-7h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>md-viz</b></a><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span><a href="https://github.com/Technoetic/md-viz">저장소<span class="sr-only"> md-viz</span> →</a></li>
+            <li id="naver-blog-seo-geo"><a class="tool-name" href="./#snaver"><img class="tool-icon" id="tool-icon-snaver" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2356e68e%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2356e68e%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2356e68e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%2356e68e%22%20stroke%3D%22none%22%20d%3D%22M12%207h16q6%200%206%206v11q0%206-6%206h-4l-5%205v-5h-7q-6%200-6-6V13q0-6%206-6z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23083322%22%20d%3D%22M13%2025V12h4.5l5%207v-7H27v13h-4.5l-5-7v7z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>네이버 블로그 SEO·GEO</b></a><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span><a href="https://github.com/Technoetic/naver-blog-seo-geo">저장소<span class="sr-only"> 네이버 블로그 SEO·GEO</span> →</a></li>
           </ul>
         </div>
       </section>
@@ -569,6 +585,6 @@ footer .contact-links { margin-top: 10px; }
       </footer>
     </div>
   </main>
-  <script type="module" src="./assets/dist/cv-main.axp-c7be3c82b51a.js"></script>
+  <script type="module" src="./assets/dist/cv-main.axp-2cd65a2ce030.js"></script>
 </body>
 </html>

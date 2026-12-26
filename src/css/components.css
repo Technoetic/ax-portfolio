@@ -273,7 +273,6 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
 }
 
 @media (max-width: 600px) {
-  #s0 .hero-actions .action-link { flex: 1 1 auto; padding-inline: 12px; }
   .cover-resources { gap: 0 14px; margin-top: 4px; }
 }
 
@@ -1100,7 +1099,7 @@ a.lg:hover {
 .cv-line .d { color: #c2ccda; font-size: 15px; text-wrap: pretty; }
 .cv-line .d a { color: var(--accent-2); text-underline-offset: 3px; }
 
-/* Tool list (#stools): one line per tool, the details open in the appendix */
+/* The icon and both lines of text share one link into the appendix. */
 .tool-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1115,9 +1114,9 @@ a.lg:hover {
 
 .tool-group a {
   display: grid;
-  grid-template-columns: minmax(8em, 11.5em) minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: 2px 14px;
+  gap: 2px 12px;
   min-height: 48px;
   padding: 6px 8px;
   border-radius: 6px;
@@ -1127,9 +1126,10 @@ a.lg:hover {
   text-decoration: none;
 }
 
-.tool-group a:hover { background: var(--bg-2); }
-.tool-group a:hover b { color: var(--accent-2); }
-.tool-group span { color: var(--fg-dim); }
+.tool-group .tool-icon { grid-row: span 2; }
+.tool-group a:is(:hover, :focus-visible) { background: var(--bg-2); }
+.tool-group a:is(:hover, :focus-visible) b { color: var(--accent-2); }
+.tool-group span { color: var(--fg-dim); text-wrap: pretty; }
 
 /* Proof on GitHub (#s6) — tuned for zero desktop 1440x900 overflow */
 #s6 h2 {
@@ -1540,12 +1540,10 @@ html:not(.js) .bar i {
 /* Responsive Breakpoints */
 @media (max-height: 800px) {
   #s0 .kicker { margin-bottom: var(--s2); }
-  #s0 .hero-actions { margin-top: var(--s3); }
 }
 
 @media (max-width: 1100px) {
   .tut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tool-group a { grid-template-columns: minmax(0, 1fr); align-content: center; }
   .cv-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
