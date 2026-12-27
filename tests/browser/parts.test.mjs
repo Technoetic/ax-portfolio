@@ -470,9 +470,9 @@ test('the plan covers both parts, all addresses and all widths, and Aside gets w
   const walks = all.filter(({ scenario }) => scenario === 'walk').map(({ args }) => [args.ids, Boolean(args.motion)]);
   assert.deepEqual(walks, [[MAIN_SLIDE_IDS, false], [APPENDIX_SLIDE_IDS, false], [MAIN_SLIDE_IDS, true], [APPENDIX_SLIDE_IDS, true]]);
   const { targets } = all.find(({ name }) => name === 'addresses').args;
-  assert.equal(targets.length, 27);
+  assert.equal(targets.length, 28);
   assert.deepEqual(targets.slice(-4), [['s4', 'sav'], ['s5', 'sav'], ['spr', 'sdr'], ['sw6', 'sw7']]);
-  assert.deepEqual([MAIN_SLIDE_IDS.length, APPENDIX_SLIDE_IDS.length], [13, 10]);
+  assert.deepEqual([MAIN_SLIDE_IDS.length, APPENDIX_SLIDE_IDS.length], [13, 11]);
   for (const { args } of all.filter(({ scenario }) => scenario === 'widths')) assert.deepEqual(args.parts, [MAIN_SLIDE_IDS, APPENDIX_SLIDE_IDS]);
   assert.deepEqual(all.find(({ scenario }) => scenario === 'withoutScript').args.ids, [...MAIN_SLIDE_IDS, ...APPENDIX_SLIDE_IDS]);
   const sizes = all.filter(({ scenario }) => scenario === 'widths').flatMap(({ args }) => args.sizes.map(({ width, height }) => `${width}x${height}`));

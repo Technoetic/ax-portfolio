@@ -65,7 +65,8 @@ function toolGroup({ title, ids }) {
 }
 
 export function renderToolList(source) {
-  return source.replace('__TOOL_LIST__', () => toolGroups.map(toolGroup).join('\n      '));
+  return source.replaceAll('__TOOL_COUNT__', String(APPENDIX_SLIDE_IDS.length))
+    .replace('__TOOL_LIST__', () => toolGroups.map(toolGroup).join('\n      '));
 }
 
 // The CV lists the same tools with the same words. Each row keeps the address of its former card.

@@ -88,6 +88,18 @@ export const projects = {
     // The file name holds the version, and an old file once had a security fault. So this link opens the newest release.
     note: `Windows 시험 {{measured.vb6-recovery.tests}}건 통과. 공개된 작은 VB6 예제 {{measured.vb6-recovery.samplePrograms}}개를 원본 소스와 문장 단위로 대조했습니다. 같은 문장은 P-Code(중간 코드) {{measured.vb6-recovery.pcodePrograms}}개에서 {{measured.vb6-recovery.pcodeExact}}, 네이티브(기계어) {{measured.vb6-recovery.nativePrograms}}개에서 {{measured.vb6-recovery.nativeExact}}입니다. 표식 없이 원본과 다른 {{measured.vb6-recovery.unmarkedLines}}줄은 하나씩 대조했고, 같은 계산을 다른 모양으로 적은 줄이었습니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="{{latest.vb6-recovery}}" target="_blank" rel="noopener">Windows x64용 ZIP 받기${newTab}</a>`,
   },
+  scli: {
+    repo: 'agent-cli-kit', name: 'Agent CLI Kit', area: 'AI 에이전트의 업무 조회',
+    does: 'AI가 재고 0개와 조회 결과 없음을 구분해 답하도록 돕습니다',
+    intro: 'AI를 업무 시스템에 연결하는 개발자를 위한 도구입니다. AI가 조회 전용 명령어(CLI)로 재고를 확인하고, 근거가 있는 수량만 답하도록 돕습니다.',
+    stats: [['{{measured.agent-cli-kit.controls}}개', '점검 항목'], ['{{measured.agent-cli-kit.tests}}건', 'Node.js 시험 통과'], ['{{measured.agent-cli-kit.pythonTests}}건', 'Python 시험 통과']],
+    features: [
+      ['조회 권한', 'AI가 쓸 수 있는 명령과 조회 범위를 정하고, 자료를 바꾸는 명령을 차단합니다.'],
+      ['수량 확인', '품목과 단위가 맞는지, 언제 확인한 자료인지 점검합니다.'],
+      ['질문 정정', '품목을 바꾸면 이전 답변을 취소합니다. 이미 읽고 있는 음성은 통화 앱이 멈춰야 합니다.'],
+    ],
+    note: '가상 재고로 만든 예시입니다. 자동 시험은 조회 결과와 답변을 검증하며, 실제 통화 속도는 측정하지 않습니다.',
+  },
   sref: {
     name: 'Reference Atlas', area: '설계 근거와 인용 관계',
     does: '공개 도구가 인용한 자료 {{atlas.sources}}개를 원문 링크와 함께 모았습니다',
@@ -168,6 +180,6 @@ export const projects = {
 // The list slide and the CV show these tools. The three manufacturing tools have slides of their own in the main flow.
 export const toolGroups = [
   { title: 'AI 도구와 함께 일하기', ids: ['sav', 'sdr', 'sbt', 'sw7', 'sctt'] },
-  { title: '데이터와 보안 점검', ids: ['sxc', 'spg'] },
+  { title: '데이터와 보안 점검', ids: ['sxc', 'spg', 'scli'] },
   { title: '글과 출처', ids: ['sref', 'smv', 'snaver'] },
 ];

@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "publicRepos": {
     "value": 177,
     "asOf": "2026-12-25",
@@ -72,6 +72,27 @@
         "tests": 836,
         "skipped": 0,
         "models": 6
+      }
+    },
+    "agent-cli-kit": {
+      "repository": "agent-cli-kit",
+      "repositoryId": 1513362529,
+      "kind": "plugin",
+      "hosts": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "measured": {
+        "version": "0.9.0",
+        "date": "2026-12-27",
+        "commit": "5291e538b3d4fbbef3f7db40e455d40b4a0dcd60",
+        "source": "https://github.com/Technoetic/agent-cli-kit/actions/runs/52115141211",
+        "record": "https://github.com/Technoetic/agent-cli-kit/blob/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60/docs/releases/v0.9.0.md",
+        "tests": 158,
+        "pythonTests": 16,
+        "skipped": 0,
+        "controls": 36
       }
     },
     "semantic-crosscheck": {

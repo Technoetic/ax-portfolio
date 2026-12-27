@@ -138,7 +138,7 @@
       </a>
       <a class="orbit-node" data-orbit="tools" href="#stools" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-        <span><b>직접 만든 도구 10종</b> <small>오리지널 · AI·보안</small></span>
+        <span><b>직접 만든 도구 __TOOL_COUNT__종</b> <small>오리지널 · AI·보안</small></span>
       </a>
       <a class="orbit-node" data-orbit="field" href="#s3" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V5l8-3v20M12 8l8 3v11M2 22h20M7 8h2M7 12h2M7 16h2m6-3h2m-2 4h2"/></svg>
@@ -314,7 +314,7 @@
 
   <section class="slide" id="stools" data-title="개발 도구 목록" data-group="개발 도구">
     <div class="kicker rise">1인 기획 · 설계 · 구현 · 공개 · 오리지널 도구</div>
-    <h2 class="rise">직접 개발한 오리지널 도구 10종</h2>
+    <h2 class="rise">직접 개발한 오리지널 도구 __TOOL_COUNT__종</h2>
     <p class="lead rise">문제 정의부터 설계·구현·검증까지 직접 만든 오리지널 도구입니다.</p>
     <ul class="tool-origin-strip rise" aria-label="직접 개발 근거">
       <li><b>1인 원저작</b> <span>문제 정의부터 직접 설계·구현</span></li>
@@ -934,6 +934,46 @@
         </div>
         <p id="pg-local-note" data-pg-explain>브라우저의 예시 데이터로 <code>$1</code> 바인딩과 양자내성암호(PQC) 점검 예시 네 가지를 살펴봅니다.</p>
         </details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="scli" data-part="appendix" data-title="Agent CLI Kit" data-group="부록 · 도구 상세">
+    <div class="project-layout">
+      __PROJECT_scli__
+      <figure class="project-demo inline-demo rise" aria-label="가상 재고를 조회해 수량이 0개일 때와 조회 결과가 없을 때의 답변 비교">
+        __MAP_scli__
+        <template data-inline-example>
+          <details class="map-detail">
+            <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
+            <div class="demo-readout">
+              <div data-view="1" id="scli-detail-1">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 1건</dd>
+                  <dt>수량 확인</dt><dd>숫자 20과 단위 ‘개’를 확인했습니다.</dd>
+                  <dt>음성 답변</dt><dd>“이십 개입니다.”</dd>
+                </dl>
+              </div>
+              <div data-view="2" id="scli-detail-2">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 1건</dd>
+                  <dt>수량 확인</dt><dd>기록에 남은 수량이 0개입니다.</dd>
+                  <dt>음성 답변</dt><dd>“영 개입니다.”</dd>
+                </dl>
+              </div>
+              <div data-view="3" id="scli-detail-3">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 0건</dd>
+                  <dt>수량 확인</dt><dd>읽을 수량과 단위가 없습니다.</dd>
+                  <dt>음성 답변</dt><dd>수량을 말하지 않고 확인을 보류합니다.</dd>
+                </dl>
+              </div>
+            </div>
+          </details>
+        </template>
       </figure>
     </div>
   </section>

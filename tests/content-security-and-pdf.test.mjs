@@ -118,7 +118,7 @@ test('the tool list opens every appendix slide once and says what each tool does
   assert.deepEqual(targets.map(([, id]) => id).sort(), [...APPENDIX_SLIDE_IDS].sort());
   for (const [, id, , does] of targets) assert.equal(does, printedLine(projects[id].does));
   assert.doesNotMatch(list, /target="_blank"/);
-  assert.match(words(list), /직접 개발한 오리지널 도구 10종/);
+  assert.match(words(list), /직접 개발한 오리지널 도구 11종/);
   assert.match(words(list), /문제 정의부터 설계·구현·검증까지 직접 만든 오리지널 도구입니다\./);
   assert.doesNotMatch(words(list), /이름을 누르면 설명이 열립니다|외부 도구가 아닙니다/);
   assert.match(list, /class="tool-origin-strip\b/);
@@ -148,7 +148,7 @@ test('the deck and CV share one distinct, self-contained, decorative icon per ap
   assert.equal(urls.size, APPENDIX_SLIDE_IDS.length);
 });
 
-test('the CV lists the 13 public tools with a link to the slide and the repository', () => {
+test('the CV lists the 14 public tools with a link to the slide and the repository', () => {
   for (const [id, { repo }] of Object.entries(projects)) {
     const entry = cvEntry(repo ?? 'reference-atlas');
     assert.ok(entry, `missing CV entry for ${id}`);
@@ -506,7 +506,7 @@ test('#sav explains the shared vault and session flow in native HTML', () => {
 
 test('each project demo offers native controls, a visual example and a matching description for every choice', () => {
   const groups = new Set();
-  for (const id of ['sdr', 'sxc', 'spgt', 'sbqa', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
+  for (const id of ['sdr', 'sxc', 'scli', 'spgt', 'sbqa', 'svb6', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver']) {
     const slide = section(id);
     assert.ok(slide, `missing #${id}`);
     const figure = slide.match(/<figure\b[^>]*aria-label="[^"]+"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
@@ -551,7 +551,7 @@ test('each project demo offers native controls, a visual example and a matching 
         assert.equal(plainText(output).trim(), outcomes[index]);
       }
     } else {
-      const art = ['spgt', 'sbqa', 'svb6', 'snaver'].includes(id)
+      const art = ['spgt', 'sbqa', 'svb6', 'scli', 'snaver'].includes(id)
         ? figure.match(/<svg class="av-core-art"[^>]*>[\s\S]*?<\/svg>/)?.[0]
         : figure.match(/<div class="demo-art">\s*(<svg\b[^>]*>[\s\S]*?<\/svg>)/)?.[1];
       assert.ok(art);

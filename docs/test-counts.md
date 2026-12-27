@@ -1,6 +1,6 @@
 # 시험 건수 기록
 
-포트폴리오와 이력서에 적은 시험 건수를 어디에서 셌는지 보여 주는 기록입니다. GitHub는 Actions 실행 기록을 길어도 90일 뒤에 지웁니다. 그 뒤에도 건수를 확인할 수 있게, 로그에 찍힌 줄을 2026-12-25에 읽어 옮겼습니다.
+포트폴리오와 이력서에 적은 시험 건수를 어디에서 셌는지 보여 주는 기록입니다. GitHub Actions의 기록 보관 기간이 지난 뒤에도 건수를 확인할 수 있게, 버전별로 시험 로그에서 해당 줄을 옮겼습니다.
 
 - 한 버전을 한 번 시험한 기록입니다. 새 버전의 건수와 다를 수 있습니다.
 - `Ran 836 tests`는 실행한 수입니다. `skipped`로 표시된 제외 건수가 이 안에 들어 있습니다.
@@ -27,6 +27,16 @@ Decision Router v0.26.0 · 2026-12-25 · 커밋 [`71ac527512`](https://github.co
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
 | unittest (ubuntu-latest, 3.10)<br>unittest (ubuntu-latest, 3.12)<br>unittest (windows-latest, 3.10)<br>unittest (windows-latest, 3.12) | `Ran 836 tests`<br>`OK` |
+
+## agent-cli-kit
+
+Agent CLI Kit v0.9.0 · 2026-12-27 · 커밋 [`5291e538b3`](https://github.com/Technoetic/agent-cli-kit/commit/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60) · 실행 기록 [Verify Agent CLI Kit](https://github.com/Technoetic/agent-cli-kit/actions/runs/52115141211)
+
+| 작업 | 로그에 찍힌 줄 |
+| --- | --- |
+| Tests & Parity (ubuntu-latest · Node 22.16.0)<br>Tests & Parity (ubuntu-latest · Node 24)<br>Tests & Parity (windows-latest · Node 24) | `PASS: 21 test files, 158/158 tests passed, 0 skipped, 0 cancelled.` |
+| Tests & Parity (ubuntu-latest · Node 24) · Python | `Ran 16 tests`<br>`OK` |
+| Tests & Parity (ubuntu-latest · Node 24) · 점검 항목 | `36/36 controls`<br>`bad=36/36 triggered controls` |
 
 ## semantic-crosscheck
 

@@ -5,7 +5,7 @@ export const MAIN_SLIDE_IDS = Object.freeze([
 
 // Tool details open from the list (#stools), the cover map or a direct address.
 export const APPENDIX_SLIDE_IDS = Object.freeze([
-  'sav', 'sdr', 'sxc', 'spg', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver',
+  'sav', 'sdr', 'sxc', 'spg', 'scli', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver',
 ]);
 
 export const SLIDE_IDS = Object.freeze([...MAIN_SLIDE_IDS, ...APPENDIX_SLIDE_IDS]);

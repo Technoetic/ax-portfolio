@@ -7,9 +7,21 @@ import { maps } from '../src/templates/project-maps.mjs';
 
 const htmlText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, sbqa: 3, svb6: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
+const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, sbqa: 3, svb6: 3, scli: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
 
-test('twelve overview maps complement the vault and use local, unique SVG paint servers', () => {
+test('Agent CLI Kit distinguishes a verified zero from missing data without calling a live service', () => {
+  const slide = html.split('id="scli"')[1].split('</section>')[0];
+  const demos = [1, 2, 3].map(i => slide.split(`id="scli-detail-${i}"`)[1].split('</div>')[0]);
+  assert.match(demos[0], /기록 1건[\s\S]+이십 개입니다/);
+  assert.match(demos[1], /기록 1건[\s\S]+영 개입니다/);
+  assert.match(demos[2], /기록 0건[\s\S]+수량을 말하지/);
+  assert.doesNotMatch(demos[2], /영 개입니다|0개입니다/);
+  assert.match(slide, /href="https:\/\/github\.com\/Technoetic\/agent-cli-kit"/);
+  assert.match(slide, /가상 재고/);
+  assert.doesNotMatch(slide, /<(?:script|form|audio|iframe)\b|\/api\/|1초 이내/);
+});
+
+test('thirteen overview maps complement the vault and use local, unique SVG paint servers', () => {
   assert.deepEqual(Object.keys(maps), Object.keys(counts));
   assert.doesNotMatch(html, /__MAP_|__ART__|url\(#flow-/);
   assert.throws(() => renderProjectMaps('__MAP_missing__'), /Invalid project map/);
