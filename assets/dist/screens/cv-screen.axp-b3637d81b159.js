@@ -1,4 +1,4 @@
-import { buildReloadUrl, cleanBootstrapUrl } from '../shared/routes.axp-ceedd9045d80.js';
+import { buildReloadUrl, cleanBootstrapUrl } from '../shared/routes.axp-b3637d81b159.js';
 
 export class CvScreen {
   constructor({

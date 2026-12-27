@@ -1,8 +1,8 @@
-import { FLOW_QUERY } from '../shared/reading-flow.axp-ceedd9045d80.js';
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-ceedd9045d80.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-ceedd9045d80.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-ceedd9045d80.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-ceedd9045d80.js';
+import { FLOW_QUERY } from '../shared/reading-flow.axp-b3637d81b159.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-b3637d81b159.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-b3637d81b159.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-b3637d81b159.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-b3637d81b159.js';
 
 const APPENDIX = 'appendix';
 const LINE_SCROLL = 56;

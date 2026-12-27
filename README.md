@@ -1,6 +1,6 @@
 # AX 엔지니어 전문준 · 포트폴리오
 
-산업 현장에서 AI가 제안할 범위와 사람이 확정할 조건을 나누는 일을 소개하는 웹 포트폴리오입니다. 변압기 견적 사례, 빌딩 자동제어 11년의 현장 경험, 직접 만들어 공개한 도구 13종을 담았습니다. AX(AI 전환)는 AI로 업무 방식을 바꾸는 일을 뜻합니다.
+산업 현장에서 AI가 제안할 범위와 사람이 확정할 조건을 나누는 일을 소개하는 웹 포트폴리오입니다. 변압기 견적 사례, 빌딩 자동제어 11년의 현장 경험, 직접 만들어 공개한 도구 14종을 담았습니다. AX(AI 전환)는 AI로 업무 방식을 바꾸는 일을 뜻합니다.
 
 [포트폴리오](https://technoetic.github.io/ax-portfolio/) · [이력서](https://technoetic.github.io/ax-portfolio/cv.html) · [PDF](https://technoetic.github.io/ax-portfolio/jeon-munjun-portfolio.pdf)
 
@@ -12,10 +12,11 @@
 | 불량 원료가 어느 제품에 들어갔는지 찾는 방법 | [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt) |
 | 바코드가 한 번에 읽히지 않는 원인 | [BarcodeQA](https://technoetic.github.io/ax-portfolio/#sbqa) |
 | 소스가 사라진 VB6 프로그램을 옮기는 방법 | [VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6) |
-| 그 밖의 공개 도구 열 개 | [개발 도구 목록](https://technoetic.github.io/ax-portfolio/#stools) |
+| AI가 재고 0개와 조회 결과 없음을 어떻게 구분할까 | [Agent CLI Kit](https://technoetic.github.io/ax-portfolio/#scli) |
+| 개발 도구 11종 | [개발 도구 목록](https://technoetic.github.io/ax-portfolio/#stools) |
 | 연락 방법 | [연락](https://technoetic.github.io/ax-portfolio/#s8) |
 
-본편은 13장이고, 개발 도구 열 개의 설명은 부록에 있습니다. 목록에서 이름을 누르면 부록이 열립니다.
+본편은 13장이고, 개발 도구 11종의 설명은 부록에 있습니다. 목록에서 이름을 누르면 부록이 열립니다.
 
 ## 화면을 넘기는 방법
 

@@ -51,21 +51,21 @@ test('the deck reserves its initial layout before modules load and releases it e
   }
 });
 
-test('the main flow holds 13 slides, the appendix holds 10 tools, and #s5/#s4 stay retired', async () => {
+test('the main flow holds 13 slides, the appendix holds 11 tools, and #s5/#s4 stay retired', async () => {
   const [indexHtml, cvHtml] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
   ]);
 
   const main = ['s0', 's3', 'scv', 'spgt', 'sbqa', 'svb6', 'stools', 'sdhis', 'stut', 'sbcp', 's6', 's7', 's8'];
-  const appendix = ['sav', 'sdr', 'sxc', 'spg', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
+  const appendix = ['sav', 'sdr', 'sxc', 'spg', 'scli', 'sref', 'smv', 'sbt', 'sw7', 'sctt', 'snaver'];
   assert.deepEqual(MAIN_SLIDE_IDS, main);
   assert.deepEqual(APPENDIX_SLIDE_IDS, appendix);
   assert.deepEqual(SLIDE_IDS, [...main, ...appendix]);
 
   const sections = [...indexHtml.matchAll(/<section\b[^>]*\bclass="[^"]*\bslide\b[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   assert.deepEqual(sections.map(([, id]) => id), [...main, ...appendix]);
-  assert.equal(sections.length, 23);
+  assert.equal(sections.length, 24);
   const part = tag => tag.match(/\bdata-part="([^"]*)"/)?.[1];
   assert.deepEqual(sections.filter(([tag]) => part(tag) === undefined).map(([, id]) => id), main);
   assert.deepEqual(sections.filter(([tag]) => part(tag) === 'appendix').map(([, id]) => id), appendix);
@@ -101,8 +101,8 @@ test('every published address opens its own slide, and only unknown ones fall ba
     'sbt', 'sw7', 'sctt', 'stut', 'sbcp', 's3', 'scv', 's6', 'snaver', 's7', 's8',
   ];
   assert.equal(new Set(published).size, 22);
-  assert.deepEqual(SLIDE_IDS.filter(id => !published.includes(id)), ['stools']);
-  for (const id of [...published, 'stools']) {
+  assert.deepEqual(SLIDE_IDS.filter(id => !published.includes(id)), ['stools', 'scli']);
+  for (const id of [...published, 'stools', 'scli']) {
     assert.deepEqual(parseSlideHash('#' + id), { id, aliased: false, unknown: false, hadHash: true });
   }
   assert.deepEqual(LEGACY_SLIDE_ALIASES, { s4: 'sav', s5: 'sav', spr: 'sdr', sw6: 'sw7' });

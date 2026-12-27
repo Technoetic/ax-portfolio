@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1BX+IDL5mboF5Zg557QtQD68EZwHhCVdoyQ9vl+Fs0M='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YQYWhBl/a2hGh218KEOpBLw9iI+vU5jThKXlEhgvhXM='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style media="screen">html[data-entry-slide] { overflow: hidden; }</style>
 <script>
   {
     // A fragment may only become :target after the deferred modules finish.
-    const routes = {"s0":"s0","s3":"s3","scv":"scv","spgt":"spgt","sbqa":"sbqa","svb6":"svb6","stools":"stools","sdhis":"sdhis","stut":"stut","sbcp":"sbcp","s6":"s6","s7":"s7","s8":"s8","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","snaver":"snaver","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
+    const routes = {"s0":"s0","s3":"s3","scv":"scv","spgt":"spgt","sbqa":"sbqa","svb6":"svb6","stools":"stools","sdhis":"sdhis","stut":"stut","sbcp":"sbcp","s6":"s6","s7":"s7","s8":"s8","sav":"sav","sdr":"sdr","sxc":"sxc","spg":"spg","scli":"scli","sref":"sref","smv":"smv","sbt":"sbt","sw7":"sw7","sctt":"sctt","snaver":"snaver","s4":"sav","s5":"sav","spr":"sdr","sw6":"sw7"};
     let fragment = '';
     try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* Malformed bookmark: use the cover. */ }
     const root = document.documentElement;
@@ -19,7 +19,7 @@
     document.addEventListener('load', ({ target }) => { if (target.id === 'web-font') target.media = 'all'; }, true);
   }
 </script>
-<meta name="app-build-id" content="axp-f7a37973781f">
+<meta name="app-build-id" content="axp-b3637d81b159">
 <title>전문준 · AX 엔지니어 포트폴리오</title>
 <meta name="description" content="전문준 · AX(AI 전환) 엔지니어. 빌딩 자동제어 11년의 경험을 바탕으로 변압기 견적 초안 작성을 자동화했고, 제조 이력 추적·바코드 검증·옛 프로그램 복원 도구를 만들어 공개했습니다.">
 <meta name="author" content="전문준 (Mun Jun Jeon)">
@@ -121,6 +121,15 @@
     },
     {
       "@type": "SoftwareSourceCode",
+      "name": "Agent CLI Kit",
+      "description": "AI가 재고 0개와 조회 결과 없음을 구분해 답하도록 돕습니다",
+      "codeRepository": "https://github.com/Technoetic/agent-cli-kit",
+      "author": {
+        "@id": "https://technoetic.github.io/ax-portfolio/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
       "name": "Reference Atlas",
       "description": "공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다",
       "codeRepository": "https://github.com/Technoetic/reference-atlas",
@@ -178,7 +187,7 @@
 </script>
 <!-- Pretendard 웹폰트 (CDN, 동적 서브셋 + SRI). 실패 시 OS 기본 폰트로 폴백 -->
 <link id="web-font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="./assets/dist/portfolio.axp-f7a37973781f.css">
+<link rel="stylesheet" href="./assets/dist/portfolio.axp-b3637d81b159.css">
 </head>
 <body>
 <a class="skip-link" href="#deck">본문으로 이동</a>
@@ -256,7 +265,7 @@
       </a>
       <a class="orbit-node" data-orbit="tools" href="#stools" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-        <span><b>직접 만든 도구 10종</b> <small>오리지널 · AI·보안</small></span>
+        <span><b>직접 만든 도구 11종</b> <small>오리지널 · AI·보안</small></span>
       </a>
       <a class="orbit-node" data-orbit="field" href="#s3" data-slide-target>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V5l8-3v20M12 8l8 3v11M2 22h20M7 8h2M7 12h2M7 16h2m6-3h2m-2 4h2"/></svg>
@@ -606,7 +615,7 @@
 
   <section class="slide" id="stools" data-title="개발 도구 목록" data-group="개발 도구">
     <div class="kicker rise">1인 기획 · 설계 · 구현 · 공개 · 오리지널 도구</div>
-    <h2 class="rise">직접 개발한 오리지널 도구 10종</h2>
+    <h2 class="rise">직접 개발한 오리지널 도구 11종</h2>
     <p class="lead rise">문제 정의부터 설계·구현·검증까지 직접 만든 오리지널 도구입니다.</p>
     <ul class="tool-origin-strip rise" aria-label="직접 개발 근거">
       <li><b>1인 원저작</b> <span>문제 정의부터 직접 설계·구현</span></li>
@@ -615,7 +624,7 @@
     </ul>
     <div class="tool-list rise">
       <div class="tool-group"><h3>AI 도구와 함께 일하기</h3><ul><li><a href="#sav" data-slide-target><img class="tool-icon" id="tool-icon-sav" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2370c8ff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2370c8ff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2370c8ff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20stroke%3D%22none%22%3E%3Cpath%20fill%3D%22%238783ff%22%20d%3D%22m6%2022%2014%207%2014-7v5l-14%207-14-7z%22%2F%3E%3Cpath%20fill%3D%22%2351d7ff%22%20d%3D%22m6%2015%2014%207%2014-7v5l-14%207-14-7z%22%2F%3E%3Cpath%20fill%3D%22%23f1f7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22m6%2012%2014-7%2014%207-14%207zM15%2012l5%202.5%205-2.5-5-2.5z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Agentic Vault</b><span>지난 결정과 남은 작업을 노트에 남겨 다른 AI 도구에서 이어 봅니다</span></a></li><li><a href="#sdr" data-slide-target><img class="tool-icon" id="tool-icon-sdr" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2359daff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2359daff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2359daff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2020h3c8%200%206-10%2014-10h5m-5-5%205%205-5%205%22%2F%3E%3Cpath%20stroke%3D%22%2397a2ff%22%20d%3D%22M12%2020c8%200%206%2010%2014%2010h5m-5-5%205%205-5%205%22%2F%3E%3Ccircle%20fill%3D%22%23f1fbff%22%20stroke%3D%22none%22%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Decision Router</b><span>요청마다 알맞은 도구를 찾아 AI 개발 도구에 알려 줍니다</span></a></li><li><a href="#sbt" data-slide-target><img class="tool-icon" id="tool-icon-sbt" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffae69%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffae69%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffae69%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%208l5%206M7%2029h8%22%2F%3E%3Cpath%20stroke%3D%22%23ffdb9b%22%20stroke-width%3D%224%22%20d%3D%22m16%2022%205%205%2011-13%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>백틱 검사 훅</b><span>글을 깨뜨리는 백틱(`) 명령을 실행하기 전에 찾아 막습니다</span></a></li><li><a href="#sw7" data-slide-target><img class="tool-icon" id="tool-icon-sw7" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2376aaff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2376aaff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2376aaff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%2228%22%20height%3D%2224%22%20rx%3D%224%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M7%2014h26%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M11%2011h.1m4%200h.1%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20stroke%3D%22%23e6f5ff%22%20stroke-width%3D%223.5%22%20d%3D%22M15%2019h10l-6%209%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>webapp7</b><span>새 버전을 배포해도 열린 탭과 쓰던 글을 지키는 설계 원칙입니다</span></a></li><li><a href="#sctt" data-slide-target><img class="tool-icon" id="tool-icon-sctt" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23c49bff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23c49bff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c49bff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207v15m-7-7%207%207%207-7%22%20stroke%3D%22%23ebdcff%22%2F%3E%3Cpath%20d%3D%22M7%2021v6a4%204%200%200%200%204%204h18a4%204%200%200%200%204-4v-6%22%2F%3E%3Cpath%20d%3D%22M16%2031h8%22%20stroke%3D%22%23f5eeff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>close-to-tray-<wbr>helper</b><span>Aside 브라우저 창을 닫아도 트레이에 숨겨 자동화를 이어 갑니다</span></a></li></ul></div>
-      <div class="tool-group"><h3>데이터와 보안 점검</h3><ul><li><a href="#sxc" data-slide-target><img class="tool-icon" id="tool-icon-sxc" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2351e4c6%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2351e4c6%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2351e4c6%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2012h4c6%200%2010%2016%2016%2016h4M8%2028h4c6%200%2010-16%2016-16h4%22%2F%3E%3Cpath%20d%3D%22m27%207%205%205-5%205m0%206%205%205-5%205%22%20stroke%3D%22%23d6fff3%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2228%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Semantic Crosscheck</b><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span></a></li><li><a href="#spg" data-slide-target><img class="tool-icon" id="tool-icon-spg" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffce6b%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffce6b%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffce6b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m20%205%2013%205v8q0%2010-13%2017Q7%2028%207%2018v-8z%22%20stroke-width%3D%222.8%22%2F%3E%3Cg%20stroke%3D%22%23ffebba%22%20stroke-width%3D%222.3%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M14%2015v7c0%204%2012%204%2012%200v-7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Node PG Defense</b><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span></a></li></ul></div>
+      <div class="tool-group"><h3>데이터와 보안 점검</h3><ul><li><a href="#sxc" data-slide-target><img class="tool-icon" id="tool-icon-sxc" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2351e4c6%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2351e4c6%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2351e4c6%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2012h4c6%200%2010%2016%2016%2016h4M8%2028h4c6%200%2010-16%2016-16h4%22%2F%3E%3Cpath%20d%3D%22m27%207%205%205-5%205m0%206%205%205-5%205%22%20stroke%3D%22%23d6fff3%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2228%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Semantic Crosscheck</b><span>보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다</span></a></li><li><a href="#spg" data-slide-target><img class="tool-icon" id="tool-icon-spg" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23ffce6b%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23ffce6b%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffce6b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m20%205%2013%205v8q0%2010-13%2017Q7%2028%207%2018v-8z%22%20stroke-width%3D%222.8%22%2F%3E%3Cg%20stroke%3D%22%23ffebba%22%20stroke-width%3D%222.3%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M14%2015v7c0%204%2012%204%2012%200v-7%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Node PG Defense</b><span>Node.js와 PostgreSQL 서비스의 보안 허점을 배포 전에 찾습니다</span></a></li><li><a href="#scli" data-slide-target><img class="tool-icon" id="tool-icon-scli" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2367e6f5%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2367e6f5%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2367e6f5%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2013l7%207-7%207m6%201h6%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M19%2017v6m4-11v16m4-20v24m4-18v12m4-8v4%22%20stroke%3D%22%23d1faff%22%20stroke-width%3D%222.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Agent CLI Kit</b><span>AI가 재고 0개와 조회 결과 없음을 구분해 답하도록 돕습니다</span></a></li></ul></div>
       <div class="tool-group"><h3>글과 출처</h3><ul><li><a href="#sref" data-slide-target><img class="tool-icon" id="tool-icon-sref" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%23d3fc70%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%23d3fc70%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d3fc70%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2214%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20stroke%3D%22%23f6fff0%22%20stroke-width%3D%224%22%20d%3D%22M15%2026V15m0%206q1-6%207-6%22%2F%3E%3Cpath%20d%3D%22M22%2018%2032%208m-7%200h7v7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>Reference Atlas</b><span>공개 도구가 인용한 자료 1,012개를 원문 링크와 함께 모았습니다</span></a></li><li><a href="#smv" data-slide-target><img class="tool-icon" id="tool-icon-smv" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2365dfff%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2365dfff%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2365dfff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%2020%2014-14%207%207%22%2F%3E%3Cpath%20stroke%3D%22%23eb91ff%22%20d%3D%22m27%2013%207%207-7%207%22%2F%3E%3Cpath%20stroke%3D%22%23ffdc78%22%20d%3D%22m27%2027-7%207-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23a2ffbb%22%20d%3D%22m13%2027-7-7%22%2F%3E%3Cpath%20stroke%3D%22%23f1fbff%22%20stroke-width%3D%222.4%22%20d%3D%22M12%2021h4l3-7%203%2012%203-7h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>md-viz</b><span>저장소의 실제 내용으로 그림을 그려 README에 넣습니다</span></a></li><li><a href="#snaver" data-slide-target><img class="tool-icon" id="tool-icon-snaver" width="36" height="36" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230b1220%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2239%22%20height%3D%2239%22%20rx%3D%229.5%22%20fill%3D%22%2356e68e%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2356e68e%22%20stroke-opacity%3D%22.32%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2356e68e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%2356e68e%22%20stroke%3D%22none%22%20d%3D%22M12%207h16q6%200%206%206v11q0%206-6%206h-4l-5%205v-5h-7q-6%200-6-6V13q0-6%206-6z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23083322%22%20d%3D%22M13%2025V12h4.5l5%207v-7H27v13h-4.5l-5-7v7z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><b>네이버 블로그 SEO·GEO</b><span>메모를 읽기 쉬운 네이버 블로그 글로 옮깁니다</span></a></li></ul></div>
     </div>
   </section>
@@ -777,7 +786,7 @@
     <p class="snapshot-note rise">GitHub 공개 자료를 2026.12.25에 셌습니다.</p>
     <div class="metrics rise">
       <div class="metric" data-reveal><div class="num"><span class="countup-value cu-d3" data-countup-target="177" aria-hidden="true">177</span><span class="sr-only countup-sr">177</span></div><div class="cap">공개 저장소</div></div>
-      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="13" aria-hidden="true">13</span><span class="sr-only countup-sr">13</span></div><div class="cap">공개 도구</div></div>
+      <div class="metric" data-reveal data-reveal-stagger="1"><div class="num"><span class="countup-value cu-d2" data-countup-target="14" aria-hidden="true">14</span><span class="sr-only countup-sr">14</span></div><div class="cap">공개 도구</div></div>
       <div class="metric" data-reveal data-reveal-stagger="2"><div class="num"><span class="countup-value cu-d3" data-countup-target="151" aria-hidden="true">151</span><span class="sr-only countup-sr">151</span></div><div class="cap">웹페이지(Pages)를 켠 저장소</div></div>
     </div>
     <div class="split rise" style="grid-template-columns:1.4fr 1fr;gap:var(--s6)">
@@ -1415,6 +1424,104 @@
         </div>
         <p id="pg-local-note" data-pg-explain>브라우저의 예시 데이터로 <code>$1</code> 바인딩과 양자내성암호(PQC) 점검 예시 네 가지를 살펴봅니다.</p>
         </details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="scli" data-part="appendix" data-title="Agent CLI Kit" data-group="부록 · 도구 상세">
+    <div class="project-layout">
+      <div class="project-copy">
+        <div class="project-category"><a class="project-back" href="#stools" data-slide-target>개발 도구 목록</a><span aria-hidden="true">/</span><span>AI 에이전트의 업무 조회</span></div>
+        <div class="project-title"><h2>Agent CLI Kit</h2><a class="project-version" href="https://github.com/Technoetic/agent-cli-kit/releases/latest" target="_blank" rel="noopener">최신 릴리스<span class="sr-only"> (새 탭)</span></a></div>
+        <p class="project-intro">AI를 업무 시스템에 연결하는 개발자를 위한 도구입니다. AI가 조회 전용 명령어(CLI)로 재고를 확인하고, 근거가 있는 수량만 답하도록 돕습니다.</p>
+        <ul class="project-stats" aria-label="주요 지표"><li><strong>36개</strong><span>점검 항목</span></li><li><strong>158건</strong><span>Node.js 시험 통과</span></li><li><strong>16건</strong><span>Python 시험 통과</span></li></ul>
+        <dl class="project-features"><div><dt>조회 권한</dt><dd>AI가 쓸 수 있는 명령과 조회 범위를 정하고, 자료를 바꾸는 명령을 차단합니다.</dd></div><div><dt>수량 확인</dt><dd>품목과 단위가 맞는지, 언제 확인한 자료인지 점검합니다.</dd></div><div><dt>질문 정정</dt><dd>품목을 바꾸면 이전 답변을 취소합니다. 이미 읽고 있는 음성은 통화 앱이 멈춰야 합니다.</dd></div></dl>
+        <p class="project-proof"><b><a href="https://github.com/Technoetic/ax-portfolio/blob/main/docs/test-counts.md#agent-cli-kit" target="_blank" rel="noopener">v0.9.0 · 2026.12.27 측정<span class="sr-only"> (새 탭)</span></a></b> 가상 재고로 만든 예시입니다. 자동 시험은 조회 결과와 답변을 검증하며, 실제 통화 속도는 측정하지 않습니다.</p>
+        <div class="project-actions"><a href="https://github.com/Technoetic/agent-cli-kit" target="_blank" rel="noopener">GitHub에서 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg><span class="sr-only"> (새 탭)</span></a></div>
+      </div>
+      <figure class="project-demo inline-demo rise" aria-label="가상 재고를 조회해 수량이 0개일 때와 조회 결과가 없을 때의 답변 비교">
+        <fieldset class="demo-picker av-hosts">
+          <legend class="sr-only">재고 조회 결과에 따라 달라지는 답변</legend>
+          <label><input type="radio" name="scli-view" value="1" aria-describedby="scli-detail-1" checked><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>재고 20개</span></label>
+          <label><input type="radio" name="scli-view" value="2" aria-describedby="scli-detail-2"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 12L11 15L17 9"/></svg>재고 0개</span></label>
+          <label><input type="radio" name="scli-view" value="3" aria-describedby="scli-detail-3"><span class="map-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21"/></svg>결과 없음</span></label>
+        </fieldset>
+        <div class="av-map project-map" data-av-ready="true" data-phase="done">
+          <svg class="av-wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path data-wire="1" d="M100.00 0C100.00 31 300 10 300 56"/><g data-view="1"><path d="M100.00 0C100.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M100.00 0C100.00 31 300 10 300 56"/></g>
+<path data-wire="2" d="M300.00 0C300.00 31 300 10 300 56"/><g data-view="2"><path d="M300.00 0C300.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M300.00 0C300.00 31 300 10 300 56"/></g>
+<path data-wire="3" d="M500.00 0C500.00 31 300 10 300 56"/><g data-view="3"><path d="M500.00 0C500.00 31 300 10 300 56"/><path class="map-beam" pathLength="1" d="M500.00 0C500.00 31 300 10 300 56"/></g></svg>
+          <div class="av-vault">
+            <svg class="av-core-art" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="scli-flow-aura"><stop stop-color="var(--active)" stop-opacity=".66"/><stop offset=".42" stop-color="var(--active)" stop-opacity=".23"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="scli-flow-sphere" cx=".35" cy=".32" r=".75"><stop stop-color="var(--active)" stop-opacity=".86"/><stop offset=".5" stop-color="#303f8c" stop-opacity=".73"/><stop offset=".85" stop-color="var(--violet)" stop-opacity=".38"/><stop offset="1" stop-color="var(--active)" stop-opacity=".9"/></radialGradient>
+          <linearGradient id="scli-flow-edge" x2=".95" y2=".3"><stop stop-color="var(--active)"/><stop offset=".42" stop-color="#4775b7"/><stop offset=".67" stop-color="#47418b"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+          <linearGradient id="scli-flow-lit" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ceffff"/><stop offset="1" stop-color="var(--active)"/></linearGradient>
+          <linearGradient id="scli-flow-glass" x2=".86" y2="1"><stop stop-color="var(--active)" stop-opacity=".82"/><stop offset=".45" stop-color="#235582"/><stop offset=".71" stop-color="#293565"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".83"/></linearGradient>
+        </defs>
+        <ellipse class="av-core-halo" cx="100" cy="79" rx="97" ry="59" fill="url(#scli-flow-aura)"/>
+        <path d="M100 0V25" stroke="var(--active)" stroke-width="1.1"/>
+        <circle cx="100" cy="21" r="3.1" fill="var(--active)" opacity=".38"/><circle cx="100" cy="21" r="1.5" fill="#eeffff"/>
+        <g class="av-core-ring" stroke-width=".8">
+          <ellipse cx="100" cy="102" rx="86" ry="27" stroke="var(--violet)" opacity=".5"/>
+          <path d="M14 102c0 8 12 16 32 21m102 1c19-5 33-12 37-18" stroke="var(--active)"/>
+          <ellipse cx="100" cy="102" rx="75" ry="23" stroke="var(--active)" stroke-dasharray="1 6" opacity=".68"/>
+        </g>
+        <g class="av-core-layer av-core-layer-lower">
+          <path d="M100 71L157 95V101L100 125L43 101V95Z" fill="#242b66" stroke="#7884db"/>
+          <path d="M43 95L100 119L157 95L100 71Z" fill="url(#scli-flow-edge)" stroke="#b9c9ff"/>
+          <path d="M43 96L100 120V125L43 101Z" fill="var(--active)" opacity=".4"/>
+          <path d="M47 101L100 123L153 101" stroke="#b2cafe" stroke-width=".75"/>
+        </g>
+        <g class="av-core-layer av-core-layer-upper">
+          <path d="M100 58L157 82V87L100 111L43 87V82Z" fill="#593dab" stroke="var(--violet)"/>
+          <path d="M43 82L100 106L157 82L100 58Z" fill="url(#scli-flow-edge)" stroke="#d2fcff"/>
+          <path d="M55 82L100 101L145 82L100 63Z" fill="#233867" stroke="var(--active)"/>
+          <path d="M48 86L77 98M107 105L151 86" stroke="#ecfaff" stroke-width="1.4"/>
+        </g>
+        <g data-view="1" class="map-shape"><g transform="matrix(1 -0.15 0 1 54 39)" opacity="1"><path d="M-3 4H77V54H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="79" height="50" rx="4" fill="url(#scli-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H77" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M10 21L17 27L10 33M17 34H24" fill="none" stroke="var(--active)" stroke-width="2.4" /><path d="M32 23Q32 19 37 19Q44 19 42 25L32 34H43M49 23Q49 19 54 19Q59 19 59 23V30Q59 34 54 34Q49 34 49 30Z" fill="none" stroke="#e4faff" stroke-width="2.5" /></g><g transform="translate(132 74)" opacity="1"><ellipse cx="0" cy="0" rx="20" ry="20" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><ellipse cx="0" cy="0" rx="17" ry="17" fill="url(#scli-flow-glass)" stroke="var(--violet)" stroke-width="0.9"/><path d="M-11 -2V2M-6 -7V7M0 -11V11M6 -5V5M11 -2V2" fill="none" stroke="#e4faff" stroke-width="2.5" /></g></g>
+<g data-view="2" class="map-shape"><g transform="matrix(1 -0.15 0 1 54 39)" opacity="1"><path d="M-3 4H77V54H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="79" height="50" rx="4" fill="url(#scli-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H77" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M10 21L17 27L10 33M17 34H24" fill="none" stroke="var(--active)" stroke-width="2.4" /><path d="M32 23Q32 19 37 19Q42 19 42 23V30Q42 34 37 34Q32 34 32 30Z" fill="none" stroke="#e4faff" stroke-width="2.5" /></g><g transform="translate(132 74)" opacity="1"><ellipse cx="0" cy="0" rx="20" ry="20" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><ellipse cx="0" cy="0" rx="17" ry="17" fill="url(#scli-flow-glass)" stroke="var(--violet)" stroke-width="0.9"/><path d="M-11 -2V2M-6 -7V7M0 -11V11M6 -5V5M11 -2V2" fill="none" stroke="#e4faff" stroke-width="2.5" /></g></g>
+<g data-view="3" class="map-shape"><g transform="matrix(1 -0.15 0 1 54 39)" opacity="1"><path d="M-3 4H77V54H-3Z" fill="#24396e" stroke="var(--violet)" stroke-width="0.8" /><rect width="79" height="50" rx="4" fill="url(#scli-flow-glass)" stroke="#e4faff" stroke-width="1.1"/><path d="M2 10H77" fill="none" stroke="var(--active)" stroke-width="0.7" /><circle cx="6" cy="5" r="1.25" fill="#ffba93"/><circle cx="10.4" cy="5" r="1.25" fill="var(--active)"/><circle cx="14.8" cy="5" r="1.25" fill="var(--violet)"/><path d="M10 21L17 27L10 33M17 34H24" fill="none" stroke="var(--active)" stroke-width="2.4" /><path d="M32 27H39M45 27H52" fill="none" stroke="#e4faff" stroke-width="2.5" /></g><g transform="translate(132 74)" opacity="1"><ellipse cx="0" cy="0" rx="20" ry="20" fill="#101e40" stroke="var(--active)" stroke-width="1.5"/><ellipse cx="0" cy="0" rx="17" ry="17" fill="url(#scli-flow-glass)" stroke="var(--violet)" stroke-width="0.9"/><path d="M-6 -6L6 6M-6 6L6 -6" fill="none" stroke="#e4faff" stroke-width="2.8" /></g></g>
+        <g class="av-core-sparks"><path d="M49 34L50 39L55 40L50 41L49 46L48 41L43 40L48 39ZM153 57L154 60L157 61L154 62L153 65L152 62L149 61L152 60Z"/></g>
+       </svg>
+            <div class="av-vault-copy map-stack"><div data-view="1"><strong>재고가 몇 개 남았나요?</strong></div>
+<div data-view="2"><strong>한 개도 남지 않았다면?</strong></div>
+<div data-view="3"><strong>조회된 기록이 없다면?</strong></div></div>
+          </div>
+          <div class="map-examples"><div class="map-stack"><div data-view="1"><p data-av-note>요청한 품목과 단위, 자료 기준일이 모두 맞습니다.</p><ol class="av-cycle" role="list" aria-label="재고 20개 순서"><li><b>품목</b><span>부품 A</span></li><li><b>조회 결과</b><span>1건</span></li><li><b>재고</b><span>20개</span></li></ol><p data-av-status>“이십 개입니다.” 확인한 수량에 단위를 붙여 읽습니다.</p></div>
+<div data-view="2"><p data-av-note>부품 A의 재고 기록에 수량이 0으로 적혀 있습니다.</p><ol class="av-cycle" role="list" aria-label="재고 0개 순서"><li><b>품목</b><span>부품 A</span></li><li><b>조회 결과</b><span>1건</span></li><li><b>재고</b><span>0개</span></li></ol><p data-av-status>“영 개입니다.” 기록에 적힌 0도 유효한 수량입니다.</p></div>
+<div data-view="3"><p data-av-note>같은 질문이라도 조회 결과가 0건이면 수량을 알 수 없습니다.</p><ol class="av-cycle" role="list" aria-label="결과 없음 순서"><li><b>품목</b><span>부품 A</span></li><li><b>조회 결과</b><span>0건</span></li><li><b>재고</b><span>미확인</span></li></ol><p data-av-status>재고를 확인할 수 없어 수량을 말하지 않습니다.</p></div></div>
+          <details class="map-detail">
+            <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
+            <div class="demo-readout">
+              <div data-view="1" id="scli-detail-1">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 1건</dd>
+                  <dt>수량 확인</dt><dd>숫자 20과 단위 ‘개’를 확인했습니다.</dd>
+                  <dt>음성 답변</dt><dd>“이십 개입니다.”</dd>
+                </dl>
+              </div>
+              <div data-view="2" id="scli-detail-2">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 1건</dd>
+                  <dt>수량 확인</dt><dd>기록에 남은 수량이 0개입니다.</dd>
+                  <dt>음성 답변</dt><dd>“영 개입니다.”</dd>
+                </dl>
+              </div>
+              <div data-view="3" id="scli-detail-3">
+                <p>“부품 A가 몇 개 남았나요?”</p>
+                <dl class="example-pair">
+                  <dt>조회 결과</dt><dd>부품 A의 재고 기록 0건</dd>
+                  <dt>수량 확인</dt><dd>읽을 수량과 단위가 없습니다.</dd>
+                  <dt>음성 답변</dt><dd>수량을 말하지 않고 확인을 보류합니다.</dd>
+                </dl>
+              </div>
+            </div>
+          </details>
+        </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -2343,6 +2450,6 @@
   <button id="next" aria-label="다음 슬라이드">›</button>
 </div>
 
-<script type="module" src="./assets/dist/main.axp-f7a37973781f.js"></script>
+<script type="module" src="./assets/dist/main.axp-b3637d81b159.js"></script>
 </body>
 </html>

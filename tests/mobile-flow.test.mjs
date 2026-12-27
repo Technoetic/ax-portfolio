@@ -174,7 +174,7 @@ test('mobile deep links and legacy hashes open below the header and leave neighb
   assert.equal(location.search, '?retained=1');
   assert.equal(nav.value, 'sdr');
   assert.equal(root.documentElement.dataset.part, 'appendix');
-  assert.equal(controls.counter.textContent, '부록 02 / 10');
+  assert.equal(controls.counter.textContent, '부록 02 / 11');
   assert.equal(window.scrollY, 1000, 'the hidden part takes no room above the slide');
   assert.equal(slides[deck.currentIndex].id, 'sdr');
   assert.equal(slides[deck.currentIndex].classList.contains('active'), true);
@@ -210,7 +210,7 @@ test('scroll updates chapter controls once per frame without changing focus, che
 
 for (const { part, ids, last } of [
   { part: 'main', ids: MAIN_SLIDE_IDS, last: '13 / 13' },
-  { part: 'appendix', ids: APPENDIX_SLIDE_IDS, last: '부록 10 / 10' },
+  { part: 'appendix', ids: APPENDIX_SLIDE_IDS, last: '부록 11 / 11' },
 ]) {
   test(`scrolling reads the ${part} part from its first slide to its last one and stays inside it`, t => {
     const { window, root, controls, location, checks, entries, frame } = setup(t, { hash: '#' + ids[0] });
@@ -305,9 +305,9 @@ for (const { from, top } of [{ from: 'sbqa', top: 4250 }, { from: 's7', top: 112
     assert.equal(location.hash, '#sref', 'the move does not wait for the version');
     await settle();
     frame();
-    assert.equal(window.scrollY, 4000);
+    assert.equal(window.scrollY, 5000);
     assert.equal(root.documentElement.dataset.part, 'appendix');
-    assert.equal(controls.counter.textContent, '부록 05 / 10');
+    assert.equal(controls.counter.textContent, '부록 06 / 11');
     assert.equal(entries.length, 1);
     history.back();
     await settle();

@@ -34,7 +34,7 @@ export function plan({ url, control, aside = false }) {
     { name: 'tablet-wide', title: '태블릿 1024x768', scenario: 'flow', args: { url, size: size(1024, 768), main, appendix, covered: aside } },
     { name: 'tablet-tall', title: '태블릿 768x1024', scenario: 'flow', args: { url, size: size(768, 1024), main, appendix, covered: aside } },
     { name: 'deployment', title: '열린 화면에 새 버전 배포', scenario: 'deployment', args: { url, control, ids: main } },
-    { name: 'typed-text', title: '입력한 글이 있을 때 새 버전 배포', scenario: 'typedText', args: { url, control, ids: ['spg', 'sref'] } },
+    { name: 'typed-text', title: '입력한 글이 있을 때 새 버전 배포', scenario: 'typedText', args: { url, control, ids: ['spg', 'scli'] } },
     // The browser reports the status 404 of this page as an error.
     { name: 'unknown-address', title: '없는 주소', scenario: 'unknownAddress', args: { url }, errors: true },
     { name: 'without-script', title: '스크립트 없이 읽기', scenario: 'withoutScript', args: { url, ids: SLIDE_IDS }, chrome: true, scripts: false },

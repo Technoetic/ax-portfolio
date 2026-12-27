@@ -158,8 +158,8 @@ footer .contact-links { margin-top: 10px; }
   .scope dd { font-size: 9.5pt; }
   .case-links a { font-size: 9.5pt; min-height: 28px; }
   .meta { font-size: 9pt; }
-  .cards { grid-template-columns: 1fr; gap: 8px; }
-  .card { padding: 8px 14px; }
+  .cards { grid-template-columns: 1fr; gap: 6px; }
+  .card { padding: 6px 14px; }
   .card h3 { font-size: 11.5pt; }
   .card .ds { font-size: 9.5pt; line-height: 1.5; margin-top: 4px; }
   .card .meta { font-size: 9pt; margin-top: 4px; }
@@ -169,7 +169,7 @@ footer .contact-links { margin-top: 10px; }
   .tool-rows { margin-top: 2px; }
   .tool-rows li { grid-template-columns: 138px minmax(0, 1fr) auto; column-gap: 10px; }
   .tool-rows li > span { font-size: 9pt; line-height: 1.45; }
-  .tool-rows a { font-size: 9pt; min-height: 22px; }
+  .tool-rows a { font-size: 9pt; line-height: 1.4; min-height: 20px; }
   .tool-rows .tool-name { font-size: 9.5pt; }
   .chip { font-size: 9pt; min-height: 22px; padding: 1px 8px; }
   .chips { margin-top: 6px; gap: 6px; }

@@ -50,6 +50,18 @@ function draw(id, k, icon) {
    path('M2 10H'+(w-2),'none',cyan,.7)+dot(6,5,1.25,'#ffba93')+dot(10.4,5,1.25,cyan)+dot(14.8,5,1.25,purple)+body);
  const badge=(x,y,r=13)=>group('translate('+x+' '+y+')',ellipse(0,0,r,r,night,cyan,1.1)+ellipse(0,0,r-2,r-2,'var(--fog)','none')+mark(-r*.64,-r*.64,1.28*r));
  const lines=path('M0 0H21M0 5H16M0 10H23M0 15H12','none',white,1.45);
+ if(id==='scli'){
+   const signal=k===2
+     ? path('M-6 -6L6 6M-6 6L6 -6','none',white,2.8)
+     : path('M-11 -2V2M-6 -7V7M0 -11V11M6 -5V5M11 -2V2','none',white,2.5);
+   const value=[
+     path('M32 23Q32 19 37 19Q44 19 42 25L32 34H43M49 23Q49 19 54 19Q59 19 59 23V30Q59 34 54 34Q49 34 49 30Z','none',white,2.5),
+     path('M32 23Q32 19 37 19Q42 19 42 23V30Q42 34 37 34Q32 34 32 30Z','none',white,2.5),
+     path('M32 27H39M45 27H52','none',white,2.5),
+   ][k];
+   return panel(54,39,79,50,path('M10 21L17 27L10 33M17 34H24','none',cyan,2.4)+value)+
+     group('translate(132 74)',ellipse(0,0,20,20,night,cyan,1.5)+ellipse(0,0,17,17,glass,purple,.9)+signal);
+ }
  if(id==='sdr'){
   const nodes=[[60,45],[139,40],[136,77],[63,81]],p=nodes[k];
   return group('rotate(-12 100 59)',ellipse(100,59,50,22,'none',purple,.6),.55)+

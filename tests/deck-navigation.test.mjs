@@ -441,7 +441,7 @@ test('the chapter list and the slide links lead from one part to the other', t =
   click(open);
   assert.equal(look(), 'sxc');
   assert.equal(document.activeElement, el('sxc'), 'a link hands the focus to the slide it opens');
-  assert.equal(el('counter').textContent, '부록 03 / 10');
+  assert.equal(el('counter').textContent, '부록 03 / 11');
   click(back);
   assert.equal(look(), 'stools');
   assert.equal(el('counter').textContent, '07 / 13');

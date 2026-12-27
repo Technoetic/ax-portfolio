@@ -17,10 +17,15 @@ for (const { repository, measured } of Object.values(metrics.tools)) {
     assert.ok(chapter.includes(`https://github.com/Technoetic/${repository}/commit/${measured.commit})`), 'commit');
     assert.ok(chapter.includes(`](${measured.source})`), 'run');
     const logged = chapter.slice(chapter.indexOf('| --- |')).match(/`[^`]+`/g).join(' ');
-    const shown = ['tests', 'testsPerJob', 'jsTests', 'deployTests', 'unitTests', 'full', 'lite', 'testsNode22', 'skippedNode22', 'skippedWindows']
+    const shown = ['tests', 'testsPerJob', 'pythonTests', 'jsTests', 'deployTests', 'unitTests', 'full', 'lite', 'testsNode22', 'skippedNode22', 'skippedWindows']
       .filter(key => key in measured);
     assert.ok(shown.length > 0);
     for (const key of shown) assert.match(logged, new RegExp(`(?<![\\d.])${measured[key]}(?![\\d.])`), key);
+    if (repository === 'agent-cli-kit') {
+      assert.ok(logged.includes(`${measured.tests}/${measured.tests} tests passed`));
+      assert.ok(logged.includes(`Ran ${measured.pythonTests} tests`));
+      assert.ok(logged.includes(`bad=${measured.controls}/${measured.controls} triggered controls`));
+    }
     // A test that was left out is told on the page, so the log has to name it as well.
     if (measured.skipped && !measured.jobs) assert.match(logged, new RegExp(`skipped[= ]${measured.skipped}(?!\\d)`));
     if (measured.jobs) {
