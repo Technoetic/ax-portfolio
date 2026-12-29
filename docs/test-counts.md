@@ -28,9 +28,11 @@ Decision Router v0.26.0 · 2026-12-25 · 커밋 [`71ac527512`](https://github.co
 | --- | --- |
 | unittest (ubuntu-latest, 3.10)<br>unittest (ubuntu-latest, 3.12)<br>unittest (windows-latest, 3.10)<br>unittest (windows-latest, 3.12) | `Ran 836 tests`<br>`OK` |
 
-## agent-cli-kit
+## cli-kit
 
-Agent CLI Kit v0.9.0 · 2026-12-27 · 커밋 [`5291e538b3`](https://github.com/Technoetic/agent-cli-kit/commit/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60) · 실행 기록 [Verify Agent CLI Kit](https://github.com/Technoetic/agent-cli-kit/actions/runs/52115141211)
+<a id="agent-cli-kit"></a>
+
+CLI Kit v0.9.0 · 2026-12-27 · 커밋 [`5291e538b3`](https://github.com/Technoetic/cli-kit/commit/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60) · [실행 기록](https://github.com/Technoetic/cli-kit/actions/runs/52115141211)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |

@@ -89,7 +89,7 @@ export const projects = {
     note: `Windows 시험 {{measured.vb6-recovery.tests}}건 통과. 공개된 작은 VB6 예제 {{measured.vb6-recovery.samplePrograms}}개를 원본 소스와 문장 단위로 대조했습니다. 같은 문장은 P-Code(중간 코드) {{measured.vb6-recovery.pcodePrograms}}개에서 {{measured.vb6-recovery.pcodeExact}}, 네이티브(기계어) {{measured.vb6-recovery.nativePrograms}}개에서 {{measured.vb6-recovery.nativeExact}}입니다. 표식 없이 원본과 다른 {{measured.vb6-recovery.unmarkedLines}}줄은 하나씩 대조했고, 같은 계산을 다른 모양으로 적은 줄이었습니다. 실제 업무 프로그램의 복원율은 아닙니다. <a href="{{latest.vb6-recovery}}" target="_blank" rel="noopener">Windows x64용 ZIP 받기${newTab}</a>`,
   },
   scli: {
-    repo: 'agent-cli-kit', name: 'Agent CLI Kit', area: 'AI 에이전트의 업무 조회',
+    repo: 'agent-cli-kit', name: 'CLI Kit', area: 'AI 에이전트의 업무 조회',
     does: 'AI가 재고 0개와 조회 결과 없음을 구분해 답하도록 돕습니다',
     intro: 'AI를 업무 시스템에 연결하는 개발자를 위한 도구입니다. AI가 조회 전용 명령어(CLI)로 재고를 확인하고, 근거가 있는 수량만 답하도록 돕습니다.',
     stats: [['{{measured.agent-cli-kit.controls}}개', '점검 항목'], ['{{measured.agent-cli-kit.tests}}건', 'Node.js 시험 통과'], ['{{measured.agent-cli-kit.pythonTests}}건', 'Python 시험 통과']],

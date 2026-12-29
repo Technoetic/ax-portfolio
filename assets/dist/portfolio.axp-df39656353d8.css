@@ -497,6 +497,7 @@ html[data-entry-slide="sav"]:not(.js) #sav,
 html[data-entry-slide="sdr"]:not(.js) #sdr,
 html[data-entry-slide="sxc"]:not(.js) #sxc,
 html[data-entry-slide="spg"]:not(.js) #spg,
+html[data-entry-slide="scli"]:not(.js) #scli,
 html[data-entry-slide="sref"]:not(.js) #sref,
 html[data-entry-slide="smv"]:not(.js) #smv,
 html[data-entry-slide="sbt"]:not(.js) #sbt,
@@ -4714,6 +4715,14 @@ a.project-version:hover { border-color: var(--accent-2); }
 /* A laptop window with the browser bars open is 640 to 760 pixels high.
    Closer spacing keeps most slides on one screen there. Taller windows keep the normal spacing,
    and so does the reading flow, where no slide has to fit on one screen. */
+/* Six rows share the second column of the tool list. Keep them above the navigation at laptop heights. */
+@media screen and (min-width: 1051px) and (min-height: 761px) and (max-height: 830px) {
+  #stools h2 { margin-bottom: 6px; }
+  .tool-origin-strip { margin-top: 6px; }
+  .tool-list { margin-top: 8px; row-gap: 6px; }
+  .tool-group a { padding-block: 2px; row-gap: 0; }
+}
+
 @media screen and (min-width: 1051px) and (max-height: 760px) {
   .slide { padding-block: calc(var(--header-height) + 14px) calc(var(--footer-height) + 14px); }
   .kicker { margin-bottom: 10px; }

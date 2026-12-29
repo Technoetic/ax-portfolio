@@ -12,7 +12,7 @@
 | 불량 원료가 어느 제품에 들어갔는지 찾는 방법 | [EPCIS & CBV](https://technoetic.github.io/ax-portfolio/#spgt) |
 | 바코드가 한 번에 읽히지 않는 원인 | [BarcodeQA](https://technoetic.github.io/ax-portfolio/#sbqa) |
 | 소스가 사라진 VB6 프로그램을 옮기는 방법 | [VB6 Recovery](https://technoetic.github.io/ax-portfolio/#svb6) |
-| AI가 재고 0개와 조회 결과 없음을 어떻게 구분할까 | [Agent CLI Kit](https://technoetic.github.io/ax-portfolio/#scli) |
+| AI가 재고 0개와 조회 결과 없음을 어떻게 구분할까 | [CLI Kit](https://technoetic.github.io/ax-portfolio/#scli) |
 | 개발 도구 11종 | [개발 도구 목록](https://technoetic.github.io/ax-portfolio/#stools) |
 | 연락 방법 | [연락](https://technoetic.github.io/ax-portfolio/#s8) |
 

@@ -21,7 +21,7 @@ for (const { repository, measured } of Object.values(metrics.tools)) {
       .filter(key => key in measured);
     assert.ok(shown.length > 0);
     for (const key of shown) assert.match(logged, new RegExp(`(?<![\\d.])${measured[key]}(?![\\d.])`), key);
-    if (repository === 'agent-cli-kit') {
+    if (repository === 'cli-kit') {
       assert.ok(logged.includes(`${measured.tests}/${measured.tests} tests passed`));
       assert.ok(logged.includes(`Ran ${measured.pythonTests} tests`));
       assert.ok(logged.includes(`bad=${measured.controls}/${measured.controls} triggered controls`));
