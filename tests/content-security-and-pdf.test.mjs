@@ -104,6 +104,7 @@ test('two team cards, the CV and its printout name the published role of the own
     'saju-mbti-fusion': [],
   };
   const cards = section('sbcp').split('<div class="bcp-card"').slice(1);
+  assert.equal(cv.split('S-DoT').length, cv.split('<span class="nw">S-DoT').length, 'S-DoT is not cut at its hyphen');
   assert.equal(cards.length, 3);
   const { pages } = readPdf(await readFile(path.join(APP_ROOT, 'jeon-munjun-portfolio.pdf')));
   const printed = pages.join('').replace(/\s+/g, '');
