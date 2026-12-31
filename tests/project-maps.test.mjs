@@ -9,6 +9,19 @@ const htmlText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const counts = { sdr: 4, sxc: 3, spg: 2, spgt: 3, sbqa: 3, svb6: 3, scli: 3, sref: 5, smv: 3, sbt: 3, sw7: 7, sctt: 3, snaver: 3 };
 
+test('Semantic Checker keeps the sxc slide, tool links and CV on the same repository', async () => {
+  const cv = await readFile(new URL('../cv.html', import.meta.url), 'utf8');
+  const slide = html.split('id="sxc"')[1].split('</section>')[0];
+  assert.match(slide, /data-title="Semantic Checker"/);
+  assert.ok(slide.includes('<h2>Semantic Checker</h2>'));
+  assert.ok(slide.includes('docs/test-counts.md#semantic-checker'));
+  for (const text of [html, cv]) {
+    assert.match(text, /Semantic Checker/);
+    assert.match(text, /href="https:\/\/github\.com\/Technoetic\/semantic-checker"/);
+    assert.doesNotMatch(text, /Semantic Crosscheck|github\.com\/Technoetic\/semantic-crosscheck/i);
+  }
+});
+
 test('CLI Kit distinguishes a verified zero from missing data without calling a live service', () => {
   const slide = html.split('id="scli"')[1].split('</section>')[0];
   assert.match(slide, /data-title="CLI Kit"/);
@@ -88,7 +101,7 @@ test('the Reference Atlas map names every project of the record', async () => {
   const labels = labelsOf(section);
   assert.deepEqual(labels.map(({ id }) => id), metrics.referenceAtlas.projects);
   const names = {
-    'agentic-vault': 'Agentic Vault', 'semantic-crosscheck': 'Semantic Crosscheck', 'node-pg-defense': 'Node PG Defense',
+    'agentic-vault': 'Agentic Vault', 'semantic-crosscheck': 'Semantic Checker', 'node-pg-defense': 'Node PG Defense',
     'decision-router': 'Decision Router', epcis: 'EPCIS &amp; CBV', bqa: 'BarcodeQA', 'agent-cli-kit': 'CLI Kit',
   };
   for (const { id, name } of labels) assert.equal(name, names[id] ?? id);

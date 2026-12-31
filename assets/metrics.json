@@ -95,7 +95,7 @@
       }
     },
     "semantic-crosscheck": {
-      "repository": "semantic-crosscheck",
+      "repository": "semantic-checker",
       "repositoryId": 1417829969,
       "kind": "plugin",
       "hosts": [
@@ -107,8 +107,8 @@
         "version": "0.68.0",
         "date": "2026-12-31",
         "commit": "2c631999bde8449294f77ca316fe976cf8f8e8ab",
-        "source": "https://github.com/Technoetic/semantic-crosscheck/actions/runs/52844437911",
-        "record": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.68.0",
+        "source": "https://github.com/Technoetic/semantic-checker/actions/runs/52844437911",
+        "record": "https://github.com/Technoetic/semantic-checker/releases/tag/v0.68.0",
         "tests": 4457,
         "skipped": 0,
         "postgres": 17,
@@ -372,11 +372,11 @@
     "sharedByThree": 41,
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/link-proposals.md#L68",
-      "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/THIRD_PARTY.md#L233",
+      "shacl": "https://github.com/Technoetic/semantic-checker/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/THIRD_PARTY.md#L233",
       "decisions": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/releases/v0.51.0.md#L43",
       "routing": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
       "unicodeVault": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/releases/v0.54.1.md#L3",
-      "unicodeCrosscheck": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.31.1.md#L59",
+      "unicodeCrosscheck": "https://github.com/Technoetic/semantic-checker/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.31.1.md#L59",
       "unicodeDefense": "https://github.com/Technoetic/node-pg-defense/blob/7bbb17b50ec08d6c8cf1fda53f72e74cd0b3c77a/docs/references.md#L285",
       "unicodeRouter": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L79",
       "epcis": "https://github.com/Technoetic/EPCIS-CBV/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/references.md#L74"

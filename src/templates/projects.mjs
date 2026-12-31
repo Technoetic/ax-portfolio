@@ -31,7 +31,7 @@ export const projects = {
     note: 'Linux와 Windows의 오프라인 시험 {{measured.decision-router.tests}}건 통과. 실제 모델 호출과 대화로는 시험하지 않았습니다.',
   },
   sxc: {
-    repo: 'semantic-crosscheck', name: 'Semantic Crosscheck', area: '업무 규칙 교차 검증',
+    repo: 'semantic-crosscheck', name: 'Semantic Checker', area: '업무 규칙 교차 검증',
     does: '보고서마다 다르게 나온 지표를 기준 SQL과 대조합니다',
     intro: '같은 지표가 SQL 보고서와 대시보드에서 다르게 나와 원인을 찾는 데이터 팀을 위한 도구입니다. 업무 규칙 하나를 네 가지 방식(PostgreSQL, SHACL, OWL, Cube Core)으로 옮겨 계산한 뒤, 서로의 결과와 사람이 쓴 기준 SQL을 대조합니다.',
     stats: [['4가지', '비교하는 계산 방식'], ['SQL', '사람이 쓴 비교 기준'], ['3개', '지원 도구']],

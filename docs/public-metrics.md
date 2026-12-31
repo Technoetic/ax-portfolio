@@ -25,7 +25,7 @@ GitHub는 Actions 실행 기록을 길어도 90일 뒤에 지우고, 내려받�
 
 - **시험 건수가 있는 도구:** Decision Router, Node PG Defense, EPCIS & CBV, BarcodeQA, 백틱 검사 훅, close-to-tray-helper
 - **다른 수치만 있는 도구:** VB6 Recovery에는 원본과 대조한 정확도가, 네이버 블로그 SEO·GEO에는 비교 시험의 결과가 있습니다. 시험 건수는 없습니다.
-- **시험 건수가 없는 도구:** Agentic Vault, Semantic Crosscheck, md-viz, webapp7. 릴리스 글을 연결했습니다.
+- **시험 건수가 없는 도구:** Agentic Vault, Semantic Checker, md-viz, webapp7. 릴리스 글을 연결했습니다.
 
 그래서 모든 도구의 로그에서 건수가 찍힌 줄을 [시험 건수 기록](test-counts.md)에 옮겨 두었습니다. 화면에서 측정 버전과 날짜를 누르면 이 기록이 열립니다. `source`가 지워진 뒤에도 건수를 확인할 수 있습니다.
 

@@ -176,7 +176,7 @@ export const maps = {
         label: '오픈소스', icon: 'branch', title: 'SHACL 테스트 모음',
         note: 'SHACL은 그래프 데이터를 검사하는 표준입니다.',
         steps: [['공개 자료', 'W3C'], ['테스트 모음', '공개 예제'], ['인용 추적', '참조 위치']],
-        result: 'Semantic Crosscheck의 참조 기록을 보여 줍니다.',
+        result: 'Semantic Checker의 참조 기록을 보여 줍니다.',
       },
       {
         label: '공식 자료', icon: 'doc', title: 'Decisions API',

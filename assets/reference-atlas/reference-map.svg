@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
   <title id="title">Reference Atlas — 어떤 자료를, 어디에 참고했는지 한눈에.</title>
-  <desc id="desc">논문, 오픈소스, 규격과 공식 글의 출처가 Reference Atlas와 두 플러그인의 참고 기록에 연결된 관계를 보여 준다. agentic-vault의 기억·인계와 semantic-crosscheck의 의미 검증에 참고한 기록을 뜻하며, 연구의 자동 적용이나 처리 파이프라인을 나타내는 그림은 아니다.</desc>
+  <desc id="desc">논문, 오픈소스, 규격과 공식 글의 출처가 Reference Atlas와 두 플러그인의 참고 기록에 연결된 관계를 보여 준다. agentic-vault의 기억·인계와 Semantic Checker의 의미 검증에 참고한 기록을 뜻하며, 연구의 자동 적용이나 처리 파이프라인을 나타내는 그림은 아니다.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#101c35"/>
@@ -50,7 +50,7 @@
     <g text-anchor="middle">
       <text x="250" y="504" font-size="22" font-weight="700" fill="#93c5fd">agentic-vault의 참고 기록</text>
       <text x="250" y="538" font-size="21" fill="#c2cfdf">기억·인계</text>
-      <text x="710" y="504" font-size="22" font-weight="700" fill="#c4b5fd">semantic-crosscheck의 참고 기록</text>
+      <text x="710" y="504" font-size="22" font-weight="700" fill="#c4b5fd">Semantic Checker의 참고 기록</text>
       <text x="710" y="538" font-size="21" fill="#c2cfdf">의미 검증</text>
     </g>
   </g>

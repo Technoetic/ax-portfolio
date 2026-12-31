@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">semantic-crosscheck — 설정 하나, 네 계층, 교차 검증</title>
+  <title id="title">Semantic Checker — 설정 하나, 네 계층, 교차 검증</title>
   <desc id="desc">crosscheck.toml에서 PostgreSQL, SHACL, OWL과 HermiT, Cube를 생성하고 gold SQL과 함께 비교하는 구조. 하단은 가상 BOM 데모의 report 기대 출력을 설명하는 정적 그림이다.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
@@ -23,7 +23,7 @@
   <rect x="1" y="1" width="1198" height="558" rx="23" fill="none" stroke="#334155"/>
   <rect x="50" y="39" width="56" height="5" rx="2.5" fill="url(#accent)"/>
   <g font-family="Segoe UI, Noto Sans KR, Malgun Gothic, sans-serif">
-    <text x="50" y="90" fill="#f8fafc" font-size="36" font-weight="750">semantic-crosscheck</text>
+    <text x="50" y="90" fill="#f8fafc" font-size="36" font-weight="750">Semantic Checker</text>
     <text x="51" y="124" fill="#cbd5e1" font-size="21">설정 하나. 네 계층. 같은 질문을 서로의 답으로 검증합니다.</text>
     <rect x="900" y="52" width="244" height="34" rx="17" fill="#1e293b" stroke="#475569"/>
     <text x="1022" y="74" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="650">CLI · Claude Code · Codex</text>
