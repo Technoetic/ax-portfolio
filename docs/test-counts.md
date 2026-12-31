@@ -40,9 +40,11 @@ CLI Kit v0.13.0 · 2026-12-31 · 커밋 [`1168a74aa9`](https://github.com/Techno
 | Tests & Parity (ubuntu-latest · Node 24) · Python | `Ran 18 tests`<br>`OK` |
 | Tests & Parity (ubuntu-latest · Node 24) · 점검 항목 | `48/48 controls`<br>`bad=48/48 triggered controls` |
 
-## semantic-crosscheck
+## semantic-checker
 
-Semantic Crosscheck v0.68.0 · 2026-12-31 · 커밋 [`2c631999bd`](https://github.com/Technoetic/semantic-crosscheck/commit/2c631999bde8449294f77ca316fe976cf8f8e8ab) · 실행 기록 [Tests](https://github.com/Technoetic/semantic-crosscheck/actions/runs/52844437911)
+<a id="semantic-crosscheck"></a>
+
+Semantic Checker v0.68.0 · 2026-12-31 · 커밋 [`2c631999bd`](https://github.com/Technoetic/semantic-checker/commit/2c631999bde8449294f77ca316fe976cf8f8e8ab) · 실행 기록 [Tests](https://github.com/Technoetic/semantic-checker/actions/runs/52844437911)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
