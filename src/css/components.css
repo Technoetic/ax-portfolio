@@ -930,6 +930,16 @@ html[data-entry-slide]:not(.js) .slide:not(#s0) {
   flex: 1;
 }
 
+.bcp-card .pr {
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.bcp-card .pr b {
+  margin-right: 4px;
+  color: var(--accent-2);
+}
+
 .bcp-card .stk {
   display: flex;
   flex-wrap: wrap;

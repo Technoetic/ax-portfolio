@@ -96,6 +96,27 @@ test('the deck and the CV show the same public counts, contact links and demo so
   assert.doesNotMatch(teamProjects, /운영 중입니다|Fly\.io 배포/, '#sbcp must not claim live operation without a live demo link');
 });
 
+// The READMEs of the two team repositories publish these roles. The third repository names none, so its card says nothing.
+test('two team cards, the CV and its printout name the published role of the owner', async () => {
+  const roles = {
+    'seoul-smartcity-dashboard': ['데이터 수집·분석, 전처리, 시각화', 'S-DoT에서는 데이터 수집·분석과 전처리, 시각화를'],
+    'skeleton-analysis': ['풀스택 개발, 인프라, LLM 파이프라인', '썰매 경기 기록 분석에서는 풀스택 개발과 인프라, LLM 파이프라인을 맡았습니다'],
+    'saju-mbti-fusion': [],
+  };
+  const cards = section('sbcp').split('<div class="bcp-card"').slice(1);
+  assert.equal(cards.length, 3);
+  const { pages } = readPdf(await readFile(path.join(APP_ROOT, 'jeon-munjun-portfolio.pdf')));
+  const printed = pages.join('').replace(/\s+/g, '');
+  for (const [repository, [onCard, inCv]] of Object.entries(roles)) {
+    const [card] = cards.filter(text => text.includes(`href="${OWNER_URL}${repository}"`));
+    assert.deepEqual([...card.matchAll(/<div class="pr"><b>맡은 일<\/b> ([^<]+)<\/div>/g)].map(([, role]) => role), onCard ? [onCard] : [], repository);
+    if (inCv) {
+      assert.ok(words(cv).includes(inCv), repository);
+      assert.ok(printed.includes(inCv.replace(/\s+/g, '')), `the printout is older than the CV: ${repository}`);
+    }
+  }
+});
+
 test('every version number on the pages carries its measuring date, and every badge follows the latest release', () => {
   for (const [name, page] of [['deck', deck], ['CV', cv]]) {
     const rest = words(page.split('<body')[1]).replace(/v\d+\.\d+\.\d+ · \d{4}\.\d{2}\.\d{2} 측정/g, '')
