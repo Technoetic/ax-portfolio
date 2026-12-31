@@ -28,6 +28,7 @@ for (const { repository, measured } of Object.values(metrics.tools)) {
     }
     // A test that was left out is told on the page, so the log has to name it as well.
     if (measured.skipped && !measured.jobs) assert.match(logged, new RegExp(`skipped[= ]${measured.skipped}(?!\\d)`));
+    if (measured.todo) assert.match(logged, new RegExp('todo ' + measured.todo + '(?!\\d)'));
     if (measured.jobs) {
       const jobs = [...chapter.matchAll(/^\| (.+?) \| (.+?) \|$/gm)].filter(([, names]) => names.includes('windows'));
       const names = jobs.flatMap(([, list]) => list.split('<br>'));

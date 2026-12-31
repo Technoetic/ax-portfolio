@@ -89,7 +89,7 @@ test('the Reference Atlas map names every project of the record', async () => {
   assert.deepEqual(labels.map(({ id }) => id), metrics.referenceAtlas.projects);
   const names = {
     'agentic-vault': 'Agentic Vault', 'semantic-crosscheck': 'Semantic Crosscheck', 'node-pg-defense': 'Node PG Defense',
-    'decision-router': 'Decision Router', epcis: 'EPCIS &amp; CBV', bqa: 'BarcodeQA',
+    'decision-router': 'Decision Router', epcis: 'EPCIS &amp; CBV', bqa: 'BarcodeQA', 'agent-cli-kit': 'CLI Kit',
   };
   for (const { id, name } of labels) assert.equal(name, names[id] ?? id);
   // A project that the pages do not know yet keeps the name of the catalogue.

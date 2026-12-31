@@ -52,7 +52,7 @@ export const projects = {
       ['접근 권한', `{{measured.node-pg-defense.categories}}개 분류의 <a href="{{measured.node-pg-defense.controlsSource}}" target="_blank" rel="noopener">{{measured.node-pg-defense.controls}}개 항목${newTab}</a>에서 행 수준 보안과 인증 등을 확인합니다.`],
       ['암호 전환', '양자컴퓨터에 대비한 암호(PQC)로 옮길 때 볼 {{measured.node-pg-defense.pqc}}개 항목을 점검합니다.'],
     ],
-    note: 'Windows 자동 시험(Node.js {{measured.node-pg-defense.node}}) {{measured.node-pg-defense.tests}}건 통과(제외 {{measured.node-pg-defense.skipped}}건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.',
+    note: 'Windows 자동 시험(Node.js {{measured.node-pg-defense.node}}) {{measured.node-pg-defense.tests}}건 통과(제외 {{measured.node-pg-defense.skipped}}건, 구현 예정 {{measured.node-pg-defense.todo}}건). 실제 운영 DB와 프록시 구간은 시험하지 않았습니다.',
   },
   spgt: {
     repo: 'epcis', name: 'EPCIS &amp; CBV', area: '제조 이력 추적',
@@ -103,7 +103,7 @@ export const projects = {
   sref: {
     name: 'Reference Atlas', area: '설계 근거와 인용 관계',
     does: '공개 도구가 인용한 자료 {{atlas.sources}}개를 원문 링크와 함께 모았습니다',
-    intro: '공개 도구가 어떤 논문과 자료를 근거로 설계됐는지 확인하려는 개발자를 위한 출처 지도입니다. 자료를 고르면 {{atlas.projectCount}}개 프로젝트가 인용한 문장과 원문이 열립니다.',
+    intro: '공개 도구의 설계 근거를 찾는 개발자를 위한 출처 지도입니다. {{atlas.projectCount}}개 프로젝트의 인용 기록에서 자료를 고르면 인용 문장과 원문이 열립니다.',
     stats: [['{{atlas.sources}}개', '고유 출처'], ['{{atlas.citations}}건', '인용'], ['{{atlas.projectCount}}개', '프로젝트']],
     features: [
       ['자료 유형', '논문 {{atlas.sourceTypes.paper}}개 · 오픈소스 {{atlas.sourceTypes.project}}개 · 공식 자료 {{atlas.sourceTypes.article}}개 · 규격 {{atlas.sourceTypes.format}}개'],

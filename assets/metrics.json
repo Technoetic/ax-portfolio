@@ -1,28 +1,27 @@
 {
   "schema": 2,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "publicRepos": {
-    "value": 177,
-    "asOf": "2026-12-25",
+    "value": 179,
+    "asOf": "2026-12-31",
     "source": "https://api.github.com/users/Technoetic"
   },
   "githubPagesRepos": {
-    "value": 151,
-    "asOf": "2026-12-25",
+    "value": 152,
+    "asOf": "2026-12-31",
     "source": "https://api.github.com/users/Technoetic/repos"
   },
   "languages": {
     "repositories": {
-      "JavaScript": 91,
-      "HTML": 57,
+      "JavaScript": 95,
+      "HTML": 56,
       "Python": 15,
       "PowerShell": 4,
       "TypeScript": 4,
       "CSS": 3,
-      "C": 1,
-      "Svelte": 1
+      "C": 1
     },
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-31",
     "source": "https://api.github.com/users/Technoetic/repos"
   },
   "blogPosts": {
@@ -45,12 +44,12 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.86.0",
-        "date": "2026-12-25",
-        "commit": "c55fda7e7e9982b7b1df6e914a5d463704cf649b",
-        "source": "https://github.com/Technoetic/agentic-vault/actions/runs/51699550794",
-        "record": "https://github.com/Technoetic/agentic-vault/releases/tag/v0.86.0",
-        "tests": 5414,
+        "version": "0.92.0",
+        "date": "2026-12-30",
+        "commit": "615c51a2f75f041ea7800cbcec0b1f16343b55b9",
+        "source": "https://github.com/Technoetic/agentic-vault/actions/runs/52597204434",
+        "record": "https://github.com/Technoetic/agentic-vault/releases/tag/v0.92.0",
+        "tests": 5559,
         "skipped": 21
       }
     },
@@ -64,12 +63,12 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.26.0",
-        "date": "2026-12-25",
-        "commit": "71ac5275125b20a4a9c01b3a2d449a95997db324",
-        "source": "https://github.com/Technoetic/decision-router/actions/runs/51713120821",
-        "record": "https://github.com/Technoetic/decision-router/blob/71ac5275125b20a4a9c01b3a2d449a95997db324/docs/releases/v0.26.0.md",
-        "tests": 836,
+        "version": "0.32.0",
+        "date": "2026-12-31",
+        "commit": "71f94920518aeea6a5bda689a323bc55b927da63",
+        "source": "https://github.com/Technoetic/decision-router/actions/runs/52880506913",
+        "record": "https://github.com/Technoetic/decision-router/releases/tag/v0.32.0",
+        "tests": 955,
         "skipped": 0,
         "models": 6
       }
@@ -84,15 +83,15 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.9.0",
-        "date": "2026-12-27",
-        "commit": "5291e538b3d4fbbef3f7db40e455d40b4a0dcd60",
-        "source": "https://github.com/Technoetic/cli-kit/actions/runs/52115141211",
-        "record": "https://github.com/Technoetic/cli-kit/blob/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60/docs/releases/v0.9.0.md",
-        "tests": 158,
-        "pythonTests": 16,
+        "version": "0.13.0",
+        "date": "2026-12-31",
+        "commit": "1168a74aa93a5adccc2ed52f008f7d694e6d3bea",
+        "source": "https://github.com/Technoetic/cli-kit/actions/runs/52878220548",
+        "record": "https://github.com/Technoetic/cli-kit/blob/1168a74aa93a5adccc2ed52f008f7d694e6d3bea/docs/releases/v0.13.0.md",
+        "tests": 203,
+        "pythonTests": 18,
         "skipped": 0,
-        "controls": 36
+        "controls": 48
       }
     },
     "semantic-crosscheck": {
@@ -105,12 +104,12 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.65.0",
-        "date": "2026-12-25",
-        "commit": "dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17",
-        "source": "https://github.com/Technoetic/semantic-crosscheck/actions/runs/51703531607",
-        "record": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.65.0",
-        "tests": 2907,
+        "version": "0.68.0",
+        "date": "2026-12-31",
+        "commit": "2c631999bde8449294f77ca316fe976cf8f8e8ab",
+        "source": "https://github.com/Technoetic/semantic-crosscheck/actions/runs/52844437911",
+        "record": "https://github.com/Technoetic/semantic-crosscheck/releases/tag/v0.68.0",
+        "tests": 4457,
         "skipped": 0,
         "postgres": 17,
         "models": 4
@@ -213,20 +212,21 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.31.0",
-        "date": "2026-12-25",
-        "commit": "98c6eba4e489f05029ac850aacf2878b0ffdf755",
-        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/51703177849",
-        "record": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.31.0.md",
-        "tests": 536,
-        "skipped": 0,
+        "version": "0.34.1",
+        "date": "2026-12-30",
+        "commit": "1cd46ef415b9191ad07a327c1bf3abc514b49af5",
+        "source": "https://github.com/Technoetic/node-pg-defense/actions/runs/52599002507",
+        "record": "https://github.com/Technoetic/node-pg-defense/releases/tag/v0.34.1",
+        "tests": 3489,
+        "skipped": 1,
         "node": "24.24.0",
-        "testsNode22": 490,
-        "skippedNode22": 46,
+        "testsNode22": 3408,
+        "skippedNode22": 82,
         "controls": 73,
         "categories": 12,
         "pqc": 33,
-        "controlsSource": "https://github.com/Technoetic/node-pg-defense/blob/v0.31.0/docs/controls.md"
+        "controlsSource": "https://github.com/Technoetic/node-pg-defense/blob/v0.34.1/docs/controls.md",
+        "todo": 2
       }
     },
     "epcis": {
@@ -239,21 +239,21 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.14.1",
-        "date": "2026-12-25",
-        "commit": "6f8512dc0a84ed0c1792c4d334e17f6c29a38825",
-        "source": "https://github.com/Technoetic/epcis-cbv/actions/runs/51697807476",
-        "record": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/README.md#verification",
-        "tests": 45,
-        "full": 37,
-        "lite": 8,
-        "unitTests": 233,
+        "version": "0.18.3",
+        "date": "2026-12-31",
+        "commit": "bdd656941ce2c5cc6233d1ae173364df9ec6734b",
+        "source": "https://github.com/Technoetic/epcis-cbv/actions/runs/52874764907",
+        "record": "https://github.com/Technoetic/epcis-cbv/blob/bdd656941ce2c5cc6233d1ae173364df9ec6734b/README.md#L408-L414",
+        "tests": 61,
+        "full": 51,
+        "lite": 10,
+        "unitTests": 1173,
         "postgres": 17,
         "controls": 24,
         "terms": 180,
         "eventTypes": 5,
-        "guide": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/upgrade-0.2.md",
-        "scenarios": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/scripts/verify-scenarios.cjs"
+        "guide": "https://github.com/Technoetic/epcis-cbv/blob/bdd656941ce2c5cc6233d1ae173364df9ec6734b/docs/upgrade-0.2.md",
+        "scenarios": "https://github.com/Technoetic/epcis-cbv/blob/bdd656941ce2c5cc6233d1ae173364df9ec6734b/scripts/verify-scenarios.cjs"
       }
     },
     "mes-barcode-bqa": {
@@ -266,12 +266,12 @@
         "Antigravity"
       ],
       "measured": {
-        "version": "0.5.0",
-        "date": "2026-12-25",
-        "commit": "7f12dde00c026e77cc7e1d7da6bd5fad741eea8a",
-        "source": "https://github.com/Technoetic/bqa/actions/runs/51694130558",
-        "record": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#v050-sequential-statistics-diagnostics-rs-erasure-epc-and-property-based-checks",
-        "tests": 139,
+        "version": "0.9.0",
+        "date": "2026-12-31",
+        "commit": "bc415dd0df504386df392965c5ee7672b51deeef",
+        "source": "https://github.com/Technoetic/bqa/actions/runs/52874874000",
+        "record": "https://github.com/Technoetic/bqa/blob/bc415dd0df504386df392965c5ee7672b51deeef/docs/releases/v0.9.0.md",
+        "tests": 193,
         "symbologies": 8,
         "controls": 21,
         "degradations": 13,
@@ -285,9 +285,9 @@
         "extendedCorrect": 1091,
         "gs1Cases": 30,
         "gs1Agreement": 23,
-        "guide": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md",
-        "gs1Source": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#gs1-syntax-cross-check-offline",
-        "integration": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/mes-integration.md"
+        "guide": "https://github.com/Technoetic/bqa/blob/bc415dd0df504386df392965c5ee7672b51deeef/docs/verification.md",
+        "gs1Source": "https://github.com/Technoetic/bqa/blob/bc415dd0df504386df392965c5ee7672b51deeef/docs/verification.md#gs1-syntax-cross-check-offline",
+        "integration": "https://github.com/Technoetic/bqa/blob/bc415dd0df504386df392965c5ee7672b51deeef/docs/mes-integration.md"
       }
     },
     "vb6-recovery": {
@@ -347,28 +347,29 @@
     }
   },
   "referenceAtlas": {
-    "asOf": "2026-12-25",
-    "commit": "ed26661c3b28b82177c5042df2810694dadbed9d",
-    "sha256": "c5ca24fdfb41bba1d5434f41afa7aed5da3b517874d1cd7b23ec0c3ba83c6871",
+    "asOf": "2026-12-31",
+    "commit": "85290685cacbc35d0d2a481d217205895ac1f8ed",
+    "sha256": "f30b42529e8aba9400d6aeeacd04b18e85331391c4190f2d841c00d682b99686",
     "source": "https://technoetic.github.io/reference-atlas/data/catalog.json",
-    "sources": 1012,
-    "citations": 1907,
+    "sources": 1276,
+    "citations": 2451,
     "projects": [
       "agentic-vault",
       "semantic-crosscheck",
       "node-pg-defense",
       "decision-router",
       "epcis",
-      "bqa"
+      "bqa",
+      "agent-cli-kit"
     ],
     "sourceTypes": {
-      "paper": 358,
-      "project": 268,
-      "article": 271,
-      "format": 115
+      "paper": 492,
+      "project": 314,
+      "article": 320,
+      "format": 150
     },
-    "shared": 95,
-    "sharedByThree": 33,
+    "shared": 158,
+    "sharedByThree": 41,
     "evidence": {
       "memory": "https://github.com/Technoetic/agentic-vault/blob/2b60dcd095863eca3fa042d74f87b17ebee97dbd/docs/link-proposals.md#L68",
       "shacl": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/THIRD_PARTY.md#L233",
