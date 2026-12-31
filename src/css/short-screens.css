@@ -56,23 +56,6 @@
   .tut-card .tb, .bcp-card .body { gap: 5px; padding-block: 12px; }
   .tut-series { margin-top: 10px; }
 
-  /* Fit the complete screenshot above the pager. Put the repository beside the tags. */
-  #sbcp { padding-inline: max(7vw, calc(50% - max(490px, 230vh - 940px))); }
-  #sbcp h2 { margin-bottom: 6px; font-size: clamp(29px, 2.6vw, 38px); }
-  #sbcp .lead { font-size: 16px; }
-  .bcp-card .body {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto 1fr auto;
-    align-items: center;
-    gap: 4px 8px;
-    padding: 10px 12px 8px;
-  }
-  .bcp-card :is(.pt, .pd) { grid-column: 1 / -1; align-self: start; }
-  .bcp-card .stk span { padding-inline: 5px; }
-  .bcp-card .lks { margin: 0; }
-  .bcp-card .lks a { padding-inline: 8px; }
-
   .metrics { margin-block: 10px; }
   .metric { padding-block: 13px; }
   .grass-wrap, .lang-wrap { margin-top: 2px; }
@@ -88,6 +71,27 @@
   .project-actions a { min-height: 44px; }
   #sref .demo-art { max-width: 69vh; margin-block: 5px; }
   #sav .av-core-art { width: min(43cqi, 25vh); }
+}
+
+/* The team cards name what was done as well, so they need the compact form up to 800 pixels. */
+@media screen and (min-width: __PAGED_WIDTH__) and (max-height: 800px) {
+  .bcp-grid { margin-top: 12px; }
+  /* Fit the complete screenshot above the pager. Put the repository beside the tags. */
+  #sbcp { padding-inline: max(7vw, calc(50% - max(490px, 230vh - 940px))); }
+  #sbcp h2 { margin-bottom: 6px; font-size: clamp(29px, 2.6vw, 38px); }
+  #sbcp .lead { font-size: 16px; }
+  .bcp-card .body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 10px 12px 8px;
+  }
+  .bcp-card :is(.pt, .pd, .pr) { grid-column: 1 / -1; align-self: start; }
+  .bcp-card .stk span { padding-inline: 5px; }
+  .bcp-card .lks { margin: 0; }
+  .bcp-card .lks a { padding-inline: 8px; }
 }
 
 /* The lowest laptop windows: the client case, its sample and the tools still end above the bar. */
