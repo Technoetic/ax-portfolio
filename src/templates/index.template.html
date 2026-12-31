@@ -209,7 +209,7 @@
             <summary><span>상세 예시 보기</span><span>상세 예시 닫기</span></summary>
             <div class="demo-readout">
               <div data-view="1" id="spgt-detail-1">
-                <p>나누기 전 원료 로트 A(시험 파일의 이름은 SPLIT)를 조회한 <a href="{{measured.epcis.scenarios}}#L38-L47" target="_blank" rel="noopener">회수 범위 예시<span class="sr-only"> (새 탭)</span></a>입니다.</p>
+                <p>나누기 전 원료 로트 A(시험 파일의 이름은 SPLIT)를 조회한 <a href="{{measured.epcis.scenarios}}#L35-L47" target="_blank" rel="noopener">회수 범위 예시<span class="sr-only"> (새 탭)</span></a>입니다.</p>
                 <dl class="example-pair">
                   <dt>출하품 1개</dt><dd>고객사 A(CUST-A)로 출하한 제품을 확인합니다.</dd>
                   <dt>재고 1개</dt><dd>공장 안의 완제품만 보류합니다. 같은 요청을 반복해도 보류 기록은 1건입니다.</dd>
@@ -224,7 +224,7 @@
                 </dl>
               </div>
               <div data-view="3" id="spgt-detail-3">
-                <p>같은 측정 ID와 시각으로 온 <a href="{{measured.epcis.guide}}#L82-L93" target="_blank" rel="noopener">재전송 기록<span class="sr-only"> (새 탭)</span></a>을 비교합니다.</p>
+                <p>같은 측정 ID와 시각으로 온 <a href="{{measured.epcis.guide}}#L292-L302" target="_blank" rel="noopener">재전송 기록<span class="sr-only"> (새 탭)</span></a>을 비교합니다.</p>
                 <dl class="example-pair">
                   <dt>24°C 재전송</dt><dd>원본과 내용이 같아 다시 저장하지 않습니다.</dd>
                   <dt>28°C 재전송</dt><dd>원본과 값이 달라 격리합니다. 담당자가 설비 기록과 대조합니다.</dd>
@@ -731,7 +731,7 @@
               <text class="pr-sub" x="398" y="163">후보를 찾고 관련도 순으로 정렬</text>
               <rect x="384" y="184" width="202" height="44" rx="10" fill="url(#pr-card-fill)" stroke="#3e536b" stroke-width="1.2"/>
               <text class="pr-mono" x="398" y="203">bizrouter/wiz</text>
-              <text class="pr-sub" x="398" y="219">태그 분류 · 오류 시 작업 유지</text>
+              <text class="pr-sub" x="398" y="219">태그 붙이기 · 실패해도 작업 계속</text>
             </g>
             <g data-view="1">
               <use class="pr-active-wire" href="#pr-in-mid"/><use class="pr-packet pr-packet-in" href="#pr-in-mid"/>
@@ -876,7 +876,7 @@
           </svg>
         </div>
         <div class="demo-readout">
-          <div data-view="1" id="sxc-detail-1"><strong>단일 명세에서 네 모델 생성</strong><p><code>crosscheck.toml</code>을 바탕으로 PostgreSQL, SHACL, OWL·HermiT, Cube Core 모델을 생성합니다.</p></div>
+          <div data-view="1" id="sxc-detail-1"><strong>설정 파일 하나로 네 가지 모델 생성</strong><p><code>crosscheck.toml</code>을 바탕으로 PostgreSQL, SHACL, OWL·HermiT, Cube Core 모델을 생성합니다.</p></div>
           <div data-view="2" id="sxc-detail-2"><strong>기준 SQL과 대조</strong><p>Cube Core의 조회 결과는 사람이 쓴 기준 SQL과, SHACL·OWL의 결과는 PostgreSQL에서 계산한 결과와 비교합니다.</p></div>
           <div data-view="3" id="sxc-detail-3"><strong>판정과 검증 범위</strong><p>다섯 가지 교차 검사(V1–V5)의 리포트에서 일치·불일치를 확인합니다. 검증하지 못한 범위는 <code>not_proven</code>(증명하지 못함)으로 적습니다.</p></div>
         </div>
@@ -1404,7 +1404,7 @@
 
 </main>
 
-<div class="hint"><span class="desktop-only">Space로 읽고 ← →로 이동합니다</span><span class="mobile-only">스크롤로 탐색</span></div>
+<div class="hint"><span class="desktop-only">Space: 이어서 읽기 · ← →: 앞뒤 장</span><span class="mobile-only">스크롤로 탐색</span></div>
 <div class="nav">
   <span class="counter" id="counter">01 / 13</span>
   <button id="prev" aria-label="이전 슬라이드">‹</button>

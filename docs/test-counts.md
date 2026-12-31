@@ -11,46 +11,46 @@
 
 ## agentic-vault
 
-Agentic Vault v0.86.0 · 2026-12-25 · 커밋 [`c55fda7e7e`](https://github.com/Technoetic/agentic-vault/commit/c55fda7e7e9982b7b1df6e914a5d463704cf649b) · 실행 기록 [Tests](https://github.com/Technoetic/agentic-vault/actions/runs/51699550794)
+Agentic Vault v0.92.0 · 2026-12-30 · 커밋 [`615c51a2f7`](https://github.com/Technoetic/agentic-vault/commit/615c51a2f75f041ea7800cbcec0b1f16343b55b9) · 실행 기록 [Tests](https://github.com/Technoetic/agentic-vault/actions/runs/52597204434)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
 | Stateful lifecycle / ubuntu-latest / Python 3.10<br>Stateful lifecycle / windows-latest / Python 3.14 | `Ran 11 tests`<br>`OK` |
-| macos-latest / Python 3.10<br>macos-latest / Python 3.12<br>macos-latest / Python 3.14 | `Ran 5414 tests across 219 modules`<br>`OK (skipped=94)` |
-| ubuntu-latest / Python 3.10<br>ubuntu-latest / Python 3.12<br>ubuntu-latest / Python 3.14 | `Ran 5414 tests across 219 modules`<br>`OK (skipped=98)` |
-| windows-latest / Python 3.10<br>windows-latest / Python 3.12<br>windows-latest / Python 3.14 | `Ran 5414 tests across 219 modules`<br>`OK (skipped=21)` |
+| macos-latest / Python 3.10<br>macos-latest / Python 3.12<br>macos-latest / Python 3.14 | `Ran 5559 tests across 224 modules`<br>`OK (skipped=94)` |
+| ubuntu-latest / Python 3.10<br>ubuntu-latest / Python 3.12<br>ubuntu-latest / Python 3.14 | `Ran 5559 tests across 224 modules`<br>`OK (skipped=98)` |
+| windows-latest / Python 3.10<br>windows-latest / Python 3.12<br>windows-latest / Python 3.14 | `Ran 5559 tests across 224 modules`<br>`OK (skipped=21)` |
 
 ## decision-router
 
-Decision Router v0.26.0 · 2026-12-25 · 커밋 [`71ac527512`](https://github.com/Technoetic/decision-router/commit/71ac5275125b20a4a9c01b3a2d449a95997db324) · 실행 기록 [Plugin tests](https://github.com/Technoetic/decision-router/actions/runs/51713120821)
+Decision Router v0.32.0 · 2026-12-31 · 커밋 [`71f9492051`](https://github.com/Technoetic/decision-router/commit/71f94920518aeea6a5bda689a323bc55b927da63) · 실행 기록 [Plugin tests](https://github.com/Technoetic/decision-router/actions/runs/52880506913)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| unittest (ubuntu-latest, 3.10)<br>unittest (ubuntu-latest, 3.12)<br>unittest (windows-latest, 3.10)<br>unittest (windows-latest, 3.12) | `Ran 836 tests`<br>`OK` |
+| unittest (ubuntu-latest, 3.10)<br>unittest (ubuntu-latest, 3.12)<br>unittest (windows-latest, 3.10)<br>unittest (windows-latest, 3.12) | `Ran 955 tests`<br>`OK` |
 
 ## cli-kit
 
 <a id="agent-cli-kit"></a>
 
-CLI Kit v0.9.0 · 2026-12-27 · 커밋 [`5291e538b3`](https://github.com/Technoetic/cli-kit/commit/5291e538b3d4fbbef3f7db40e455d40b4a0dcd60) · [실행 기록](https://github.com/Technoetic/cli-kit/actions/runs/52115141211)
+CLI Kit v0.13.0 · 2026-12-31 · 커밋 [`1168a74aa9`](https://github.com/Technoetic/cli-kit/commit/1168a74aa93a5adccc2ed52f008f7d694e6d3bea) · [실행 기록](https://github.com/Technoetic/cli-kit/actions/runs/52878220548)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| Tests & Parity (ubuntu-latest · Node 22.16.0)<br>Tests & Parity (ubuntu-latest · Node 24)<br>Tests & Parity (windows-latest · Node 24) | `PASS: 21 test files, 158/158 tests passed, 0 skipped, 0 cancelled.` |
-| Tests & Parity (ubuntu-latest · Node 24) · Python | `Ran 16 tests`<br>`OK` |
-| Tests & Parity (ubuntu-latest · Node 24) · 점검 항목 | `36/36 controls`<br>`bad=36/36 triggered controls` |
+| Tests & Parity (ubuntu-latest · Node 22.16.0)<br>Tests & Parity (ubuntu-latest · Node 24)<br>Tests & Parity (windows-latest · Node 24) | `PASS: 25 test files, 203/203 tests passed, 0 skipped, 0 cancelled.` |
+| Tests & Parity (ubuntu-latest · Node 24) · Python | `Ran 18 tests`<br>`OK` |
+| Tests & Parity (ubuntu-latest · Node 24) · 점검 항목 | `48/48 controls`<br>`bad=48/48 triggered controls` |
 
 ## semantic-crosscheck
 
-Semantic Crosscheck v0.65.0 · 2026-12-25 · 커밋 [`dc6b500541`](https://github.com/Technoetic/semantic-crosscheck/commit/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17) · 실행 기록 [Tests](https://github.com/Technoetic/semantic-crosscheck/actions/runs/51703531607)
+Semantic Crosscheck v0.68.0 · 2026-12-31 · 커밋 [`2c631999bd`](https://github.com/Technoetic/semantic-crosscheck/commit/2c631999bde8449294f77ca316fe976cf8f8e8ab) · 실행 기록 [Tests](https://github.com/Technoetic/semantic-crosscheck/actions/runs/52844437911)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| integration / PostgreSQL 17, HermiT, Cube, Jena, ELK, Ontop, shacl-engine, demo end to end | `Ran 2907 tests`<br>`OK` |
-| unit / macos-15 / Python 3.11<br>unit / macos-15 / Python 3.13 | `Ran 2894 tests`<br>`OK (skipped=509)` |
-| unit / macos-15-intel / Python 3.11<br>unit / macos-15-intel / Python 3.13 | `Ran 2894 tests`<br>`OK (skipped=517)` |
-| unit / ubuntu-latest / Python 3.11<br>unit / ubuntu-latest / Python 3.13 | `Ran 2894 tests`<br>`OK (skipped=508)` |
-| unit / windows-latest / Python 3.11<br>unit / windows-latest / Python 3.13 | `Ran 2898 tests`<br>`OK (skipped=509)` |
+| integration / PostgreSQL 17, HermiT, Cube, Jena, ELK, Ontop, shacl-engine, demo end to end | `Ran 4457 tests`<br>`OK` |
+| unit / macos-15 / Python 3.11<br>unit / macos-15 / Python 3.13 | `Ran 4298 tests`<br>`OK (skipped=717)` |
+| unit / macos-15-intel / Python 3.11<br>unit / macos-15-intel / Python 3.13 | `Ran 4298 tests`<br>`OK (skipped=725)` |
+| unit / ubuntu-latest / Python 3.11<br>unit / ubuntu-latest / Python 3.13 | `Ran 4298 tests`<br>`OK (skipped=716)` |
+| unit / windows-latest / Python 3.11<br>unit / windows-latest / Python 3.13 | `Ran 4303 tests`<br>`OK (skipped=717)` |
 
 ## md-viz
 
@@ -97,29 +97,31 @@ close-to-tray-helper v0.5.0 · 2026-12-24 · 커밋 [`2bc1eaf3ee`](https://githu
 
 ## node-pg-defense
 
-Node PG Defense v0.31.0 · 2026-12-25 · 커밋 [`98c6eba4e4`](https://github.com/Technoetic/node-pg-defense/commit/98c6eba4e489f05029ac850aacf2878b0ffdf755) · 실행 기록 [Verify](https://github.com/Technoetic/node-pg-defense/actions/runs/51703177849)
+Node PG Defense v0.34.1 · 2026-12-30 · 커밋 [`1cd46ef415`](https://github.com/Technoetic/node-pg-defense/commit/1cd46ef415b9191ad07a327c1bf3abc514b49af5) · 실행 기록 [Verify](https://github.com/Technoetic/node-pg-defense/actions/runs/52599002507)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| test (macos-latest, 22.16.0)<br>test (ubuntu-latest, 22.16.0)<br>test (windows-latest, 22.16.0) | `# tests 536`<br>`# pass 490`<br>`# fail 0`<br>`# skipped 46` |
-| test (macos-latest, 24)<br>test (ubuntu-latest, 24)<br>test (windows-latest, 24) | `ℹ tests 536`<br>`ℹ pass 536`<br>`ℹ fail 0`<br>`ℹ skipped 0` |
+| test (macos-latest, 22.16.0)<br>test (ubuntu-latest, 22.16.0)<br>test (windows-latest, 22.16.0) | `# tests 3492`<br>`# pass 3408`<br>`# fail 0`<br>`# skipped 82`<br>`# todo 2` |
+| test (macos-latest, 24)<br>test (ubuntu-latest, 24)<br>test (windows-latest, 24) | `ℹ tests 3492`<br>`ℹ pass 3489`<br>`ℹ fail 0`<br>`ℹ skipped 1`<br>`ℹ todo 2` |
+
+Node.js 24의 전체 3,492건 중 3,489건이 통과했습니다. 제외 1건과 구현 예정으로 표시된 2건은 통과 수에 포함하지 않았습니다.
 
 ## epcis-cbv
 
-EPCIS & CBV v0.14.1 · 2026-12-25 · 커밋 [`6f8512dc0a`](https://github.com/Technoetic/epcis-cbv/commit/6f8512dc0a84ed0c1792c4d334e17f6c29a38825) · 실행 기록 [Verify EPCIS & CBV on PostgreSQL 17](https://github.com/Technoetic/epcis-cbv/actions/runs/51697807476)
+EPCIS & CBV v0.18.3 · 2026-12-31 · 커밋 [`bdd656941c`](https://github.com/Technoetic/epcis-cbv/commit/bdd656941ce2c5cc6233d1ae173364df9ec6734b) · 실행 기록 [Verify EPCIS & CBV on PostgreSQL 17](https://github.com/Technoetic/epcis-cbv/actions/runs/52874764907)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| Live PostgreSQL 17 Verification (Full 37 + Lite 8) | `"passed": 37`<br>`"passed": 8`<br>`"totalPassed": 45` |
-| Unit Tests, Parity & Static Controls (Node 22 + Python 3.12) | `# tests 233`<br>`# pass 233`<br>`# fail 0`<br>`# skipped 0`<br>`Ran 5 tests`<br>`OK` |
+| Live PostgreSQL 17 Verification (Full 51 + Lite 10) | `Complete job name: Live PostgreSQL 17 Verification (Full 51 + Lite 10)`<br>`Live PostgreSQL checks: 61 ran, 61 are written` |
+| Unit Tests, Parity & Static Controls (Node 22 + Python 3.12) | `# tests 1173`<br>`# pass 1173`<br>`# fail 0`<br>`# skipped 0`<br>`Ran 60 tests`<br>`OK (skipped=4)` |
 
 ## bqa
 
-BarcodeQA v0.5.0 · 2026-12-25 · 커밋 [`7f12dde00c`](https://github.com/Technoetic/bqa/commit/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a) · 실행 기록 [Verify MES Barcode BQA](https://github.com/Technoetic/bqa/actions/runs/51694130558)
+BarcodeQA v0.9.0 · 2026-12-31 · 커밋 [`bc415dd0df`](https://github.com/Technoetic/bqa/commit/bc415dd0df504386df392965c5ee7672b51deeef) · 실행 기록 [Verify MES Barcode BQA](https://github.com/Technoetic/bqa/actions/runs/52874874000)
 
 | 작업 | 로그에 찍힌 줄 |
 | --- | --- |
-| Tests, bundle freshness, parity and audit (Node 22.16.0)<br>Tests, bundle freshness, parity and audit (Node 24) | `"tests": 139` |
+| Tests, bundle freshness, parity and audit (Node 22.16.0)<br>Tests, bundle freshness, parity and audit (Node 24) | `"tests": 193` |
 
 ## vb6-recovery
 
