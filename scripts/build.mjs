@@ -83,7 +83,11 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     .replace('__ENTRY_ROUTES__', JSON.stringify({ ...entryRoutes, ...LEGACY_SLIDE_ALIASES }));
   const cvTemplate = await renderTemplate('cv.template.html');
 
+  const webManifest = toLf(await readFile(path.join(rootDir, 'src/pwa/manifest.webmanifest'), 'utf8'));
+  const workerTemplate = toLf(await readFile(path.join(rootDir, 'src/pwa/sw.template.js'), 'utf8'));
   const fingerprintInput = [
+    webManifest,
+    workerTemplate,
     indexTemplate,
     cvTemplate,
     deckCss,
@@ -135,7 +139,36 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
 
   const versionJson = `${JSON.stringify({ schema: 1, buildId }, null, 2)}\n`;
 
+  // Cache exactly one complete deployment, including the existing public PDF and images.
+  // Exclude version.json (network-only) and retained assets from previous builds.
+  const pwaFiles = new Map([
+    ['index.html', Buffer.from(indexHtml)],
+    ['cv.html', Buffer.from(cvHtml)],
+    ['manifest.webmanifest', Buffer.from(webManifest)],
+    ...[...distFiles].map(([name, content]) => [name, Buffer.from(content)]),
+  ]);
+  async function publicImages(dir) {
+    for (const entry of (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory() && entry.name !== 'dist') await publicImages(full);
+      else if (entry.isFile() && /\.(?:png|jpe?g|gif|webp|svg|ico)$/i.test(entry.name)) {
+        pwaFiles.set(toPosix(path.relative(rootDir, full)), await readFile(full));
+      }
+    }
+  }
+  await publicImages(path.join(rootDir, 'assets'));
+  for (const name of ['reference-atlas.html', 'jeon-munjun-portfolio.pdf']) {
+    pwaFiles.set(name, await readFile(path.join(rootDir, name)));
+  }
+  const entries = [...pwaFiles].sort(([a], [b]) => a.localeCompare(b)).map(([name, bytes]) => [
+    name, 'sha256-' + createHash('sha256').update(bytes).digest('base64'),
+  ]);
+  const pwaRelease = buildId + '-' + sha256(JSON.stringify(entries)).slice(0, 12);
+  const workerJs = workerTemplate.replace('__PWA_RELEASE__', JSON.stringify(pwaRelease))
+    .replace('__PWA_FILES__', JSON.stringify(entries, null, 2));
   const manifestEntries = {
+    'manifest.webmanifest': sha256(webManifest),
+    'sw.js': sha256(workerJs),
     'index.html': sha256(Buffer.from(indexHtml, 'utf8')),
     'cv.html': sha256(Buffer.from(cvHtml, 'utf8')),
     'version.json': sha256(Buffer.from(versionJson, 'utf8')),
@@ -160,6 +193,8 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     cvHtml,
     versionJson,
     manifestJson,
+    webManifest,
+    workerJs,
     distFiles,
   };
 }
@@ -205,6 +240,8 @@ export async function build({ outDir = APP_ROOT, tag = '', cleanDist = true } = 
 
   await writeFile(path.join(outRoot, 'index.html'), artifacts.indexHtml, 'utf8');
   await writeFile(path.join(outRoot, 'cv.html'), artifacts.cvHtml, 'utf8');
+  await writeFile(path.join(outRoot, 'manifest.webmanifest'), artifacts.webManifest, 'utf8');
+  await writeFile(path.join(outRoot, 'sw.js'), artifacts.workerJs, 'utf8');
   await writeFile(path.join(outRoot, 'version.json'), artifacts.versionJson, 'utf8');
   await writeFile(path.join(outRoot, 'pages-manifest.json'), artifacts.manifestJson, 'utf8');
   await writeFile(path.join(outRoot, 'sitemap.xml'), await computeSitemap(artifacts), 'utf8');

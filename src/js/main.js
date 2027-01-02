@@ -1,3 +1,4 @@
+import { registerPortfolioPwa } from './services/pwa-service.js';
 import { syncKoreanAgeElements } from './shared/korean-age.js';
 import { EntryService } from './services/entry-service.js';
 import { VersionService } from './services/version-service.js';
@@ -12,6 +13,7 @@ function bootPortfolio() {
   const baseUrl = new URL('./', location.href);
   baseUrl.search = '';
   baseUrl.hash = '';
+  registerPortfolioPwa(baseUrl);
 
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
