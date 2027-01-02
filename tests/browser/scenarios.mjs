@@ -228,7 +228,7 @@ let visits = 0;
 
 async function open(page, url, address) {
   // Another query each time. With only another fragment the browser would keep the document.
-  await page.goto(url + '?visit=' + ++visits + '#' + address);
+  await page.goto(url + (url.includes('?') ? '&' : '?') + 'visit=' + ++visits + '#' + address);
   await until(page, '#' + address + ': 화면이 준비되지 않습니다.', look, null, now => now.ready, 20000);
   await page.evaluate(watch, null);
   return settled(page);

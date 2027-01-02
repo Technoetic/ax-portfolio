@@ -1,5 +1,5 @@
 // Generated from src/pwa/sw.template.js by scripts/build.mjs.
-const RELEASE = "axp-2446513fd4c1-cc582fecb890";
+const RELEASE = "axp-71a594e67f4c-9165e2f769a2";
 const FILES = new Map([
   [
     "assets/agentic-vault/agentic-vault-map.webp",
@@ -10,75 +10,79 @@ const FILES = new Map([
     "sha256-aMbn2KSlbw1sJM05v+MHaVyWRMrurs+rm9V1o09eYE8="
   ],
   [
-    "assets/dist/cv-main.axp-2446513fd4c1.js",
-    "sha256-TRQqWJ9g06e5VShP1sg1ZnaSt0w4eE/iEiVNLjlxnvw="
+    "assets/dist/cv-main.axp-71a594e67f4c.js",
+    "sha256-FyOyEWcPOJ6rQHXxwEwyejexS8lxeOqHMvaoQY6VatU="
   ],
   [
-    "assets/dist/main.axp-2446513fd4c1.js",
-    "sha256-nGVriir25TpxMGbyDTlKV/bTy4+JzlOSsA83KZJgLpA="
+    "assets/dist/main.axp-71a594e67f4c.js",
+    "sha256-1ZWeF+3VhmpD6WrnUCO4g/YTMLu4iaXNM7PBX0ht9aY="
   ],
   [
-    "assets/dist/portfolio.axp-2446513fd4c1.css",
-    "sha256-yRJDxCIeN16LBERBU0Bi5kzelIL13biib3XH2RFVRjo="
+    "assets/dist/portfolio.axp-71a594e67f4c.css",
+    "sha256-2eZCtdkVKk94/dveOv2g8mGIUPfFVf8ut9MW+L9OzjI="
   ],
   [
-    "assets/dist/screens/cv-screen.axp-2446513fd4c1.js",
-    "sha256-9tjBZ86zo/g7NwqmgsJeG/V1cYeqrT7yV4hK6KNaor0="
+    "assets/dist/screens/cv-screen.axp-71a594e67f4c.js",
+    "sha256-V7FXfXdA/dcUnXJr4ABQk1e4zWEZuPj6QKNg9c2KrE4="
   ],
   [
-    "assets/dist/screens/deck-screen.axp-2446513fd4c1.js",
-    "sha256-Ur6oJ20nxfOw9j5yi55lEfWRpznIVSiWKQ4piqMT0FA="
+    "assets/dist/screens/deck-screen.axp-71a594e67f4c.js",
+    "sha256-SfD//1tK7g1+2MgTRlLnLJ1QyDCWx+pIz37Uia9IyrA="
   ],
   [
-    "assets/dist/services/entry-service.axp-2446513fd4c1.js",
-    "sha256-8j9vtKvVVm16tvKhTiQ0ZWtV1EP+DZAJw7Y0eEBevlM="
+    "assets/dist/screens/mobile-cards.axp-71a594e67f4c.js",
+    "sha256-h3tJPK+kqYd//O6A0wgdGXcSRczcynxQcxhECCfSx+8="
   ],
   [
-    "assets/dist/services/pwa-service.axp-2446513fd4c1.js",
+    "assets/dist/services/entry-service.axp-71a594e67f4c.js",
+    "sha256-O0wfGNS/33xb9ee1UFOZ606dMVeopnxVNG+xp8M9Pk4="
+  ],
+  [
+    "assets/dist/services/pwa-service.axp-71a594e67f4c.js",
     "sha256-zEhVNAuJGexAWGHXkk+3uXmncAsORmjBWvL4Tq7vQUw="
   ],
   [
-    "assets/dist/services/version-service.axp-2446513fd4c1.js",
+    "assets/dist/services/version-service.axp-71a594e67f4c.js",
     "sha256-nUKH/cmeizH81UDp1kWfcnMNj8+ew8rqutJqJue/af0="
   ],
   [
-    "assets/dist/shared/korean-age.axp-2446513fd4c1.js",
+    "assets/dist/shared/korean-age.axp-71a594e67f4c.js",
     "sha256-gxbgxGsrjmKPQW5rkOdd5Xk4GkdbtDaLUv9jb+hGFuo="
   ],
   [
-    "assets/dist/shared/reading-flow.axp-2446513fd4c1.js",
+    "assets/dist/shared/reading-flow.axp-71a594e67f4c.js",
     "sha256-XyX9QlsAjPmqK5WnGwAVHYqLc6d2ZbsvTd1qYXs9BVc="
   ],
   [
-    "assets/dist/shared/routes.axp-2446513fd4c1.js",
+    "assets/dist/shared/routes.axp-71a594e67f4c.js",
     "sha256-LRNW/viIeZVOLqYyuysJc2BbcfjeCubtDKVBdzmwJOk="
   ],
   [
-    "assets/dist/visuals/activity-charts.axp-2446513fd4c1.js",
+    "assets/dist/visuals/activity-charts.axp-71a594e67f4c.js",
     "sha256-T/1ByIAbwNZFxtn7l08VRCLGFwRvzFD0rVoCrr1kC34="
   ],
   [
-    "assets/dist/visuals/count-up.axp-2446513fd4c1.js",
+    "assets/dist/visuals/count-up.axp-71a594e67f4c.js",
     "sha256-IdHPMIeoyO37v1uSfXXa0HOMwB5xtTepYtBtl/3/L38="
   ],
   [
-    "assets/dist/visuals/pg-binding-demo.axp-2446513fd4c1.js",
+    "assets/dist/visuals/pg-binding-demo.axp-71a594e67f4c.js",
     "sha256-dEiKVG7grbGbn3CD6rBFXJZ9YaGvB9TA2zUn+rpSH+E="
   ],
   [
-    "assets/dist/visuals/project-motion.axp-2446513fd4c1.js",
+    "assets/dist/visuals/project-motion.axp-71a594e67f4c.js",
     "sha256-wpm/Yvqnt/rjgfwyCJVWdbk2m1LQ1wxGDCByC1uGQXc="
   ],
   [
-    "assets/dist/visuals/project-orbit.axp-2446513fd4c1.js",
+    "assets/dist/visuals/project-orbit.axp-71a594e67f4c.js",
     "sha256-SP7wbVOgfQxVD4U2FnZZZWZ0XfT8a5+dWWcSt2tkuzI="
   ],
   [
-    "assets/dist/visuals/scroll-reveal.axp-2446513fd4c1.js",
+    "assets/dist/visuals/scroll-reveal.axp-71a594e67f4c.js",
     "sha256-ST6nCRAzLuDK05L4wjauH9+x8R7I3tqubUcLbEC9ISQ="
   ],
   [
-    "assets/dist/visuals/vault-interaction.axp-2446513fd4c1.js",
+    "assets/dist/visuals/vault-interaction.axp-71a594e67f4c.js",
     "sha256-a0D+vCtlVd1EmRhRR3E6LQSLAB7jU8xwdfcdR+8uUu0="
   ],
   [
@@ -239,11 +243,11 @@ const FILES = new Map([
   ],
   [
     "cv.html",
-    "sha256-9GXaME4ECdqiA21sOuTwY/WfA1ELb7ZedoqENE9QyBI="
+    "sha256-SKZDKi+Xb5JVbEftNvKpzwRrpaFZi4yUEB2Pn6JLbDw="
   ],
   [
     "index.html",
-    "sha256-Tip76wiqfHvuK8EAt24GeJUs2iSvCfgw4JLjkpwJqNs="
+    "sha256-lDGBi0ZHOseCLzHUb6g3+bPkJyJn1NzualsbzWAsu+c="
   ],
   [
     "jeon-munjun-portfolio.pdf",

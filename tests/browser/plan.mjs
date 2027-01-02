@@ -11,6 +11,8 @@ const size = (width, height) => ({ width, height });
 // `aside`: that browser belongs to the owner and its window may be covered. Then it draws no frames, so nothing there
 // depends on movement, on the switch for scripts or on the list of errors.
 export function plan({ url, control, aside = false }) {
+  const readingUrl = url ? new URL(url) : null;
+  readingUrl?.searchParams.set('view', 'reading');
   return [
     { name: 'read-main', title: 'Space로 본편 읽기', scenario: 'walk', args: { url, ids: main, back: true } },
     { name: 'read-appendix', title: 'Space로 부록 읽기', scenario: 'walk', args: { url, ids: appendix, back: true } },
@@ -28,9 +30,9 @@ export function plan({ url, control, aside = false }) {
       name: 'widths-narrow',
       title: '가로 넘침, 좁은 창',
       scenario: 'widths',
-      args: { url, flow: FLOW_WIDTH, parts: [main, appendix], sizes: [size(1024, 768), size(768, 1024), size(390, 844), size(320, 568)] },
+      args: { url: readingUrl?.href ?? url, flow: FLOW_WIDTH, parts: [main, appendix], sizes: [size(1024, 768), size(768, 1024), size(390, 844), size(320, 568)] },
     },
-    { name: 'phone', title: '휴대폰 390x844', scenario: 'flow', args: { url, size: size(390, 844), main, appendix, covered: aside } },
+    { name: 'phone', title: '휴대폰 390x844', scenario: 'flow', args: { url: readingUrl?.href ?? url, size: size(390, 844), main, appendix, covered: aside } },
     { name: 'tablet-wide', title: '태블릿 1024x768', scenario: 'flow', args: { url, size: size(1024, 768), main, appendix, covered: aside } },
     { name: 'tablet-tall', title: '태블릿 768x1024', scenario: 'flow', args: { url, size: size(768, 1024), main, appendix, covered: aside } },
     { name: 'deployment', title: '열린 화면에 새 버전 배포', scenario: 'deployment', args: { url, control, ids: main } },

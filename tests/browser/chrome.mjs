@@ -212,6 +212,16 @@ export async function startChrome({ command, lead = [], limit = 30000 }) {
         await call('Input.dispatchKeyEvent', { type: 'keyUp', ...key, modifiers });
         if (shift) await call('Input.dispatchKeyEvent', { type: 'keyUp', ...SHIFT });
       },
+      async touchSwipe({ x, y, dx, dy, steps = 8 }) {
+        await call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
+        await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let i = 1; i <= steps; i++) {
+          await call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * i / steps, y: y + dy * i / steps }] });
+          await wait(18);
+        }
+        await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await wait(350);
+      },
       async click(selector) {
         const { x, y, error } = await evaluate(aim, selector);
         if (error) throw new Error(`${selector}: ${error}`);
