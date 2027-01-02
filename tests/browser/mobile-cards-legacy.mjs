@@ -49,7 +49,7 @@ try {
   }, id);
   await page.media({ reducedMotion: 'no-preference' });
   await page.setViewport({ width:390, height:844 });
-  await page.goto(server.url);
+  await page.goto(server.url+'?view=desktop');
   assertCard(await waitFor('s0', false),'s0');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('#s0 .mobile-card')).animationName),'mobile-card-in');
   await swipe(-250);
@@ -92,18 +92,18 @@ try {
     assertCard(await waitFor(id,false),id);
   }
   for (const id of SLIDE_IDS) {
-    await page.goto(server.url+'?link='+id+'#'+id);
+    await page.goto(server.url+'?view=desktop&link='+id+'#'+id);
     const v=await waitFor(id,id!=='s0');
     assert.equal(v.hash,'#'+id);
     assert.deepEqual(v.visible,[id]);
     assert.equal(v.width,v.viewport);
   }
   for (const [alias,id] of Object.entries(LEGACY_SLIDE_ALIASES)) {
-    await page.goto(server.url+'?alias='+alias+'#'+alias);
+    await page.goto(server.url+'?view=desktop&alias='+alias+'#'+alias);
     assert.equal((await waitFor(id,true)).hash,'#'+id);
   }
   await page.setViewport({width:320,height:568});
-  await page.goto(server.url+'?narrow=1#s0');
+  await page.goto(server.url+'?view=desktop&narrow=1#s0');
   assertCard(await waitFor('s0',false),'s0');
   // A selected detail stays usable when rotated/resized; PC starts with original deck.
   await page.setViewport({width:1440,height:900});

@@ -31,6 +31,12 @@ export function aim(selector) {
 function look() {
   const root = document.documentElement;
   const slide = document.querySelector('#deck > .slide.active');
+  // A phone reaching a normal public link (including a 404 recovery link)
+  // opens the independent mobile page; its current view is the equivalent route.
+  if (!slide && root.dataset.mobileUi === 'true' && document.readyState === 'complete') {
+    const view = document.querySelector('[data-view]:not([hidden])');
+    return { ready: !!view, id: view?.id, hash: location.hash.slice(1), part: 'mobile' };
+  }
   if (!slide || !root.classList.contains('js') || document.readyState !== 'complete') return { ready: false };
   return {
     ready: true,

@@ -27,13 +27,13 @@ test('generated install manifest, worker, icons and deployment hashes agree', as
     assert.equal(b.readUInt32BE(16), w);
     assert.equal(b.readUInt32BE(20), h);
   }
-  for (const html of [expected.indexHtml, expected.cvHtml]) {
+  for (const html of [expected.indexHtml, expected.cvHtml, expected.mobileHtml]) {
     assert.match(html, /manifest-src 'self'; worker-src 'self'/);
     assert.match(html, /rel="manifest" href="\.\/manifest\.webmanifest"/);
     assert.match(html, /rel="apple-touch-icon" href="\.\/assets\/pwa\/apple-touch-icon\.png"/);
   }
   const hashes = JSON.parse(expected.manifestJson).files;
-  for (const file of ['manifest.webmanifest', 'sw.js']) assert.equal(hashes[file], sha(await read(file)));
+  for (const file of ['manifest.webmanifest', 'sw.js', 'mobile.html']) assert.equal(hashes[file], sha(await read(file)));
 });
 
 function worker({ broken = null, network = true } = {}) {
@@ -74,6 +74,7 @@ test('worker precaches only listed verified files, atomically declines a failed 
   const saved = pwa.stores.get(key);
   assert.ok(saved.size > 20);
   assert.ok(!saved.has(site+'version.json'));
+  assert.ok(saved.has(site+'mobile.html'));
   for (const request of pwa.requests) {
     assert.ok(request.url.startsWith(site));
     assert.equal(request.options.redirect, 'error');
@@ -98,6 +99,7 @@ test('only exact public pages/assets use the network-first fallback and versions
   pwa.setNetwork(false);
   assert.equal((await pwa.fetchEvent(site+'?x=1')).url, site+'index.html');
   assert.equal((await pwa.fetchEvent(site+'cv.html')).url, site+'cv.html');
+  assert.equal((await pwa.fetchEvent(site+'mobile.html?q=offline')).url, site+'mobile.html');
   assert.equal((await pwa.fetchEvent(site+'jeon-munjun-portfolio.pdf', { mode: 'cors' })).url, site+'jeon-munjun-portfolio.pdf');
   for (const [url, opts] of [
     [site+'version.json?_axp_check=1', {}], [site+'does-not-exist', {}],

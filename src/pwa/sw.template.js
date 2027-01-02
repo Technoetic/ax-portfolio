@@ -46,7 +46,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const navigation = request.mode === 'navigate';
   // Only real portfolio pages accept query strings (the existing deployment check uses them).
-  if (url.search && !(navigation && ['index.html', 'cv.html', 'reference-atlas.html'].includes(name))) return;
+  if (url.search && !(navigation && ['index.html', 'cv.html', 'mobile.html', 'reference-atlas.html'].includes(name))) return;
   const pinned = new URL(name, SCOPE);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

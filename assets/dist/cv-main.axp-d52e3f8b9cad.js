@@ -1,9 +1,9 @@
-import { registerPortfolioPwa } from './services/pwa-service.axp-2446513fd4c1.js';
-import { EntryService } from './services/entry-service.axp-2446513fd4c1.js';
-import { VersionService } from './services/version-service.axp-2446513fd4c1.js';
-import { CountUp } from './visuals/count-up.axp-2446513fd4c1.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-2446513fd4c1.js';
-import { CvScreen } from './screens/cv-screen.axp-2446513fd4c1.js';
+import { registerPortfolioPwa } from './services/pwa-service.axp-d52e3f8b9cad.js';
+import { EntryService } from './services/entry-service.axp-d52e3f8b9cad.js';
+import { VersionService } from './services/version-service.axp-d52e3f8b9cad.js';
+import { CountUp } from './visuals/count-up.axp-d52e3f8b9cad.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-d52e3f8b9cad.js';
+import { CvScreen } from './screens/cv-screen.axp-d52e3f8b9cad.js';
 
 function bootCv() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';

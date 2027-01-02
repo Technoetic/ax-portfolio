@@ -53,9 +53,9 @@ jobs:
       - name: Verify PWA scope, install manifest, and offline portfolio
         timeout-minutes: 3
         run: node tests/browser/pwa.mjs
-      - name: Verify mobile cards with real touch gestures and bookmarks
+      - name: Verify independent mobile app, swipe rail, search and bookmarks
         timeout-minutes: 3
-        run: node tests/browser/mobile-cards.mjs
+        run: node tests/browser/mobile-original.mjs
       - name: Keep pictures and details of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
