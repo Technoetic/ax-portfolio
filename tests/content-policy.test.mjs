@@ -12,7 +12,7 @@ const policyOf = html => new Map(/<meta http-equiv="Content-Security-Policy" con
   .map(rule => rule.split(' ')).map(([name, ...sources]) => [name, sources]));
 
 test('each page allows only its own scripts and the places it really loads from', async () => {
-  for (const name of ['index.html', 'cv.html', '404.html', 'reference-atlas.html']) {
+  for (const name of ['index.html', 'cv.html', 'mobile.html', '404.html', 'reference-atlas.html']) {
     const html = await read(name);
     const policy = policyOf(html);
     assert.ok(html.indexOf('<meta http-equiv="Content-Security-Policy"') < html.search(/<(?:script|style|link)\b/), `${name}: the policy has to come first`);

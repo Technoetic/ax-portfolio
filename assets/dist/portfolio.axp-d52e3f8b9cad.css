@@ -4817,3 +4817,108 @@ a.project-version:hover { border-color: var(--accent-2); }
   .project-copy { gap: 6px; }
   .project-map .av-core-art { width: min(43cqi, 25vh); }
 }
+
+/* The new card deck is an enhancement; desktop/tablet and print retain the original document. */
+.mobile-card, .mobile-card-back, .hint .swipe-only { display: none; }
+
+@media screen and (max-width: 760px) {
+  html.js[data-mobile-cards="true"], html.js[data-mobile-cards="true"] body {
+    height: 100%; overflow: hidden; overscroll-behavior: none;
+  }
+  html.js[data-mobile-cards="true"] #deck {
+    height: 100vh; height: 100dvh; padding: 0;
+  }
+  html.js[data-mobile-cards="true"] #deck > .slide:not(.active) { display: none !important; }
+  html.js[data-mobile-cards="true"] #deck > .slide.active {
+    position: absolute; inset: var(--header-height) 0 var(--footer-height);
+    display: flex; flex-direction: column; align-items: stretch; justify-content: safe center;
+    min-height: 0; height: auto; overflow-x: hidden; overflow-y: auto;
+    overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+    padding: 14px clamp(16px, 5vw, 32px); scroll-padding: 16px;
+    border: 0; background: none; text-align: left;
+  }
+  html.js[data-mobile-cards="true"][data-mobile-detail="false"] #deck > .slide.active > :not(.mobile-card) {
+    display: none !important;
+  }
+  html.js[data-mobile-cards="true"][data-mobile-detail="true"] #deck > .slide.active {
+    justify-content: flex-start; touch-action: auto; padding-block: 14px 28px; scroll-padding-top: 60px;
+  }
+  html.js[data-mobile-cards="true"][data-mobile-detail="true"] #deck > .slide.active .mobile-card-back {
+    display: inline-flex; align-items: center; align-self: flex-start; margin-bottom: 18px;
+    position: sticky; top: 0; z-index: 2; min-height: 44px; padding-inline: 14px; border: 1px solid #354965; background: #111a27;
+    border-radius: 12px; color: #d6e5fa; font: 600 14px/1.25 var(--sans);
+  }
+  html.js[data-mobile-cards="true"][data-mobile-detail="false"] #deck > .slide.active .mobile-card {
+    display: flex; flex-direction: column;
+  }
+  html.js[data-mobile-cards="true"] .mobile-card {
+    --card-color: #80b7ff; --card-glow: #203f72;
+    width: 100%; max-width: 520px; min-height: min(560px, calc(100dvh - 170px)); margin-inline: auto;
+    padding: clamp(18px, 6vw, 28px); border: 1px solid #324760; border-radius: 24px;
+    background: radial-gradient(ellipse at 90% 0%, var(--card-glow) 0, transparent 54%), linear-gradient(155deg,#121b29,#0c1119 76%);
+    box-shadow: 0 12px 38px #0005, inset 0 1px 0 #ffffff10;
+    gap: 14px; overflow-wrap: anywhere;
+  }
+  html.js[data-mobile-cards="true"] .mobile-card[data-theme="mint"] { --card-color: #73e3d2; --card-glow: #174d4d !important; }
+  html.js[data-mobile-cards="true"] .mobile-card[data-theme="gold"] { --card-color: #f5d47e; --card-glow: #5c4921 !important; }
+  html.js[data-mobile-cards="true"] .mobile-card[data-theme="violet"] { --card-color: #c2adff; --card-glow: #48386e !important; }
+  .mobile-card-kicker { color: var(--card-color); font: 700 12px/1.45 var(--sans); letter-spacing: .045em; }
+  #deck .mobile-card-title { color: #f1f5fb; font-size: clamp(28px, 7.2vw, 39px); line-height: 1.18; margin: 0; letter-spacing: -.035em; }
+  .mobile-card-desc { color: #c8d4e4; font-size: 16px; line-height: 1.65; }
+  .mobile-card-visual {
+    position: relative; display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center;
+    min-height: 122px; border-radius: 16px; border: 1px solid #526a884f;
+    padding: 12px; background: repeating-linear-gradient(0deg,transparent 0 19px,#86acd80a 19px 20px),
+      repeating-linear-gradient(90deg,transparent 0 19px,#86acd80a 19px 20px), #090f19;
+  }
+  .mobile-card-image { width: 100%; max-height: 132px; object-fit: contain; border-radius: 8px; margin-bottom: 12px; }
+  .mobile-card-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
+  .mobile-card-steps span {
+    position: relative; min-width: 0; min-height: 52px; display: grid; place-items: center;
+    text-align: center; color: var(--card-color); font-size: 12px; font-weight: 650; padding: 8px 4px;
+    border: 1px solid #718ba45e; border-radius: 9px; background: #101c2b;
+  }
+  .mobile-card-steps span:not(:last-child)::after {
+    content: '›'; position: absolute; z-index: 1; right: -8px; color: #c0d2e9; font-size: 15px;
+  }
+  .mobile-card-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+  .mobile-card-tags li { padding: 4px 9px; border-radius: 20px; color: #d4dfef; background: #22334b; font-size: 12px; }
+  .mobile-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mobile-card-button, .mobile-card-secondary {
+    min-height: 48px; min-width: 44px; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center;
+    text-align: center; padding: 8px 14px; border-radius: 12px; border: 1px solid #3e536d;
+    background: #142335; color: #eaf2ff; font: 650 14px/1.3 var(--sans); text-decoration: none;
+  }
+  .mobile-card-button.primary { flex-basis: 100%; background: var(--card-color); color: #0a1320; border-color: transparent; }
+  .mobile-card-secondary { background: transparent; }
+  .mobile-card-secondary.continuous { flex-basis: 100%; font-size: 13px; min-height: 44px; }
+  .mobile-card-back:focus-visible, .mobile-card-button:focus-visible, .mobile-card-secondary:focus-visible {
+    outline: 3px solid #e3eefc; outline-offset: 3px;
+  }
+  html.js[data-mobile-cards="true"] .section-nav label,
+  html.js[data-mobile-cards="true"] .section-nav > a:last-child { display: none; }
+  html.js[data-mobile-cards="true"] .section-nav > a { min-width: 44px; justify-content: center; }
+  html.js[data-mobile-cards="true"] .hint .mobile-only { display: none; }
+  html.js[data-mobile-cards="true"] .hint .swipe-only { display: inline; }
+  html.js[data-mobile-cards="true"][data-mobile-detail="true"] .hint .swipe-only { display: none; }
+  html.js[data-mobile-cards="true"][data-mobile-detail="true"] .hint .mobile-only { display: inline; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js[data-mobile-cards="true"][data-mobile-detail="false"] #deck > .slide.active .mobile-card {
+      animation: mobile-card-in .28s cubic-bezier(.2,.75,.25,1) both;
+    }
+    html.js[data-mobile-cards="true"][data-mobile-detail="false"][data-card-direction="back"] #deck > .slide.active .mobile-card {
+      animation-name: mobile-card-back-in;
+    }
+    @keyframes mobile-card-in { from { opacity: .35; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+    @keyframes mobile-card-back-in { from { opacity: .35; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+  }
+  @media (max-height: 620px) {
+    html.js[data-mobile-cards="true"] #deck .mobile-card-visual { display: none; }
+  }
+  @media (max-height: 700px) {
+    html.js[data-mobile-cards="true"] #deck > .slide.active { justify-content: flex-start; }
+    html.js[data-mobile-cards="true"] .mobile-card { gap: 10px; padding: 16px; min-height: 0; }
+    .mobile-card-visual { min-height: 82px; }
+    .mobile-card-image { max-height: 86px; }
+  }
+}

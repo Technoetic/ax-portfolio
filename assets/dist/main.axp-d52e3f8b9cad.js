@@ -1,12 +1,13 @@
-import { registerPortfolioPwa } from './services/pwa-service.axp-2446513fd4c1.js';
-import { syncKoreanAgeElements } from './shared/korean-age.axp-2446513fd4c1.js';
-import { EntryService } from './services/entry-service.axp-2446513fd4c1.js';
-import { VersionService } from './services/version-service.axp-2446513fd4c1.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-2446513fd4c1.js';
-import { ProjectOrbit } from './visuals/project-orbit.axp-2446513fd4c1.js';
-import { CountUp } from './visuals/count-up.axp-2446513fd4c1.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-2446513fd4c1.js';
-import { DeckScreen } from './screens/deck-screen.axp-2446513fd4c1.js';
+import { registerPortfolioPwa } from './services/pwa-service.axp-d52e3f8b9cad.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-d52e3f8b9cad.js';
+import { EntryService } from './services/entry-service.axp-d52e3f8b9cad.js';
+import { VersionService } from './services/version-service.axp-d52e3f8b9cad.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-d52e3f8b9cad.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-d52e3f8b9cad.js';
+import { CountUp } from './visuals/count-up.axp-d52e3f8b9cad.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-d52e3f8b9cad.js';
+import { MobileCards } from './screens/mobile-cards.axp-d52e3f8b9cad.js';
+import { DeckScreen } from './screens/deck-screen.axp-d52e3f8b9cad.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
@@ -25,7 +26,7 @@ function bootPortfolio() {
   const charts = new ActivityCharts({ root: document, reducedMotion });
   const countUp = new CountUp({ root: document, reducedMotion, mode: 'slide' });
   const reveal = new ScrollReveal({ root: document, reducedMotion, mode: 'slide' });
-  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion });
+  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion, cards: new MobileCards(document) });
 
   document.body.dataset.buildId = loadedBuild;
   charts.mount();

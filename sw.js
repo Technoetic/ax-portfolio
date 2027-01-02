@@ -1,5 +1,5 @@
 // Generated from src/pwa/sw.template.js by scripts/build.mjs.
-const RELEASE = "axp-71a594e67f4c-9165e2f769a2";
+const RELEASE = "axp-d52e3f8b9cad-4332bf7f3446";
 const FILES = new Map([
   [
     "assets/agentic-vault/agentic-vault-map.webp",
@@ -10,79 +10,87 @@ const FILES = new Map([
     "sha256-aMbn2KSlbw1sJM05v+MHaVyWRMrurs+rm9V1o09eYE8="
   ],
   [
-    "assets/dist/cv-main.axp-71a594e67f4c.js",
-    "sha256-FyOyEWcPOJ6rQHXxwEwyejexS8lxeOqHMvaoQY6VatU="
+    "assets/dist/cv-main.axp-d52e3f8b9cad.js",
+    "sha256-CVh5gq3wUbe4dUSEfCZKjL5Fb7ZwUxqzfVc4zhw6FKc="
   ],
   [
-    "assets/dist/main.axp-71a594e67f4c.js",
-    "sha256-1ZWeF+3VhmpD6WrnUCO4g/YTMLu4iaXNM7PBX0ht9aY="
+    "assets/dist/main.axp-d52e3f8b9cad.js",
+    "sha256-IAscDW/kkXM8WE57IZHq/5FmQvP9edTzH6LO6IaNjAg="
   ],
   [
-    "assets/dist/portfolio.axp-71a594e67f4c.css",
+    "assets/dist/mobile-main.axp-d52e3f8b9cad.js",
+    "sha256-47o7Th8XMpBOK9xsgQwprMcP9n8pd39e28QqeBlxWXA="
+  ],
+  [
+    "assets/dist/mobile-original.axp-d52e3f8b9cad.css",
+    "sha256-y5cZMQJnuruxx1kmk596SruuaIDT1zf1T8caoZGv7QU="
+  ],
+  [
+    "assets/dist/portfolio.axp-d52e3f8b9cad.css",
     "sha256-2eZCtdkVKk94/dveOv2g8mGIUPfFVf8ut9MW+L9OzjI="
   ],
   [
-    "assets/dist/screens/cv-screen.axp-71a594e67f4c.js",
-    "sha256-V7FXfXdA/dcUnXJr4ABQk1e4zWEZuPj6QKNg9c2KrE4="
+    "assets/dist/screens/cv-screen.axp-d52e3f8b9cad.js",
+    "sha256-3Xj2lGziz8suXblDbPws5n3hlknlgCy6SurhYJh5wVA="
   ],
   [
-    "assets/dist/screens/deck-screen.axp-71a594e67f4c.js",
-    "sha256-SfD//1tK7g1+2MgTRlLnLJ1QyDCWx+pIz37Uia9IyrA="
+    "assets/dist/screens/deck-screen.axp-d52e3f8b9cad.js",
+    "sha256-RPgq9d/KbOU665rYQ5GtKs1nyI7i/OT4eAhWNDgChU4="
   ],
   [
-    "assets/dist/screens/mobile-cards.axp-71a594e67f4c.js",
+    "assets/dist/screens/mobile-cards.axp-d52e3f8b9cad.js",
     "sha256-h3tJPK+kqYd//O6A0wgdGXcSRczcynxQcxhECCfSx+8="
   ],
   [
-    "assets/dist/services/entry-service.axp-71a594e67f4c.js",
-    "sha256-O0wfGNS/33xb9ee1UFOZ606dMVeopnxVNG+xp8M9Pk4="
+    "assets/dist/services/entry-service.axp-d52e3f8b9cad.js",
+    "sha256-HToaSQWlFx05D8bNhbNYjBCvDoyDASWD8q5kNXzogMM="
   ],
   [
-    "assets/dist/services/pwa-service.axp-71a594e67f4c.js",
+    "assets/dist/services/pwa-service.axp-d52e3f8b9cad.js",
     "sha256-zEhVNAuJGexAWGHXkk+3uXmncAsORmjBWvL4Tq7vQUw="
   ],
   [
-    "assets/dist/services/version-service.axp-71a594e67f4c.js",
+    "assets/dist/services/version-service.axp-d52e3f8b9cad.js",
     "sha256-nUKH/cmeizH81UDp1kWfcnMNj8+ew8rqutJqJue/af0="
   ],
   [
-    "assets/dist/shared/korean-age.axp-71a594e67f4c.js",
+    "assets/dist/shared/korean-age.axp-d52e3f8b9cad.js",
     "sha256-gxbgxGsrjmKPQW5rkOdd5Xk4GkdbtDaLUv9jb+hGFuo="
   ],
   [
-    "assets/dist/shared/reading-flow.axp-71a594e67f4c.js",
+    "assets/dist/shared/reading-flow.axp-d52e3f8b9cad.js",
     "sha256-XyX9QlsAjPmqK5WnGwAVHYqLc6d2ZbsvTd1qYXs9BVc="
   ],
   [
-    "assets/dist/shared/routes.axp-71a594e67f4c.js",
+    "assets/dist/shared/routes.axp-d52e3f8b9cad.js",
     "sha256-LRNW/viIeZVOLqYyuysJc2BbcfjeCubtDKVBdzmwJOk="
   ],
   [
-    "assets/dist/visuals/activity-charts.axp-71a594e67f4c.js",
+    "assets/dist/visuals/activity-charts.axp-d52e3f8b9cad.js",
     "sha256-T/1ByIAbwNZFxtn7l08VRCLGFwRvzFD0rVoCrr1kC34="
   ],
   [
-    "assets/dist/visuals/count-up.axp-71a594e67f4c.js",
+    "assets/dist/visuals/count-up.axp-d52e3f8b9cad.js",
     "sha256-IdHPMIeoyO37v1uSfXXa0HOMwB5xtTepYtBtl/3/L38="
   ],
   [
-    "assets/dist/visuals/pg-binding-demo.axp-71a594e67f4c.js",
+    "assets/dist/visuals/pg-binding-demo.axp-d52e3f8b9cad.js",
     "sha256-dEiKVG7grbGbn3CD6rBFXJZ9YaGvB9TA2zUn+rpSH+E="
   ],
   [
-    "assets/dist/visuals/project-motion.axp-71a594e67f4c.js",
+    "assets/dist/visuals/project-motion.axp-d52e3f8b9cad.js",
     "sha256-wpm/Yvqnt/rjgfwyCJVWdbk2m1LQ1wxGDCByC1uGQXc="
   ],
   [
-    "assets/dist/visuals/project-orbit.axp-71a594e67f4c.js",
+    "assets/dist/visuals/project-orbit.axp-d52e3f8b9cad.js",
     "sha256-SP7wbVOgfQxVD4U2FnZZZWZ0XfT8a5+dWWcSt2tkuzI="
   ],
   [
-    "assets/dist/visuals/scroll-reveal.axp-71a594e67f4c.js",
+    "assets/dist/visuals/scroll-reveal.axp-d52e3f8b9cad.js",
     "sha256-ST6nCRAzLuDK05L4wjauH9+x8R7I3tqubUcLbEC9ISQ="
   ],
   [
-    "assets/dist/visuals/vault-interaction.axp-71a594e67f4c.js",
+    "assets/dist/visuals/vault-interaction.axp-d52e3f8b9cad.js",
     "sha256-a0D+vCtlVd1EmRhRR3E6LQSLAB7jU8xwdfcdR+8uUu0="
   ],
   [
@@ -243,11 +251,11 @@ const FILES = new Map([
   ],
   [
     "cv.html",
-    "sha256-SKZDKi+Xb5JVbEftNvKpzwRrpaFZi4yUEB2Pn6JLbDw="
+    "sha256-1ALTOze2V1IWcvXNLuOFW4W3nLJUCN+lAlbpWnQzMZg="
   ],
   [
     "index.html",
-    "sha256-lDGBi0ZHOseCLzHUb6g3+bPkJyJn1NzualsbzWAsu+c="
+    "sha256-7GmI0usfAmsyELpxdytlcZqlKgDRkpsLTOpvaMvw968="
   ],
   [
     "jeon-munjun-portfolio.pdf",
@@ -256,6 +264,10 @@ const FILES = new Map([
   [
     "manifest.webmanifest",
     "sha256-5S54pdLmloggIDBZBZwmXq4FLDMA8qgaYf46BBstLps="
+  ],
+  [
+    "mobile.html",
+    "sha256-8c1kALB+uI/TRGinl+mQXpNxSesnu4DD7J4ZaStE+iI="
   ],
   [
     "reference-atlas.html",
@@ -307,7 +319,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const navigation = request.mode === 'navigate';
   // Only real portfolio pages accept query strings (the existing deployment check uses them).
-  if (url.search && !(navigation && ['index.html', 'cv.html', 'reference-atlas.html'].includes(name))) return;
+  if (url.search && !(navigation && ['index.html', 'cv.html', 'mobile.html', 'reference-atlas.html'].includes(name))) return;
   const pinned = new URL(name, SCOPE);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

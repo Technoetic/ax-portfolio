@@ -21,15 +21,17 @@ async function listDistFiles(dir) {
 test('committed build artifacts match deterministic source build byte-for-byte', async () => {
   const expected = await computeBuildArtifacts({ rootDir: APP_ROOT });
 
-  const [indexHtml, cvHtml, versionJson, manifestRaw] = await Promise.all([
+  const [indexHtml, cvHtml, mobileHtml, versionJson, manifestRaw] = await Promise.all([
     readFile(path.join(APP_ROOT, 'index.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'cv.html'), 'utf8'),
+    readFile(path.join(APP_ROOT, 'mobile.html'), 'utf8'),
     readFile(path.join(APP_ROOT, 'version.json'), 'utf8'),
     readFile(path.join(APP_ROOT, 'pages-manifest.json'), 'utf8'),
   ]);
 
   assert.equal(indexHtml.replace(/\r\n/g, '\n'), expected.indexHtml);
   assert.equal(cvHtml.replace(/\r\n/g, '\n'), expected.cvHtml);
+  assert.equal(mobileHtml.replace(/\r\n/g, '\n'), expected.mobileHtml);
   assert.equal(versionJson.replace(/\r\n/g, '\n'), expected.versionJson);
   assert.equal(manifestRaw.replace(/\r\n/g, '\n'), expected.manifestJson);
 
@@ -40,6 +42,7 @@ test('committed build artifacts match deterministic source build byte-for-byte',
 
   const manifest = JSON.parse(manifestRaw);
   assert.equal(manifest.buildId, expected.buildId);
+  assert.equal(manifest.files['mobile.html'], sha256(Buffer.from(expected.mobileHtml,'utf8')));
 
   const actualDist = await listDistFiles(path.join(APP_ROOT, 'assets', 'dist'));
   for (const [relPath, expectedContent] of expected.distFiles.entries()) {

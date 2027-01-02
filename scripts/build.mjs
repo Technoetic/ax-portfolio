@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FLOW_WIDTH } from '../src/js/shared/reading-flow.js';
 import { LEGACY_SLIDE_ALIASES, SLIDE_IDS } from '../src/js/shared/routes.js';
+import { renderMobileContent } from './mobile-content.mjs';
 import { renderQuoteMeasurement } from './quote-measurement.mjs';
 import { renderCvToolList, renderProjectIntros, renderToolData, renderToolList } from './project-intro.mjs';
 import { renderAtlasPicture, renderProjectMaps } from './project-maps.mjs';
@@ -82,6 +83,9 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const indexTemplate = (await renderTemplate('index.template.html'))
     .replace('__ENTRY_ROUTES__', JSON.stringify({ ...entryRoutes, ...LEGACY_SLIDE_ALIASES }));
   const cvTemplate = await renderTemplate('cv.template.html');
+  const mobileTemplate = toLf(await readFile(path.join(templatesDir, 'mobile.template.html'), 'utf8'))
+    .replace('__MOBILE_CONTENT__', () => renderMobileContent(metrics, measurement));
+  const mobileCss = toLf(await readFile(path.join(srcCssDir, 'mobile-original.css'), 'utf8'));
 
   const webManifest = toLf(await readFile(path.join(rootDir, 'src/pwa/manifest.webmanifest'), 'utf8'));
   const workerTemplate = toLf(await readFile(path.join(rootDir, 'src/pwa/sw.template.js'), 'utf8'));
@@ -90,6 +94,8 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     workerTemplate,
     indexTemplate,
     cvTemplate,
+    mobileTemplate,
+    mobileCss,
     deckCss,
     cvCss,
     ...jsModules.map(m => `${m.relName}\n${m.source}`),
@@ -104,6 +110,8 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const distFiles = new Map();
   const cssRelPath = `assets/dist/portfolio.${buildId}.css`;
   distFiles.set(cssRelPath, deckCss);
+  const mobileCssPath = `assets/dist/mobile-original.${buildId}.css`;
+  distFiles.set(mobileCssPath, mobileCss);
 
   for (const mod of jsModules) {
     const hashedRel = moduleMap.get(mod.relName);
@@ -133,7 +141,11 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     .replaceAll('__CV_CSS__', cvCss.trimEnd())
     .replaceAll('__CV_JS__', `./assets/dist/${moduleMap.get('cv-main.js')}`));
 
-  if ([indexHtml, cvHtml, deckCss].some(text => /__[A-Z_]+__/.test(text))) {
+  const mobileHtml = mobileTemplate.replaceAll('__BUILD_ID__', buildId)
+    .replaceAll('__MOBILE_CSS__', `./${mobileCssPath}`)
+    .replaceAll('__MOBILE_JS__', `./assets/dist/${moduleMap.get('mobile-main.js')}`);
+
+  if ([indexHtml, cvHtml, mobileHtml, deckCss, mobileCss].some(text => /__[A-Z_]+__/.test(text))) {
     throw new Error('Unresolved placeholder in the pages or in the style sheet of the deck');
   }
 
@@ -144,6 +156,7 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
   const pwaFiles = new Map([
     ['index.html', Buffer.from(indexHtml)],
     ['cv.html', Buffer.from(cvHtml)],
+    ['mobile.html', Buffer.from(mobileHtml)],
     ['manifest.webmanifest', Buffer.from(webManifest)],
     ...[...distFiles].map(([name, content]) => [name, Buffer.from(content)]),
   ]);
@@ -171,6 +184,7 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     'sw.js': sha256(workerJs),
     'index.html': sha256(Buffer.from(indexHtml, 'utf8')),
     'cv.html': sha256(Buffer.from(cvHtml, 'utf8')),
+    'mobile.html': sha256(Buffer.from(mobileHtml, 'utf8')),
     'version.json': sha256(Buffer.from(versionJson, 'utf8')),
   };
   for (const [relPath, content] of [...distFiles.entries()].sort(([a], [b]) => a.localeCompare(b))) {
@@ -191,6 +205,7 @@ export async function computeBuildArtifacts({ rootDir = APP_ROOT, tag = '' } = {
     buildId,
     indexHtml,
     cvHtml,
+    mobileHtml,
     versionJson,
     manifestJson,
     webManifest,
@@ -240,6 +255,7 @@ export async function build({ outDir = APP_ROOT, tag = '', cleanDist = true } = 
 
   await writeFile(path.join(outRoot, 'index.html'), artifacts.indexHtml, 'utf8');
   await writeFile(path.join(outRoot, 'cv.html'), artifacts.cvHtml, 'utf8');
+  await writeFile(path.join(outRoot, 'mobile.html'), artifacts.mobileHtml, 'utf8');
   await writeFile(path.join(outRoot, 'manifest.webmanifest'), artifacts.webManifest, 'utf8');
   await writeFile(path.join(outRoot, 'sw.js'), artifacts.workerJs, 'utf8');
   await writeFile(path.join(outRoot, 'version.json'), artifacts.versionJson, 'utf8');
