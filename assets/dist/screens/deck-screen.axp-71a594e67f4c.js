@@ -1,8 +1,9 @@
-import { FLOW_QUERY } from '../shared/reading-flow.axp-1d391ca2cb31.js';
-import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-1d391ca2cb31.js';
-import { VaultInteraction } from '../visuals/vault-interaction.axp-1d391ca2cb31.js';
-import { ProjectMotion } from '../visuals/project-motion.axp-1d391ca2cb31.js';
-import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-1d391ca2cb31.js';
+import { MOBILE_QUERY, MOBILE_MAIN_ORDER } from './mobile-cards.axp-71a594e67f4c.js';
+import { FLOW_QUERY } from '../shared/reading-flow.axp-71a594e67f4c.js';
+import { BOOTSTRAP_PARAM, buildReloadUrl, cleanBootstrapUrl, parseSlideHash } from '../shared/routes.axp-71a594e67f4c.js';
+import { VaultInteraction } from '../visuals/vault-interaction.axp-71a594e67f4c.js';
+import { ProjectMotion } from '../visuals/project-motion.axp-71a594e67f4c.js';
+import { PgBindingDemo } from '../visuals/pg-binding-demo.axp-71a594e67f4c.js';
 
 const APPENDIX = 'appendix';
 const LINE_SCROLL = 56;
@@ -20,6 +21,7 @@ export class DeckScreen {
     countUp = null,
     reveal = null,
     reducedMotion = false,
+    cards = null,
     assign = url => location.assign(url),
     replace = url => location.replace(url),
   }) {
@@ -29,6 +31,8 @@ export class DeckScreen {
     this.countUp = countUp;
     this.reveal = reveal;
     this.reducedMotion = reducedMotion;
+    this.cards = cards;
+    this.mobile = false;
     this.assign = assign;
     this.replace = replace;
     this.abort = new AbortController();
@@ -77,8 +81,13 @@ export class DeckScreen {
     this.tabIcon = this.root.querySelector('link[rel="icon"]');
     this.defaultIcon = this.tabIcon?.getAttribute('href');
 
-    this._buildNavigationControls();
+    this.cardActions = {
+      onDetail: () => this._toggleMobileDetail(true),
+      onClose: () => this._toggleMobileDetail(false),
+      onFeatured: () => this.navigateToIndex(this.slideIds.indexOf('sdhis'), { focus: true, mobileDetail: false }),
+    };
     this._bindReadingFlow();
+    this._buildNavigationControls();
     this._bindEvents();
 
     this.root.documentElement.classList.add('js');
@@ -93,6 +102,7 @@ export class DeckScreen {
   // Previous, next, the dots and the counter stay inside the part that holds the current slide.
   _peers(slide = this.slides[this.currentIndex]) {
     const part = this._part(slide);
+    if (this.mobile && part !== APPENDIX) return MOBILE_MAIN_ORDER.map(id => this.slides.find(item => item.id === id)).filter(Boolean);
     return this.slides.filter(other => this._part(other) === part);
   }
 
@@ -125,18 +135,7 @@ export class DeckScreen {
     this.dots = this.dotsWrap ? [...this.dotsWrap.children] : [];
 
     if (this.sectionSelect) {
-      this.sectionSelect.replaceChildren();
-      let group;
-      this.slides.forEach(slide => {
-        const label = slide.dataset.group;
-        if (!label) group = null;
-        else if (group?.label !== label) {
-          group = this.root.createElement('optgroup');
-          group.label = label;
-          this.sectionSelect.appendChild(group);
-        }
-        (group || this.sectionSelect).appendChild(new Option(this._sectionLabel(slide), slide.id));
-      });
+      this._renderSectionSelect();
       this.sectionSelect.addEventListener('change', () => {
         this.hasUserInteracted = true;
         const index = this.slides.findIndex(slide => slide.id === this.sectionSelect.value);
@@ -145,21 +144,71 @@ export class DeckScreen {
     }
   }
 
+  _renderSectionSelect() {
+    if (!this.sectionSelect) return;
+    this.sectionSelect.replaceChildren();
+    let group;
+    const slides = this.mobile ? [...this._peers(this.slides[0]), ...this.slides.filter(slide => this._part(slide) === APPENDIX)] : this.slides;
+    for (const slide of slides) {
+      const label = this.mobile && this._part(slide) !== APPENDIX ? '포트폴리오 카드' : slide.dataset.group;
+      if (!label) group = null;
+      else if (group?.label !== label) {
+        group = this.root.createElement('optgroup');
+        group.label = label;
+        this.sectionSelect.appendChild(group);
+      }
+      (group || this.sectionSelect).appendChild(new Option(this._sectionLabel(slide), slide.id));
+    }
+    this.sectionSelect.value = this.slides[this.currentIndex].id;
+    this.dots?.forEach((dot, index) => dot.setAttribute('aria-label', this._sectionLabel(this.slides[index])));
+  }
+
+  _mobileDetailForHistory(index) {
+    const id = this.slides[index].id;
+    const saved = history.state?.mobileCard;
+    // Existing explicit section links still open their full detail.
+    return saved?.id === id ? Boolean(saved.detail) : id !== 's0';
+  }
+
+  _toggleMobileDetail(detail) {
+    if (!this.mobile || this.cards.detail === detail) return;
+    this.hasUserInteracted = true;
+    this.touchSeq++;
+    const slide = this.slides[this.currentIndex];
+    this.cards.show(slide, detail);
+    history.replaceState({ ...history.state, mobileCard: { id: slide.id, detail } }, '');
+    slide.scrollTop = 0;
+    this.cards.focusToggle(slide);
+    this._activateContent(slide);
+  }
+
   _bindReadingFlow() {
     const signal = this.abort.signal;
     const query = window.matchMedia?.(FLOW_QUERY);
+    const mobileQuery = this.cards && new URL(location.href).searchParams.get('view') !== 'reading'
+      ? window.matchMedia?.(MOBILE_QUERY) : null;
     this.header = this.root.querySelector('.site-header');
-    this.flow = Boolean(query?.matches);
+    this.mobile = Boolean(mobileQuery?.matches);
+    this.flow = Boolean(query?.matches) && !this.mobile;
     this.savedRestoration = history.scrollRestoration;
     this._setReadingMode();
-    query?.addEventListener('change', event => {
+    const changeMode = () => {
       const reading = this.readingPosition;
-      this.flow = event.matches;
+      const oldMobile = this.mobile;
+      const oldFlow = this.flow;
+      this.mobile = Boolean(mobileQuery?.matches);
+      this.flow = Boolean(query?.matches) && !this.mobile;
+      if (oldMobile === this.mobile && oldFlow === this.flow) return;
       this._setReadingMode();
-      // Do not recreate the form, project tabs or chapter controls across a resize.
-      // Many tablets cross the border when they are turned, so the place in the chapter stays as well.
-      this.showSlide(this.currentIndex, { historyMode: 'none', immediate: true, reading });
-    }, { signal });
+      if (oldMobile !== this.mobile) this._renderSectionSelect();
+      // Do not recreate forms or tool demos. Preserve the chapter across screen widths.
+      this.showSlide(this.currentIndex, {
+        historyMode: 'none', immediate: true, reading,
+        mobileDetail: this.mobile && this.slides[this.currentIndex].id !== 's0',
+      });
+    };
+    query?.addEventListener('change', changeMode, { signal });
+    mobileQuery?.addEventListener('change', changeMode, { signal });
 
     const schedule = () => {
       if (!this.flow || this.flowFrame != null) return;
@@ -180,6 +229,14 @@ export class DeckScreen {
   }
 
   _setReadingMode() {
+    if (this.cards) {
+      this.root.documentElement.dataset.mobileCards = String(this.mobile);
+      if (this.mobile && !this.cards.cards.size) this.cards.mount(this.slides, this.cardActions);
+      if (!this.mobile) {
+        this.cards.unmount();
+        delete this.root.documentElement.dataset.mobileDetail;
+      }
+    }
     if (this.savedRestoration != null) {
       history.scrollRestoration = this.flow ? 'manual' : this.savedRestoration;
     }
@@ -262,7 +319,7 @@ export class DeckScreen {
 
   _syncInitialHash() {
     const { index, historyMode } = this._slideFromHash();
-    this.showSlide(index, { historyMode, focus: false, immediate: true });
+    this.showSlide(index, { historyMode, focus: false, immediate: true, mobileDetail: this._mobileDetailForHistory(index) });
   }
 
   _onHistoryChange(event) {
@@ -273,23 +330,29 @@ export class DeckScreen {
     }
     this.hasUserInteracted = true;
     const { index, historyMode } = this._slideFromHash();
-    this.navigateToIndex(index, { historyMode, isHistoryNavigation: true });
+    this.navigateToIndex(index, { historyMode, isHistoryNavigation: true, mobileDetail: this._mobileDetailForHistory(index) });
     this.handledHref = event.type === 'popstate' ? location.href : null;
   }
 
   _step(delta) {
     const peers = this._peers();
     const next = peers[peers.indexOf(this.slides[this.currentIndex]) + delta];
-    if (next) this.navigateToIndex(this.slides.indexOf(next));
+    if (next) {
+      if (this.mobile) this.root.documentElement.dataset.cardDirection = delta < 0 ? 'back' : 'next';
+      this.navigateToIndex(this.slides.indexOf(next));
+    }
   }
 
   // Every slide is already in the document, so the move never waits for the network.
-  async navigateToIndex(targetIndex, { historyMode = 'push', focus = false, isHistoryNavigation = false } = {}) {
+  async navigateToIndex(targetIndex, { historyMode = 'push', focus = false, isHistoryNavigation = false, mobileDetail = focus } = {}) {
     if (this.disposed) return;
     const index = Math.max(0, Math.min(this.total - 1, targetIndex));
-    if (!this.flow && !isHistoryNavigation && historyMode === 'push' && index === this.currentIndex) return;
+    if (!this.flow && !isHistoryNavigation && historyMode === 'push' && index === this.currentIndex) {
+      if (this.mobile && mobileDetail && !this.cards.detail) this._toggleMobileDetail(true);
+      return;
+    }
     const seq = ++this.navSeq;
-    this.showSlide(index, { historyMode, focus, restore: isHistoryNavigation });
+    this.showSlide(index, { historyMode, focus, restore: isHistoryNavigation, mobileDetail });
     await this._applyUpdate(seq);
   }
 
@@ -306,7 +369,7 @@ export class DeckScreen {
     } else this.syncUpdateBanner();
   }
 
-  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false, reading = null } = {}) {
+  showSlide(index, { historyMode = 'push', focus = false, immediate = false, fromScroll = false, restore = false, reading = null, mobileDetail = false } = {}) {
     const previous = this.slides[this.currentIndex];
     const nextIndex = Math.max(0, Math.min(this.total - 1, index));
     const nextSlide = this.slides[nextIndex];
@@ -320,6 +383,7 @@ export class DeckScreen {
     if (changed && !fromScroll) this.readingPosition = null;
     this.currentIndex = nextIndex;
     this.root.documentElement.dataset.part = this._part(nextSlide);
+    if (this.mobile) this.cards.show(nextSlide, mobileDetail);
     // Reuse the list artwork for deep links, history navigation and reading mode.
     if (this.defaultIcon) {
       const mark = this.root.getElementById(`tool-icon-${nextSlide.id}`);
@@ -330,7 +394,7 @@ export class DeckScreen {
     if (this.flow && fromScroll) {
       previous.classList.remove('active');
       nextSlide.classList.add('active');
-    } else if (this.flow || immediate || this.reducedMotion || !changed) {
+    } else if (this.flow || this.mobile || immediate || this.reducedMotion || !changed) {
       for (const timer of this.leaveTimers.values()) clearTimeout(timer);
       this.leaveTimers.clear();
       this.slides.forEach((slide, idx) => {
@@ -371,23 +435,31 @@ export class DeckScreen {
 
     const hash = `#${encodeURIComponent(nextSlide.id)}`;
     if (historyMode !== 'none' && location.hash !== hash) {
-      const state = this.flow ? { ...history.state, readingPosition: null } : history.state;
+      const state = this.mobile ? { ...history.state, mobileCard: { id: nextSlide.id, detail: Boolean(mobileDetail) } }
+        : this.flow ? { ...history.state, readingPosition: null } : history.state;
       history[historyMode === 'replace' ? 'replaceState' : 'pushState'](state, '', hash);
     }
 
+    if (this.mobile && historyMode !== 'none' && location.hash === hash) {
+      history.replaceState({ ...history.state, mobileCard: { id: nextSlide.id, detail: Boolean(mobileDetail) } }, '');
+    }
     if (this.flow && !fromScroll) this._scrollToSection(nextSlide, reading ?? (restore && history.state?.readingPosition));
     else if (reading?.id === nextSlide.id) nextSlide.scrollTop = Math.max(0, reading.offset);
     if (focus || (!fromScroll && this._losesFocus(focused, nextSlide))) nextSlide.focus({ preventScroll: true });
-    this.vault?.activateSlide(nextSlide);
-    this.projectMotion?.activateSlide(nextSlide);
-    this.pgBinding?.activateSlide(nextSlide);
-    if (!this.flow) {
-      this.reveal?.activateSlide(nextSlide);
-      this.countUp?.activateScope(nextSlide);
+    this._activateContent(nextSlide);
+  }
+
+  _activateContent(slide) {
+    // A summary does not start an interactive demonstration that is still hidden.
+    const content = this.mobile && !this.cards.detail ? null : slide;
+    this.vault?.activateSlide(content);
+    this.projectMotion?.activateSlide(content);
+    this.pgBinding?.activateSlide(content);
+    if (content && !this.flow) {
+      this.reveal?.activateSlide(content);
+      this.countUp?.activateScope(content);
     }
-    if (nextSlide.id === 's6') {
-      this.charts?.revealMetrics(nextSlide);
-    }
+    if (content?.id === 's6') this.charts?.revealMetrics(content);
   }
 
   // The move takes away what holds the focus: a slide that is not shown any more, a dot of the
@@ -607,7 +679,9 @@ export class DeckScreen {
     window.addEventListener('touchstart', event => {
       touch = null;
       if (this.flow || event.touches.length !== 1 || this._isInteractive(event.target) || this._insideHorizontalScroller(event.target)) return;
-      touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, vertical: false };
+      const x = event.touches[0].clientX;
+      if (this.mobile && (this.cards.detail || x < 20 || x > window.innerWidth - 20 || !this.slides[this.currentIndex].contains(event.target))) return;
+      touch = { x, y: event.touches[0].clientY, vertical: false, index: this.currentIndex, mobile: this.mobile };
     }, { passive: true, signal });
 
     window.addEventListener('touchmove', event => {
@@ -628,7 +702,7 @@ export class DeckScreen {
     window.addEventListener('touchend', event => {
       const start = touch;
       touch = null;
-      if (!start || start.vertical || !event.changedTouches.length) return;
+      if (!start || start.vertical || start.index !== this.currentIndex || start.mobile !== this.mobile || !event.changedTouches.length) return;
       const dx = event.changedTouches[0].clientX - start.x;
       const dy = event.changedTouches[0].clientY - start.y;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
@@ -648,7 +722,7 @@ export class DeckScreen {
   }
 
   _onWheel(event) {
-    if (this.flow || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (this.flow || this.mobile || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     if (event.timeStamp - this.wheelAt > WHEEL_PAUSE) {
       this.wheelSlide = this.slides[this.currentIndex];
       this.wheelReading = false;

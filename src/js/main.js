@@ -6,6 +6,7 @@ import { ActivityCharts } from './visuals/activity-charts.js';
 import { ProjectOrbit } from './visuals/project-orbit.js';
 import { CountUp } from './visuals/count-up.js';
 import { ScrollReveal } from './visuals/scroll-reveal.js';
+import { MobileCards } from './screens/mobile-cards.js';
 import { DeckScreen } from './screens/deck-screen.js';
 
 function bootPortfolio() {
@@ -25,7 +26,7 @@ function bootPortfolio() {
   const charts = new ActivityCharts({ root: document, reducedMotion });
   const countUp = new CountUp({ root: document, reducedMotion, mode: 'slide' });
   const reveal = new ScrollReveal({ root: document, reducedMotion, mode: 'slide' });
-  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion });
+  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion, cards: new MobileCards(document) });
 
   document.body.dataset.buildId = loadedBuild;
   charts.mount();

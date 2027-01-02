@@ -34,6 +34,11 @@ try {
   assert.ok(!registration.cached.includes(server.url+'version.json'));
   // Server really drops requests; offline success cannot come from an HTTP response.
   server.set({ offline: true });
+  await page.goto(server.url+'?offline=cards#s0');
+  await page.media({ reducedMotion: 'reduce' });
+  assert.ok(await page.evaluate(()=>document.documentElement.dataset.mobileCards==='true' && document.querySelector('#s0.active .mobile-card')));
+  await page.touchSwipe({ x:335, y:285, dx:-250, dy:0 });
+  assert.equal(await page.evaluate(()=>document.querySelector('.slide.active')?.id),'sdhis');
   await page.goto(server.url+'?offline=1#sbqa');
   const deck = await page.evaluate(() => ({ build: document.body.dataset.buildId, title: document.title, slide: !!document.getElementById('sbqa'), hash: location.hash }));
   assert.ok(deck.build && deck.slide && deck.hash === '#sbqa', JSON.stringify(deck));

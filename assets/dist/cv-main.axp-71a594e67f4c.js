@@ -1,14 +1,16 @@
-import { EntryService } from './services/entry-service.axp-1d391ca2cb31.js';
-import { VersionService } from './services/version-service.axp-1d391ca2cb31.js';
-import { CountUp } from './visuals/count-up.axp-1d391ca2cb31.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-1d391ca2cb31.js';
-import { CvScreen } from './screens/cv-screen.axp-1d391ca2cb31.js';
+import { registerPortfolioPwa } from './services/pwa-service.axp-71a594e67f4c.js';
+import { EntryService } from './services/entry-service.axp-71a594e67f4c.js';
+import { VersionService } from './services/version-service.axp-71a594e67f4c.js';
+import { CountUp } from './visuals/count-up.axp-71a594e67f4c.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-71a594e67f4c.js';
+import { CvScreen } from './screens/cv-screen.axp-71a594e67f4c.js';
 
 function bootCv() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
   const baseUrl = new URL('./', location.href);
   baseUrl.search = '';
   baseUrl.hash = '';
+  registerPortfolioPwa(baseUrl);
 
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,

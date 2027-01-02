@@ -1,17 +1,20 @@
-import { syncKoreanAgeElements } from './shared/korean-age.axp-1d391ca2cb31.js';
-import { EntryService } from './services/entry-service.axp-1d391ca2cb31.js';
-import { VersionService } from './services/version-service.axp-1d391ca2cb31.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-1d391ca2cb31.js';
-import { ProjectOrbit } from './visuals/project-orbit.axp-1d391ca2cb31.js';
-import { CountUp } from './visuals/count-up.axp-1d391ca2cb31.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-1d391ca2cb31.js';
-import { DeckScreen } from './screens/deck-screen.axp-1d391ca2cb31.js';
+import { registerPortfolioPwa } from './services/pwa-service.axp-71a594e67f4c.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-71a594e67f4c.js';
+import { EntryService } from './services/entry-service.axp-71a594e67f4c.js';
+import { VersionService } from './services/version-service.axp-71a594e67f4c.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-71a594e67f4c.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-71a594e67f4c.js';
+import { CountUp } from './visuals/count-up.axp-71a594e67f4c.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-71a594e67f4c.js';
+import { MobileCards } from './screens/mobile-cards.axp-71a594e67f4c.js';
+import { DeckScreen } from './screens/deck-screen.axp-71a594e67f4c.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
   const baseUrl = new URL('./', location.href);
   baseUrl.search = '';
   baseUrl.hash = '';
+  registerPortfolioPwa(baseUrl);
 
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -23,7 +26,7 @@ function bootPortfolio() {
   const charts = new ActivityCharts({ root: document, reducedMotion });
   const countUp = new CountUp({ root: document, reducedMotion, mode: 'slide' });
   const reveal = new ScrollReveal({ root: document, reducedMotion, mode: 'slide' });
-  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion });
+  const deck = new DeckScreen({ root: document, version, charts, countUp, reveal, reducedMotion, cards: new MobileCards(document) });
 
   document.body.dataset.buildId = loadedBuild;
   charts.mount();
