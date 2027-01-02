@@ -20,6 +20,7 @@ const TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
@@ -49,10 +50,12 @@ const withBuild = (html, build) => html.replace(/(<meta name="app-build-id" cont
 
 export async function startServer({ root, later = setTimeout } = {}) {
   const state = { build: '', delay: 0 };
+  let networkOffline = false;
   const seen = { pages: 0, asked: 0, answered: 0 };
   const report = () => ({ ...state, ...seen, waiting: seen.asked - seen.answered });
 
-  const set = ({ build, delay }) => {
+  const set = ({ build, delay, offline }) => {
+    if (typeof offline === 'boolean') networkOffline = offline;
     if (typeof build === 'string') state.build = build;
     if (Number.isFinite(delay) && delay >= 0) state.delay = delay;
     return report();
@@ -89,6 +92,7 @@ export async function startServer({ root, later = setTimeout } = {}) {
     };
     const plain = (status, text, headers) => send(status, text, TYPES['.txt'], headers);
 
+    if (networkOffline) { request.socket.destroy(); return; }
     if (pathname === CONTROL) {
       if (request.method !== 'POST') return plain(405, 'POST only', { Allow: 'POST' });
       try {

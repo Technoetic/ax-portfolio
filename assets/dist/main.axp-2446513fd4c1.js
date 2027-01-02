@@ -1,17 +1,19 @@
-import { syncKoreanAgeElements } from './shared/korean-age.axp-583a7b0555ad.js';
-import { EntryService } from './services/entry-service.axp-583a7b0555ad.js';
-import { VersionService } from './services/version-service.axp-583a7b0555ad.js';
-import { ActivityCharts } from './visuals/activity-charts.axp-583a7b0555ad.js';
-import { ProjectOrbit } from './visuals/project-orbit.axp-583a7b0555ad.js';
-import { CountUp } from './visuals/count-up.axp-583a7b0555ad.js';
-import { ScrollReveal } from './visuals/scroll-reveal.axp-583a7b0555ad.js';
-import { DeckScreen } from './screens/deck-screen.axp-583a7b0555ad.js';
+import { registerPortfolioPwa } from './services/pwa-service.axp-2446513fd4c1.js';
+import { syncKoreanAgeElements } from './shared/korean-age.axp-2446513fd4c1.js';
+import { EntryService } from './services/entry-service.axp-2446513fd4c1.js';
+import { VersionService } from './services/version-service.axp-2446513fd4c1.js';
+import { ActivityCharts } from './visuals/activity-charts.axp-2446513fd4c1.js';
+import { ProjectOrbit } from './visuals/project-orbit.axp-2446513fd4c1.js';
+import { CountUp } from './visuals/count-up.axp-2446513fd4c1.js';
+import { ScrollReveal } from './visuals/scroll-reveal.axp-2446513fd4c1.js';
+import { DeckScreen } from './screens/deck-screen.axp-2446513fd4c1.js';
 
 function bootPortfolio() {
   const loadedBuild = document.querySelector('meta[name="app-build-id"]')?.content || '';
   const baseUrl = new URL('./', location.href);
   baseUrl.search = '';
   baseUrl.hash = '';
+  registerPortfolioPwa(baseUrl);
 
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,

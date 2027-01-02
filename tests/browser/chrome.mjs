@@ -187,6 +187,7 @@ export async function startChrome({ command, lead = [], limit = 30000 }) {
 
     return {
       version: product,
+      appManifest: () => call('Page.getAppManifest'),
       close,
       wait,
       evaluate,

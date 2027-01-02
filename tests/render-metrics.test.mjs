@@ -89,6 +89,11 @@ test('a refreshed record reaches both pages, and no token is left', async () => 
   try {
     await cp(path.join(APP_ROOT, 'src'), path.join(root, 'src'), { recursive: true });
     await mkdir(path.join(root, 'assets'));
+    // The offline snapshot also includes the public PDF, redirect, and icons.
+    await cp(path.join(APP_ROOT, 'assets', 'pwa'), path.join(root, 'assets', 'pwa'), { recursive: true });
+    for (const file of ['reference-atlas.html', 'jeon-munjun-portfolio.pdf']) {
+      await cp(path.join(APP_ROOT, file), path.join(root, file));
+    }
     await cp(path.join(APP_ROOT, 'assets', 'quote-measurement.json'), path.join(root, 'assets', 'quote-measurement.json'));
     const record = JSON.parse(await readFile(path.join(APP_ROOT, 'assets', 'metrics.json'), 'utf8'));
     record.publicRepos = { ...record.publicRepos, value: 98765, asOf: '2027-01-02' };
